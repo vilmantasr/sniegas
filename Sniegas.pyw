@@ -59,8 +59,8 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.06"
-DATA = "2026-11-27"
+VERSIJA = "13.07"
+DATA = "2026-11-28"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
 AUTORIUS = "Vilmantas Ramonas"
@@ -665,9 +665,16 @@ import io, os, platform, pstats, subprocess, sys, time
 skriptas, isvestis = sys.argv[1], sys.argv[2]
 dvejetaine, klaidos = isvestis + ".pstats", isvestis + ".klaidos"
 pradzia = time.strftime("%Y-%m-%d %H:%M:%S")
-with open(klaidos, "w", encoding="utf-8") as kl:
+try:
+    kl = open(klaidos, "w", encoding="utf-8")
+except OSError:
+    kl = subprocess.DEVNULL
+try:
     subprocess.run([sys.executable, "-m", "profiling.sampling", "run", "--mode", "wall", "--pstats", "-o", dvejetaine,
                     skriptas, "--laukti", "--profiliuojama"], stdout=kl, stderr=kl, creationflags=0x08000000)
+finally:
+    if kl is not subprocess.DEVNULL:
+        kl.close()
 s = io.StringIO()
 s.write(f"Sniegas: našumo profilis {pradzia} – {time.strftime('%H:%M:%S')} | Python {sys.version.split()[0]} | "
         f"{platform.platform()} | {platform.processor()}\n")
@@ -687,13 +694,21 @@ except Exception as e:
             s.write(kl.read()[-6000:])
     except OSError:
         pass
-with open(isvestis, "w", encoding="utf-8") as f:
-    f.write(s.getvalue())
-for b in (dvejetaine, klaidos):
+try:  # užrakinta (atverta kitoje programoje) – įrašoma šalia kitu vardu, kad profilis nedingtų
+    with open(isvestis, "w", encoding="utf-8") as f:
+        f.write(s.getvalue())
+except OSError:
     try:
-        os.remove(b)
+        with open(isvestis[:-4] + time.strftime("_%Y%m%d_%H%M%S") + ".txt", "w", encoding="utf-8") as f:
+            f.write(s.getvalue())
     except OSError:
         pass
+finally:
+    for b in (dvejetaine, klaidos):
+        try:
+            os.remove(b)
+        except OSError:
+            pass
 """
 
 
@@ -10490,7 +10505,7 @@ class Sniegas:
         kesas[i] = (raktas, d)
         return d
 
-    def piesti_senius(self, i_langa, visas, lange=None, pagauti=False, tik=None, daleles=True, gylis=None):
+    def piesti_senius(self, i_langa, visas, lange=None, pagauti=False, tik=None, gylis=None):
         """lange: True – tik ant langų esantys, False – visi kiti, None – visi. pagauti – tik pele pačiuptas
         („kabo“; jis piešiamas atskirai, priekyje visko), kitaip – visi kiti ir dalelės."""
         if not self.senio_sprite or not (self.seniai or self.senio_daleles):
@@ -10562,7 +10577,7 @@ class Sniegas:
                     i_langa.append(nauja)
             s_["sena"] = nauja
             self.atnaujinti_senio_langa(s_)
-        if pagauti or not daleles:  # dalelės – atskirai (piesti: po visų langų grupių)
+        if pagauti:  # pačiupto senio dalelės nupieštos su kitais seniais
             return
         # gniūžtės (baltos su kontūru) ir konfeti (spalvoti popieriukai, krisdami vartaliojasi)
         Ps = self.senio_Ps()
@@ -11675,7 +11690,7 @@ class Sniegas:
         # kilmės langas užsidarė ar pasislinko – pirmas ne aukščiau esantis (ne iškart arčiausias, priešais visus)
         return next((v for v in virsai if v >= t), virsai[-1])
 
-    def piesti_valytuvus(self, i_langa, visas, lange=None, tik=None, daleles=True, gylis=None):
+    def piesti_valytuvus(self, i_langa, visas, lange=None, tik=None, gylis=None):
         if not self.valytuvai and not self.valyt_daleles:
             return
         Pe = getattr(self, "valyt_Pe", None) or max(1, int(round(self.P * 1.5)))  # sniego valytuvų gali ir nebūti
@@ -11705,8 +11720,7 @@ class Sniegas:
                     i_langa.append(nauja)
             e["sena"] = nauja
         # sniego valytuvų sniegas – priešais juos; ant langų pažertas – pirmajame (langų) praėjime
-        if daleles:
-            self.piesti_gumulus(i_langa, visas, senio=False, lange=lange, gylis=gylis)
+        self.piesti_gumulus(i_langa, visas, senio=False, lange=lange, gylis=gylis)
 
     def piesti_stikla(self, e, x0, y0, Pe):
         """Kabinos stiklas: šviesesnis viršus, tamsesnė apačia, kartais blyksteli."""
@@ -11936,7 +11950,7 @@ class Sniegas:
             p["sena"] = nauja
         self.uzdengti_daug(dengti, i_langa)
 
-    def piesti_bumbulus_kadre(self, i_langa, visas, lange=None, tik=None, daleles=True, gylis=None):
+    def piesti_bumbulus_kadre(self, i_langa, visas, lange=None, tik=None, gylis=None):
         for b in self.bumbulai:
             if (tik is not None and id(b) not in tik) or (lange is not None and ant_lango(b) != lange):
                 continue
@@ -11963,8 +11977,6 @@ class Sniegas:
                 if nauja:
                     i_langa.append(nauja)
             b["sena"] = nauja
-        if not daleles:  # šukės – atskirai (piesti: po visų langų grupių)
-            return
         egles = [e["ribos"] for e in self.egles] if self.skeveldros else ()
         egliu_virsus = min((et for _, et, _, _ in egles), default=None)
         dengti = []  # šukės – bumbuliuko gylyje, už eglių (kaip jis pats)
@@ -13977,7 +13989,7 @@ class Sniegas:
         if self.__dict__.get("testas"):
             return
         etapai = self.nasumo_etapai()
-        trukme = round(len(etapai) * (NASUMO_ISIBEGEJIMAS + NASUMO_MATAVIMAS) / 60, 1)
+        trukme = skaicius_tekstu(len(etapai) * (NASUMO_ISIBEGEJIMAS + NASUMO_MATAVIMAS) / 60)  # lt – kablelis
         if not messagebox.askokcancel(PAVADINIMAS, T(
                 "Našumo testas truks ~{m} min: programa paeiliui įjungs įvairius nustatymus ir matuos, kiek jie "
                 "kainuoja. Tuo metu geriau nieko nedaryti kompiuteriu. Nustatymų langas bus paslėptas, o jūsų "
@@ -14012,6 +14024,13 @@ class Sniegas:
                         pass
                     stabdyti.wait(1.0)
             threading.Thread(target=matuoti_gpu, daemon=True).start()
+        # atidėti pakeitimų darbai neturi suveikti jau matuojant: atšaukiami (testo etapai ir pabaiga vis tiek viską
+        # perkuria), o laukiantis išsaugojimas atliekamas dabar (testo metu jis praleidžiamas)
+        for aid in self.atidetos.values():
+            if aid:
+                self.root.after_cancel(aid)
+        self.atidetos.clear()
+        self.issaugoti()
         self.testas = {"pradiniai": self.n, "etapai": etapai, "rez": [], "stabdyti": stabdyti, "gpu": gpu,
                        "meginiai": meginiai, "pradzia": time.strftime("%Y-%m-%d %H:%M:%S"),
                        "paslepe": self.vartotojas_paslepe}
@@ -14029,6 +14048,8 @@ class Sniegas:
         testas = self.__dict__.pop("testas", None)
         if testas:
             testas["stabdyti"].set()
+            if testas.get("after"):
+                self.root.after_cancel(testas["after"])
             self.kopijavimo_rezimas, self.vartotojas_paslepe, self.testo_matas = None, testas["paslepe"], None
             random.seed()
             for zingsnis in (self.spalvinti_rodymo_mygtuka, lambda: self.taikyti_nustatymus(testas["pradiniai"]),
@@ -14040,7 +14061,9 @@ class Sniegas:
             ZURNALAS.rasyti("NAŠUMO TESTAS nutrauktas dėl klaidos", visada=True)
         self.klaida(e)
 
-    def testo_etapas(self, i):
+    def testo_etapas(self, i, kuris=None):
+        if kuris is not None and self.__dict__.get("testas") is not kuris:  # nutraukto (ankstesnio) testo laikmatis
+            return
         try:
             self._testo_etapas(i)
         except Exception as e:
@@ -14075,7 +14098,7 @@ class Sniegas:
         self.taikyti_nustatymus(nauji)
         self.testo_sniegas()
         self.taikyti_matomuma()
-        self.root.after(int(NASUMO_ISIBEGEJIMAS * 1000), lambda: self.testo_matuoti(i))
+        testas["after"] = self.root.after(int(NASUMO_ISIBEGEJIMAS * 1000), lambda: self.testo_matuoti(i, testas))
 
     def testo_sniegas(self):
         """Našumo testui: sniegas ekrano apačioje, ant kelio ir langų – iki ribų (kaip po ilgo darbo)."""
@@ -14095,7 +14118,9 @@ class Sniegas:
             s_["y_fiks"] = None
         self.pilnas_perpiesimas = True
 
-    def testo_matuoti(self, i):
+    def testo_matuoti(self, i, kuris=None):
+        if kuris is not None and self.__dict__.get("testas") is not kuris:
+            return
         try:
             self._testo_matuoti(i)
         except Exception as e:
@@ -14108,9 +14133,11 @@ class Sniegas:
         b = proceso_busena()
         testas["matas0"] = (time.perf_counter(), b[3] if b else None)
         self.testo_matas = []
-        self.root.after(int(NASUMO_MATAVIMAS * 1000), lambda: self.testo_irasyti(i))
+        testas["after"] = self.root.after(int(NASUMO_MATAVIMAS * 1000), lambda: self.testo_irasyti(i, testas))
 
-    def testo_irasyti(self, i):
+    def testo_irasyti(self, i, kuris=None):
+        if kuris is not None and self.__dict__.get("testas") is not kuris:
+            return
         try:
             self._testo_irasyti(i)
         except Exception as e:
@@ -14180,8 +14207,8 @@ class Sniegas:
     def nasumo_ataskaita(self, testas):
         rez = testas["rez"]
 
-        def f(v, fmt):
-            return "–" if v is None else format(v, fmt)
+        def f(v, fmt):  # lietuviškai – dešimtainis kablelis
+            return "–" if v is None else format(v, fmt).replace(".", "," if KALBA == "lt" else ".")
         eil = [f"Sniegas {VERSIJA} – {T('našumo testas')} {testas['pradzia']} | Python {sys.version.split()[0]} | "
                f"{platform.platform()} | {platform.processor()}",
                f"{T('Ekranai')}: {self.diag_ekranai()} @ {ekrano_daznis()} Hz | {T('Vaizdo plokštė')}: "
@@ -14386,7 +14413,10 @@ class Sniegas:
         self.kurti_sasaja()
         r.update_idletasks()
         w, h = r.winfo_reqwidth(), r.winfo_reqheight()
-        r.geometry(f"+{max(0, (r.winfo_screenwidth() - w) // 2)}+{max(0, (r.winfo_screenheight() - h) // 2)}")
+        # pagrindinio ekrano darbo srityje (be užduočių juostos; ~32 px – antraštės juosta, jos reqheight neapima)
+        dl, dt, dr, db = next((m[1] for m in self.monitoriai if m[0][0] <= 0 < m[0][2] and m[0][1] <= 0 < m[0][3]),
+                              self.monitoriai[0][1])
+        r.geometry(f"+{max(dl, dl + (dr - dl - w) // 2)}+{max(dt, dt + (db - dt - h - 32) // 2)}")
 
     def perimti_sumazinima(self):
         """Mygtukas „Sumažinti“ nustatymų langą slepia į dėklą (kaip X), o ne į užduočių juostą: atkuriant
@@ -17223,8 +17253,10 @@ class Sniegas:
             if sena is not None and sena.exists():
                 # dešimtainiai skaičiai, ne (sveikoji, trupmeninė) pora: 12.05 < 12.1, nors 5 > 1 (smulkūs
                 # pataisymai – po 0.01)
+                # tos pačios versijos – pagal datą bylos varde (Sniegas_YYYYMMDD_vX.XX: pataisyta kopija naujesne data)
                 v = re.search(r"_v(\d+\.\d+)", sena.name)
-                if v is None or float(v.group(1)) >= float(VERSIJA):
+                d = re.search(r"_(\d{8})_v", sena.name)
+                if v is None or (float(v.group(1)), d.group(1) if d else "") >= (float(VERSIJA), DATA.replace("-", "")):
                     return  # įrašas rodo į esamą tokią pat ar naujesnę versiją – neliečiame
             nustatyti_autostarta(True)
             ZURNALAS.rasyti(f"ĮVYKIS: automatinis paleidimas nukreiptas į šią bylą (buvo: {esama})")
@@ -17243,6 +17275,8 @@ class Sniegas:
         if testas:  # išjungta testo metu – išsaugomi naudotojo nustatymai, ne testo
             self.n = testas["pradiniai"]
             testas["stabdyti"].set()
+            if testas.get("after"):
+                self.root.after_cancel(testas["after"])
         if ZURNALAS.ijungtas and getattr(self, "d_kadrai", 0):
             self.diagnostikos_suvestine(paskutine=True)
         ZURNALAS.rasyti("===== BAIGTA (naudotojas)")

@@ -388,5 +388,38 @@ tikrinti("valytuvas: ant per siauro lango nenusileidžia", _st is not None and n
          (_e["busena"], _e.get("pav"), _w))
 langai.clear(); a.perskaityti_langus()
 
+# 15. 13.07: nutraukto testo laikmatis neįsiterpia į naują; automatinis paleidimas – ir pagal datą; kablelis ataskaitoje
+_A = {"stabdyti": _th.Event()}; _B = {"stabdyti": _th.Event()}
+a.testas = _B
+_kv = []
+_tm, _ti = a._testo_matuoti, a._testo_irasyti
+a._testo_matuoti = lambda i: _kv.append(("m", i)); a._testo_irasyti = lambda i: _kv.append(("i", i))
+try:
+    a.testo_matuoti(0, _A); a.testo_irasyti(0, _A); a.testo_matuoti(1, _B)
+finally:
+    a._testo_matuoti, a._testo_irasyti = _tm, _ti; a.__dict__.pop("testas", None)
+tikrinti("nutraukto testo laikmatis naujam testui nesuveikia", _kv == [("m", 1)], _kv)
+_d = sn.Path(_tf.mkdtemp())
+_rez = {}
+_ai, _na = sn.autostartas_ijungtas, sn.nustatyti_autostarta
+sn.nustatyti_autostarta = lambda on: _rez.__setitem__("nustatyta", on)
+try:
+    _data = sn.DATA.replace("-", "")
+    for _vardas, _turi in ((f"Sniegas_{int(_data) - 1}_v{sn.VERSIJA}.pyw", True),
+                           (f"Sniegas_{int(_data) + 1}_v{sn.VERSIJA}.pyw", False),
+                           (f"Sniegas_20200101_v99.99.pyw", False)):
+        (_d / _vardas).write_text("", encoding="utf-8"); _rez.clear()
+        sn.autostartas_ijungtas = lambda v=_vardas: f'"pythonw.exe" "{_d / v}"'
+        a.atnaujinti_autostarto_kelia()
+        tikrinti(f"automatinis paleidimas: {_vardas} → {'nukreipiama' if _turi else 'neliečiama'}",
+                 bool(_rez.get("nustatyta")) == _turi, _rez)
+finally:
+    sn.autostartas_ijungtas, sn.nustatyti_autostarta = _ai, _na
+_t = a.nasumo_ataskaita({"rez": [{"pav": "x", "paslepta": False, "ks": 60.0, "darbas": 3.25, "p95": 4.0, "fizika": 0.4,
+                                  "piesimas": 2.0, "ekranas": 0.5, "cpu": 20, "w": 12.5, "mhz": 400}],
+                         "pradzia": "x", "gpu": {"pav": ""}})
+tikrinti("našumo ataskaita lietuviškai – dešimtainis kablelis", sn.KALBA != "lt" or ("3,25" in _t and "3.25" not in _t),
+         sn.KALBA)
+
 tikrinti("programos klaidų nebuvo", not ZK and not KLAIDOS, (ZK + KLAIDOS)[:1])
 print(f"{sum(REZ)}/{len(REZ)}")
