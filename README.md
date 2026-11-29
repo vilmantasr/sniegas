@@ -7,10 +7,11 @@ Sniegas paverčia Windows darbalaukį žiema: snaigės krenta virš langų, kaup
 - Snaigės krenta ir svyruoja. Jas neša vėjas, gūsiai ir sūkuriai.
 - Galima įjungti glotnų snaigių judėjimą: kraštai glotnūs, snaigės juda tolygiai, ne taškas po taško (labiau apkrauna kompiuterį).
 - Sniegas kaupiasi ekrano apačioje (virš užduočių juostos) ir ant atidarytų langų viršaus.
-- Apačioje stovi pixel art eglutės su mirksinčiomis lemputėmis.
+- Apačioje stovi *pixel art* eglutės su mirksinčiomis lemputėmis.
 - Sniegu rieda bumbuliukai.
-- Vaikšto sniego seniai. Juos galima pačiupti pele už šaliko.
-- Sniegą stumia sniego valytuvai.
+- Vaikšto sniego seniai, mėtosi gniūžtėmis. Juos galima pačiupti pele už šaliko.
+- Sniegą stumia sniego valytuvai. Kartais jie sustoja pasisveikinti su seniu, o šis pamojuoja.
+- Retkarčiais atskrenda žiburėliai – šviesos kamuoliukai ir žvaigždelės. Žvaigždelė nutupia ant eglės viršūnės – tada sužimba visos tos eglės lemputės. Kartais ji pasidalija į kelias žvaigždeles, kurios nuskrenda ant kitų eglių.
 - Ekrano šonuose kabo girliandos.
 - Pagal laikrodį danguje iššaunami fejerverkai.
 - Yra paruošti nustatymų rinkiniai: nuo ramaus snygio iki pūgos.
@@ -72,8 +73,9 @@ Sniegas turns the Windows desktop into a winter scene: snowflakes fall over your
 - Snow builds up at the bottom of the screen (above the taskbar) and on top of open windows.
 - Pixel art Christmas trees with blinking lights stand at the bottom.
 - Glass baubles roll through the snow.
-- Snowmen walk around; you can grab them by the scarf with the mouse.
-- Snowplows push the snow.
+- Snowmen walk around and throw snowballs; you can grab them by the scarf with the mouse.
+- Snowplows push the snow. Now and then one stops to greet a snowman, who waves back.
+- Wisps drop by from time to time – balls of light and little stars. A star lands on a tree top and all of that tree’s lights shine; sometimes it splits into several stars that fly off to other trees.
 - Light strings hang along the sides of the screen.
 - Fireworks are launched on a schedule.
 - Ready-made presets, from gentle snowfall to a blizzard.
