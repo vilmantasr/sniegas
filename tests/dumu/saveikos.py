@@ -285,6 +285,13 @@ _b.write_text(_js.dumps({"bumbulu_rastai": [0] * 4, "bumbulu_spalvos": [0] * 14,
 _n = a.ikelti_nustatymus(_b)
 tikrinti("nustatymai: visi nuliai bumbuliukų sąrašuose – numatytieji", all(_n[k] == sn.NUMATYTI[k] for k in
          ("bumbulu_rastai", "bumbulu_spalvos", "bumbulu_dingimai")))
+# iki 13.09 byla (be „senio_pirstines“): stovintiems seniams – pirštinės; byloje „false“ – paliekama
+_b.write_text(_js.dumps({"senio_stovi": True}), encoding="utf-8")
+_n1 = a.ikelti_nustatymus(_b)
+_b.write_text(_js.dumps({"senio_stovi": True, "senio_pirstines": False}), encoding="utf-8")
+_n2 = a.ikelti_nustatymus(_b)
+tikrinti("nustatymai: sena byla su „Tik stovi vietoje“ – pirštinės įjungiamos; pasirinktas „ne“ – lieka",
+         _n1["senio_pirstines"] is True and _n2["senio_pirstines"] is False, (_n1["senio_pirstines"], _n2["senio_pirstines"]))
 # našumo testo metu dėklas: nustatymai neatsidaro, paruoštukai nepritaikomi; „Išjungti“ – lieka
 _rod, _par, _bai = a.rodyti_nustatymus, a.pritaikyti_paruostuka, a.baigti
 _kv = []
@@ -516,8 +523,9 @@ for _ in range(60):
     a.ziburelio_planas(_zz); _egz = _egz or any(p_[0] == "egle" for p_ in _zz["planas"])
 tikrinti("žiburėliai: ant eglių tupia tik žvaigždelės (kamuoliukai – ne)", _egz and not _ego, (_egz, _ego))
 _vaizdai = {tuple(sorted((dx, dy) for dx, dy, _ in sn.ziburelio_taskai("zvaigzde", t_ / 10))) for t_ in range(30)}
-tikrinti("žiburėliai: žvaigždelė – kryžius „+“, spinduliai ilgėja ir trumpėja (mirga)", len(_vaizdai) >= 2
-         and all((3, 0) in v and (0, 3) in v and (2, 2) not in v for v in _vaizdai), len(_vaizdai))
+tikrinti("žiburėliai: žvaigždelė – kryžius „+“, spinduliai ilgėja ir trumpėja, ryškiausiu momentu – įstrižiniai",
+         len(_vaizdai) >= 2 and all((3, 0) in v and (0, 3) in v and (3, 3) not in v for v in _vaizdai)
+         and any((2, 2) in v for v in _vaizdai) and not all((2, 2) in v for v in _vaizdai), len(_vaizdai))
 _z["laukti"] = 999.0; a.ziburelis_dabar(); eiti(0.2)
 tikrinti("žiburėliai: „Žiburėliai dabar“ – atskrenda iškart", _z["busena"] == "skrenda", _z["busena"])
 a.n["ziburelu_kiekis"] = 3; a.kurti_ziburelius(greitai=True)
@@ -616,5 +624,41 @@ tikrinti("žiburėliai: sumažinus kiekį – jei ant eglės tupi likęs, lemput
 a.n["egles"] = False; a.kurti_ziburelius()
 tikrinti("žiburėliai: išjungus eglutes – nė vieno", not a.ziburelai)
 
+# 18. Subyrėjusio senio kauburys (13.09): snygis jo neaukština, pamažu nuslūgsta iki kopų ribos (anksčiau augdavo
+#     iki didžiausio aukščio – ekrano kampe, kur seniai dažnai subyra, buvo stačias kalnas)
+random.seed(19); langai.clear()
+nustatyti(sniego_senis=False, kiekis=400, kaupimo_greitis=300); eiti(5)
+_mx = a.n["max_aukstis"] * a.k
+_cs = [j for j in range(5, 80) if a.pagrindas[j] is not None][:30]
+for j in _cs:  # kaip kelių subyrėjusių senių kauburys – 15 px virš kopų ribos (nuslūgsta per ~60 s)
+    a.aukstis[j], a.sustumta[j] = min(_mx, _mx * a.zemes_profilis[j] + 15 * a.k), 1
+a.pazymeti_zeme(_cs[0], _cs[-1] + 1)
+eiti(90)
+_virs = max(a.aukstis[j] - _mx * a.zemes_profilis[j] for j in _cs)
+# (kopos per tą laiką pavėjui pasislenka – riba kai kur nukrenta greičiau, nei kauburys slūgsta; todėl ne iki 0)
+tikrinti("kauburys: sningant per 90 s nuslūgsta link kopų ribos (snygis jo neaukština)", _virs < 7,
+         (round(_virs, 1), round(_mx)))
+# 19. Sniego senio išvaizda (13.09): trys kūno tonai, dviejų eilių šalikas su mazgu, pirštinės (nustatymas)
+_t = sn.senio_tinklelis("stovi", 0, False, 1)
+_sp = {c_ for e_ in _t for c_ in e_ if c_}
+tikrinti("senis: trys kūno tonai (baltas, vidurinis, šešėlis)",
+         {sn.SENIO_SPALVOS[k_] for k_ in "WVw"} <= _sp)
+_tp = sn.senio_tinklelis("stovi", 0, False, 1, pirstines=True)
+_sal = sn.SENIO_SALIKAI[1][:2]
+_kair = [(x_, y_) for y_ in range(sn.SENIO_H) for x_ in range(6) if _tp[y_][x_] in _sal]
+tikrinti("senis: su pirštinėmis – kairėje rankoje šaliko spalvų pirštinė, be jų – nėra", _kair and not any(
+    _t[y_][x_] in _sal for y_ in range(sn.SENIO_H) for x_ in range(6)), len(_kair))
+tikrinti("senis: pirštinių langeliai užpiešiami kiekvienam seniui savo spalvomis",
+         len(sn.senio_pirstiniu_langeliai("stovi", 0, False)) >= 4)
+tikrinti("senis: pirštinės pagal nutylėjimą išjungtos", sn.NUMATYTI["senio_pirstines"] is False)
+nustatyti(senio_kiekis=2, senio_stovi=False, senio_pirstines=False); eiti(1)
+a.kint["senio_stovi"].set(True); a.pakeista("senio_stovi")
+tikrinti("senis: įjungus „Tik stovi vietoje“ – įjungiamos ir pirštinės", a.n["senio_pirstines"]
+         and a.kint["senio_pirstines"].get())
+nustatyti(senio_kiekis=2, senio_stovi=True, senio_pirstines=True); eiti(3)
+_v1 = dict(a.__dict__.get("_senio_vaizdai") or {})
+a.n["senio_pirstines"] = False; eiti(0.5)
+_v2 = a.__dict__.get("_senio_vaizdai") or {}
+tikrinti("senis: išjungus pirštines – vaizdas perpiešiamas", any(_v1.get(k_, (None,))[0] != v_[0] for k_, v_ in _v2.items()))
 tikrinti("programos klaidų nebuvo", not ZK and not KLAIDOS, (ZK + KLAIDOS)[:1])
 print(f"{sum(REZ)}/{len(REZ)}")
