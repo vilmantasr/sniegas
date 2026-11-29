@@ -59,8 +59,8 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.07"
-DATA = "2026-11-28"
+VERSIJA = "13.08"
+DATA = "2026-11-29"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
 AUTORIUS = "Vilmantas Ramonas"
@@ -529,6 +529,10 @@ EN = frozendict({
         "How many baubles roll on the screen.",
     "Bumbuliukų dydis, % įprasto.":
         "Bauble size, % of normal.",
+    "Žiburėliai": "Wisps",
+    "Žiburėliai dabar": "Wisps now",
+    "Kiek žiburėlių (šviesos kamuoliukų ir žvaigždelių) retkarčiais atskrenda. Jie paskraidžioja virš sniego, aplanko senį – šis pamojuoja. Žvaigždelė kartais nutupia ant eglės viršūnės – tada sužimba visos tos eglės lemputės. Artėdama prie eglės ji kartais pasidalija į kelias žvaigždeles, kurios nuskrenda ant kitų eglių ir kurį laiką ten žiba. Pataikius į žiburėlį gniūžte, jis ištirpsta žiežirbomis. 0 – nė vieno.":
+        "How many wisps (balls of light and little stars) drop by now and then. They fly around over the snow and visit a snowman, who waves. A little star sometimes lands on a tree top – then all of that tree’s lights shine. Approaching a tree, it sometimes splits into a few stars that fly off to other trees and twinkle there for a while. Hit by a snowball, a wisp melts into sparks. 0 – none.",
     "Kiek eglučių išdėliojama ekranų apačioje.":
         "How many trees are placed along the bottom of the screens.",
     "Visų eglučių aukštis – tikrais ekrano taškais (didesniame ekrane eglutės santykinai mažesnės).":
@@ -930,17 +934,17 @@ PARUOSTUKO_FOKUSAS = "#1d6fd6"  # plytelė su klaviatūros fokusu
 NUMATYTUJU_PAV, NUMATYTIEJI = "Numatytasis", -2  # „paruoštukas“, grąžinantis VISUS nustatymus
 PARUOSTUKAI = (
     ("Ramus vakaras", {"kiekis": 120, "greitis": 60, "dydis": 70, "vejas": 1, "gusiai": 0, "gusio_stiprumas": 0,
-                       "kaupimo_greitis": 70, "egles": True, "egliu_mirksi": True, "girliandos": False,
+                       "kaupimo_greitis": 70, "egles": True, "egliu_mirksi": True, "ziburelu_kiekis": 2, "girliandos": False,
                        "sniego_senis": True, "senio_kiekis": 2, "senio_stovi": True,
                        "senio_lempuciu_animacija": "sviecia", "valytuvai": False,
                        "bumbulai": False, "fejerverkai": False}),
     ("Pūga", {"kiekis": 450, "greitis": 130, "dydis": 70, "vejas": 7, "gusiai": 5, "gusio_stiprumas": 7, "kaupimo_greitis": 200,
-              "egles": True, "egliu_kiekis": 11, "girliandos": False, "sniego_senis": True, "senio_kiekis": 3,
+              "egles": True, "egliu_kiekis": 11, "ziburelu_kiekis": 2, "girliandos": False, "sniego_senis": True, "senio_kiekis": 3,
               "senio_stovi": False, "senio_lemputes": False, "senio_lempuciu_animacija": "sviecia",
               "valytuvai": True, "valytuvu_kiekis": 3,
               "bumbulai": True, "fejerverkai": False}),
     ("Šventė", {"kiekis": 200, "dydis": 70, "egles": True, "egliu_kiekis": 12, "egliu_lemputes": True, "egliu_mirksi": True,
-                "egliu_burbuliukai": True, "girliandos": True, "bumbulai": True, "bumbulu_kiekis": 8,
+                "egliu_burbuliukai": True, "ziburelu_kiekis": 2, "girliandos": True, "bumbulai": True, "bumbulu_kiekis": 8,
                 "fejerverkai": True, "sniego_senis": True, "senio_kiekis": 3, "senio_stovi": False,
                 "senio_lempuciu_animacija": "sviecia", "valytuvai": False}),
     # „Darbui“ – tik sniegas: viskas, kas juda, mirksi ar blaško, išjungiama
@@ -951,7 +955,8 @@ PARUOSTUKAI = (
 
 
 # Objekto nustatymai – paruoštukas juos nustato tik tada, kai tą objektą įjungia (išjungto nekeičia)
-PARUOSTUKU_OBJEKTU_NUSTATYMAI = frozendict({"egles": ("egliu_kiekis", "egliu_lemputes", "egliu_mirksi", "egliu_burbuliukai"),
+PARUOSTUKU_OBJEKTU_NUSTATYMAI = frozendict({"egles": ("egliu_kiekis", "egliu_lemputes", "egliu_mirksi", "egliu_burbuliukai",
+                                                     "ziburelu_kiekis"),
                                   "sniego_senis": ("senio_kiekis", "senio_stovi", "senio_lemputes", "senio_lempuciu_animacija"),
                                   "valytuvai": ("valytuvu_kiekis",), "bumbulai": ("bumbulu_kiekis",)})
 
@@ -1014,6 +1019,7 @@ NUMATYTI = frozendict({
     "bumbulu_dingimai": [1] * 4,
     "egles": True,
     "egliu_kiekis": 9,
+    "ziburelu_kiekis": 2,  # nuo 13.08 – šviesos kamuoliukai ir žvaigždelės
     "egliu_atsitiktinis": True,
     "egliu_aukstis": 110,
     "egliu_min": 60,
@@ -1060,7 +1066,7 @@ RIBOS = frozendict({
     "gusio_stiprumas": (0, 10),
     "max_aukstis": (5, 200), "max_aukstis_languose": (2, 40), "kaupimo_greitis": (10, 500),
     "bumbulu_kiekis": (1, 12), "bumbulu_dydis": (40, 100), "bumbulu_greitis": (0, 300),
-    "egliu_kiekis": (1, 40), "egliu_aukstis": (16, 250), "egliu_min": (16, 249), "egliu_max": (17, 250),
+    "egliu_kiekis": (1, 40), "ziburelu_kiekis": (0, 4), "egliu_aukstis": (16, 250), "egliu_min": (16, 249), "egliu_max": (17, 250),
     "egliu_plotis_min": (69, 100),
     "fps": (30, 120), "fejerverku_intervalas": (1, 1440), "fejerverku_trukme": (10, 180),
     "senio_kiekis": (1, 5), "senio_dydis": (50, 200),
@@ -1075,7 +1081,7 @@ RIBOS_LAISVOS = frozendict({  # 12.44 – sumažintos: su didžiausiais kiekiais
     "gusio_stiprumas": (0, 25),
     "max_aukstis": (1, 400), "max_aukstis_languose": (1, 100), "kaupimo_greitis": (1, 2000),
     "bumbulu_kiekis": (1, 24), "bumbulu_dydis": (10, 200), "bumbulu_greitis": (0, 600),
-    "egliu_kiekis": (1, 80), "egliu_aukstis": (16, 500), "egliu_min": (16, 499), "egliu_max": (17, 500),
+    "egliu_kiekis": (1, 80), "ziburelu_kiekis": (0, 12), "egliu_aukstis": (16, 500), "egliu_min": (16, 499), "egliu_max": (17, 500),
     "egliu_plotis_min": (69, 100),
     "fps": (30, 120), "fejerverku_intervalas": (1, 1440), "fejerverku_trukme": (5, 3600),
     "senio_kiekis": (1, 10), "senio_dydis": (20, 300),
@@ -1102,6 +1108,7 @@ APRASAI = frozendict({
     "bumbulu_kiekis": "Kiek bumbuliukų rieda ekrane.",
     "bumbulu_dydis": "Bumbuliukų dydis, % įprasto.",
     "egliu_kiekis": "Kiek eglučių išdėliojama ekranų apačioje.",
+    "ziburelu_kiekis": "Kiek žiburėlių (šviesos kamuoliukų ir žvaigždelių) retkarčiais atskrenda. Jie paskraidžioja virš sniego, aplanko senį – šis pamojuoja. Žvaigždelė kartais nutupia ant eglės viršūnės – tada sužimba visos tos eglės lemputės. Artėdama prie eglės ji kartais pasidalija į kelias žvaigždeles, kurios nuskrenda ant kitų eglių ir kurį laiką ten žiba. Pataikius į žiburėlį gniūžte, jis ištirpsta žiežirbomis. 0 – nė vieno.",
     "egliu_aukstis": "Visų eglučių aukštis – tikrais ekrano taškais (didesniame ekrane eglutės santykinai mažesnės).",
     "egliu_min": "Žemiausių eglučių aukštis. Pakeitus šį dydį, kinta tik žemiausios – vidutinės ir aukščiausios lieka.",
     "egliu_max": "Aukščiausių eglučių aukštis. Pakeitus šį dydį, kinta tik aukščiausios – vidutinės ir žemiausios lieka.",
@@ -1189,7 +1196,7 @@ SKILCIU_NUSTATYMAI = frozendict({
     "kaupimasis": ("kaupti_apacioje", "max_aukstis", "sniego_konturas", "kaupti_languose", "max_aukstis_languose",
                    "kaupimo_greitis"),
     "egles": ("egliu_kiekis", "egliu_atsitiktinis", "egliu_aukstis", "egliu_min", "egliu_max", "egliu_plotis_min",
-              "egliu_lemputes", "egliu_mirksi", "egliu_burbuliukai", "sniegas_ant_egliu"),
+              "egliu_lemputes", "egliu_mirksi", "egliu_burbuliukai", "sniegas_ant_egliu", "ziburelu_kiekis"),
     "girliandos": ("girliandu_dydis", "girliandu_kiekis", "girliandu_atspindziai", "girliandu_mirksejimas"),
     "fejerverkai": ("fejerverku_intervalas", "fejerverku_trukme"),
     "bumbulai": ("bumbulu_juda", "bumbulu_kiekis", "bumbulu_dydis", "bumbulu_greitis", "bumbulu_dingsta",
@@ -1826,6 +1833,12 @@ VALYT_VERSTUVAS = (10, 14)  # verstuvo stulpeliai (žiūrint į dešinę)
 VALYT_SVYT_STULPELIS = 2
 VALYT_SVYT_PERIODAS = 1.0
 VALYT_SVYT_SVIECIA = 0.4  # periodo dalis, kai šviečia
+VALYT_SVYT_GREITAI = 0.2  # s – pataikius gniūžte ar sveikinantis su seniu švyturėlis mirksi taip dažnai (pusę laiko)
+VALYT_MIRKSI_PATAIKIUS = 0.8  # s – tiek stabteli ir mirksi pataikius gniūžte
+# Privažiavęs prie sniego senio valytuvas tokia dalimi atvejų sustoja ir pasisveikina (dukart mirkteli, senis
+# pamojuoja), VALYT_SVEIKINIMAS s stovi, tada atsitraukia ir apsisuka; tam pačiam seniui – ne dažniau kaip kas … s
+VALYT_SVEIKINASI, VALYT_SVEIKINIMAS, VALYT_SVEIKINIMO_PERTRAUKA = 0.45, 1.8, 45.0
+SENIO_SVEIKINASI = ("eina", "stovi", "dairosi", "rankos")  # tokie seniai atsako mojuodami
 VALYT_SVYT_SPALVOS = ("#ff8a1a", "#5c2a0c")  # šviečia, užgesęs
 VALYT_PAKELIMAS = 3  # kiek langelių verstuvas pakeliamas pravažiuojant pro sniego senį
 VALYT_VERSTUVO_LAIKAS = 0.3  # s – per tiek verstuvas sklandžiai pakeliamas / nuleidžiamas (po langelį)
@@ -2552,6 +2565,10 @@ SKILTIES_IKONOS = {
     "nuvalyti": lambda x, y: (_atkarpa(x, y, 14, 1.5, 8.2, 8.2, 1.7)
                               or _ivaizdis(x, y, [(5.4, 6.6), (10.8, 10.2), (8.6, 14.6), (1.8, 11.4)])),
     "paleisti": lambda x, y: _ivaizdis(x, y, [(4.5, 2.5), (4.5, 13.5), (13.5, 8)]),  # ▶
+    # žiburėlis dabar: keturspindė žvaigždelė (kaip ekrane) – du siauri rombai ir platesnė šerdis
+    "ziburelis": lambda x, y: (_ivaizdis(x, y, [(8, 0.5), (10, 8), (8, 15.5), (6, 8)])
+                               or _ivaizdis(x, y, [(0.5, 8), (8, 6), (15.5, 8), (8, 10)])
+                               or _ivaizdis(x, y, [(8, 4.5), (11.5, 8), (8, 11.5), (4.5, 8)])),
     "sustabdyti": lambda x, y: 4 <= x <= 12 and 4 <= y <= 12,  # ■
 }
 
@@ -2649,6 +2666,8 @@ def mirksejimo_zingsnis(egles, dt):
             continue
         m["kaupta"] = 0.0
         lygiai = lempuciu_lygiai(m)
+        if e.get("sviesi"):  # ant viršūnės tupi žiburėlis – šviečia visos
+            lygiai = (2,) * len(lygiai)
         if lygiai != m["lygiai"]:
             seni = m["lygiai"]
             m["lygiai"] = lygiai
@@ -6324,6 +6343,55 @@ class AlfaSniegas:
         return t
 
 
+# ---------------------------------------------------------------- žiburėliai (nuo 13.08)
+# Retkarčiais atskrendantis šviesos kamuoliukas arba keturspindė žvaigždelė: plaukioja vingiais, palieka blėstantį
+# žiežirbų pėdsaką, aplanko senį (jis pamojuoja), nutupia ant eglės viršūnės (jos lemputės tuo metu šviečia visos),
+# pataikytas gniūžte – ištirpsta žiežirbomis. Pixel art (perdanga be permatomumo): švytėjimas – šviesėjančiais žiedais.
+ZIBURELIU_RUSYS = ("kamuoliukas", "zvaigzde")
+ZIBURELIO_SPALVOS = frozendict({  # šerdis ir žiedai (nuo vidaus), pėdsakas (nuo šviežiausio)
+    "kamuoliukas": (("#fff8d8", "#ffe9a0", "#f5c860"), ("#ffe9a0", "#d8b060", "#8a7040", "#5a4a30")),
+    "zvaigzde": (("#ffffff", "#dff3ff", "#bfe6ff", "#6aa8d8"), ("#ffffff", "#bfe6ff", "#6aa8d8", "#3a6a98")),
+    # retesni kamuoliukai (13.08): rausvas, žalsvas, violetinis
+    "rausvas": (("#ffeef4", "#ffc0d6", "#e884ae"), ("#ffc0d6", "#d884aa", "#905070", "#5a3848")),
+    "zalsvas": (("#f2ffea", "#ccf5b4", "#84d074"), ("#ccf5b4", "#90c074", "#5a8048", "#3a5030")),
+    "violetinis": (("#f6eeff", "#dac4ff", "#a484e0"), ("#dac4ff", "#a48cd0", "#6a5898", "#443868")),
+})
+KAMUOLIUKO_KITOS_SPALVOS = ("rausvas", "zalsvas", "violetinis")
+KAMUOLIUKO_KITA_SPALVA = 0.25  # tikimybė, kad atskridęs kamuoliukas bus ne gelsvas
+ZIBURELIU_PERTRAUKA = (25.0, 90.0)  # s – kiek laukia, kol (vėl) atskrenda
+ZIBURELIO_VIESNAGE = (20.0, 45.0)  # s – tiek plaukioja ekrane, tada išskrenda
+ZIBURELIO_GREITIS = 75  # px/s × k
+ZIBURELIO_PEDSAKAS = 30  # pėdsako taškų (kas ~0,05 s)
+ZVAIGZDELE_DALIJASI = 0.3  # tikimybė, kad artėdama prie eglės pasidalys į 3–4 tokias pačias (jos nuskrenda ant kitų eglių)
+ZVAIGZDELE_DALIJASI_ATSTUMU = 70  # px × k iki eglės viršūnės
+ZVAIGZDUKES_BUDI = (18.0, 22.0)  # s – tiek pasidalijusi žvaigždelė tupi ant eglės (žiba), tada pakyla pro viršų
+ZIBURELIO_ISSKRIDIMAS = 280  # px × k už ekrano krašto – kad išskrendant ir pėdsakas spėtų išnykti už krašto
+
+
+def s_nebe_cia(s_, e):
+    """Senis, su kuriuo sveikinasi sniego valytuvas, nebe šalia jo (kitame paviršiuje ar dingo)."""
+    return s_.get("pav") != e.get("pav") or s_.get("y") is None or s_["busena"] == "nera"
+
+
+def ziburelio_taskai(rusis, t, spalva=None):
+    """[(dx, dy, spalva)] langeliais nuo centro: kamuoliukas – pulsuojantys žiedai, žvaigždelė – keturi spinduliai
+    (kryžiumi, su įstrižais šalia šerdies), kurie ilgėja ir trumpėja (13.08 bandytas sukimasis „+“ ↔ „×“ – atsisakyta)."""
+    serdis = ZIBURELIO_SPALVOS[spalva if spalva and rusis == "kamuoliukas" else rusis][0]
+    taskai = []
+    if rusis == "kamuoliukas":
+        pul = round(0.5 + 0.5 * math.sin(t * 6))
+        for r, sp in ((3 + pul, serdis[2]), (2, serdis[1]), (1, serdis[0])):
+            taskai += [(dx, dy, sp) for dx in range(-r, r + 1) for dy in range(-r, r + 1)
+                       if dx * dx + dy * dy <= r * r + r * 0.6]
+        return taskai
+    L = 3 + round(1.5 * (0.5 + 0.5 * math.sin(t * 7)))  # spinduliai ilgėja ir trumpėja (žiba)
+    for i in range(-L, L + 1):
+        sp = serdis[0] if abs(i) <= 1 else serdis[2] if abs(i) < L else serdis[3]
+        taskai += [(i, 0, sp), (0, i, sp)]
+    taskai += [(dx, dy, serdis[1]) for dx, dy in ((1, 1), (-1, 1), (1, -1), (-1, -1))] + [(0, 0, serdis[0])]
+    return taskai
+
+
 class Sniegas:
     plociu_praejimas = False  # sąsaja perkuriama su platesnėmis peržiūromis (pritaikyti_perziuru_plocius)
     perziuru_plociai = {}  # (kalba, ribos) → išmatuoti peržiūrų pločiai
@@ -6438,8 +6506,10 @@ class Sniegas:
         self.kurti_bumbulus()
         self.valytuvai, self.valyt_daleles, self.valyt_sprite = [], [], None
         self.seniai, self.senio_sprite, self.senio_hwnd, self.senio_daleles = [], None, set(), []
+        self.ziburelai, self.ziburelu_vaikai = [], []
         self.kurti_valytuvus()
         self.kurti_senius()
+        self.kurti_ziburelius()
         self.kurti_snaigiu_atlasa()
         self.fj = Fejerverkai(self.k, self.fejerverku_P(), zeme=self.sniego_pavirsius,
                               vejas=lambda: self.vejas * 12 * self.k)
@@ -6714,6 +6784,9 @@ class Sniegas:
         self.kurti_bumbulus()
         self.kurti_valytuvus()
         self.kurti_senius()
+        if not tie_patys:
+            self.ziburelai, self.ziburelu_vaikai = [], []  # skrendantys – senojo ekrano koordinatėmis
+        self.kurti_ziburelius()
         for s_ in getattr(self, "seniai", ()):  # pagrindas (užduočių juosta) galėjo pasislinkti – aukštis iš naujo
             s_["y_fiks"] = None
         self.kurti_snaigiu_atlasa()
@@ -8797,6 +8870,7 @@ class Sniegas:
             self.kurti_bumbulus()
             self.kurti_valytuvus()
             self.kurti_senius()
+            self.kurti_ziburelius()
             self.apriboti_sniega()
             self.kitas_fj = self.kitas_fejerverku_laikas(time.time())
         self.issaugoti()
@@ -9988,6 +10062,43 @@ class Sniegas:
             self.nesvarus_langai.append(st)
         return paimta > 0.5
 
+    def gniuzte_pataike_kitur(self, d):
+        """Gniūžtė (13.08) pataiko ir į bumbuliuką – jis nurieda (pašoka) nuo smūgio, ir į sniego valytuvą – jis
+        stabteli, švyturėlis dažnai sumirksi. Gniūžtė sudūžta purslais (kaip į senį: i_seni)."""
+        k = self.k
+        for z in self.ziburelai:
+            if z["busena"] in ("skrenda", "budi") and abs(d["x"] - z["x"]) < 6 * self.P and abs(d["y"] - z["y"]) < 6 * self.P:
+                d["i_seni"] = True
+                self.ziburelis_istirpsta(z)
+                return
+        for v in self.ziburelu_vaikai:  # ir pasidalijusios (tupinčios ant eglių) žvaigždelės
+            if v["busena"] != "kyla" and abs(d["x"] - v["x"]) < 6 * self.P and abs(d["y"] - v["y"]) < 6 * self.P:
+                d["i_seni"] = True
+                self.vaikas_istirpsta(v)
+                return
+        for b in self.bumbulai:
+            if b["busena"] != "rieda" or b["y"] is None or abs(d["x"] - b["x"]) > b["r"] + 2 * k \
+                    or not b["y"] - 2 * b["r"] - 2 * k < d["y"] < b["y"] + 2 * k:
+                continue
+            d["i_seni"] = True
+            if self.n["bumbulu_juda"]:
+                b.update(ore=True, vy=-(50 + random.uniform(0, 40)) * k,
+                         v=b["v"] + math.copysign(random.uniform(70, 110) * k, d.get("vx") or 1.0))
+                b["w"] = b["v"] / b["r"]
+                self.bumbulo_ribos(b)
+            self.ivykis("bumbuliukai: pataikė gniūžte")
+            return
+        Pe = getattr(self, "valyt_Pe", 1.0)
+        for e in self.valytuvai:
+            if e["busena"] != "vaziuoja" or e.get("y") is None or abs(d["x"] - e["x"]) > VALYT_PLOTIS * Pe / 2 \
+                    or not e["y"] - VALYT_AUKSTIS * Pe < d["y"] < e["y"]:
+                continue
+            d["i_seni"] = True
+            e["mirksi_iki"] = time.perf_counter() + VALYT_MIRKSI_PATAIKIUS
+            e["pauze"] = max(e.get("pauze", 0.0), VALYT_MIRKSI_PATAIKIUS)
+            self.ivykis("valytuvai: pataikė gniūžte")
+            return
+
     def senio_daleliu_zingsnis(self, dt):
         if not self.senio_daleles:
             return
@@ -10006,6 +10117,8 @@ class Sniegas:
                                  # išeinantis pro ekrano kraštą (senis_iseiti) neatsako – ramiai eina toliau
                                  atsakyti=d["savininkas"] if random.random() < 0.6 and not o.get("iseina") else None)
                         break  # viena gniūžtė – vienas senis (ne du šalia stovintys)
+                if not d.get("i_seni"):
+                    self.gniuzte_pataike_kitur(d)
 
         zeme = self.daleles_pavirsius
         vejas_px = self.vejas * 12 * self.k if isinstance(getattr(self, "vejas", None), float) else 0.0
@@ -10707,6 +10820,344 @@ class Sniegas:
         s_.update(jega=None, konfeti=None, suviai=0, pasemta=False, taiko=False, taikinys_s=None, atsakyti=None,
                   apsisukti=False, iskris=None, iskris_xy=None, apci=False)
 
+    # ------------------------------------------------------------ žiburėliai (nuo 13.08)
+
+    @staticmethod
+    def senis_gali_sveikintis(s_):
+        """Stovi ar eina pats (ne griūva, neišeina į kitą langą, neina iš už eglės) – galima pamojuoti."""
+        return (s_["busena"] in SENIO_SVEIKINASI and s_.get("griuva") is None and not s_.get("iseina")
+                and s_.get("tikslas_x") is None)
+
+    def ziburelio_vieta(self, y_nuo, y_iki, krastas=0):
+        """Atsitiktinė vieta matomame ekrane (keli monitoriai – nepatenka į nematomą virtualaus ploto juostą).
+        krastas: -1 – kairiausias monitorius, 1 – dešiniausias (atskrendant iš šono), 0 – bet kuris."""
+        sritys = [s_ for s_ in self.fejerverku_sritys() if s_[2] > s_[0] and s_[3] > s_[1]] \
+            if self.__dict__.get("monitoriai") else []
+        if not sritys:
+            return (random.uniform(0.1, 0.9) * self.vw,
+                    random.uniform(y_nuo, y_iki) * min(self.vh, self.__dict__.get("min_pagrindas", self.vh)))
+        l, t, r_, b = (min(sritys) if krastas < 0 else max(sritys, key=lambda s_: s_[2]) if krastas > 0
+                       else random.choice(sritys))
+        return l + random.uniform(0.1, 0.9) * (r_ - l), t + random.uniform(y_nuo, y_iki) * (b - t)
+
+    def kurti_ziburelius(self, greitai=False):
+        """Tiek žiburėlių, kiek nustatyta (tik kai įjungtos eglutės). Esami lieka; perteklius dingsta.
+        greitai – padidinus kiekį slankikliu: nauji atskrenda per kelias sekundes (kad būtų matyti, ką pakeitei)."""
+        kiek = self.n["ziburelu_kiekis"] if self.n["egles"] else 0
+        sar = self.__dict__.setdefault("ziburelai", [])
+        if not kiek:
+            self.vaikai_isnyksta()
+        nuimti = sar[kiek:]
+        del sar[kiek:]
+        for z in nuimti:  # po pašalinimo – kad tupi_ant matytų tik likusius (ant tos pačios eglės – šviečia toliau)
+            if z["sena"]:
+                self.papildomos.append(z["sena"])
+            self.ziburelis_nutupe(z, None)
+        nauju = 0
+        while len(sar) < kiek:  # paleidus: pirmas – netrukus, kiti – vėliau; padidinus kiekį – visi per kelias s
+            laukti = (random.uniform(1.0, 2.5) + 1.2 * nauju if greitai
+                      else random.uniform(3.0, 8.0) + 20.0 * len(sar))
+            nauju += 1
+            sar.append({"busena": "nera", "t": 0.0, "laukti": laukti,
+                        "x": 0.0, "y": 0.0, "vx": 0.0, "vy": 0.0, "rusis": ZIBURELIU_RUSYS[len(sar) % 2],
+                        "pedsakas": [], "ziezirbos": [], "sena": None, "planas": [], "egle": None})
+
+    def ziburelio_planas(self, z):
+        """Ką aplankyti: kelios atsitiktinės vietos danguje, kartais senis ir eglės viršūnė, pabaigoje – išskristi."""
+        planas = []
+        for _ in range(random.randint(2, 4)):
+            planas.append(("vieta", *self.ziburelio_vieta(0.15, 0.65)))
+        if self.seniai and random.random() < 0.6:
+            planas.insert(random.randint(0, len(planas)), ("senis", random.choice(self.seniai)))
+        if self.egles and z["rusis"] == "zvaigzde" and random.random() < 0.6:  # ant eglės tupia tik žvaigždelė
+            planas.insert(random.randint(0, len(planas)), ("egle", random.choice(self.egles)))
+        z["planas"] = planas
+
+    def ziburelio_tikslas(self, z):
+        """Kur dabar skristi (x, y) ir kiek ten pabūti; None – planas baigtas arba tikslas dingo."""
+        while z["planas"]:
+            tk_ = z["planas"][0]
+            if tk_[0] == "vieta":
+                return tk_[1], tk_[2], 0.0
+            if tk_[0] == "senis":
+                s_ = tk_[1]
+                if s_ in self.seniai and s_.get("y") is not None and s_["busena"] != "nera":
+                    puse = 1 if z["x"] >= s_["x"] else -1
+                    return (s_["x"] + puse * SENIO_W * self.senio_Ps(s_) * 0.6,
+                            max(12 * self.k, s_["y"] - SENIO_H * self.senio_Ps(s_) * 1.1), 1.6)
+            elif tk_[0] == "egle":
+                e = tk_[1]
+                if any(e is q for q in self.egles):
+                    return e["x0"] + len(egles_sablonas(e)[0]) * e["s"] / 2, e["y0"] - self.P * 2, 5.0
+            z["planas"].pop(0)  # tikslo nebėra (išdėliota iš naujo, senis subyrėjo) – kitas
+            if z["busena"] == "budi":
+                z["busena"], z["budeti"] = "skrenda", 0.0
+                self.ziburelis_nutupe(z, None)
+        return None
+
+    def ziburelis_dabar(self):
+        """Skilties ikona „Žiburėliai dabar“: visi laukiantys atskrenda iškart, kas ~0,8 s (jei visi jau ekrane – nieko)."""
+        laukia = [z for z in self.__dict__.get("ziburelai", ()) if z["busena"] == "nera"]
+        for i, z in enumerate(laukia):
+            z["t"], z["laukti"] = 0.0, 0.8 * i
+
+    def ziburelis_isskrenda(self, z):
+        uz = ZIBURELIO_ISSKRIDIMAS * self.k  # galva toliau už krašto – pėdsakas nenutrūksta ekrane
+        z["planas"] = [("vieta", -uz if z["x"] < self.vw / 2 else self.vw + uz, z["y"] - 80 * self.k)]
+        z["isskrenda"] = True
+        z["busena"], z["budeti"] = "skrenda", 0.0
+        self.ziburelis_nutupe(z, None)
+
+    def ziburelis_nutupe(self, z, e):
+        """Eglė, ant kurios tupi (jos lemputės tuo metu šviečia visos); None – pakilo. Jei ant tos pačios eglės
+        tupi dar viena žvaigždelė – lemputės šviečia toliau."""
+        senoji = z.get("egle")
+        z["egle"] = e
+        if senoji is not None and senoji is not e:
+            senoji["sviesi"] = self.tupi_ant(senoji)
+        if e is not None:
+            e["sviesi"] = True
+
+    def tupi_ant(self, e):
+        """Ar ant eglės dar tupi žiburėlis ar pasidalijusi žvaigždelė (tada lemputės šviečia visos)."""
+        return any(o.get("egle") is e for o in itertools.chain(self.__dict__.get("ziburelai", ()),
+                                                                 self.__dict__.get("ziburelu_vaikai", ())))
+
+    def vaikai_isnyksta(self):
+        """Pasidalijusios žvaigždelės dingsta (išjungus žiburėlius ar eglutes)."""
+        for v in self.__dict__.get("ziburelu_vaikai", ()):
+            if v["sena"]:
+                self.papildomos.append(v["sena"])
+            if v.get("egle") is not None:
+                v["egle"]["sviesi"] = False
+        self.ziburelu_vaikai = []
+
+    def zvaigzdele_dalijasi(self, z, e):
+        """Artėdama prie eglės žvaigždelė pasidalija į 3–4 tokias pačias – jos išsilaksto ir nuskrenda ant kitų eglių
+        (po vieną ant kiekvienos), ten ~20 s žiba. True – pasidalijo (pati dingsta, grįš po pertraukos)."""
+        kitos = [q for q in self.egles if q is not e and not self.tupi_ant(q)]
+        if len(kitos) < 2:
+            return False
+        k = self.k
+        kiek = min(random.randint(3, 4), len(kitos))
+        vidurine = (kiek - 1) // 2  # ji perima didžiosios pėdsaką – jis nenutrūksta, sesutės atskyla į šonus
+        for i, q in enumerate(random.sample(kitos, kiek)):
+            kampas = -math.pi / 2 + (i - (kiek - 1) / 2) * 0.9 + random.uniform(-0.2, 0.2)  # vėduokle į viršų
+            tv = random.uniform(0, 3)  # mirgėjimo fazė (kad nemirgėtų sutartinai)
+            self.ziburelu_vaikai.append({
+                "x": z["x"], "y": z["y"], "vx": math.cos(kampas) * 140 * k, "vy": math.sin(kampas) * 140 * k,
+                "t": tv, "egle": None, "tikslas": q, "busena": "skrenda", "budeti": 0.0,
+                "pedsakas": [(x_, y_, tv + t_ - z["t"]) for x_, y_, t_ in z["pedsakas"]] if i == vidurine else [],
+                "sena": None, "faze": random.uniform(0, 6.3)})
+        self.ziburelis_nutupe(z, None)
+        z.update(busena="nera", t=0.0, laukti=random.uniform(*ZIBURELIU_PERTRAUKA), planas=[], pedsakas=[])
+        self.ivykis("žiburėliai: žvaigždelė pasidalijo")
+        return True
+
+    def vaikas_istirpsta(self, v):
+        """Pataikius gniūžte į pasidalijusią žvaigždelę: ištirpsta žiežirbomis (jos – pirmojo žiburėlio sąraše,
+        kad būtų piešiamos ir krentančios užgestų kaip įprastai)."""
+        k = self.k
+        self.ziburelai[0]["ziezirbos"] += [[v["x"], v["y"], random.uniform(-90, 90) * k, random.uniform(-120, 20) * k,
+                                            random.uniform(0.5, 1.0)] for _ in range(16)]
+        self.ziburelis_nutupe(v, None)
+        if v["sena"]:
+            self.papildomos.append(v["sena"])
+        self.ziburelu_vaikai.remove(v)
+        self.ivykis("žiburėliai: ištirpo nuo gniūžtės")
+
+    def vaiku_zingsnis(self, dt):
+        """Pasidalijusios žvaigždelės: skrenda prie savo eglės, tupi (lemputės šviečia), pakyla ir išskrenda pro viršų."""
+        sar = self.__dict__.get("ziburelu_vaikai")
+        if not sar:
+            return
+        k, liko = self.k, []
+        for v in sar:
+            v["t"] += dt
+            e = v["tikslas"]
+            if v["busena"] != "kyla" and not any(e is q for q in self.egles):
+                v["busena"] = "kyla"  # eglės nebėra
+                self.ziburelis_nutupe(v, None)
+            if v["busena"] == "skrenda":
+                tx, ty = e["x0"] + len(egles_sablonas(e)[0]) * e["s"] / 2, e["y0"] - self.P
+                dx, dy = tx - v["x"], ty - v["y"]
+                d = math.hypot(dx, dy)
+                if d < 6 * k:
+                    v.update(busena="budi", budeti=random.uniform(*ZVAIGZDUKES_BUDI), x=tx, y=ty, vx=0.0, vy=0.0)
+                    self.ziburelis_nutupe(v, e)
+                else:
+                    greitis = ZIBURELIO_GREITIS * 1.6 * k * min(1.0, 0.35 + d / (60 * k))
+                    v["vx"] += (dx / d * greitis - v["vx"]) * min(1.0, 2.2 * dt)
+                    v["vy"] += (dy / d * greitis - v["vy"]) * min(1.0, 2.2 * dt)
+                    v["x"] += v["vx"] * dt
+                    v["y"] += v["vy"] * dt
+            elif v["busena"] == "budi":
+                v["budeti"] -= dt
+                if v["budeti"] <= 0:
+                    v.update(busena="kyla", vx=random.uniform(-25, 25) * k, vy=-20 * k)
+                    self.ziburelis_nutupe(v, None)
+            else:  # kyla – vis greičiau, banguodama
+                v["vy"] -= 90 * k * dt
+                v["x"] += (v["vx"] + math.sin(v["t"] * 3 + v["faze"]) * 20 * k) * dt
+                v["y"] += v["vy"] * dt
+            ped = v["pedsakas"]
+            if v["busena"] != "budi" and (not ped or v["t"] - ped[-1][2] >= 0.05):
+                ped.append((v["x"] + random.uniform(-2, 2) * k, v["y"] + random.uniform(-2, 2) * k, v["t"]))
+                del ped[:-ZIBURELIO_PEDSAKAS]
+            elif v["busena"] == "budi" and ped:
+                del ped[:1]  # nutūpus pėdsakas išblėsta
+            if v["busena"] == "kyla" and max([v["y"]] + [p_[1] for p_ in ped]) < -10 * k:  # ir pėdsakas už viršaus
+                if v["sena"]:
+                    self.papildomos.append(v["sena"])
+                continue
+            liko.append(v)
+        sar[:] = liko
+
+    def ziburelis_istirpsta(self, z):
+        """Pataikius gniūžte: ištirpsta žiežirbomis (kurios krisdamos užgęsta), grįš po ilgesnės pertraukos."""
+        k = self.k
+        z["ziezirbos"] = [[z["x"], z["y"], random.uniform(-90, 90) * k, random.uniform(-120, 20) * k,
+                            random.uniform(0.5, 1.0)] for _ in range(16)]
+        self.ziburelis_nutupe(z, None)
+        z.update(busena="tirpsta", t=0.0, planas=[], pedsakas=[])
+        self.ivykis("žiburėliai: ištirpo nuo gniūžtės")
+
+    def ziburelu_zingsnis(self, dt):
+        sar = self.__dict__.get("ziburelai")
+        if not sar:
+            return
+        k = self.k
+        for z in sar:
+            z["t"] += dt
+            for zz in z["ziezirbos"]:  # ištirpimo žiežirbos
+                zz[0] += zz[2] * dt
+                zz[1] += zz[3] * dt
+                zz[3] += 160 * k * dt
+                zz[4] -= dt
+            z["ziezirbos"] = [zz for zz in z["ziezirbos"] if zz[4] > 0]
+            if z["busena"] == "tirpsta":
+                if not z["ziezirbos"]:
+                    z.update(busena="nera", t=0.0, laukti=random.uniform(*ZIBURELIU_PERTRAUKA) * 1.5)
+                continue
+            if z["busena"] == "nera":
+                if z["t"] < z["laukti"] or not self.rodoma:
+                    continue
+                is_kaires = random.random() < 0.5
+                z.update(busena="skrenda", t=0.0, x=-30 * k if is_kaires else self.vw + 30 * k,
+                         rusis=random.choice(ZIBURELIU_RUSYS),  # kaskart – kamuoliukas arba žvaigždelė
+                         spalva=None, dalysis=None,
+                         y=self.ziburelio_vieta(0.1, 0.4, -1 if is_kaires else 1)[1], vx=0.0, vy=0.0, pedsakas=[], isskrenda=False,
+                         viesnage=random.uniform(*ZIBURELIO_VIESNAGE), budeti=0.0, faze=random.uniform(0, 6.3))
+                if z["rusis"] == "kamuoliukas" and random.random() < KAMUOLIUKO_KITA_SPALVA:
+                    z["spalva"] = random.choice(KAMUOLIUKO_KITOS_SPALVOS)
+                self.ziburelio_planas(z)
+                continue
+            # skrenda / budi: link tikslo – sklandžiai (greitis keičiasi pamažu), su banguojančiu nuokrypiu
+            if not z.get("isskrenda") and z["busena"] != "budi" and z["t"] > z["viesnage"]:  # pirma pabaigia tupėti
+                self.ziburelis_isskrenda(z)
+            tikslas = self.ziburelio_tikslas(z)
+            if tikslas is None:
+                if z.get("isskrenda"):
+                    z.update(busena="nera", t=0.0, laukti=random.uniform(*ZIBURELIU_PERTRAUKA), pedsakas=[])
+                    continue
+                self.ziburelis_isskrenda(z)
+                tikslas = self.ziburelio_tikslas(z)
+            tx, ty, budeti = tikslas
+            dx, dy = tx - z["x"], ty - z["y"]
+            d = math.hypot(dx, dy)
+            if z["busena"] == "skrenda" and z["planas"][0][0] == "egle" and d < ZVAIGZDELE_DALIJASI_ATSTUMU * k \
+                    and z.get("dalysis") is None:
+                # sprendžiama kartą prie kiekvienos eglės; nepavykus (mažai laisvų eglių) – False (sargas lieka budrus)
+                z["dalysis"] = random.random() < ZVAIGZDELE_DALIJASI and self.zvaigzdele_dalijasi(z, z["planas"][0][1])
+                if z["dalysis"]:
+                    continue
+            if budeti <= 0 and z["busena"] == "skrenda" and d < (8 if z.get("isskrenda") else 24) * k:
+                z["planas"].pop(0)  # tarpinė vieta danguje – skrenda toliau nesustodamas
+                continue
+            if d < 8 * k and z["busena"] == "skrenda":  # atskrido – pabūna (prie senio, ant eglės)
+                z.update(busena="budi", budeti=budeti, vx=0.0, vy=0.0)
+                tk_ = z["planas"][0]
+                if tk_[0] == "senis" and self.senis_gali_sveikintis(tk_[1]):
+                    tk_[1].update(busena="mojuoja", t=0.0, kryptis=1 if z["x"] > tk_[1]["x"] else -1)
+                    self.ivykis("žiburėliai: aplankė senį")
+                elif tk_[0] == "egle":
+                    self.ziburelis_nutupe(z, tk_[1])
+                    z["dalysis"] = None
+            if z["busena"] == "budi":
+                z["budeti"] -= dt
+                z["x"] += (tx - z["x"]) * min(1.0, 4 * dt)  # seka tikslą (senis gali paeiti)
+                z["y"] += (ty - z["y"]) * min(1.0, 4 * dt)
+                if z["budeti"] <= 0:
+                    self.ziburelis_nutupe(z, None)
+                    z["planas"].pop(0)
+                    z["busena"] = "skrenda"
+            else:
+                # prie senio / eglės sulėtėja (prie senio – ne lėčiau nei eina senis, kad pasivytų)
+                sulet = 1.0 if budeti <= 0 else min(1.0, (0.55 if z["planas"][0][0] == "senis" else 0.3) + d / (80 * k))
+                v = ZIBURELIO_GREITIS * k * (1.6 if z.get("isskrenda") else 1.0) * sulet
+                z["vx"] += (dx / max(d, 1e-6) * v - z["vx"]) * min(1.0, 1.5 * dt)
+                z["vy"] += (dy / max(d, 1e-6) * v - z["vy"]) * min(1.0, 1.5 * dt)
+                z["x"] += z["vx"] * dt
+                # banguoja (prie tikslo – vis mažiau, kitaip suktų ratus aplink jį)
+                z["y"] += z["vy"] * dt + math.sin(z["t"] * 2.2 + z["faze"]) * 14 * k * dt * min(1.0, d / (60 * k))
+            ped = z["pedsakas"]
+            if not ped or z["t"] - ped[-1][2] >= 0.05:
+                ped.append((z["x"] + random.uniform(-3, 3) * k, z["y"] + random.uniform(-3, 3) * k, z["t"]))
+                del ped[:-ZIBURELIO_PEDSAKAS]
+
+    def piesti_ziburelius(self, i_langa, visas):
+        sar = self.__dict__.get("ziburelai")
+        if not sar:
+            return
+        P, dc, teptukas = self.P, self.fdc, self.g.teptukas
+        FillRect, RECT = user32.FillRect, wintypes.RECT
+        pedsako = ZIBURELIO_SPALVOS["zvaigzde"][1]
+        for v in self.__dict__.get("ziburelu_vaikai", ()):  # pasidalijusios žvaigždelės (kaip didžioji)
+            n = len(v["pedsakas"])
+            taskai = [(x, y, pedsako[min(len(pedsako) - 1, (n - i) // 8)])
+                      for i, (x, y, _) in enumerate(v["pedsakas"][:-1]) if (n - i) % 3 == 0]
+            taskai += [(v["x"] + dx * P, v["y"] + dy * P, sp) for dx, dy, sp in ziburelio_taskai("zvaigzde", v["t"])]
+            l = t = 1 << 30
+            r = b = -(1 << 30)
+            for x, y, sp in taskai:
+                x0, y0 = int(x - P / 2), int(y - P / 2)
+                FillRect(dc, ctypes.byref(RECT(x0, y0, x0 + P, y0 + P)), teptukas(sp))
+                l, t, r, b = min(l, x0), min(t, y0), max(r, x0 + P), max(b, y0 + P)
+            nauja = self.ribos(l, t, r, b)
+            if not visas:
+                if v["sena"]:
+                    i_langa.append(v["sena"])
+                if nauja:
+                    i_langa.append(nauja)
+            v["sena"] = nauja
+        for z in sar:
+            nauja = None
+            taskai = []  # (x, y, spalva) ekrano px – langelio centras
+            if z["busena"] in ("skrenda", "budi"):
+                pedsako = ZIBURELIO_SPALVOS[z.get("spalva") or z["rusis"]][1]
+                n = len(z["pedsakas"])
+                for i, (x, y, _) in enumerate(z["pedsakas"][:-1]):
+                    amz = n - i
+                    if amz % 3 == 0:  # retas, mirgantis (kiekvienas trečias taškas)
+                        taskai.append((x, y, pedsako[min(len(pedsako) - 1, amz // 8)]))
+                taskai += [(z["x"] + dx * P, z["y"] + dy * P, sp) for dx, dy, sp in ziburelio_taskai(z["rusis"], z["t"], z.get("spalva"))]
+            pedsako = ZIBURELIO_SPALVOS[z.get("spalva") or z["rusis"]][1]
+            taskai += [(zz[0], zz[1], pedsako[0 if zz[4] > 0.6 else 1 if zz[4] > 0.3 else 2]) for zz in z["ziezirbos"]]
+            if taskai:
+                l = t = 1 << 30
+                r = b = -(1 << 30)
+                for x, y, sp in taskai:
+                    x0, y0 = int(x - P / 2), int(y - P / 2)
+                    FillRect(dc, ctypes.byref(RECT(x0, y0, x0 + P, y0 + P)), teptukas(sp))
+                    l, t, r, b = min(l, x0), min(t, y0), max(r, x0 + P), max(b, y0 + P)
+                nauja = self.ribos(l, t, r, b)
+            if not visas:
+                if z["sena"]:
+                    i_langa.append(z["sena"])
+                if nauja:
+                    i_langa.append(nauja)
+            z["sena"] = nauja
+
     def senis_paimtas(self, s_, e):
         """Paspaudus dar nežinia – spragtelėjimas ar tempimas: tempti pradedama pajudinus pelę ≥ 4 px."""
         if s_["y"] is None or s_["busena"] == "nera":  # akimirką prieš tai pradingo (subyrėjęs – y dar lieka)
@@ -11276,6 +11727,8 @@ class Sniegas:
                 self.valyt_nauja_kelione(e, lo, hi, pus)
                 self.ivykis("valytuvai: išvengė susidūrimo")
                 continue
+            if self.valyt_sveikinasi(e, d, pus):
+                continue
             if e.get("atgal", 0) > 0:
                 continue
             if e.get("pauze", 0.0) > 0:  # apsisukęs trumpai stabteli (perjungia pavarą), tada įsibėgėja
@@ -11336,6 +11789,45 @@ class Sniegas:
                     self.valyt_ieskoti(e)  # švaru – arba kartais tiesiog keliauja ten, kur sniego daugiau
 
         self.zymeti_lango_daleles(buvo_lange, n0)
+
+    def valyt_sveikinasi(self, e, d, pus):
+        """13.08: privažiavęs prie sniego senio (tame pačiame paviršiuje) kartais (VALYT_SVEIKINASI) sustoja, dukart
+        mirkteli švyturėliu, senis pamojuoja, tada valytuvas atsitraukia ir apsisuka. True – šį kadrą nevažiuoja."""
+        sv = e.get("sveikinasi")
+        if sv is not None and (e.get("atgal", 0) > 0 or s_nebe_cia(sv[0], e) or not 0 <= time.perf_counter() - sv[1] < 5):
+            # nukrito, kitas valytuvas atsitrenkė, senis nuėjo (ar laikas iš kitos kelionės) – sveikinimas nutrūksta
+            e.update(sveikinasi=None, pamojavo=False)
+            sv = None
+        if sv is not None:
+            s_, t0 = sv
+            if time.perf_counter() - t0 >= 0.35 and not e.get("pamojavo"):
+                e["pamojavo"] = True
+                if s_ in self.seniai and self.senis_gali_sveikintis(s_):
+                    s_.update(busena="mojuoja", t=0.0, kryptis=1 if e["x"] > s_["x"] else -1)
+            if time.perf_counter() - t0 >= VALYT_SVEIKINIMAS:
+                e.update(sveikinasi=None, pamojavo=False, atgal=random.uniform(0.6, 1.0), kruvos_ilgis=0)
+                self.ivykis("valytuvai: pasisveikino su seniu")
+            return True
+        if e.get("pauze", 0.0) > 0 or e.get("verstuvas", 0.0) > 0 or e.get("atgal", 0) > 0:
+            return False
+        for s_ in self.seniai:
+            if s_.get("pav") != e["pav"] or not self.senis_gali_sveikintis(s_) or s_.get("y") is None:
+                continue
+            tarpas = (s_["x"] - e["x"]) * d - pus - SENIO_W * self.senio_Ps(s_) * 0.4
+            if not 0 < tarpas < 40 * self.k:
+                continue
+            buvo = e.setdefault("sveikinta", {})  # tam pačiam seniui – ne dažniau kaip kas VALYT_SVEIKINIMO_PERTRAUKA
+            if 0 <= time.perf_counter() - buvo.get(id(s_), -1e9) < VALYT_SVEIKINIMO_PERTRAUKA:
+                continue
+            if self.senio_uz_egles(s_["x"], s_["y"], self.senio_Ps(s_)) > 0:
+                continue  # už eglės – mojavimo nesimatytų
+            buvo[id(s_)] = time.perf_counter()
+            if len(buvo) > 50:
+                buvo.clear()
+            if random.random() < VALYT_SVEIKINASI:
+                e.update(sveikinasi=(s_, time.perf_counter()), mirksi_iki=time.perf_counter() + 0.45, pamojavo=False)
+                return True
+        return False
 
     def valyt_nauja_kelione(self, e, lo, hi, pus):
         """Apsisukus – kiek kitoks greitis ir kartais (~1/3) apsisukimo vieta prieš kraštą, kad keli sniego
@@ -11747,7 +12239,10 @@ class Sniegas:
 
     def piesti_svyturely(self, e, x0, y0, Pe):
         """Mirksintis švyturėlis ant sniego valytuvo kabinos (piešiama ant jau nupiešto sniego valytuvo, jo ribose)."""
-        u = (time.perf_counter() / VALYT_SVYT_PERIODAS + e.get("svyt_faze", 0.0)) % 1.0
+        dabar = time.perf_counter()
+        u = (dabar / VALYT_SVYT_PERIODAS + e.get("svyt_faze", 0.0)) % 1.0
+        if e.get("mirksi_iki", 0.0) > dabar:  # pataikė gniūžtė ar sveikinasi su seniu – greitai mirksi
+            u = (dabar / VALYT_SVYT_GREITAI) % 1.0 * VALYT_SVYT_SVIECIA * 2
         c = VALYT_SVYT_STULPELIS if e["kryptis"] >= 0 else VALYT_PLOTIS - 1 - VALYT_SVYT_STULPELIS
         rr = self.ribos(x0 + round(c * Pe), y0, x0 + round((c + 1) * Pe), y0 + round(Pe))  # Pe – trupmeninis
         if rr:
@@ -12821,6 +13316,8 @@ class Sniegas:
         self.seniu_zingsnis(dt)  # atskirai – lėtame kadre matytųsi, kas užtruko
         t_ = pc()
         dalys["seniai"] = (t_ - t1_) * 1000
+        self.ziburelu_zingsnis(dt)
+        self.vaiku_zingsnis(dt)
         if ZURNALAS.ijungtas or self.sargai_visada:
             self.sargu_zingsnis(dt)
         self._fizikos_dalys = dalys
@@ -12931,7 +13428,8 @@ class Sniegas:
         if toli:
             sar = self.statiniai_plotai(su_girliandomis=False)
             for bu in itertools.chain(self.bumbulai, self.skeveldros, self.pustomos, self.valytuvai,
-                                      self.valyt_daleles, self.blizgesiai, self.seniai, self.senio_daleles):
+                                      self.valyt_daleles, self.blizgesiai, self.seniai, self.senio_daleles,
+                                      self.ziburelai, self.ziburelu_vaikai):
                 if bu["sena"]:
                     sar.append(bu["sena"])
             return girl, sar
@@ -12995,7 +13493,8 @@ class Sniegas:
                 if s:
                     atstatyti.append(s)
             for bu in itertools.chain(self.bumbulai, self.skeveldros, self.pustomos, self.valytuvai,
-                                      self.valyt_daleles, self.blizgesiai, self.seniai, self.senio_daleles):
+                                      self.valyt_daleles, self.blizgesiai, self.seniai, self.senio_daleles,
+                                      self.ziburelai, self.ziburelu_vaikai):
                 if bu["sena"]:
                     atstatyti.append(bu["sena"])
             atstatyti += sujungti_staciakampius([g.sena for g in self.fj.grupes if g.sena])
@@ -13057,6 +13556,7 @@ class Sniegas:
             self.piesti_bumbulus_kadre(i_langa, visas, lange)
             self.piesti_pustomas(i_langa, visas, lange)
             self.piesti_valytuvus(i_langa, visas, lange)
+        self.piesti_ziburelius(i_langa, visas)  # skraido – priekyje (šviečia)
         # pele pačiuptas senis – priekyje visų (kitaip jį uždengdavo sniego valytuvai, bumbuliukai ir šalia jų
         # uždedamos eglės)
         self.piesti_senius(i_langa, visas, pagauti=True)
@@ -13951,6 +14451,15 @@ class Sniegas:
                     if len(ap) >= 4 and plotis < 2 * SENIO_W * self.senio_Ps(o):
                         self.sargo_pranesimas(o, "blaskosi", kas, f"per 10 s apsisuko {len(ap)} kartus {plotis:.0f} px ruože")
                 sg["kryptis"] = kr_
+        # 7. žiburėliai: per ilgai ekrane arba dingo ne už ekrano krašto (ne ištirpęs)
+        for i, z in enumerate(getattr(self, "ziburelai", ())):
+            sg, kas = z.setdefault("_sarg", {}), f"žiburėlis #{i + 1}"
+            if z["busena"] in ("skrenda", "budi") and not z.get("isskrenda") and z["t"] > ZIBURELIO_VIESNAGE[1] + 30:
+                self.sargo_pranesimas(z, "ilgai", kas, f"jau {z['t']:.0f} s ekrane")
+            if z["busena"] == "nera" and sg.get("busena") in ("skrenda", "budi") and not z.get("dalysis") \
+                    and 20 * self.k < sg.get("x", -1e9) < self.vw - 20 * self.k:
+                self.sargo_pranesimas(z, "dingo", kas, f"dingo ore ties x {sg['x']:.0f}")
+            sg["busena"], sg["x"] = z["busena"], z["x"]
 
     def tk_klaida(self, tipas, reiksme, eiga):
         """Klaidos tkinter atgaliniuose kvietimuose (mygtukai, laikmačiai) – kitaip jos dingsta be pėdsakų."""
@@ -14095,6 +14604,12 @@ class Sniegas:
         # kitaip vėlesni etapai būdavo brangesni – pusnys augo per visą testą, o nuvalius daiktai atrodė pigesni nei
         # iš tikrųjų), atsitiktinumas – tas pats (bumbuliukų, senių, snaigių vietos kaskart vienodos)
         random.seed(1000 + i)
+        self.vaikai_isnyksta()  # žiburėliai – kiekviename etape iš naujo (ne perėję iš ankstesnio)
+        for z in self.ziburelai:
+            if z["sena"]:
+                self.papildomos.append(z["sena"])
+            self.ziburelis_nutupe(z, None)
+        self.ziburelai = []
         self.taikyti_nustatymus(nauji)
         self.testo_sniegas()
         self.taikyti_matomuma()
@@ -15617,6 +16132,7 @@ class Sniegas:
             "bumbulu_juda": bumb, "bumbulai_languose": bumb and kaupia(n, "kaupti_languose"), "bumbulu_dingsta": bumb,
             "bumbulu_kiekis": bumb, "bumbulu_dydis": bumb, "bumbulu_greitis": juda,
             "gusis_dabar": n["gusio_stiprumas"] > 0,
+            "ziburelis_dabar": n["ziburelu_kiekis"] > 0,
             "sniegas_ant_senio": n["senio_stovi"],  # prisninga tik stovinčiam
             "senio_lemputes": n["senio_stovi"],  # šluota – tik stovinčiam (vaikštantis – be jos)
             "senio_dydziai": n["senio_kiekis"] > 1,
@@ -15980,7 +16496,7 @@ class Sniegas:
                       T("Vidutinės ir plačios eglės (siauriausios – {p} % įprasto pločio).").format(p=reiksme)
                       if reiksme < 100 else T("Visos eglės – įprasto pločio."))
         puosimas = ttk.LabelFrame(g, text=T("Papuošimai"), padding=(4, 2))
-        puosimas.grid(row=9, column=0, columnspan=2, sticky="we", padx=4, pady=(6, 0))
+        puosimas.grid(row=9, column=0, columnspan=2, sticky="we", padx=4, pady=(6, 4))  # kaip bumbuliukų rėmelis
         for i, (raktas, tekstas) in enumerate((("egliu_lemputes", "Lemputės"), ("egliu_mirksi", "Lemputės mirksi"),
                                                ("egliu_burbuliukai", "Burbuliukai"), ("sniegas_ant_egliu", "Sniegas ant šakų"))):
             v = tk.BooleanVar(value=self.n[raktas])
@@ -15989,6 +16505,8 @@ class Sniegas:
             cb.grid(row=i // 2, column=i % 2, sticky="w", padx=(0, 12), pady=1)  # 2 × 2
             self.valdikliai[raktas] = cb
             self.patarimas_nustatymui(cb, raktas)
+        self.slankiklis(g, "ziburelu_kiekis", "Žiburėliai", 10)
+        self.valdikliai["ziburelis_dabar"] = self.skilties_ikona(g, "ziburelis", T("Žiburėliai dabar"), self.ziburelis_dabar)
         self.skilties_ikona(g, "isbarstyti", T("Išdėlioti iš naujo"), lambda: self.perdelioti_egles(nauja_sekla=True))
         self.piesti_egliu_perziura()
         self.root.after(90, self.animuoti_perziura, self.sasajos_karta)
@@ -16344,9 +16862,13 @@ class Sniegas:
             return
         try:
             if self.root.state() not in ("iconic", "withdrawn"):
-                if "egles" in self.uzvesta and self.n["egliu_lemputes"] and self.n["egliu_mirksi"] and \
-                        mirksejimo_zingsnis(self.perziuros_egles, 0.09):
-                    self.piesti_egliu_perziura(perkurti=False)
+                if "egles" in self.uzvesta:
+                    keista = self.n["egliu_lemputes"] and self.n["egliu_mirksi"] and \
+                        mirksejimo_zingsnis(self.perziuros_egles, 0.09)
+                    if self.n["ziburelu_kiekis"]:
+                        self.perz_zib_t = self.__dict__.get("perz_zib_t", 0.0) + 0.09
+                    if keista or self.n["ziburelu_kiekis"]:
+                        self.piesti_egliu_perziura(perkurti=False)
                 if "bumbulai" in self.uzvesta:
                     self.animuoti_bumbulu_perziura(0.09)
                 if "snaiges" in self.uzvesta and self.n["snaiges_sukasi"]:
@@ -16395,6 +16917,26 @@ class Sniegas:
             n = dict(n, sniegas_ant_egliu=False)
         for e in self.perziuros_egles:
             piesti_egle(p, e, n if "egles" in self.uzvesta else dict(n, egliu_mirksi=False))
+        # žiburėliai – plaukioja virš eglių (užvedus pelę – juda)
+        t, W = self.__dict__.get("perz_zib_t", 0.0), pp("egles")
+        kiek_ = min(4, n["ziburelu_kiekis"])  # tiek, kiek nustatyta (iki 4); rūšys pakaitomis
+        def vieta(i, t_):
+            return (W * (0.1 + 0.8 * (i + 0.5) / kiek_) + W * 0.3 / kiek_ * math.sin(t_ * 0.7 + i * 2.1),
+                    pagrindas * (0.3 + 0.12 * (i % 2)) + 6 * math.sin(t_ * 1.9 + i))
+        spalvu = len(KAMUOLIUKO_KITOS_SPALVOS) + 1  # kamuoliukas kas 6 s keičia spalvą (ekrane – retai)
+        for i in range(kiek_):
+            rusis = ZIBURELIU_RUSYS[i % 2]
+            ciklas = (int(t / 6) + i // 2 * 2) % spalvu
+            spalva = KAMUOLIUKO_KITOS_SPALVOS[ciklas - 1] if rusis == "kamuoliukas" and ciklas else None
+            pedsako = ZIBURELIO_SPALVOS[spalva or rusis][1]
+            for j in range(3, ZIBURELIO_PEDSAKAS, 3):  # pėdsakas – ten, kur buvo prieš j × 0,05 s (kaip ekrane)
+                px, py = vieta(i, t - j * 0.05)
+                px, py = round(px + 3 * math.sin(j * 7.3 + i)), round(py + 3 * math.cos(j * 5.1 + i))
+                c.create_rectangle(px, py, px + 2, py + 2, fill=pedsako[min(len(pedsako) - 1, j // 8)], outline="")
+            x, y = vieta(i, t)
+            for dx, dy, sp in ziburelio_taskai(rusis, t + i, spalva):
+                c.create_rectangle(round(x + dx * 2), round(y + dy * 2), round(x + dx * 2) + 2, round(y + dy * 2) + 2,
+                                   fill=sp, outline="")
         if mastelis < 1:
             c.create_text(pp("egles") - 4, 4, text=T("mastelis {p} %").format(p=f"{mastelis * 100:.0f}"), fill="#9fb3c8", anchor="ne", font=("Segoe UI", 8))
 
@@ -16771,7 +17313,7 @@ class Sniegas:
         if raktas in SKILCIU_RAKTAI:
             self.atnaujinti_skiltis()  # visa skiltis papilkėja / atsiranda
         elif raktas in ("kaupti_apacioje", "kaupti_languose", "bumbulu_dingsta", "gusio_stiprumas", "gusiai",
-                        "senio_stovi", "snaigiu_stilius", "snaiges_glotnios", "senio_kiekis"):
+                        "senio_stovi", "snaigiu_stilius", "snaiges_glotnios", "senio_kiekis", "ziburelu_kiekis"):
             self.atnaujinti_bumbulu_valdiklius()  # priklausomi nustatymai papilkėja / atsiranda
         if raktas in ("vejas", "vejas_ijungtas", "gusio_stiprumas", "girliandos", "girliandu_kiekis", "girliandu_dydis",
                       "fejerverkai", "fejerverku_intervalas", "fejerverku_trukme"):
@@ -16823,6 +17365,11 @@ class Sniegas:
             self.atnaujinti_egliu_valdiklius()
             self.piesti_egliu_perziura()
             self.atideti("egles", 300, self.perdelioti_egles)
+            if raktas == "egles":
+                self.atideti("ziburelai", 300, self.kurti_ziburelius)
+        elif raktas == "ziburelu_kiekis":
+            self.piesti_egliu_perziura(perkurti=False)
+            self.atideti("ziburelai", 300, lambda: self.kurti_ziburelius(greitai=True))
         elif raktas == "fejerverkai":
             if not nauja:
                 self.papildomos += self.fj.sustabdyti()
@@ -17061,6 +17608,7 @@ class Sniegas:
         self.kurti_bumbulus()
         self.kurti_valytuvus()
         self.kurti_senius()
+        self.kurti_ziburelius()
         self.apriboti_sniega()
         # oranžiniai pavadinimai – pagal naujus nustatymus (ne per kurti_girliandas šalutinį poveikį)
         self.atnaujinti_ispejimus()

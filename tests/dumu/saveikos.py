@@ -3,6 +3,7 @@ bumbuliukus; gumulas ant senio galvos (susiūbuoja, „apči“, tik ne tolimesn
 (dulkės – lango gylyje, nusėda ant langų); kylantis srautas gūsio priekyje; sniegas ant eglių prisninga ir nupučiamas.
 Paskutinė eilutė – „praėjo/iš viso“."""
 from tkinter import messagebox
+import math
 for nm in ("showinfo", "showerror", "showwarning"): setattr(messagebox, nm, lambda *a_, **k: None)
 ZK = []
 sn.ZURNALAS.rasyti = lambda t, visada=False: ZK.append(t) if t.startswith("KLAIDA") else None
@@ -420,6 +421,200 @@ _t = a.nasumo_ataskaita({"rez": [{"pav": "x", "paslepta": False, "ks": 60.0, "da
                          "pradzia": "x", "gpu": {"pav": ""}})
 tikrinti("našumo ataskaita lietuviškai – dešimtainis kablelis", sn.KALBA != "lt" or ("3,25" in _t and "3.25" not in _t),
          sn.KALBA)
+
+# 16. Gniūžtė pataiko į bumbuliuką ir valytuvą; valytuvas pasisveikina su seniu (13.08)
+random.seed(17); langai.clear()
+nustatyti(senio_kiekis=1, bumbulai=True, bumbulu_kiekis=1, valytuvai=True, valytuvu_kiekis=1, egles=False); eiti(8)
+_b = a.bumbulai[0]
+for _ in range(60):
+    if _b["busena"] == "rieda" and not _b["ore"] and _b["y"] is not None: break
+    eiti(0.5)
+_v0 = _b["v"]
+_g = {"tipas": "gniuzte", "x": _b["x"], "y": _b["y"] - _b["r"], "vx": 200.0, "vy": 50.0, "sena": None,
+      "savininkas": a.seniai[0], "riba_x": (0, a.vw), "riba_y": (0, a.vh)}
+a.senio_daleles.append(_g); a.senio_daleliu_zingsnis(1 / 30)
+tikrinti("gniūžtė į bumbuliuką: sudūžta, bumbuliukas nurieda nuo smūgio", _g.get("i_seni") and _b["v"] > _v0 + 30,
+         (_g.get("i_seni"), round(_v0), round(_b["v"])))
+_e = a.valytuvai[0]
+for _ in range(60):
+    if _e["busena"] == "vaziuoja": break
+    eiti(0.5)
+_g = {"tipas": "gniuzte", "x": _e["x"], "y": _e["y"] - 5, "vx": 200.0, "vy": 50.0, "sena": None,
+      "savininkas": a.seniai[0], "riba_x": (0, a.vw), "riba_y": (0, a.vh)}
+_bb, a.bumbulai = a.bumbulai, []  # kad pirma nepataikytų į šalia riedantį bumbuliuką
+a.senio_daleles.append(_g); a.senio_daleliu_zingsnis(1 / 30)
+a.bumbulai = _bb
+tikrinti("gniūžtė į valytuvą: sudūžta, valytuvas stabteli ir mirksi", _g.get("i_seni") and _e.get("pauze", 0) > 0
+         and _e.get("mirksi_iki", 0) > sn.time.perf_counter(), (_g.get("i_seni"), _e.get("pauze")))
+eiti(2)
+# valytuvas privažiuoja prie senio – (tikimybe 1) sustoja, senis pamojuoja, valytuvas atsitraukia
+_sv = sn.VALYT_SVEIKINASI; sn.VALYT_SVEIKINASI = 1.0
+try:
+    _s = a.seniai[0]
+    for _ in range(80):
+        if _e["busena"] == "vaziuoja" and _e["pav"][0] == "zeme" and _s.get("pav") == _e["pav"] \
+                and _s["busena"] in sn.SENIO_SVEIKINASI: break
+        eiti(0.5)
+    _r1, _r2 = a.zemes_ruozai[_e["pav"][1]][:2]
+    _d = _e["kryptis"]; _pus = sn.VALYT_PLOTIS * a.valyt_Pe / 2
+    _s.update(x=_e["x"] + _d * (_pus + sn.SENIO_W * a.senio_Ps(_s) * 0.4 + 20), busena="stovi", stoveti=99.0, t=0.0,
+              tikslas_x=None)
+    _e.update(pauze=0.0, atgal=0, verstuvas=0.0, sveikinta={}); _mojavo = False
+    for _ in range(90):
+        eiti(1 / 30)
+        _mojavo = _mojavo or _s["busena"] == "mojuoja"
+    tikrinti("valytuvas ir senis: sustoja, senis pamojuoja, valytuvas atsitraukia", _mojavo and
+             ivykiai().get("valytuvai: pasisveikino su seniu", 0) >= 1, (_mojavo, _e.get("sveikinasi"), _e["busena"]))
+    # sveikinantis atsitrenkė kitas valytuvas (atgal) arba nukrito (kitas paviršius) – sveikinimas nutrūksta
+    _e.update(sveikinasi=(_s, sn.time.perf_counter()), pamojavo=False, atgal=0.5)
+    _r = a.valyt_sveikinasi(_e, _e["kryptis"], _pus)
+    _e["atgal"] = 0
+    _e.update(sveikinasi=(_s, sn.time.perf_counter()), pamojavo=False); _pv = _e["pav"]; _e["pav"] = ("langas", -1)
+    _r2 = a.valyt_sveikinasi(_e, _e["kryptis"], _pus); _e["pav"] = _pv
+    tikrinti("valytuvas ir senis: atsitrenkus kitam ar nukritus – sveikinimas nutrūksta (nestovi įstrigęs)",
+             not _r and not _r2 and _e.get("sveikinasi") is None, (_r, _r2, _e.get("sveikinasi")))
+finally:
+    sn.VALYT_SVEIKINASI = _sv
+
+# 17. Žiburėliai (13.08): atskrenda, aplanko senį (jis pamojuoja), nutupia ant eglės (lemputės šviečia visos),
+#     pataikius gniūžte – ištirpsta; išjungus eglutes – nėra
+random.seed(18); langai.clear()
+_dal = sn.ZVAIGZDELE_DALIJASI; sn.ZVAIGZDELE_DALIJASI = 0.0  # dalijimasis – atskirai (žemiau)
+nustatyti(senio_kiekis=1, senio_stovi=True, egles=True, egliu_kiekis=4, egliu_lemputes=True, egliu_mirksi=True,
+          ziburelu_kiekis=1); eiti(0.5)
+tikrinti("žiburėliai: sukurta tiek, kiek nustatyta", len(a.ziburelai) == 1, len(a.ziburelai))
+_z = a.ziburelai[0]; _z["laukti"] = 0.0
+_s = a.seniai[0]
+for _ in range(40):
+    eiti(0.5)
+    if _s.get("y") is not None and _s["busena"] in sn.SENIO_SVEIKINASI: break
+eiti(0.2)
+_z["planas"] = [("senis", _s), ("egle", a.egles[0])]; _z["viesnage"] = 999.0
+_mojavo, _tupejo, _sviesi = False, False, False
+for _ in range(1800):  # iki 60 s (nuo senio iki eglės per visą ekraną – ~20 s)
+    eiti(1 / 30)
+    _mojavo = _mojavo or (_s["busena"] == "mojuoja")
+    if _z.get("egle") is a.egles[0]:
+        _tupejo = True
+        _sviesi = _sviesi or all(l_ == 2 for l_ in a.egles[0]["mirk"]["lygiai"])
+    if _tupejo and _sviesi: break
+tikrinti("žiburėliai: aplanko senį – jis pamojuoja", _mojavo, (_s["busena"], _z["busena"], _z["planas"][:1]))
+tikrinti("žiburėliai: nutupia ant eglės – lemputės šviečia visos", _tupejo and _sviesi, (_tupejo, _sviesi))
+tikrinti("žiburėliai: piešiami (pėdsakas ir šerdis)", _z["sena"] is not None and len(_z["pedsakas"]) > 5)
+_g = {"tipas": "gniuzte", "x": _z["x"], "y": _z["y"], "vx": 100.0, "vy": 0.0, "sena": None, "savininkas": _s,
+      "riba_x": (0, a.vw), "riba_y": (0, a.vh)}
+a.senio_daleles.append(_g); a.senio_daleliu_zingsnis(1 / 30)
+tikrinti("žiburėliai: gniūžtė – ištirpsta žiežirbomis, eglė vėl mirksi", _z["busena"] == "tirpsta" and _z["ziezirbos"]
+         and not a.egles[0].get("sviesi"), (_z["busena"], len(_z["ziezirbos"])))
+eiti(1.5)
+tikrinti("žiburėliai: ištirpęs – laukia kito karto", _z["busena"] == "nera", _z["busena"])
+_zz = {"rusis": "kamuoliukas", "planas": []}; _ego = False
+for _ in range(60):
+    a.ziburelio_planas(_zz); _ego = _ego or any(p_[0] == "egle" for p_ in _zz["planas"])
+_zz["rusis"] = "zvaigzde"; _egz = False
+for _ in range(60):
+    a.ziburelio_planas(_zz); _egz = _egz or any(p_[0] == "egle" for p_ in _zz["planas"])
+tikrinti("žiburėliai: ant eglių tupia tik žvaigždelės (kamuoliukai – ne)", _egz and not _ego, (_egz, _ego))
+_vaizdai = {tuple(sorted((dx, dy) for dx, dy, _ in sn.ziburelio_taskai("zvaigzde", t_ / 10))) for t_ in range(30)}
+tikrinti("žiburėliai: žvaigždelė – kryžius „+“, spinduliai ilgėja ir trumpėja (mirga)", len(_vaizdai) >= 2
+         and all((3, 0) in v and (0, 3) in v and (2, 2) not in v for v in _vaizdai), len(_vaizdai))
+_z["laukti"] = 999.0; a.ziburelis_dabar(); eiti(0.2)
+tikrinti("žiburėliai: „Žiburėliai dabar“ – atskrenda iškart", _z["busena"] == "skrenda", _z["busena"])
+a.n["ziburelu_kiekis"] = 3; a.kurti_ziburelius(greitai=True)
+tikrinti("žiburėliai: padidinus kiekį – nauji atskrenda per kelias sekundes", len(a.ziburelai) == 3
+         and all(z_["laukti"] < 6 for z_ in a.ziburelai[1:]), [z_["laukti"] for z_ in a.ziburelai])
+for z_ in a.ziburelai[1:]: z_["laukti"] = 999.0
+a.ziburelis_dabar(); eiti(1.5)
+tikrinti("žiburėliai: „Žiburėliai dabar“ – atskrenda visi laukiantys", all(z_["busena"] == "skrenda"
+         for z_ in a.ziburelai), [z_["busena"] for z_ in a.ziburelai])
+_sp = set()
+for _ in range(200):
+    _zz = a.ziburelai[1]; _zz.update(busena="nera", t=0.0, laukti=0.0); a.ziburelu_zingsnis(1 / 30)
+    _sp.add((_zz["rusis"], _zz.get("spalva")))
+tikrinti("žiburėliai: kartais atskrenda kitos spalvos kamuoliukas (žvaigždelė – visada balta)",
+         {("kamuoliukas", None), ("kamuoliukas", "rausvas"), ("zvaigzde", None)} <= _sp
+         and not any(r_ == "zvaigzde" and c_ for r_, c_ in _sp), _sp)
+# 13.08 apžvalga: tupintis neišnyksta ore, tarpinėse vietose nesustoja, dvi žvaigždelės ant tos pačios eglės,
+# griūvantis senis nemojuoja
+_z1, _z2 = a.ziburelai[0], a.ziburelai[1]
+for z_ in a.ziburelai[2:]: z_.update(busena="nera", t=0.0, laukti=999.0, planas=[])
+for z_ in (_z1, _z2):
+    z_.update(busena="skrenda", rusis="zvaigzde", spalva=None, t=0.0, viesnage=999.0, isskrenda=False, x=a.vw / 2, y=100.0,
+              planas=[("egle", a.egles[0])])
+for _ in range(600):
+    eiti(1 / 30)
+    if _z1["busena"] == "budi" and _z2["busena"] == "budi": break
+_z1["budeti"] = 0.0; eiti(0.2)
+tikrinti("žiburėliai: dvi žvaigždelės ant eglės – vienai pakilus, lemputės šviečia toliau",
+         _z2.get("egle") is a.egles[0] and a.egles[0].get("sviesi"), (_z1["busena"], _z2["busena"]))
+_z2.update(viesnage=0.0, budeti=0.15); _xs = []; _ped = []
+for _ in range(900):
+    if _z2["busena"] != "nera": _ped = [p_[0] for p_ in _z2["pedsakas"]]
+    eiti(1 / 30); _xs.append((_z2["busena"], _z2["x"]))
+    if _z2["busena"] == "nera": break
+_pask = [x_ for b_, x_ in _xs if b_ != "nera"][-1]
+_suolis = max(abs(_xs[i_ + 1][1] - _xs[i_][1]) for i_ in range(len(_xs) - 2))
+tikrinti("žiburėliai: baigus viešnagę tupint – pabaigia tupėti, išskrenda sklandžiai už ekrano krašto",
+         _xs[0][0] == "budi" and _z2["busena"] == "nera" and not 0 < _pask < a.vw and _suolis < 15,
+         (_xs[0][0], _z2["busena"], round(_pask), round(_suolis)))
+tikrinti("žiburėliai: išskrendant pėdsakas nenutrūksta ekrane (dingsta tik visas už krašto)",
+         _ped and all(not 0 <= x_ <= a.vw for x_ in _ped), (round(min(_ped)), round(max(_ped))) if _ped else None)
+_z1.update(busena="skrenda", t=0.0, viesnage=999.0, isskrenda=False, x=50.0, y=200.0, vx=0.0, vy=0.0,
+           planas=[("vieta", 400.0, 250.0), ("vieta", 800.0, 150.0), ("vieta", 1200.0, 300.0)])
+_min_v = 1e9
+for _ in range(900):
+    eiti(1 / 30)
+    if _z1["t"] > 2: _min_v = min(_min_v, math.hypot(_z1["vx"], _z1["vy"]))
+    if len(_z1["planas"]) == 0 or _z1["planas"][0][1] == 1200.0 and _z1["x"] > 1100: break
+tikrinti("žiburėliai: tarpinėse vietose danguje nesustoja", _z1["busena"] == "skrenda" and _min_v > 20, round(_min_v, 1))
+# žvaigždelė artėdama prie eglės pasidalija į tokias pačias – jos nuskrenda ant kitų eglių (po vieną), ~20 s tupi,
+# išskrenda pro viršų
+sn.ZVAIGZDELE_DALIJASI = 1.0
+for z_ in a.ziburelai: z_.update(busena="nera", t=0.0, laukti=999.0, planas=[])
+eiti(0.5)
+_z1.update(busena="skrenda", rusis="zvaigzde", spalva=None, t=0.0, viesnage=999.0, isskrenda=False, dalysis=None,
+           x=a.vw / 2, y=100.0, vx=0.0, vy=0.0, planas=[("egle", a.egles[0])])
+for _ in range(900):
+    eiti(1 / 30)
+    if a.ziburelu_vaikai: break
+_vk = list(a.ziburelu_vaikai)
+tikrinti("žiburėliai: viena pasidalijusi perima pėdsaką (nenutrūksta)", sum(1 for v_ in _vk if v_["pedsakas"]) >= 1)
+tikrinti("žiburėliai: žvaigždelė prie eglės pasidalija į 3–4 (pati dingsta)", 3 <= len(_vk) <= 4
+         or len(_vk) == len(a.egles) - 1, (len(_vk), _z1["busena"]))
+tikrinti("žiburėliai: pasidalijusios – kiekviena į kitą eglę (ne tą pačią)", len({id(v_["tikslas"]) for v_ in _vk}) == len(_vk)
+         and all(v_["tikslas"] is not a.egles[0] for v_ in _vk))
+_tupejo, _budes = set(), {}
+for _ in range(900):
+    eiti(1 / 30)
+    for v_ in a.ziburelu_vaikai:
+        if v_["busena"] == "budi": _budes.setdefault(id(v_), v_["budeti"] + 1 / 30)  # kiek tupės (nutūpus)
+        if v_["busena"] == "budi" and v_["egle"].get("sviesi"): _tupejo.add(id(v_))
+    if len(_tupejo) == len(_vk): break
+tikrinti("žiburėliai: pasidalijusios nutupia ant eglių – jų lemputės šviečia visos", len(_tupejo) == len(_vk), (len(_tupejo), len(_vk)))
+_v = a.ziburelu_vaikai[0]; _ve = _v["egle"]
+_g = {"tipas": "gniuzte", "x": _v["x"], "y": _v["y"], "vx": 100.0, "vy": 0.0, "sena": None, "savininkas": a.seniai[0],
+      "riba_x": (0, a.vw), "riba_y": (0, a.vh)}
+a.senio_daleles.append(_g); a.senio_daleliu_zingsnis(1 / 30)
+tikrinti("žiburėliai: gniūžtė į pasidalijusią – ištirpsta žiežirbomis, jos eglė vėl mirksi",
+         _v not in a.ziburelu_vaikai and not _ve.get("sviesi") and a.ziburelai[0]["ziezirbos"], len(a.ziburelu_vaikai))
+tikrinti("žiburėliai: pasidalijusios tupi ~20 s", _budes and all(17 < x_ < 23 for x_ in _budes.values()),
+         sorted(round(x_, 1) for x_ in _budes.values()))
+for _ in range(1500):
+    eiti(1 / 30)
+    if not a.ziburelu_vaikai: break
+tikrinti("žiburėliai: pabuvusios išskrenda pro viršų, eglės vėl mirksi", not a.ziburelu_vaikai
+         and not any(e_.get("sviesi") for e_ in a.egles), len(a.ziburelu_vaikai))
+sn.ZVAIGZDELE_DALIJASI = _dal
+_s = a.seniai[0]; _s.update(busena="eina", griuva=0.3)
+tikrinti("žiburėliai / valytuvai: griūvantis senis nemojuoja", not a.senis_gali_sveikintis(_s))
+_s.update(griuva=None, busena="stovi")
+a.vaikai_isnyksta()
+for z_ in a.ziburelai[:2]: z_.update(busena="budi", budeti=99.0, planas=[("egle", a.egles[1])]); a.ziburelis_nutupe(z_, a.egles[1])
+a.n["ziburelu_kiekis"] = 1; a.kurti_ziburelius()
+tikrinti("žiburėliai: sumažinus kiekį – jei ant eglės tupi likęs, lemputės šviečia toliau",
+         len(a.ziburelai) == 1 and a.egles[1].get("sviesi"))
+a.n["egles"] = False; a.kurti_ziburelius()
+tikrinti("žiburėliai: išjungus eglutes – nė vieno", not a.ziburelai)
 
 tikrinti("programos klaidų nebuvo", not ZK and not KLAIDOS, (ZK + KLAIDOS)[:1])
 print(f"{sum(REZ)}/{len(REZ)}")
