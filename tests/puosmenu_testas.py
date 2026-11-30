@@ -41,5 +41,29 @@ tikrinti("sumirksi retai ir trumpai (20 s – 2–5 kartai × ~12 kadrų)", 12 <
 K = sn.SENIO_SPALVOS["K"]
 g = sn.senio_tinklelis("kabo", 0, False)
 tikrinti("pakelto senio burna – 2 langeliai", sum(r[11] == K for r in g[20:24]) == 2)
+# 13.11: šaliko storis (nustatymas) ir juosta per pečius – rankų priekyje (mojuojant nemirga kraštinis langelis)
+salikas = set(sn.SENIO_SALIKAI[0][:2]) | {sn._maisyti(sn.SENIO_SALIKAI[0][0], "#ffffff", 0.4)}
+def saliko_langeliai(p, k, i=False):
+    return {(x, y) for y, r in enumerate(sn.senio_tinklelis(p, k, i)) for x, v in enumerate(r) if v in salikas}
+for storas in (True, False):
+    sn.senio_saliko_storis(storas)
+    for kryptis in (False, True):
+        juostos = [{c for c in saliko_langeliai(p, k, kryptis) if c[1] in (23, 24)} for p, k in sn.SENIO_MOSIKAVIMAS]
+        tikrinti(f"slystant juosta nemirga (storas={storas}, i_kaire={kryptis})", all(j == juostos[0] for j in juostos),
+                 [len(j) for j in juostos])
+sn.senio_saliko_storis(True)
+storo = len(saliko_langeliai("stovi", 0))
+tikrinti("talpykla išvaloma: plonas ≠ storas", sn.senio_saliko_storis(False) and len(saliko_langeliai("stovi", 0)) < storo)
+tikrinti("tas pats storis – talpyklos neliečiamos", not sn.senio_saliko_storis(False))
+sn.senio_saliko_storis(True)
+tikrinti("vėl storas – kaip pradžioje", len(saliko_langeliai("stovi", 0)) == storo)
+# 13.11: drebant slenka visa galva su smakru – kiekviena eilutė iki senio_poslinkis ribos, žemiau – ne
+g0, g1 = sn.senio_tinklelis("dreba", 0, False), sn.senio_tinklelis("dreba", 1, False)
+def paslinkta(y):
+    return all((g0[y][x - 2] if 0 <= x - 2 < sn.SENIO_W else None) == g1[y][x] for x in range(sn.SENIO_W)) \
+        and any(g0[y])
+riba = sn.senio_poslinkis("dreba", 0)[0]
+tikrinti("dreba: paslenkamos eilutės sutampa su senio_poslinkis riba", paslinkta(riba) and not paslinkta(riba + 1),
+         (riba, [y for y in range(sn.SENIO_H) if paslinkta(y)][-1:]))
 print(f"{sum(REZ)}/{len(REZ)}")
 sys.exit(0 if all(REZ) else 1)

@@ -442,6 +442,10 @@ _g = {"tipas": "gniuzte", "x": _b["x"], "y": _b["y"] - _b["r"], "vx": 200.0, "vy
 a.senio_daleles.append(_g); a.senio_daleliu_zingsnis(1 / 30)
 tikrinti("gniūžtė į bumbuliuką: sudūžta, bumbuliukas nurieda nuo smūgio", _g.get("i_seni") and _b["v"] > _v0 + 30,
          (_g.get("i_seni"), round(_v0), round(_b["v"])))
+# 13.11: greita horizontali gniūžtė 25 px po bumbuliuku (po lango viršumi) jo nenumuša
+_g2 = {"tipas": "gniuzte", "x": _b["x"] + _b["r"], "y": _b["y"] + 25 * a.k, "vx": 900.0 * a.k, "vy": 0.0}
+a.gniuzte_pataike_kitur(_g2)
+tikrinti("gniūžtė: greita horizontali po bumbuliuku – nepataiko", not _g2.get("i_seni"))
 _e = a.valytuvai[0]
 for _ in range(60):
     if _e["busena"] == "vaziuoja": break
@@ -675,6 +679,14 @@ _s.update(busena="dreba", t=0.0, sniegas=0.8); _d0 = len(a.valyt_daleles); _kadr
 for _ in range(int(sn.SENIO_DREBA_TRUKME * 30) - 3):
     eiti(1 / 30); _kadrai.add(sn.SENIO_KADRAI[a.senio_kadras(_s) % len(sn.SENIO_KADRAI)])
     _dmax = max(_dmax, len(a.valyt_daleles))
+# 13.11: garas kyla (nekrenta kaip sniegas) ir pučiamas į tą pusę, kur senis žiūri
+_s2 = dict(_s, t=sn.SENIO_DREBA_GARAS[0] + 0.01)
+_n0 = len(a.valyt_daleles); a.senis_dreba(_s2, a.senio_Ps(_s), 0.02)
+_gar = [d_ for d_ in a.valyt_daleles[_n0:] if d_.get("garas")]
+_y0 = [d_["y"] for d_ in _gar]
+for _ in range(10): a.valyt_daleliu_zingsnis(1 / 30)
+tikrinti("dreba: garas kyla ir pučiamas į priekį", _gar and all(d_["y"] < y_ for d_, y_ in zip(_gar, _y0))
+         and all(d_["vx"] * _s["kryptis"] > 0 for d_ in _gar), [(round(d_["vx"]), round(d_["vy"])) for d_ in _gar])
 tikrinti("dreba: galva virpa (abu kadrai), iš burnos – garas, nubyra sniego",
          {("dreba", 0), ("dreba", 1)} <= {(p_.replace(sn.SENIO_BE_SLUOTOS, ""), k_) for p_, k_ in _kadrai}
          and _dmax > _d0 and _s["sniegas"] < 0.8, (_kadrai, _dmax - _d0))
@@ -700,5 +712,26 @@ a.senio_daleles.append(_g); a.senio_daleliu_zingsnis(1 / 30)
 tikrinti("stovi vietoje: pataikytas – susiūbuoja, bet neatsako", _g.get("i_seni") and _o.get("atsakyti") is None,
          (_g.get("i_seni"), _o["busena"]))
 a.kint["senio_stovi"].set(False); a.pakeista("senio_stovi")
+# 22. Šaliko storis (13.11): išjungus – plonas, juostos perpiešiamos; atkūrus numatytuosius – vėl storas
+nustatyti(senio_kiekis=2); eiti(1)
+tikrinti("šalikas: pagal nutylėjimą storas", sn.NUMATYTI["senio_storas_salikas"] is True and sn.SENIO_SALIKAS_STORAS[0]
+         and all(sp.get("storas") for sp in a.senio_juostos.values()))
+# juostos – iškart (ne po atidėjimo): kitaip kol kas senos juostos su naujais užpiešimais (13.11 klaida – kito
+# storio šaliko eilė 1-o senio spalvų); greitai spaudinėjant – vis tiek sutampa
+_nesutapo = []
+for _k in range(5):
+    a.kint["senio_storas_salikas"].set(_k % 2 == 0); a.pakeista("senio_storas_salikas")
+    if any(sp.get("storas") != sn.SENIO_SALIKAS_STORAS[0] for sp in a.senio_juostos.values()) \
+            or sn.SENIO_SALIKAS_STORAS[0] != a.n["senio_storas_salikas"]:
+        _nesutapo.append(_k)
+    eiti(1 / 30)
+a.kint["senio_storas_salikas"].set(False); a.pakeista("senio_storas_salikas")
+tikrinti("šalikas: juostos perpiešiamos iškart (spaudinėjant – sutampa)", not _nesutapo, _nesutapo)
+eiti(0.5)
+tikrinti("šalikas: išjungus – plonas, juostos naujos", not sn.SENIO_SALIKAS_STORAS[0]
+         and all(sp.get("storas") is False for sp in a.senio_juostos.values()))
+nustatyti(senio_kiekis=2); eiti(0.5)
+tikrinti("šalikas: numatytieji – vėl storas", sn.SENIO_SALIKAS_STORAS[0]
+         and all(sp.get("storas") for sp in a.senio_juostos.values()))
 tikrinti("programos klaidų nebuvo", not ZK and not KLAIDOS, (ZK + KLAIDOS)[:1])
 print(f"{sum(REZ)}/{len(REZ)}")
