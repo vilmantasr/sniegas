@@ -24,8 +24,9 @@ tikrinti("kadrų tinkleliai vienodo dydžio", {len(sn.bumbulo_tinklelis(R, 0, "j
                                              len(sn.bumbulo_tinklelis(2, 0, "juosta", 0, n, True)),
                                              len(sn.tirpimo_tinklelis(R, 0, "juosta", 0)), n} == {n})
 tikrinti("nustatymų paveikslėliai – be kilputės (telpa į 32 px)", len(sn.bumbulo_tinklelis(5, 0, "juosta", 0)) * 2 <= 32)
-# mirksėjimas – visose pozose ir kryptyse užmerkiamos abi akys (2 langeliai)
-blogi = [(p, k, i) for p, k in sn.SENIO_KADRAI for i in (False, True) if len(sn.senio_mirksnio_langeliai(p, k, i)) != 2]
+# mirksėjimas – visose pozose ir kryptyse užmerkiamos abi akys (2 langeliai); drebantis (13.10) – jau užsimerkęs
+blogi = [(p, k, i) for p, k in sn.SENIO_KADRAI for i in (False, True)
+         if len(sn.senio_mirksnio_langeliai(p, k, i)) != (0 if p.startswith("dreba") else 2)]
 tikrinti("mirksi visose pozose", not blogi, blogi[:5])
 s_ = {}
 import time

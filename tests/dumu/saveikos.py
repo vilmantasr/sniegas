@@ -660,5 +660,45 @@ _v1 = dict(a.__dict__.get("_senio_vaizdai") or {})
 a.n["senio_pirstines"] = False; eiti(0.5)
 _v2 = a.__dict__.get("_senio_vaizdai") or {}
 tikrinti("senis: išjungus pirštines – vaizdas perpiešiamas", any(_v1.get(k_, (None,))[0] != v_[0] for k_, v_ in _v2.items()))
+# 20. Senis dreba iš šalčio (13.10): sustojęs kartais, stipriai pučiant – dažnai; garas, galva virpa, po to – toliau
+random.seed(21)
+_k0 = sum(sn.senio_pauze(0.0) == "dreba" for _ in range(2000))
+_k1 = sum(sn.senio_pauze(7.0) == "dreba" for _ in range(2000))
+tikrinti("dreba: ramiu oru – retai, stipriai pučiant – dažnai", 20 < _k0 < 200 and _k1 > 3 * _k0, (_k0, _k1))
+langai.clear()
+nustatyti(senio_kiekis=1, senio_stovi=False); eiti(3)
+_s = a.seniai[0]
+for _ in range(60):
+    if _s["busena"] in sn.SENIO_ANT_PAVIRSIAUS and _s.get("y") is not None and _s.get("pav"): break
+    eiti(0.5)
+_s.update(busena="dreba", t=0.0, sniegas=0.8); _d0 = len(a.valyt_daleles); _kadrai = set(); _dmax = _d0
+for _ in range(int(sn.SENIO_DREBA_TRUKME * 30) - 3):
+    eiti(1 / 30); _kadrai.add(sn.SENIO_KADRAI[a.senio_kadras(_s) % len(sn.SENIO_KADRAI)])
+    _dmax = max(_dmax, len(a.valyt_daleles))
+tikrinti("dreba: galva virpa (abu kadrai), iš burnos – garas, nubyra sniego",
+         {("dreba", 0), ("dreba", 1)} <= {(p_.replace(sn.SENIO_BE_SLUOTOS, ""), k_) for p_, k_ in _kadrai}
+         and _dmax > _d0 and _s["sniegas"] < 0.8, (_kadrai, _dmax - _d0))
+eiti(0.5)
+tikrinti("dreba: po to – toliau eina ar stovi", _s["busena"] != "dreba", _s["busena"])
+# 21. Įjungus „Tik stovi vietoje“ (13.10): metantys ir šaunantys nebetęsia, pataikyti – nebeatsako
+langai.clear()
+nustatyti(senio_kiekis=2, senio_stovi=False); eiti(3)
+for _ in range(60):
+    if all(s_["busena"] in sn.SENIO_ANT_PAVIRSIAUS and s_.get("y") is not None for s_ in a.seniai): break
+    eiti(0.5)
+a.seniai[0].update(busena="meta", t=0.0, suviai=0, jega=None, pasemta=False)
+a.seniai[1].update(busena="eina", iki_pauzes=0.05)
+a.kint["senio_stovi"].set(True); a.pakeista("senio_stovi")
+_mesta = []
+for _ in range(90):
+    eiti(1 / 30); _mesta += [s_["busena"] for s_ in a.seniai if s_["busena"] in ("meta", "sauna")]
+tikrinti("stovi vietoje: įjungus – nebemeta ir nešaudo", not _mesta, _mesta[:3])
+_o, _m = a.seniai
+_g = {"tipas": "gniuzte", "x": _o["x"], "y": _o["y"] - 20, "vx": 50.0, "vy": 0.0, "sena": None, "savininkas": _m,
+      "riba_x": (0, a.vw), "riba_y": (0, a.vh)}
+a.senio_daleles.append(_g); a.senio_daleliu_zingsnis(1 / 30)
+tikrinti("stovi vietoje: pataikytas – susiūbuoja, bet neatsako", _g.get("i_seni") and _o.get("atsakyti") is None,
+         (_g.get("i_seni"), _o["busena"]))
+a.kint["senio_stovi"].set(False); a.pakeista("senio_stovi")
 tikrinti("programos klaidų nebuvo", not ZK and not KLAIDOS, (ZK + KLAIDOS)[:1])
 print(f"{sum(REZ)}/{len(REZ)}")
