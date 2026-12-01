@@ -278,6 +278,19 @@ finally:
 tikrinti("eglių ↺: abi ribos – numatytosios", (a.n["egliu_min"], a.n["egliu_max"]) == (sn.NUMATYTI["egliu_min"],
          sn.NUMATYTI["egliu_max"]) and a.kint["egliu_min"].get() == str(sn.NUMATYTI["egliu_min"]),
          (a.n["egliu_min"], a.n["egliu_max"], a.kint["egliu_min"].get()))
+# 13.12: kitame (dar numatytajame) laukelyje – nebaigtas įvesti tekstas už ribų; ↺ jo nebepritaiko
+nustatyti(egles=True, egliu_kiekis=15); eiti(0.5)
+_ask = messagebox.askyesno; messagebox.askyesno = lambda *a_, **k: True
+try:
+    a.valdikliai["egliu_min"].focus_force(); root.update()
+    a.kint["egliu_min"].set("1"); root.update()
+    a.atkurti_skilti("egles", "Eglutės"); root.update()
+    a.valdikliai["egliu_kiekis"].focus_force(); root.update()
+finally:
+    messagebox.askyesno = _ask
+tikrinti("↺: nebaigtas įvesti tekstas kitame laukelyje nepritaikomas", a.n["egliu_min"] == sn.NUMATYTI["egliu_min"]
+         and a.kint["egliu_min"].get() == str(sn.NUMATYTI["egliu_min"]) and not a.skiltis_pakeista("egles"),
+         (a.n["egliu_min"], a.kint["egliu_min"].get()))
 # bylos su visais nuliais (bumbuliukų raštai, spalvos, dingimai) – numatytosios
 import json as _js, tempfile as _tf
 _b = sn.Path(_tf.mkdtemp()) / "n.json"
@@ -305,6 +318,17 @@ try:
     a.tikrinti_deklo_ivykius()
     tikrinti("našumo testo metu dėklas: tik „Išjungti“", _kv == ["baigti"] and a.vartotojas_paslepe == _vp
              and a.sniegas_isjungtas == _si, _kv)
+    # 13.12: meniu testo metu – papilkinta būsena ir „Išjungti“ (ne visi punktai)
+    _gija = []
+    _th = sn.threading.Thread
+    sn.threading.Thread = lambda target, args=(), kwargs=None, daemon=None: type(
+        "T", (), {"start": lambda self_: _gija.append((args, kwargs or {}))})()
+    try:
+        a.meniu_atidarytas = False; a.deklo_meniu()
+    finally:
+        sn.threading.Thread = _th; a.meniu_atidarytas = False
+    tikrinti("našumo testo metu dėklo meniu: tik būsena ir „Išjungti“", _gija and _gija[0][1].get("testas")
+             and len(_gija[0][0][0]) == 2, _gija)
 finally:
     a.__dict__.pop("testas", None)
     a.rodyti_nustatymus, a.pritaikyti_paruostuka, a.baigti = _rod, _par, _bai
@@ -484,6 +508,15 @@ try:
     _r2 = a.valyt_sveikinasi(_e, _e["kryptis"], _pus); _e["pav"] = _pv
     tikrinti("valytuvas ir senis: atsitrenkus kitam ar nukritus – sveikinimas nutrūksta (nestovi įstrigęs)",
              not _r and not _r2 and _e.get("sveikinasi") is None, (_r, _r2, _e.get("sveikinasi")))
+    # 13.12: langas užsidarė sveikinantis – krenta ir sveikinimo nebetęsia
+    _e.update(sveikinasi=(_s, sn.time.perf_counter()), pamojavo=True, busena="vaziuoja")
+    _vp_ = a.valyt_pavirsius; a.valyt_pavirsius = lambda e_: None
+    try:
+        a.valytuvu_zingsnis(1 / 30)
+    finally:
+        a.valyt_pavirsius = _vp_
+    tikrinti("valytuvas: langui užsidarius sveikinimas nutrūksta", _e["busena"] == "krenta"
+             and _e.get("sveikinasi") is None and not _e.get("pamojavo"), (_e["busena"], _e.get("sveikinasi")))
 finally:
     sn.VALYT_SVEIKINASI = _sv
 
@@ -606,9 +639,18 @@ tikrinti("žiburėliai: pasidalijusios nutupia ant eglių – jų lemputės švi
 _v = a.ziburelu_vaikai[0]; _ve = _v["egle"]
 _g = {"tipas": "gniuzte", "x": _v["x"], "y": _v["y"], "vx": 100.0, "vy": 0.0, "sena": None, "savininkas": a.seniai[0],
       "riba_x": (0, a.vw), "riba_y": (0, a.vh)}
+_z0z = list(a.ziburelai[0]["ziezirbos"])
 a.senio_daleles.append(_g); a.senio_daleliu_zingsnis(1 / 30)
-tikrinti("žiburėliai: gniūžtė į pasidalijusią – ištirpsta žiežirbomis, jos eglė vėl mirksi",
-         _v not in a.ziburelu_vaikai and not _ve.get("sviesi") and a.ziburelai[0]["ziezirbos"], len(a.ziburelu_vaikai))
+# 13.12: žiežirbos – savos (būsena „tirpsta“), ne 1-o žiburėlio (jo spalvos ir stačiakampis per visą ekraną)
+tikrinti("žiburėliai: gniūžtė į pasidalijusią – ištirpsta savo žiežirbomis, jos eglė vėl mirksi",
+         _v["busena"] == "tirpsta" and len(_v["ziezirbos"]) == 16 and a.ziburelai[0]["ziezirbos"] == _z0z
+         and not _ve.get("sviesi"), (_v["busena"], len(_v.get("ziezirbos") or ())))
+_vs = []
+for _ in range(45):
+    eiti(1 / 30)
+    if _v in a.ziburelu_vaikai and _v.get("sena"): _vs.append(_v["sena"])
+tikrinti("žiburėliai: pasidalijusios žiežirbos – savame plote, užgesusios dingsta", _v not in a.ziburelu_vaikai
+         and _vs and all(r_[2] - r_[0] < 300 and r_[3] - r_[1] < 300 for r_ in _vs), _vs[:1])
 tikrinti("žiburėliai: pasidalijusios tupi ~20 s", _budes and all(17 < x_ < 23 for x_ in _budes.values()),
          sorted(round(x_, 1) for x_ in _budes.values()))
 for _ in range(1500):
@@ -712,6 +754,99 @@ a.senio_daleles.append(_g); a.senio_daleliu_zingsnis(1 / 30)
 tikrinti("stovi vietoje: pataikytas – susiūbuoja, bet neatsako", _g.get("i_seni") and _o.get("atsakyti") is None,
          (_g.get("i_seni"), _o["busena"]))
 a.kint["senio_stovi"].set(False); a.pakeista("senio_stovi")
+# 23. (13.12, audito pastaba – nepasitvirtino: atideti("saugoti") žymę perskaičiuoja iškart) Įjungus „Tik stovi
+#     vietoje“ (pirštinės įsijungia pačios) paruoštuko žymė – iškart, ne po išsaugojimo
+nustatyti(senio_stovi=False, senio_pirstines=False); eiti(0.2)
+_ap, _zym = a.atnaujinti_paruostukus, []
+a.atnaujinti_paruostukus = lambda: _zym.append(a.n["senio_pirstines"])
+try:
+    a.kint["senio_stovi"].set(True); a.pakeista("senio_stovi")
+finally:
+    a.atnaujinti_paruostukus = _ap
+tikrinti("paruoštukai: žymė perskaičiuojama ir įsijungus pirštinėms", _zym and _zym[-1] is True, _zym)
+a.kint["senio_stovi"].set(False); a.pakeista("senio_stovi")
+# (13.12, audito pastaba – nepasitvirtino) griūvantis ant ledo, įjungus „Tik stovi vietoje“, vėliau nebegriūva
+nustatyti(senio_kiekis=1, senio_stovi=False); eiti(2)
+_s = a.seniai[0]
+for _ in range(60):
+    if _s["busena"] in sn.SENIO_ANT_PAVIRSIAUS and _s.get("y") is not None: break
+    eiti(0.5)
+_s.update(busena="eina", griuva=0.3, plumpt=True, slysta=20.0, griuti_po=None)
+a.kint["senio_stovi"].set(True); a.pakeista("senio_stovi"); eiti(0.5)
+a.kint["senio_stovi"].set(False); a.pakeista("senio_stovi")
+_gr = []
+for _ in range(60):
+    eiti(1 / 30); _gr.append(_s.get("griuva"))
+tikrinti("stovi vietoje: griuvimas nutrauktas – vėliau nebegriūva", all(g_ is None for g_ in _gr), _gr[:3])
+# 24. Antrojo audito pataisos (13.12)
+import tempfile as _tf2
+_d = sn.Path(_tf2.mkdtemp()); _b = _d / "n.json"; _b.write_text("senas", encoding="utf-8")
+sn.atomiskai_irasyti(_b, "naujas")
+_ok1 = _b.read_text(encoding="utf-8") == "naujas" and sorted(p_.name for p_ in _d.iterdir()) == ["n.json"]
+_rp = sn.Path.replace
+def _blogas(self_, t_): raise PermissionError("užimta")
+sn.Path.replace = _blogas
+try:
+    sn.atomiskai_irasyti(_b, "trečias")
+    _ok2 = False
+except PermissionError:
+    _ok2 = _b.read_text(encoding="utf-8") == "naujas" and sorted(p_.name for p_ in _d.iterdir()) == ["n.json"]
+finally:
+    sn.Path.replace = _rp
+tikrinti("įrašymas atomiškas: nepavykus – senoji byla sveika, laikinų neliko", _ok1 and _ok2, (_ok1, _ok2))
+tikrinti("rašymo teisė tikrinama atveriant (ne os.access)", sn.bylai_galima_rasyti(_b))
+sn._PROCESU_VARDAI[424242] = ("senas.exe", sn.time.monotonic() - sn.PROCESO_VARDO_TRUKME - 1)
+tikrinti("proceso vardas: pasenęs (PID galėjo atitekti kitam) – nustatomas iš naujo", sn.proceso_vardas(424242) != "senas.exe")
+_rod, _bai, _kv = a.rodyti_nustatymus, a.baigti, []
+a.rodyti_nustatymus = lambda: _kv.append("rodyti"); a.baigti = lambda: _kv.append("baigti")
+try:
+    a.deklo_ivykiai[:] = [sn.WM_LBUTTONUP]; a.meniu_komandos[:] = [1, 3, 2]
+    a.tikrinti_deklo_ivykius()
+finally:
+    a.rodyti_nustatymus, a.baigti = _rod, _bai
+tikrinti("dėklas: pasirinkus „Išjungti“ kiti likę veiksmai nevykdomi", _kv == ["baigti"] and not a.meniu_komandos, _kv)
+nustatyti(senio_kiekis=0, sniego_senis=False); eiti(0.2)
+_S = sn.STULPELIS
+_st = {"l": 0, "r": 60 * _S, "t": 500, "h": [0.0] * 60, "matomi": [(0, 20), (40, 60)], "nesvarus": True, "sust": None}
+a.langai[-77] = _st
+try:
+    a.senio_kauburys({"pav": ("langas", -77), "x": 20.5 * _S}, 3.0)
+finally:
+    a.langai.pop(-77, None)
+tikrinti("kauburys ant lango – tik matomuose stulpeliuose (uždengtuose sniegas lieka 0)",
+         any(_st["h"][:20]) and not any(_st["h"][20:40]), [round(x_) for x_ in _st["h"][14:26]])
+class _Nepavyksta(sn.Sniegas):
+    def _kurti(self, root, sumazinta):
+        self.root = root; raise RuntimeError("bandymas")
+    def atlaisvinti_isteklius(self):
+        _atl.append(True)
+_atl = []
+try:
+    _Nepavyksta(root, False); _klaida = None
+except RuntimeError as e_:
+    _klaida = e_
+tikrinti("nepavykus paleisti – ištekliai atlaisvinami, klaida keliama toliau", _atl and _klaida is not None, (_atl, _klaida))
+# 25. (13.12) Atsirasdami ore senis ir valytuvas – su sniego pūstelėjimu (nebe iš niekur)
+nustatyti(senio_kiekis=1, valytuvai=True, valytuvu_kiekis=1); eiti(0.5)
+_s = a.seniai[0]; _n0 = len(a.valyt_daleles)
+_s.update(busena="nera", laukti=0.0, t=1.0); a.senio_atsirasti(_s)
+_ps = [d_ for d_ in a.valyt_daleles[_n0:] if "d" in d_]
+_e = a.valytuvai[0]; _n1 = len(a.valyt_daleles)
+_e.update(busena="nera"); a.valyt_atsirasti(_e)
+_pv = [d_ for d_ in a.valyt_daleles[_n1:] if "dyd" in d_]
+tikrinti("atsirandant ore – sniego pūstelėjimas (senio – jo gylyje, valytuvo – priekyje)",
+         _s["busena"] != "krenta" or (len(_ps) == sn.ATSIRADIMO_GUMULELIAI[True] and all(abs(d_["y"] - _s["y"]) < 200 for d_ in _ps)),
+         (_s["busena"], len(_ps)))
+tikrinti("atsiradęs ore pradžioje krenta lėtai (matosi pūstelėjimas)", _s.get("letai") and _e.get("letai"),
+         (_s.get("letai"), _e.get("letai")))
+tikrinti("valytuvas atsirasdamas – taip pat", _e["busena"] != "krenta" or len(_pv) == sn.ATSIRADIMO_GUMULELIAI[False],
+         (_e["busena"], len(_pv)))
+eiti(0.5)
+_liko = [d_ for d_ in _ps + _pv if d_ in a.valyt_daleles]
+tikrinti("pūstelėjimas matomas ~1 s (po 0,5 s – dar ore, netoli atsiradimo vietos)", len(_liko) >= len(_ps + _pv) * 0.8
+         and all(abs(d_["vy"]) < 80 * a.k for d_ in _liko), len(_liko))
+eiti(1)
+tikrinti("pūstelėjimas trumpas (< 1,5 s)", not any(d_ in a.valyt_daleles for d_ in _ps + _pv))
 # 22. Šaliko storis (13.11): išjungus – plonas, juostos perpiešiamos; atkūrus numatytuosius – vėl storas
 nustatyti(senio_kiekis=2); eiti(1)
 tikrinti("šalikas: pagal nutylėjimą storas", sn.NUMATYTI["senio_storas_salikas"] is True and sn.SENIO_SALIKAS_STORAS[0]

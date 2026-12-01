@@ -190,7 +190,7 @@ if len(ISTORIJA) >= 6:
             print("AUGA?", k, eil[::max(1, len(eil) // 10)])
     print("GDI pabaigoje:", dict(collections.Counter(GYVI.values())), "tk_after:", pb.get("tk_after"))
 if os.environ.get("TESTAS"):
-    messagebox.askokcancel = lambda *a_, **k: True; sn.shutil.which = lambda *a_, **k: None
+    messagebox.askokcancel = lambda *a_, **k: True  # (nvidia-smi – tik žinomose Windows vietose, čia jų nėra)
     sn.NASUMO_ISIBEGEJIMAS, sn.NASUMO_MATAVIMAS = 0.02, 0.06
     ZK.clear(); KLAIDOS.clear()
     try:
