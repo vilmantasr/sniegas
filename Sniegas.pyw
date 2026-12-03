@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.13"
+VERSIJA = "13.15"
 DATA = "2026-12-03"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -4640,6 +4640,40 @@ def mmcss_ijungti():
         return None
 
 
+_MATUOJAMA = [None]  # Sniegas, kurio diagnostikai matuojami sąsajos įvykiai (matuoti_sasaja)
+
+
+def matuoti_sasaja(programa):
+    """13.14: įjungus diagnostiką matuojami ir tkinter įvykių / mygtukų veiksmai (nustatymų lango paspaudimai,
+    pelės judesiai ant peržiūrų), ne tik laikmačio darbai: anksčiau jų laikas stabtelėjimuose buvo „nepaaiškinta“.
+    Visi tkinter atgaliniai kvietimai eina per CallWrapper, todėl jis apgaubiamas vieną kartą; laikmačio darbai
+    (Misc.after vidinis callit) jau matuojami matuoti_darbus, todėl praleidžiami. Užrašomi tik ilgesni nei 1 ms."""
+    _MATUOJAMA[0] = programa
+    if getattr(tk.CallWrapper, "_sniegas_matuoja", False):
+        return
+    tikras = tk.CallWrapper.__call__
+
+    def kviesti(cw, *args):
+        p = _MATUOJAMA[0]
+        # laikmačio darbas: tkinter callit.__name__ pakeičia į darbo vardą, todėl atpažįstamas pagal __qualname__
+        if p is None or not ZURNALAS.ijungtas or getattr(cw.func, "__qualname__", "").endswith("after.<locals>.callit"):
+            return tikras(cw, *args)
+        p._sasajos_veiksmas = None
+        t = time.perf_counter()
+        try:
+            return tikras(cw, *args)
+        finally:
+            t2 = time.perf_counter()
+            pav = p.__dict__.pop("_sasajos_veiksmas", None)
+            darbai = p.__dict__.get("_kitu_darbai")
+            if t2 - t > 0.001 and darbai is not None and len(darbai) < 200:
+                if not pav:
+                    pav = "sąsaja: " + getattr(cw.func, "__qualname__", "?").replace("Sniegas.", "")
+                darbai.append((pav, t, t2))
+    tk.CallWrapper.__call__ = kviesti
+    tk.CallWrapper._sniegas_matuoja = True
+
+
 def mmcss_isjungti(h):
     try:
         if h:
@@ -6641,15 +6675,24 @@ class Sniegas:
             gc.callbacks.remove(self.__dict__.get("_gc_matas"))
         except ValueError:
             pass
-        for zingsnis in (lambda: self.laikmacio_tikslumas(False), lambda: mmcss_isjungti(self.mmcss),
+        if _MATUOJAMA[0] is self:
+            _MATUOJAMA[0] = None
+        for zingsnis in (lambda: self.laikmacio_tikslumas(False), lambda: mmcss_isjungti(self.__dict__.get("mmcss")),
                          self.naikinti_dekla,
                          self.naikinti_langu_kabliukus, self.atstatyti_lango_procedura,
                          self.atstatyti_nustatymu_procedura, self.atlaisvinti_buferius,
-                         lambda: self.alfa.naikinti()):
+                         self.naikinti_alfa):
             try:
                 zingsnis()
             except Exception:
                 ZURNALAS.rasyti("KLAIDA atlaisvinant išteklius:\n" + traceback.format_exc())
+
+    def naikinti_alfa(self):
+        """13.14: lūžus paleidimui anksti (alfa dar nesukurta), žurnale nebeliko netikrų AttributeError greta tikros
+        klaidos (kaip ir mmcss – __dict__.get)."""
+        a = self.__dict__.get("alfa")
+        if a is not None:
+            a.naikinti()
 
     def _kurti(self, root, sumazinta):
         self.root = root
@@ -7034,6 +7077,9 @@ class Sniegas:
         self.pritaikyti_kieki(perkurti=True)
         self.papildomos = []
         self.pilnas_perpiesimas = True
+        # 13.14: nustatymų langas – pagal naują darbo sritį (atjungus didesnį monitorių ar pakeitus užduočių juostą
+        # jis likdavo seno dydžio, be slinkties juostų ir galėjo išlįsti už ekrano)
+        self.pritaikyti_lango_dydi()
 
     def kurti_perdanga(self):
         o = tk.Toplevel(self.root)
@@ -7204,7 +7250,7 @@ class Sniegas:
         self.kurti_dekla()
 
     def naikinti_dekla(self):
-        if self.deklas:
+        if self.__dict__.get("deklas"):
             shell32.Shell_NotifyIconW(NIM_DELETE, ctypes.byref(self.deklas))
             self.deklas = None
         if getattr(self, "_deklo_ikona", None):
@@ -7647,7 +7693,7 @@ class Sniegas:
 
     def laikmacio_tikslumas(self, tikslus):
         # 1 ms laikmatis neleidžia procesoriui „užmigti“ – reikalingas tik kol sniegas rodomas
-        if tikslus == self.tikslus_laikmatis:
+        if tikslus == self.__dict__.get("tikslus_laikmatis", False):  # paleidimas galėjo lūžti anksčiau (13.14)
             return
         self.tikslus_laikmatis = tikslus
         try:
@@ -9273,12 +9319,10 @@ class Sniegas:
                 self.naikinti_senius()
                 return
             sp["Ps"], sp["g"], sp["storas"] = Ps, self.g, SENIO_SALIKAS_STORAS[0]
+            # 13.14: kadrai piešiami tik prireikus (senio_kadras_juostoje): visa juosta iš karto (2 kryptys × ~57
+            # kadrai kiekvienam dydžiui) – 60–125 ms stabtelėjimas pakeitus „Storas šalikas“, dydį ar kiekį
+            sp["W"], sp["H"], sp["nupiesti"] = W, H, set()
             self.senio_juostos[m] = sp
-            p = GdiPiesejas(self.g, sp["dc"])
-            for j, kaire in enumerate((False, True)):
-                for i, (poza, kadras) in enumerate(SENIO_KADRAI):
-                    piesti_senio_kadra(p, senio_tinklelis(poza, kadras, kaire, 0), i * W, j * H, Ps,
-                                       senio_x(senio_poslinkis(poza, kadras), kaire, Ps))
         for o in senos:  # nebereikalingų dydžių juostos
             self.naikinti_dc(o)
         self.senio_sprite = self.senio_juostos.get(0) or next(iter(self.senio_juostos.values()))
@@ -10897,6 +10941,22 @@ class Sniegas:
             for x, y, _ in senio_sniego_langeliai(poza, kadras, i_kaire, puosmena, seka, sluota_t, pirstines)[:sniegas]:
                 FillRect(dc, byref(RECT(ox + X(x, y), oy + L(y), ox + X(x + 1, y), oy + L(y + 1))), baltas)
 
+    @staticmethod
+    def senio_kadras_juostoje(sp, nr):
+        """Juostos kadras nr (eilutė – kryptis) nupiešiamas, kai prireikia pirmą kartą (kurti_senius jų nebepiešia
+        visų iš karto). Šaliko storis – dabartinis (SENIO_SALIKAS_STORAS): jam pasikeitus kurti_senius juostas kuria
+        iš naujo (sp["storas"]), todėl jis visada sutampa su juostos."""
+        nupiesti = sp.get("nupiesti")
+        if nupiesti is None or nr in nupiesti:
+            return
+        nupiesti.add(nr)
+        n = len(SENIO_KADRAI)
+        i, j = nr % n, nr // n
+        poza, kadras = SENIO_KADRAI[i]
+        kaire, W, H, Ps = j == 1, sp["W"], sp["H"], sp["Ps"]
+        piesti_senio_kadra(GdiPiesejas(sp["g"], sp["dc"]), senio_tinklelis(poza, kadras, kaire, 0), i * W, j * H, Ps,
+                           senio_x(senio_poslinkis(poza, kadras), kaire, Ps))
+
     def senio_vaizdas(self, i, nr, puosmena, spalva, tuta, sniegas, W, H, Ps, sp=None):
         """i-ojo senio dabartinis kadras su puošmenomis atskirame paveikslėlyje (fonas – kaip juostos)."""
         kesas = self.__dict__.setdefault("_senio_vaizdai", {})
@@ -10918,6 +10978,7 @@ class Sniegas:
                 return None
             d["w"], d["h"] = W, H
         n = len(SENIO_KADRAI)
+        self.senio_kadras_juostoje(sp, nr)
         gdi32.BitBlt(d["dc"], 0, 0, W, H, sp["dc"], nr % n * W, nr // n * H, SRCCOPY)
         self.piesti_senio_puosmenas(d["dc"], 0, 0, nr, puosmena, spalva, tuta, sniegas, Ps, i, senio_sluota(i), pirst)
         kesas[i] = (raktas, d)
@@ -11544,13 +11605,18 @@ class Sniegas:
                 sar.append((("zeme", i), None, c1 * S, c2 * S, pagr, self.kelias, 0))
         # ant langų – tik kai ten kaupiasi sniegas (13.13, kaip bumbuliukams): nėra ko valyti, o išjungęs „Kaupti ant
         # langų viršaus“ naudotojas nori, kad virš langų niekas nevažinėtų
-        for hwnd, st in (self.langai.items() if kaupia(self.n, "kaupti_languose") else ()):
+        # (13.14) ir tik kai sninga: išjungus „Snaiges“ ant langų nėra ko valyti (kaip ledas – ledo_zingsnis)
+        for hwnd, st in (self.langai.items() if self.valyt_languose() else ()):
             if not self.lange_telpa(st, VALYT_AUKSTIS * getattr(self, "valyt_Pe", 1.0)):
                 continue
             for c1, c2 in st["matomi"]:
                 if (c2 - c1) * S >= min_plotis:
                     sar.append((("langas", hwnd), st, st["l"] + c1 * S, st["l"] + c2 * S, st["t"], st["h"], st["l"]))
         return sar
+
+    def valyt_languose(self):
+        """Ar sniego valytuvai gali važinėti ant langų: ten kaupiasi sniegas ir sninga („Snaigės“ įjungtos)."""
+        return kaupia(self.n, "kaupti_languose") and not self.sniegas_isjungtas
 
     def valyt_pavirsius(self, e):
         """Paviršius po sniego valytuvu (aukščiai, x0, pagrindo y, kairė x, dešinė x) arba None, jei jo nebėra."""
@@ -11562,7 +11628,7 @@ class Sniegas:
                 return None
             c1, c2, pagr = self.zemes_ruozai[e["pav"][1]]
             return self.kelias, 0, pagr, c1 * S, c2 * S  # žemėje sniego valytuvai valo tik kelią (priešais egles)
-        st = self.langai.get(e["pav"][1]) if kaupia(self.n, "kaupti_languose") else None  # nekaupiant – nukrenta
+        st = self.langai.get(e["pav"][1]) if self.valyt_languose() else None  # nekaupiant ar nesningant – nukrenta
         if st is None or not self.lange_telpa(st, VALYT_AUKSTIS * getattr(self, "valyt_Pe", 1.0)):  # netelpa iki ekrano viršaus
             return None
         if st is not e["st"]:  # langas pajudėjo – važiuojame kartu su juo
@@ -12606,8 +12672,11 @@ class Sniegas:
             return
         k, Pe, d_ = self.k, self.valyt_Pe, e["kryptis"]
         x, y = e["x"] - d_ * 0.5 * Pe, e["y"] - 6 * Pe
+        # 13.14: ant lango esančio valytuvo dūmelis – to lango gylyje (kaip valyt_debesis), ne priekyje virš eglių
+        lange = self.lango_gylis(e)
+        lango = {"l": True, "is_lango": self.lango_t_po(x, y) if lange is True else lange} if lange else {}
         for _ in range(kiek):
-            self.valyt_daleles.append({"x": x + random.uniform(-1, 1) * Pe, "y": y, "vx": -d_ * random.uniform(10, 25) * k,
+            self.valyt_daleles.append({**lango,"x": x + random.uniform(-1, 1) * Pe, "y": y, "vx": -d_ * random.uniform(10, 25) * k,
                                        "vy": -random.uniform(25, 45) * k, "gyv": random.uniform(0.5, 0.8),
                                        "kiekis": 0.0, "sena": None, "garas": True,
                                        "spalva": random.choice(VALYT_DUMU_SPALVOS), "dyd": max(1, round(Pe))})
@@ -12932,6 +13001,7 @@ class Sniegas:
                                                   time.perf_counter()))
             return tikras(ms, matuojamas, *args)
         self.root.after = after
+        matuoti_sasaja(self)
 
         def gc_matas(faze, info):
             if not ZURNALAS.ijungtas:
@@ -13084,6 +13154,7 @@ class Sniegas:
         except Exception as e:
             self.klaida(e)
         self._kitu_darbai.clear()
+        self._sasajos_veiksmas = None
         self._gc_ms = 0.0
         self._ivykiai_n, self._ivykiai_ms, self._zinutes_n, self._zinutes_ms = 0, 0.0, 0, 0.0
         if ZURNALAS.ijungtas:
@@ -15473,7 +15544,7 @@ class Sniegas:
                                              command=lambda: self.root.after_idle(self.atsaukti_paruostuka))
         self.atsaukimo_mygtukas.pack(side="left", padx=(6, 0))
         Patarimas(self.atsaukimo_mygtukas, lambda: T("Grąžinti nustatymus, buvusius prieš paskutinį pritaikytą "
-                                                     "paruoštuką („{p}“).").format(p=self.pries_paruostuka[0])
+                                                     "paruoštuką („{p}“).").format(p=T(self.pries_paruostuka[0]))
                   if self.__dict__.get("pries_paruostuka") else
                   T("Pritaikius paruoštuką, čia galėsite grąžinti ankstesnius savo nustatymus."))
         self.atnaujinti_atsaukima()
@@ -17865,6 +17936,8 @@ class Sniegas:
                 self.root.after_idle(lambda r=raktas: self.kint[r].set(str(self.n[r])))
         if nauja == self.n[raktas]:
             return
+        if not self.__dict__.get("_sasajos_veiksmas"):  # diagnostikai (matuoti_sasaja): kuris nustatymas keistas
+            self._sasajos_veiksmas = f"nustatymų langas: {raktas}"
         self.n[raktas] = nauja
         self.atnaujinti_paruostukus()
         if raktas in SKILCIU_RAKTAI:
@@ -18013,7 +18086,8 @@ class Sniegas:
             return
         nauji = numatytieji()
         nauji["kalba"] = self.n["kalba"]  # kalba – ne „nustatymas“, kurį norėtųsi atkurti
-        self.isiminti_pries_paruostuka(T(NUMATYTUJU_PAV))  # „Numatytasis“ – irgi galima atšaukti (kaip paruoštuką)
+        if self.aktyvus_paruostukas() != NUMATYTIEJI:  # jau numatytieji – atšaukimas lieka į ankstesnį derinį (13.14)
+            self.isiminti_pries_paruostuka(NUMATYTUJU_PAV)  # „Numatytasis“ – irgi galima atšaukti (kaip paruoštuką)
         self.taikyti_nustatymus(nauji)
 
     def atkurimo_ikona(self, vardas, forma=None, blyski=False, uzvesta=False):
@@ -18268,7 +18342,10 @@ class Sniegas:
         if klausti and not messagebox.askyesno(PAVADINIMAS, T("Pritaikyti paruoštuką „{p}“?").format(p=T(pav)) + "\n\n"
                                    + T("Keičiami tik šio paruoštuko nustatymai, kiti lieka tokie, kokie yra.")):
             return
-        self.isiminti_pries_paruostuka(T(pav))
+        # 13.14: įsimenamas neišverstas pavadinimas (patarime – dabartine kalba); antrą kartą spustelėjus jau galiojantį
+        # paruoštuką, įsimintas savas derinys neperrašomas paties paruoštuko nustatymais
+        if self.aktyvus_paruostukas() != i:
+            self.isiminti_pries_paruostuka(pav)
         kiekis = nust.get("kiekis")
         if kiekis is not None:
             self.nustatyti_snaigiu_kieki(kiekis)
@@ -18278,7 +18355,7 @@ class Sniegas:
         self.atideti("saugoti", 1000, self.issaugoti)
 
     def isiminti_pries_paruostuka(self, pav):
-        """Nustatymų kopija prieš paruoštuką (vienas žingsnis atgal – „Atšaukti“)."""
+        """Nustatymų kopija prieš paruoštuką (vienas žingsnis atgal – „Atšaukti“). pav – neišverstas (T() – rodant)."""
         self.pries_paruostuka = (pav, json.loads(json.dumps(self.n)))
         self.atnaujinti_atsaukima()
 
