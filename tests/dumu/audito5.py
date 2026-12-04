@@ -239,25 +239,118 @@ tikrinti("pakavimas tankus (lapų ≤ plotas × 1,15 + dydžių skaičius)", len
          (len(A.lapai), round(plotas, 2)))
 A.isvalyti_kesa(); buferiai.clear()
 # pilnas lapas → nauja karta; prireikęs piešinys perkeliamas (baitai tie patys)
-lap, x, y = A.vieta(4 * 30)
-for eil in range(120):
-    _ct.memmove(lap["bits"] + ((y + eil) * 1024 + x) * 4, bytes((eil * 7 + j) % 256 for j in range(480)), 480)
+lap, x, y = A.vieta(sn.alfa_fazes(30) * 30)  # 13.25: 30 px – 3 padėtys
+for eil in range(90):
+    _ct.memmove(lap["bits"] + ((y + eil) * 1024 + x) * 4, bytes((eil * 7 + j) % 256 for j in range(360)), 360)
 raktas = (11, 5, 3); A.kesas[raktas] = (lap["dc"], x, y, 30, 17)
 while not A.seni_lapai: A.vieta(136)
 tikrinti("prisipildžius – senoji karta, naujoji tuščia", raktas in A.seni_kesas and raktas not in A.kesas and len(A.lapai) <= 1)
 nv = A.perkelti(raktas, A.seni_kesas[raktas])
 nl = next(l_ for l_ in A.lapai if l_["dc"] == nv[0])
-gerai = all(_ct.string_at(nl["bits"] + ((nv[2] + eil) * 1024 + nv[1]) * 4, 480) == bytes((eil * 7 + j) % 256 for j in range(480))
-            for eil in range(120))
+gerai = all(_ct.string_at(nl["bits"] + ((nv[2] + eil) * 1024 + nv[1]) * 4, 360) == bytes((eil * 7 + j) % 256 for j in range(360))
+            for eil in range(90))
 tikrinti("perkeltas piešinys – toks pat, naujoje kartoje", gerai and A.kesas.get(raktas) == nv and nv[3:] == (30, 17))
 senas_v = A.seni_kesas[raktas]
-while A.vieta(120, gali_valyti=False) is not None: pass  # tokio pat dydžio – kad neliktų vietos ir jo eilėje
+while A.vieta(90, gali_valyti=False) is not None: pass  # tokio pat dydžio – kad neliktų vietos ir jo eilėje
 kartos = A.d_kartos
 tikrinti("naujoji karta pilna – perkelti grąžina senąjį (nevalo)", A.perkelti(raktas, senas_v) == senas_v
          and len(A.lapai) == sn.ALFA_MAKS_LAPU and A.d_kartos == kartos and A.seni_kesas.get(raktas) == senas_v)
+tikrinti("13.25: padėčių tarp taškų – pagal dydį (blokas ≤ 128 px)", [sn.alfa_fazes(w) for w in (14, 24, 25, 32, 33, 64, 65, 200)]
+         == [4, 4, 3, 3, 2, 2, 1, 1] and max(sn.alfa_fazes(w) * w for w in range(8, 129)) <= 128)
+tikrinti("13.25: piešiant ir perkeliant – tas pats alfa_fazes", "F = alfa_fazes(w)" in src and "B = alfa_fazes(w) * w" in src
+         and "F = 4 if w <= 24 else 3 if w <= 32 else 2 if w <= 64 else 1" in src and sn.ALFA_MAKS_LAPU == 16)
 tikrinti("piešiant – pirma žiūrima senoji karta", "sv = self.seni_kesas.get((tipas, q, k_))" in src)
+# 13.25: tikra apkrova – 1440p ekrane 140 % (k = 1, 187 %), 200 besisukančių snaigių: visi posūkiai telpa į vieną kartą
+nn = dict(sn.numatytieji()); nn.update(tipai=[40, 30, 12, 25, 10, 18, 12, 8, 14, 12, 7, 4, 8], dydis=187, snaiges_glotnios=True,
+    snaiges_sukasi=True, be_apribojimu=True, sniego_senis=False, valytuvai=False, bumbulai=False, egles=False, girliandos=False,
+    fejerverkai=False)
+a.taikyti_nustatymus(nn)
+A2 = sn.AlfaSniegas(); buf2 = []
+def naujas2(L):
+    b = _ct.create_string_buffer(L * L * 4); buf2.append(b)
+    lap = {"dc": 20000 + len(buf2), "bmp": 0, "bits": _ct.addressof(b), "gp": None, "dydis": L, "x": 0, "y": 0, "eil": 0}
+    A2.lapai.append(lap); return lap
+A2.naujas_lapas = naujas2; A2.naikinti_lapus = lambda lapai: None
+A2.nustatyti_dydzius(a.k, 187)
+sukimo_k = sn.SUKIMO_KADRAI / (2 * math.pi)
+sukurta = []
+for i in range(30 * 20):
+    laikas[0] += 1 / 30; a._kadras(); t = laikas[0]
+    for f in a.snaiges:
+        tipas = f[sn.STIPAS]
+        if f[sn.STASKAI] is None: continue
+        q = max(1, int(f[sn.SR] / A2.zingsniai[tipas] + 0.5))
+        k_ = (int(f[sn.SFAZE] * sukimo_k) + int((t * f[sn.SSUKIMAS] / sn.TIPU_PERIODAI[tipas] + f[sn.SSUK_FAZE]) % 1.0
+                                                  * sn.SUKIMO_KADRAI)) % sn.SUKIMO_KADRAI
+        if (tipas, q, k_) not in A2.kesas:
+            c_, w_ = sn.alfa_matmenys(sn.TIPAI[tipas][1], q * A2.zingsniai[tipas], 0)
+            lap_, x_, y_ = A2.vieta(sn.alfa_fazes(w_) * w_)
+            A2.kesas[(tipas, q, k_)] = (lap_["dc"], x_, y_, w_, c_); sukurta.append(i)
+tikrinti("140 % 1440p: piešiniai telpa (be naujų kartų), po 10 s nebekuriami", A2.d_kartos == 0 and len(A2.lapai) <= 12
+         and not [i for i in sukurta if i >= 300], (A2.d_kartos, len(A2.lapai), len(sukurta), len([i for i in sukurta if i >= 300])))
+A2.lapai = []; buf2.clear()
 A.isvalyti_kesa()
 tikrinti("išvalius – abi kartos tuščios", not A.lapai and not A.seni_lapai and not A.seni_kesas and not A.kesas)
+
+
+print("11. (13.25) Ribos: negyvosios zonos, sniego minimumai, kadrų dažniai")
+R, L = sn.RIBOS, sn.RIBOS_LAISVOS
+tikrinti("sniego minimumai: languose 4 / 2, apačioje 5 / 3", R["max_aukstis_languose"][0] == 4 and L["max_aukstis_languose"][0] == 2
+         and R["max_aukstis"][0] == 5 and L["max_aukstis"][0] == 3)
+tikrinti("bumbuliukai iki 150 %, girliandose iki 60 lempučių", R["bumbulu_dydis"] == (40, 150) and R["girliandu_kiekis"] == (4, 60))
+tikrinti("išplėstose: sūkuriai iki 20, šou nuo 10 s, kadrai 15–240", L["gusiai"] == (0, 20) and L["fejerverku_trukme"][0] == 10
+         and L["fps"] == (15, 240) and R["fps"] == (30, 120))
+tikrinti("išplėstos ribos ne siauresnės už įprastas", all(L[r][0] <= R[r][0] and L[r][1] >= R[r][1] for r in R), 
+         [r for r in R if not (L[r][0] <= R[r][0] and L[r][1] >= R[r][1])])
+import tempfile, os
+def ikelti(**kw):
+    f = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8"); json.dump(kw, f); f.close()
+    try: return a.ikelti_nustatymus(f.name)
+    finally: os.unlink(f.name)
+tikrinti("byloje kadrai – į artimiausią galimą (įprastose 30–120)", [ikelti(fps=v)["fps"] for v in (10, 20, 50, 100, 144, 500)]
+         == [30, 30, 60, 120, 120, 120])
+tikrinti("byloje kadrai – išplėstose ir 15, 240", [ikelti(fps=v, be_apribojimu=True)["fps"] for v in (10, 20, 25, 50, 165, 200, 500)]
+         == [15, 15, 30, 60, 120, 240, 240])
+n_ = dict(sn.numatytieji()); n_.update(fps=240, gusiai=20, max_aukstis=3); sn.apriboti_iprastai(n_)
+tikrinti("išjungus išplėstas – kadrai, sūkuriai, aukštis į įprastas", (n_["fps"], n_["gusiai"], n_["max_aukstis"]) == (120, 10, 5))
+# negyvosios zonos – 1080p (k = 1, P = 2)
+a.k, a.P = 1.0, 2
+ribos = {r: a.mazinimo_riba(r) for r in ("girliandu_dydis", "senio_dydis", "valytuvu_dydis", "bumbulu_dydis")}
+a.n["snaigiu_stilius"] = "pikseliai"; ribos["dydis"] = a.mazinimo_riba("dydis")
+tikrinti("1080p ribos: snaigės 58, girliandos 45, senis ir valytuvai 34, bumbuliukai 33",
+         {r: math.ceil(v - 1e-9) for r, v in ribos.items()} == {"dydis": 58, "girliandu_dydis": 45, "senio_dydis": 34,
+                                                               "valytuvu_dydis": 34, "bumbulu_dydis": 33}, ribos)
+blogi = []
+for r, v in ribos.items():  # tikrai: žemiau ribos – tas pats langelis (1 px), virš – didesnis
+    m = math.ceil(v - 1e-9)
+    if r == "dydis": f_ = lambda d: max(1.0, sn.PIKS_SNAIGES_LANGELIS * a.k * d / 100)
+    elif r == "girliandu_dydis": f_ = lambda d: max(1.0, a.P * 1.12 * d / 100)
+    elif r == "senio_dydis": f_ = lambda d: sn.senio_pikselis(a.P, d)
+    elif r == "valytuvu_dydis": f_ = lambda d: max(1.0, max(1, int(round(a.P * 1.5))) * d / 100)
+    else: f_ = lambda d: sn.bumbulo_matmenys(6, a.P, d)[1:]
+    if not (f_(m - 1) == f_(m - 2) and f_(m + 1) != f_(m)): blogi.append((r, m, f_(m - 2), f_(m - 1), f_(m), f_(m + 1)))
+tikrinti("ribos atitinka piešimą (žemiau nekinta, virš – keičiasi)", not blogi, blogi)
+a.n["senio_dydis"] = 30; a.n["dydis"] = 100
+tikrinti("⚠ žemiau ribos, ne ties ja", a.ispejimas("senio_dydis") and "34 %" in a.ispejimas("senio_dydis")
+         and a.ispejimas("dydis") is None and "senio_dydis" in a.ISPEJIMU_RAKTAI)
+a.n["dydis"] = 50
+tikrinti("pixel art snaigės 50 % – ⚠, glotnios – ne", a.ispejimas("dydis") is not None and
+         (a.n.__setitem__("snaigiu_stilius", "iprastos") or a.ispejimas("dydis") is None))
+a.k, a.P = 2.0, 5
+a.n["senio_dydis"] = 20; a.n["snaigiu_stilius"] = "pikseliai"
+tikrinti("4K – 20 % jau mažėja (be ⚠)", a.ispejimas("senio_dydis") is None and a.ispejimas("dydis") is None)
+a.n["be_apribojimu"] = True; a.kurti_sasaja(); root.update()
+def kadru_mygtukai():
+    rez = []
+    def eiti_(w):
+        for c in w.winfo_children():
+            if c.winfo_class() == "TRadiobutton" and str(c.cget("variable")) == str(a.kint["fps"]): rez.append(int(c.cget("value")))
+            eiti_(c)
+    eiti_(root); return rez
+k1 = kadru_mygtukai()
+a.n["be_apribojimu"] = False; a.kurti_sasaja(); root.update()
+tikrinti("kadrų mygtukai: išplėstose 15–240, įprastose 30–120", k1 == [15, 30, 60, 120, 240] and kadru_mygtukai() == [30, 60, 120],
+         (k1, kadru_mygtukai()))
 
 print(f"{sum(REZ)}/{len(REZ)}")
 root.destroy()

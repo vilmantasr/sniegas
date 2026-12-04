@@ -447,10 +447,10 @@ try:
                  bool(_rez.get("nustatyta")) == _turi, _rez)
 finally:
     sn.autostartas_ijungtas, sn.nustatyti_autostarta = _ai, _na
-_t = a.nasumo_ataskaita({"rez": [{"pav": "x", "paslepta": False, "ks": 60.0, "darbas": 3.25, "p95": 4.0, "fizika": 0.4,
+_t = a.nasumo_ataskaita({"rez": [{"pav": "x", "paslepta": False, "ks": 60.0, "darbas": 3.47, "p95": 4.0, "fizika": 0.4,
                                   "piesimas": 2.0, "ekranas": 0.5, "cpu": 20, "w": 12.5, "mhz": 400}],
                          "pradzia": "x", "gpu": {"pav": ""}})
-tikrinti("našumo ataskaita lietuviškai – dešimtainis kablelis", sn.KALBA != "lt" or ("3,25" in _t and "3.25" not in _t),
+tikrinti("našumo ataskaita lietuviškai – dešimtainis kablelis", sn.KALBA != "lt" or ("3,47" in _t and "3.47" not in _t),
          sn.KALBA)
 
 # 16. Gniūžtė pataiko į bumbuliuką ir valytuvą; valytuvas pasisveikina su seniu (13.08)

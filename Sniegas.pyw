@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.24"
+VERSIJA = "13.25"
 DATA = "2026-12-04"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -497,6 +497,12 @@ EN = frozendict({
     "⚠ Veikia, tik kai įjungta „Tik stovi vietoje“.": "⚠ Only works when “Just stands still” is on.",
     "⚠ Veikia, tik kai įjungtos „Lemputės ant šluotos“.": "⚠ Only works when “Lights on the broom” is on.",
     "⚠ Veikia, tik kai įjungtos „Snaigės“.": "⚠ Only works when “Snowflakes” is on.",
+    "⚠ Šiame ekrane mažiau nei {m} % piešinys nebemažėja: jo langelis jau 1 taško.":
+        "⚠ On this screen the picture stops shrinking below {m} %: its pixels are already 1 dot.",
+    "15 – dar taupiau nei 30, bet snaigės juda pastebimai šuoliukais.":
+        "15 – even lighter than 30, but the snowflakes visibly move in jumps.",
+    "240 – tik 240 Hz ekranui (lėtesniame veiks kaip jo dažnis). Procesorius dirba maždaug 8 kartus daugiau nei pasirinkus 30.":
+        "240 – only for a 240 Hz screen (a slower one runs at its own rate). The processor works about 8 times harder than at 30.",
     "↶ Atšaukti": "↶ Undo",
     "Grąžinti nustatymus, buvusius prieš paskutinį pritaikytą paruoštuką („{p}“).":
         "Bring back the settings you had before the last preset applied (“{p}”).",
@@ -1135,30 +1141,34 @@ RIBOS = frozendict({
     "greitis": (20, 300), "dydis": (50, 250), "vejas": (0, 10), "gusiai": (0, 10),
     "svyravimas": (0, 200), "plasnojimas": (0, 200),
     "gusio_stiprumas": (0, 10),
-    "max_aukstis": (5, 200), "max_aukstis_languose": (2, 40), "kaupimo_greitis": (10, 500),
-    "bumbulu_kiekis": (1, 12), "bumbulu_dydis": (40, 100), "bumbulu_greitis": (0, 300),
+    "max_aukstis": (5, 200), "max_aukstis_languose": (4, 40), "kaupimo_greitis": (10, 500),
+    "bumbulu_kiekis": (1, 12), "bumbulu_dydis": (40, 150), "bumbulu_greitis": (0, 300),
     "egliu_kiekis": (1, 40), "ziburelu_kiekis": (0, 4), "egliu_aukstis": (16, 250), "egliu_min": (16, 249), "egliu_max": (17, 250),
     "egliu_plotis_min": (69, 100),
     "fps": (30, 120), "fejerverku_intervalas": (1, 1440), "fejerverku_trukme": (10, 180),
     "senio_kiekis": (1, 5), "senio_dydis": (50, 200),
-    "valytuvu_kiekis": (1, 6), "valytuvu_dydis": (50, 200), "girliandu_dydis": (50, 200), "girliandu_kiekis": (4, 40),
+    "valytuvu_kiekis": (1, 6), "valytuvu_dydis": (50, 200), "girliandu_dydis": (50, 200), "girliandu_kiekis": (4, 60),
     "girliandu_mirksejimas": (0, 300), "glotniu_astrumas": (0, 100),
 })
+KADRU_DAZNIAI = (15, 30, 60, 120, 240)  # galimi „Kadrų per sekundę“ (RIBOS – 30–120, RIBOS_LAISVOS – 15–240)
 # „Išplėstos ribos“: ribos išplečiamos, bet ne iki begalybės – kitaip vienas per didelis skaičius užšaldytų programą
 # (pvz. 100 000 snaigių – ~3 s vienam kadrui) ar suėstų gigabaitus atminties (bumbuliukų piešinių juostos).
 RIBOS_LAISVOS = frozendict({  # 12.44 – sumažintos: su didžiausiais kiekiais ir dydžiais niekas nebetilpdavo
-    "greitis": (5, 600), "dydis": (10, 500), "vejas": (0, 25), "gusiai": (0, 10),
+    "greitis": (5, 600), "dydis": (10, 500), "vejas": (0, 25), "gusiai": (0, 20),
     "svyravimas": (0, 400), "plasnojimas": (0, 400),
     "gusio_stiprumas": (0, 25),
-    "max_aukstis": (1, 400), "max_aukstis_languose": (1, 100), "kaupimo_greitis": (1, 2000),
+    "max_aukstis": (3, 400), "max_aukstis_languose": (2, 100), "kaupimo_greitis": (1, 2000),
     "bumbulu_kiekis": (1, 24), "bumbulu_dydis": (10, 200), "bumbulu_greitis": (0, 600),
     "egliu_kiekis": (1, 80), "ziburelu_kiekis": (0, 12), "egliu_aukstis": (16, 500), "egliu_min": (16, 499), "egliu_max": (17, 500),
     "egliu_plotis_min": (69, 100),
-    "fps": (30, 120), "fejerverku_intervalas": (1, 1440), "fejerverku_trukme": (5, 3600),
+    "fps": (15, 240), "fejerverku_intervalas": (1, 1440), "fejerverku_trukme": (10, 3600),
     "senio_kiekis": (1, 10), "senio_dydis": (20, 300),
     "valytuvu_kiekis": (1, 12), "valytuvu_dydis": (20, 300), "girliandu_dydis": (20, 300), "girliandu_kiekis": (2, 80),
     "girliandu_mirksejimas": (0, 1000), "glotniu_astrumas": (0, 100),
 })
+# 13.25: sniego minimumai – kad sluoksnis būtų matomas (langų sniegas piešiamas nuo 1 px, pusnys – nuo 0,7 px, o kopų
+# profilis 0,25–1 / 0,08–1 aukščio: įprastose ribose 2 px ant langų – pusė lango tuščia); fejerverkų šou trumpesnis
+# nei ~10 s nebūna (signalinė raketa + 7–10 finalo raketų); kadrai 15 ir 240 – tik išplėstose ribose.
 # Eglės žemesnės nei 16 px nebūna (šablonas – 16 langelių, langelis ≥ 1 px), plotis – tik EGLIU_PLOCIAI (69–100):
 # todėl ir ribos tokios.
 ISPEJIMO_SPALVA = "#b35c00"  # nustatymo pavadinimas – šia spalva, kai jo reikšmė (dalinai) neveikia; kodėl – patarime
@@ -5990,7 +6000,15 @@ SENIO_KADRO_NR = {k: i for i, k in enumerate(SENIO_KADRAI)}
 
 # ------------------------------------------------------------------ glotnios (pusskaidrės) snaigės
 
-ALFA_FAZES = 4            # padėtys tarp taškų kiekviena kryptimi: 4 × 4 = 16 kiekvieno piešinio variantų
+ALFA_FAZES = 4            # padėtys tarp taškų kiekviena kryptimi: 4 × 4 = 16 kiekvieno piešinio variantų (mažoms)
+
+
+def alfa_fazes(w):
+    """13.25: kiek padėčių tarp taškų – pagal piešinio langelį w. Didelei snaigei ¼ taško tikslumas nebeduoda nieko
+    matomo, o 16 kopijų užima daug: padidinus (~117 % 1440p ekrane) visi posūkiai nebetilpdavo į lapus ir buvo
+    nuolat kuriami iš naujo (trūkčiojo). Su šiomis ribomis blokas F·w – iki ~128 taškų."""
+    return 4 if w <= 24 else 3 if w <= 32 else 2 if w <= 64 else 1
+
 ALFA_LINIJA = 1.0         # linijos storis taškais (kaip įprastų snaigių – smulkus raštas lieka matomas)
 # Glotninimas skaičiuojamas „šviesos“ (tiesinėje) skalėje: spalvos pirma paverčiamos tiesinėmis, po piešimo visi
 # baitai – atgal (ALFA_GAMA). Be to pusiau uždengti kraštų taškai gaunami per tamsūs (50 % → 128, o akiai tai tik
@@ -6002,7 +6020,7 @@ ALFA_BALTUMAS = 0.5       # kiek glotnios snaigės baltesnės už įprastas (0 �
 ALFA_LAPAS = 1024         # spraitų lapo kraštinė
 # Vienos piešinių kartos lapų riba (~4 MB lapas). Prisipildžius piešiniai tampa senąja karta, o jų prireikę –
 # perkeliami į naujus lapus atminties kopija (nauja_karta, perkelti); kartu daugiausia 2 × riba
-ALFA_MAKS_LAPU = 12
+ALFA_MAKS_LAPU = 16  # 13.25: vėl 16 – su alfa_fazes 1440p ekrane 250 % telpa į vieną kartą
 ALFA_KURIMO_MS = 3.0      # tiek daugiausia ms per kadrą naujiems piešiniams (kitaip – jau esantis kitas posūkis)
 ALFA_KAUKE = 256          # pagalbinio buferio kraštinė (snaigės kaukei)
 PERMATOMA_DIB = int(PERMATOMA[1:], 16)  # permatoma spalva 32 bitų buferyje (0x00RRGGBB)
@@ -6264,7 +6282,7 @@ class AlfaSniegas:
     def perkelti(self, raktas, v):
         """Senosios kartos piešinys – į naujus lapus (kopija atmintyje). Naujoji karta pilna – grąžinamas senasis."""
         ldc, x0, y0, w, c = v
-        B = ALFA_FAZES * w
+        B = alfa_fazes(w) * w
         src = next((l_ for l_ in self.seni_lapai if l_["dc"] == ldc), None)
         vt = self.vieta(B, gali_valyti=False) if src is not None else None
         if vt is None:
@@ -6391,7 +6409,7 @@ class AlfaSniegas:
         else:
             r, D, taskai = 0.0, q, None
         c, w = alfa_matmenys(rusis, r, D)
-        F = ALFA_FAZES
+        F = alfa_fazes(w)
         B = F * w
         lapas, x0, y0 = self.vieta(B)
         G = gdiplus
@@ -6568,7 +6586,7 @@ class AlfaSniegas:
         sukasi = n["snaiges_sukasi"]
         supimas = 0.0 if sukasi else min(SUPIMOSI_MAX, SUPIMOSI_KAMPAS * n["svyravimas"] / NUMATYTI["svyravimas"])
         sukimo_k = SUKIMO_KADRAI / (2 * math.pi)
-        AB, floor, sin, F = msimg32.AlphaBlend, math.floor, math.sin, ALFA_FAZES
+        AB, floor, sin = msimg32.AlphaBlend, math.floor, math.sin
         kesas, bet_kuris, zingsniai = self.kesas, self.bet_kuris, self.zingsniai
         if kurti_iki is None:
             kurti_iki = t0 + ALFA_KURIMO_MS / 1000
@@ -6622,6 +6640,7 @@ class AlfaSniegas:
                         v = self.kurti(tipas, q, k_)
                         kurimo_s += pc() - t1
                 ldc, x0, y0, w, c = v
+                F = 4 if w <= 24 else 3 if w <= 32 else 2 if w <= 64 else 1  # alfa_fazes (vietoje – greičiau)
                 ix, iy = floor(x), floor(y)
                 kx, ky = ix - c, iy - c
                 if kx >= vw or ky >= vh or kx + w <= 0 or ky + w <= 0:
@@ -7035,8 +7054,8 @@ class Sniegas:
                         raise ValueError
                     nuo, iki = ribos[raktas]
                     v = min(iki, max(nuo, int(v)))
-                    if raktas == "fps":  # tik 30, 60 arba 120 (kadrai sinchronizuojami su ekranu)
-                        v = 120 if v >= 90 else 60 if v >= 45 else 30
+                    if raktas == "fps":  # tik 30, 60 arba 120 (kadrai sinchronizuojami su ekranu); išplėstose – ir 15, 240
+                        v = min((x for x in KADRU_DAZNIAI if nuo <= x <= iki), key=lambda x: abs(math.log(x / v)))
                 elif raktas in TEKSTINES_REIKSMES and v not in TEKSTINES_REIKSMES[raktas]:
                     raise ValueError
                 n[raktas] = v
@@ -7931,7 +7950,26 @@ class Sniegas:
         des = max(monitoriai, key=lambda m: m[0][2])
         return min(girl_telpa(m[1][1], m[1][3], Pg) for m in (kair, des))
 
-    ISPEJIMU_RAKTAI = ("gusio_stiprumas", "girliandu_kiekis", "fejerverku_intervalas", "fejerverku_trukme")
+    ISPEJIMU_RAKTAI = ("gusio_stiprumas", "girliandu_kiekis", "fejerverku_intervalas", "fejerverku_trukme",
+                       "dydis", "girliandu_dydis", "senio_dydis", "valytuvu_dydis", "bumbulu_dydis")
+
+    def mazinimo_riba(self, raktas):
+        """13.25: mažiausias dydis %, nuo kurio pixel art piešinys šiame ekrane dar mažėja (žemiau langelis – jau 1 px,
+        piešinys nebemažėja); None – ekranai dar nežinomi ar nustatymas nuo to nepriklauso."""
+        if not hasattr(self, "P") or not hasattr(self, "k"):
+            return None
+        P = self.P
+        if raktas == "dydis":
+            return 100 / (PIKS_SNAIGES_LANGELIS * self.k) if self.n["snaigiu_stilius"] == "pikseliai" else None
+        if raktas == "girliandu_dydis":
+            return 100 / (P * 1.12)  # girliandu_Pg
+        if raktas == "senio_dydis":
+            return 100 / (max(P, SENIO_MIN_P) * SENIO_MASTELIS)  # senio_pikselis
+        if raktas == "valytuvu_dydis":
+            return 100 / max(1, int(round(P * 1.5)))  # kurti_valytuvus
+        if raktas == "bumbulu_dydis":
+            return 100 * 11 / (17 * P)  # bumbulo_matmenys: R ≥ 3 ir langelis ≥ 1 px (įprastas R0 = 6)
+        return None
 
     def ispejimas(self, raktas):
         """Kodėl nustatymas (dalinai) neveikia – tekstas patarimui; None – viskas gerai."""
@@ -7947,6 +7985,10 @@ class Sniegas:
                 return T("⚠ Nustatyta {k} {lemp}, bet šiame ekrane, kai dydis {d} %, telpa tik {n} – daugiau nerodoma. "
                          "Sumažinkite dydį arba lempučių skaičių.").format(
                     k=n["girliandu_kiekis"], lemp=lempuciu_forma(n["girliandu_kiekis"]), d=n["girliandu_dydis"], n=telpa)
+        riba = self.mazinimo_riba(raktas) if raktas in RIBOS else None
+        if riba is not None and n[raktas] < riba - 1e-9:
+            return T("⚠ Šiame ekrane mažiau nei {m} % piešinys nebemažėja: jo langelis jau 1 taško.").format(
+                m=math.ceil(riba - 1e-9))
         if raktas in ("fejerverku_intervalas", "fejerverku_trukme") and n["fejerverkai"] \
                 and n["fejerverku_trukme"] >= n["fejerverku_intervalas"] * 60:
             return T("⚠ Šou ({t} s) ne trumpesnis už tarpą tarp šou ({m} min): kol vyksta vienas, kitas praleidžiamas – "
@@ -15804,7 +15846,7 @@ class Sniegas:
 
         g = ttk.LabelFrame(stulpeliai[1], text=T("Kita"), padding=6)
         g.pack(fill="x")
-        # Tik 30, 60 arba 120: kadrai sinchronizuojami su ekrano atnaujinimu (60 Hz ekrane – kas antrą arba
+        # Tik 30, 60 arba 120 (išplėstose ribose – ir 15, 240): kadrai sinchronizuojami su ekrano atnaujinimu (60 Hz ekrane – kas antrą arba
         # kiekvieną; 120 Hz – kas 4, 2 ar kiekvieną); kitos reikšmės vis tiek būtų suapvalintos iki vienos iš šių.
         ttk.Label(g, text=T("Kadrų per sekundę")).grid(row=0, column=0, sticky="w", padx=4, pady=1)
         v = self.kint["fps"] = tk.IntVar(value=self.n["fps"])
@@ -15814,7 +15856,11 @@ class Sniegas:
                      60: "60 – sklandžiau, bet procesorius dirba maždaug dvigubai daugiau.",
                      120: "120 – tik 120 Hz ar greitesniam ekranui (60 Hz ekrane veiks kaip 60). Procesorius dirba maždaug 4 "
                           "kartus daugiau nei pasirinkus 30."}
-        for reiksme in (30, 60, 120):
+        if self.n["be_apribojimu"]:  # 13.25: išplėstose ribose – ir 15 (taupiau), ir 240 (240 Hz ekranams)
+            patarimai[15] = ("15 – dar taupiau nei 30, bet snaigės juda pastebimai šuoliukais.")
+            patarimai[240] = ("240 – tik 240 Hz ekranui (lėtesniame veiks kaip jo dažnis). Procesorius dirba maždaug "
+                              "8 kartus daugiau nei pasirinkus 30.")
+        for reiksme in sorted(patarimai):
             rb = ttk.Radiobutton(kadrai, text=str(reiksme), value=reiksme, variable=v,
                                  command=lambda: self.pakeista("fps"))
             rb.pack(side="left", padx=(0, 10))
@@ -18115,7 +18161,8 @@ class Sniegas:
                         "senio_stovi", "snaigiu_stilius", "snaiges_glotnios", "senio_kiekis", "ziburelu_kiekis"):
             self.atnaujinti_bumbulu_valdiklius()  # priklausomi nustatymai papilkėja / atsiranda
         if raktas in ("vejas", "vejas_ijungtas", "gusio_stiprumas", "girliandos", "girliandu_kiekis", "girliandu_dydis",
-                      "fejerverkai", "fejerverku_intervalas", "fejerverku_trukme"):
+                      "fejerverkai", "fejerverku_intervalas", "fejerverku_trukme", "dydis", "snaigiu_stilius",
+                      "senio_dydis", "valytuvu_dydis", "bumbulu_dydis"):
             self.atnaujinti_ispejimus()
         if raktas in ("egliu_min", "egliu_max"):
             self.egliu_ribu_laukeliai()
