@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.22"
+VERSIJA = "13.23"
 DATA = "2026-12-04"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -915,7 +915,7 @@ TIPAI = [
     ("Šešiakampė plokštelė", "kontura", (4.5, 6, "plokstele")),
     ("Sektorinė plokštelė", "kontura", (5.0, 6, "sektorine")),
     ("Žvaigždinė plokštelė", "kontura", (7.5, 6, "zvaigzdine_plokstele")),
-    ("Dvylikašakė", "kontura", (8.5, 12, "dvylikasake")),
+    ("Dvylikašakė", "kontura", (8.5, 6, "dvylikasake")),  # 13.23: kas antras spindulys trumpesnis – simetrija 60°
     ("Stulpelis su kepurėlėmis", "kontura", (4.0, 2, "stulpelis")),
 ]
 
@@ -3169,13 +3169,15 @@ PIKS_SNAIGES_PASUKTOS = frozendict({
     7: transponuoti(PIKS_SNAIGES[7]),
     8: transponuoti(PIKS_SNAIGES[8]),    # plokštelės: 90° atrodo kaip 30°
     9: transponuoti(PIKS_SNAIGES[9]),
+    10: transponuoti(PIKS_SNAIGES[10]),  # 13.23: Žvaigždinė plokštelė irgi sukasi
     11: transponuoti(PIKS_SNAIGES[11]),
     12: transponuoti(PIKS_SNAIGES[12]),  # stulpelis vartosi
 })
 # Pixel art langelio dydis (taškais, kai ekrano mastelis 1 ir dydis 100 %) parinktas taip, kad pixel art snaigės
 # būtų tokio pat skersmens kaip įprastos: didžiausia (Plunksninė) – 11 langelių, įprasta – 2 × 9,5 taško.
 PIKS_SNAIGES_LANGELIS = 2 * 9.5 / 11
-PIKS_SUKIMO_ZINGSNIS = frozendict({3: 30.0, 4: 22.5, 5: 45.0, 6: 45.0, 7: 30.0, 8: 30.0, 9: 30.0, 11: 15.0, 12: 90.0})  # kiek laipsnių „pasisuka“ vienu šuoliuku
+PIKS_SUKIMO_ZINGSNIS = frozendict({3: 30.0, 4: 22.5, 5: 45.0, 6: 45.0, 7: 30.0, 8: 30.0, 9: 30.0, 10: 30.0, 11: 15.0,
+                                   12: 90.0})  # kiek laipsnių „pasisuka“ vienu šuoliuku
 
 
 def piks_tinklelis(eilutes, pakeitimai=None):
@@ -6536,7 +6538,7 @@ class AlfaSniegas:
                     continue
                 x, y, tipas = f[SX], f[SY], f[STIPAS]
                 if f[STASKAI] is not None:
-                    q = int(f[SR] / zingsniai[tipas] + 0.5)
+                    q = max(1, int(f[SR] / zingsniai[tipas] + 0.5))  # kaip kurti_iprastu_atlasa (labai maža – ne 0)
                     k_ = int(f[SFAZE] * sukimo_k)
                     if sukasi:
                         k_ += int((laikas * f[SSUKIMAS] / TIPU_PERIODAI[tipas] + f[SSUK_FAZE]) % 1.0 * SUKIMO_KADRAI)
@@ -8456,15 +8458,19 @@ class Sniegas:
 
     def i_virsu(self, f, vejas_px, gk):
         # Stipriai pučiant dalis snaigių atskrenda iš šono – kitaip pavėjui ekrano kraštas liktų tuščias.
-        vy = 35 * self.k * gk
-        sonu = abs(vejas_px) * self.min_pagrindas
-        p_sonas = sonu / (sonu + vy * self.vw) if vejas_px else 0.0
+        # 13.23: šono ir viršaus santykis – pagal pačios snaigės kritimo greitį ir dreifą (lėtos tolimos ir sunkios
+        # kruopos – tiksliomis proporcijomis); atsiranda visa už krašto (pagal savo dydį – stambi nebeiššoka ekrane);
+        # iš šono – beveik visame aukštyje (buvo iki 80 % – priešvėjiniame apatiniame kampe likdavo retesnė zona)
+        d = f[SDYDIS] + 2
+        vy = max(1.0, f[SVY]) * gk
+        sonu = abs(self.vejo_dreifas(f[SGYLIS])) * self.min_pagrindas if vejas_px else 0.0
+        p_sonas = sonu / (sonu + vy * self.vw) if sonu else 0.0
         if random.random() < p_sonas:
-            f[SX] = -10.0 if vejas_px > 0 else self.vw + 10.0
-            f[SY] = random.uniform(0, self.min_pagrindas * 0.8)
+            f[SX] = -d if vejas_px > 0 else self.vw + d
+            f[SY] = random.uniform(0, self.min_pagrindas * 0.95)
         else:
             f[SX] = random.uniform(0, self.vw)
-            f[SY] = random.uniform(-30, -5)
+            f[SY] = random.uniform(-30 * self.k - d, -d)
         f[SVX] = self.vejo_dreifas(f[SGYLIS])
 
     def nubyrinti(self, st):
@@ -13837,8 +13843,11 @@ class Sniegas:
             sfz = (sin(fz) + 0.45 * sin(fz2)) * mostas * 0.69  # 0,69 ≈ 1 / 1,45 – didžiausia vertė ~1
             nx = x + (vx + sfz * f[SAMP] * svyr_plotis) * dt
             # kristalai lėtėja, kai „pasvyra“ į šoną, ir greitėja grįždami – kaip krentantis lapas; 0,358 – kad
-            # vidutiniškai (per ilgą laiką) kritimo greitis nepasikeistų: vidutinis 2·sfz² ≈ 0,358
-            ny = y + (f[SVY] * gk * (1 - f[SPLASNOJIMAS] * plasn * (0.358 - 2.0 * sfz * sfz)) + v * vk
+            # vidutiniškai (per ilgą laiką) kritimo greitis nepasikeistų: vidutinis 2·sfz² ≈ 0,358. 13.23: ženklas –
+            # kaip šiame komentare (buvo atvirkščiai: pasvirę krisdavo greičiausiai); ≥ 0,15 – kad išplėstose ribose
+            # (iki 400 %) greitis netaptų neigiamas
+            ny = y + (f[SVY] * gk * max(0.15, 1 + f[SPLASNOJIMAS] * plasn * (0.358 - 2.0 * sfz * sfz))
+                      + v * vk
                       - (kilimas[bi] * z if kilimas else 0.0)) * dt
             nusileido = False
             di = int(nx) >> dz

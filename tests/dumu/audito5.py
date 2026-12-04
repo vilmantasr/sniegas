@@ -173,5 +173,46 @@ finally:
 tikrinti("nusileido ant žemesnio lango", s1["pav"] == ("langas", ha) and s1["busena"] == "nukrenta", (s1["pav"], s1["busena"]))
 eiti(1); langai.clear(); eiti(0.5)
 
+print("9. (13.23) Snaigių sukimasis ir atsiradimas")
+src = open(sys.argv[1], encoding="utf-8").read()
+_, _, forma = sn.TIPAI[11]
+tikrinti("Dvylikašakės simetrija – 6 (60°)", forma[1] == 6 and abs(sn.TIPU_PERIODAI[11] - 60) < 1e-9)
+def skirtumas(kampas):
+    p0, p1 = sn.formos_taskai("kontura", forma, 10.0), sn.formos_taskai("kontura", forma, 10.0, math.radians(kampas))
+    t0 = {(round(p0[i], 3) + 0.0, round(p0[i + 1], 3) + 0.0) for i in range(0, len(p0), 2)}
+    t1 = {(round(p1[i], 3) + 0.0, round(p1[i + 1], 3) + 0.0) for i in range(0, len(p1), 2)}
+    return len(t0 ^ t1)
+tikrinti("pasukta 60° sutampa, 30° – ne", skirtumas(60) == 0 and skirtumas(30) > 0, (skirtumas(60), skirtumas(30)))
+tikrinti("pixel art Žvaigždinė plokštelė sukasi", 10 in sn.PIKS_SNAIGES_PASUKTOS and sn.PIKS_SUKIMO_ZINGSNIS[10] == 30.0
+         and sn.PIKS_SNAIGES_PASUKTOS[10] != sn.PIKS_SNAIGES[10])
+neapvalios = [i for i, r in enumerate(sn.PIKS_SNAIGES) if i >= 3 and sn.transponuoti(r) != r]
+tikrinti("sukasi visos neapvalios", all(i in sn.PIKS_SNAIGES_PASUKTOS for i in neapvalios), neapvalios)
+tikrinti("plasnojimas – pasvirę lėtėja (kaip komentare)", "max(0.15, 1 + f[SPLASNOJIMAS] * plasn * (0.358 - 2.0 * sfz * sfz))" in src)
+tikrinti("AlfaSniegas: q ≥ 1", "q = max(1, int(f[SR] / zingsniai[tipas] + 0.5))" in src)
+nustatyti(snaiges=True); eiti(0.3)
+f = list(a.snaiges[0]); f[sn.SDYDIS] = 25
+a.vejas = 0.0
+ys = []
+for _ in range(200):
+    a.i_virsu(f, 0.0, 1.0); ys.append(f[sn.SY])
+tikrinti("be vėjo – iš viršaus, visa už krašto (pagal dydį)", max(ys) <= -27 and min(ys) >= -30 * a.k - 27, (min(ys), max(ys)))
+a.vejas = 8.0; vpx = a.vejas * 12 * a.k
+sonai, apacioj = 0, 0
+for _ in range(3000):
+    a.i_virsu(f, vpx, 1.0)
+    if f[sn.SX] < 0:
+        sonai += 1
+        if f[sn.SY] > a.min_pagrindas * 0.8: apacioj += 1
+tikrinti("iš šono – ir apatiniame 20 % aukščio", sonai and apacioj > 0, (sonai, apacioj))
+lėta, greita = list(f), list(f)
+lėta[sn.SVY], greita[sn.SVY] = 15 * a.k, 50 * a.k
+def sonu_dalis(ff):
+    n_ = 0
+    for _ in range(4000):
+        a.i_virsu(ff, vpx, 1.0); n_ += ff[sn.SX] < 0
+    return n_ / 4000
+tikrinti("lėta snaigė dažniau atskrenda iš šono nei greita", sonu_dalis(lėta) > sonu_dalis(greita) * 1.3)
+a.vejas = 0.0
+
 print(f"{sum(REZ)}/{len(REZ)}")
 root.destroy()
