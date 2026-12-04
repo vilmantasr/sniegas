@@ -214,5 +214,50 @@ def sonu_dalis(ff):
 tikrinti("lėta snaigė dažniau atskrenda iš šono nei greita", sonu_dalis(lėta) > sonu_dalis(greita) * 1.3)
 a.vejas = 0.0
 
+print("10. (13.24) Glotnių snaigių piešinių lapai: eilės pagal dydį, kartos")
+import ctypes as _ct
+A = sn.AlfaSniegas()
+buferiai = []
+def naujas(L):
+    b = _ct.create_string_buffer(L * L * 4); buferiai.append(b)
+    lap = {"dc": 10000 + len(buferiai), "bmp": 0, "bits": _ct.addressof(b), "gp": None, "dydis": L, "x": 0, "y": 0, "eil": 0}
+    A.lapai.append(lap); return lap
+A.naujas_lapas = naujas; A.naikinti_lapus = lambda lapai: None
+random.seed(10)
+dydziai = [random.choice((40, 56, 72, 96, 120, 136)) for _ in range(900)]
+uzimta, blogi = {}, []
+for b in dydziai:
+    lap, x, y = A.vieta(b)
+    if x + b > 1024 or y + b > 1024: blogi.append(("už lapo", b, x, y))
+    for (dc, x2, y2, b2) in uzimta.get(lap["dc"], ()):
+        if x < x2 + b2 and x2 < x + b and y < y2 + b2 and y2 < y + b: blogi.append(("persidengia", b, x, y)); break
+    uzimta.setdefault(lap["dc"], []).append((lap["dc"], x, y, b))
+    if len(A.seni_lapai): break
+tikrinti("blokai lapuose nepersidengia ir telpa", not blogi, blogi[:3])
+plotas = sum(b * b for b in dydziai) / 1024 ** 2
+tikrinti("pakavimas tankus (lapų ≤ plotas × 1,15 + dydžių skaičius)", len(A.lapai) <= plotas * 1.15 + 6 or A.seni_lapai,
+         (len(A.lapai), round(plotas, 2)))
+A.isvalyti_kesa(); buferiai.clear()
+# pilnas lapas → nauja karta; prireikęs piešinys perkeliamas (baitai tie patys)
+lap, x, y = A.vieta(4 * 30)
+for eil in range(120):
+    _ct.memmove(lap["bits"] + ((y + eil) * 1024 + x) * 4, bytes((eil * 7 + j) % 256 for j in range(480)), 480)
+raktas = (11, 5, 3); A.kesas[raktas] = (lap["dc"], x, y, 30, 17)
+while not A.seni_lapai: A.vieta(136)
+tikrinti("prisipildžius – senoji karta, naujoji tuščia", raktas in A.seni_kesas and raktas not in A.kesas and len(A.lapai) <= 1)
+nv = A.perkelti(raktas, A.seni_kesas[raktas])
+nl = next(l_ for l_ in A.lapai if l_["dc"] == nv[0])
+gerai = all(_ct.string_at(nl["bits"] + ((nv[2] + eil) * 1024 + nv[1]) * 4, 480) == bytes((eil * 7 + j) % 256 for j in range(480))
+            for eil in range(120))
+tikrinti("perkeltas piešinys – toks pat, naujoje kartoje", gerai and A.kesas.get(raktas) == nv and nv[3:] == (30, 17))
+senas_v = A.seni_kesas[raktas]
+while A.vieta(120, gali_valyti=False) is not None: pass  # tokio pat dydžio – kad neliktų vietos ir jo eilėje
+kartos = A.d_kartos
+tikrinti("naujoji karta pilna – perkelti grąžina senąjį (nevalo)", A.perkelti(raktas, senas_v) == senas_v
+         and len(A.lapai) == sn.ALFA_MAKS_LAPU and A.d_kartos == kartos and A.seni_kesas.get(raktas) == senas_v)
+tikrinti("piešiant – pirma žiūrima senoji karta", "sv = self.seni_kesas.get((tipas, q, k_))" in src)
+A.isvalyti_kesa()
+tikrinti("išvalius – abi kartos tuščios", not A.lapai and not A.seni_lapai and not A.seni_kesas and not A.kesas)
+
 print(f"{sum(REZ)}/{len(REZ)}")
 root.destroy()

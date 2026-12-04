@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.23"
+VERSIJA = "13.24"
 DATA = "2026-12-04"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -6000,7 +6000,9 @@ ALFA_ASTRUMAS = 0.9  # pradinis kraštų aštrumas (nustatymas „glotniu_astrum
 ALFA_GAMOS_LENTELE = bytes(round(255 * (i / 255) ** (1 / ALFA_GAMA)) for i in range(256))
 ALFA_BALTUMAS = 0.5       # kiek glotnios snaigės baltesnės už įprastas (0 – tokios pat, 1 – visos baltos)
 ALFA_LAPAS = 1024         # spraitų lapo kraštinė
-ALFA_MAKS_LAPU = 16       # ~64 MB; prisipildžius – išvaloma ir pradedama iš naujo
+# Vienos piešinių kartos lapų riba (~4 MB lapas). Prisipildžius piešiniai tampa senąja karta, o jų prireikę –
+# perkeliami į naujus lapus atminties kopija (nauja_karta, perkelti); kartu daugiausia 2 × riba
+ALFA_MAKS_LAPU = 12
 ALFA_KURIMO_MS = 3.0      # tiek daugiausia ms per kadrą naujiems piešiniams (kitaip – jau esantis kitas posūkis)
 ALFA_KAUKE = 256          # pagalbinio buferio kraštinė (snaigės kaukei)
 PERMATOMA_DIB = int(PERMATOMA[1:], 16)  # permatoma spalva 32 bitų buferyje (0x00RRGGBB)
@@ -6127,6 +6129,8 @@ class AlfaSniegas:
         self.lapai = []
         self.kesas = {}
         self.bet_kuris = {}
+        self.seni_lapai, self.seni_kesas = [], {}  # senoji piešinių karta (nauja_karta)
+        self.lentynos, self.lapas_l = {}, None  # vieta: dabartinė kiekvieno bloko dydžio eilė, paskutinis lapas
         self.zingsniai = [0.5] * len(TIPAI)
         self.astrumas, self.s_lentele = 0.0, bytes(range(256))
         self.nustatyti_astruma(ALFA_ASTRUMAS)
@@ -6142,6 +6146,7 @@ class AlfaSniegas:
         self.d_kaukiu = 0
         self.d_pakaitalai = 0
         self.d_praleista = 0
+        self.d_kartos = self.d_perkelta = 0
 
     # ---- sukūrimas ir naikinimas
 
@@ -6224,16 +6229,56 @@ class AlfaSniegas:
         self.masyvas = None  # rodė į ką tik atlaisvintą atmintį – rašymas ten nulaužtų visą procesą
         self.vw = self.vh = 0
 
-    def isvalyti_kesa(self):
-        for l_ in self.lapai:
+    @staticmethod
+    def naikinti_lapus(lapai):
+        for l_ in lapai:
             try:
                 gdiplus.GdipDisposeImage(l_["gp"])
             finally:
                 gdi32.DeleteDC(l_["dc"])
                 gdi32.DeleteObject(l_["bmp"])
-        self.lapai = []
-        self.kesas.clear()  # ne nauji žodynai: piesti() kadro viduryje laiko nuorodas – senuose liktų ištrinti piešiniai
+
+    def isvalyti_kesa(self):
+        try:
+            self.naikinti_lapus(self.lapai)
+        finally:
+            self.naikinti_lapus(self.seni_lapai)
+            self.lapai, self.seni_lapai, self.seni_kesas = [], [], {}
+            self.kesas.clear()  # ne nauji žodynai: piesti() kadro viduryje laiko nuorodas – senuose liktų ištrinti piešiniai
+            self.bet_kuris.clear()
+            self.lentynos, self.lapas_l = {}, None
+
+    def nauja_karta(self):
+        """Lapai pilni (13.24): dabartiniai piešiniai tampa senąja karta – kai kuris jų vėl prireikia, jis perkeliamas
+        į naujus lapus atminties kopija (perkelti; ne GDI+ piešimu), o dar senesnė karta išmetama. Iki 13.24 viskas
+        būdavo išmetama iš karto: kelis kadrus dalis snaigių nerodyta ar rodyta kitu posūkiu – padidintos glotnios
+        snaigės (daug piešinių, lapai pildėsi nuolat) trūkčiojo."""
+        self.naikinti_lapus(self.seni_lapai)
+        self.seni_lapai, self.lapai = self.lapai, []
+        self.seni_kesas = dict(self.kesas)
+        self.kesas.clear()
         self.bet_kuris.clear()
+        self.lentynos, self.lapas_l = {}, None
+        self.d_kartos += 1
+
+    def perkelti(self, raktas, v):
+        """Senosios kartos piešinys – į naujus lapus (kopija atmintyje). Naujoji karta pilna – grąžinamas senasis."""
+        ldc, x0, y0, w, c = v
+        B = ALFA_FAZES * w
+        src = next((l_ for l_ in self.seni_lapai if l_["dc"] == ldc), None)
+        vt = self.vieta(B, gali_valyti=False) if src is not None else None
+        if vt is None:
+            return v
+        lapas, x, y = vt
+        gdi32.GdiFlush()
+        Ls, Ld = src["dydis"], lapas["dydis"]
+        for eil in range(B):
+            ctypes.memmove(lapas["bits"] + ((y + eil) * Ld + x) * 4, src["bits"] + ((y0 + eil) * Ls + x0) * 4, B * 4)
+        nv = (lapas["dc"], x, y, w, c)
+        self.kesas[raktas] = nv
+        self.bet_kuris[raktas[:2]] = nv
+        self.d_perkelta += 1
+        return nv
 
     def nustatyti_astruma(self, astrumas):
         """Kraštų aštrumas 0–1: nauja lentelė, piešiniai kuriami iš naujo."""
@@ -6293,25 +6338,30 @@ class AlfaSniegas:
 
     # ---- piešiniai (spraitai)
 
-    def vieta(self, b):
-        """Vieta b×b blokui lapuose: (lapas, x, y)."""
+    def vieta(self, b, gali_valyti=True):
+        """Vieta b×b blokui lapuose: (lapas, x, y); None – lapai pilni, o gali_valyti False (perkelti).
+        13.24: kiekvienam bloko dydžiui – savos eilės (lentynos): anksčiau visi į vieną eilę, kurios aukštis – didžiausio
+        bloko, todėl mažų piešinių eilėse liko daug tuščios vietos ir lapai prisipildydavo ~1,5 karto greičiau."""
         if b > ALFA_LAPAS:  # milžiniška snaigė (išplėstos ribos) – atskiras lapas (jų irgi ne daugiau už ribą:
             if len(self.lapai) >= ALFA_MAKS_LAPU:  # kitaip kiekvienam posūkiui – po keliolika MB, be pabaigos)
-                self.isvalyti_kesa()
+                if not gali_valyti:
+                    return None
+                self.nauja_karta()
             return self.naujas_lapas(b), 0, 0
-        lapas = self.lapai[-1] if self.lapai and self.lapai[-1]["dydis"] == ALFA_LAPAS else None
-        if lapas is not None:
-            x, y, eil = lapas["x"], lapas["y"], lapas["eil"]
-            if x + b > ALFA_LAPAS:
-                x, y, eil = 0, y + eil, 0
-            if y + b > ALFA_LAPAS:
-                lapas = None
-        if lapas is None:
-            if len(self.lapai) >= ALFA_MAKS_LAPU:
-                self.isvalyti_kesa()
-            lapas = self.naujas_lapas(ALFA_LAPAS)
-            x = y = eil = 0
-        lapas["x"], lapas["y"], lapas["eil"] = x + b, y, max(eil, b)
+        lent = self.lentynos.get(b)
+        if lent is not None and lent[1] + b <= ALFA_LAPAS:
+            lapas, x, y = lent
+        else:  # nauja šio dydžio eilė – paskutinio lapo apačioje arba naujame lape
+            lapas = self.lapas_l
+            if lapas is None or lapas["y"] + b > ALFA_LAPAS:
+                if len(self.lapai) >= ALFA_MAKS_LAPU:
+                    if not gali_valyti:
+                        return None
+                    self.nauja_karta()
+                lapas = self.lapas_l = self.naujas_lapas(ALFA_LAPAS)
+            x, y = 0, lapas["y"]
+            lapas["y"] += b
+        self.lentynos[b] = (lapas, x + b, y)
         return lapas, x, y
 
     def naujas_lapas(self, L):
@@ -6548,6 +6598,10 @@ class AlfaSniegas:
                 else:
                     q, k_ = f[SSKERSMUO], 0
                 v = kesas.get((tipas, q, k_))
+                if v is None and self.seni_kesas:  # 13.24: senosios kartos – perkeliamas (pigu, ir viršijus laiką)
+                    sv = self.seni_kesas.get((tipas, q, k_))
+                    if sv is not None:
+                        v = self.perkelti((tipas, q, k_), sv)
                 if v is None:
                     t1 = pc()
                     if t1 > kurti_iki:  # šiam kadrui laikas baigėsi – artimiausias jau sukurtas posūkis (±1–2
@@ -6624,7 +6678,7 @@ class AlfaSniegas:
         t = (f"glotnus judėjimas: piešimas {self.d_piesimas / k_:.1f} / kaukė {self.d_kauke / k_:.1f} "
              f"({self.d_kaukiu / k_:.0f} snaigių) / naujų piešinių {self.d_kurimas / k_:.1f} ms "
              f"({self.d_sukurta}, laikinai kitu posūkiu {self.d_pakaitalai}, dar nerodyta {self.d_praleista}) / į ekraną {self.d_ekranas / k_:.1f} ms"
-             f" | piešinių {len(self.kesas)}, lapų {len(self.lapai)}, aštrumas {round(self.astrumas * 100)} %")
+             f" | piešinių {len(self.kesas)}, lapų {len(self.lapai)} (+ senų {len(self.seni_lapai)}; kartų {self.d_kartos}, perkelta {self.d_perkelta}), aštrumas {round(self.astrumas * 100)} %")
         self.d_nulis()
         return t
 
