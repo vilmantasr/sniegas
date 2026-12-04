@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.26"
+VERSIJA = "13.27"
 DATA = "2026-12-04"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -7988,6 +7988,9 @@ class Sniegas:
     ISPEJIMU_RAKTAI = ("gusio_stiprumas", "girliandu_kiekis", "fejerverku_intervalas", "fejerverku_trukme",
                        "dydis", "girliandu_dydis", "senio_dydis", "valytuvu_dydis", "bumbulu_dydis")
 
+    DYDZIO_SKILTIS = {"dydis": "snaiges", "girliandu_dydis": "girliandos", "senio_dydis": "sniego_senis",
+                      "valytuvu_dydis": "valytuvai", "bumbulu_dydis": "bumbulai"}
+
     def mazinimo_riba(self, raktas):
         """13.25: mažiausias dydis %, nuo kurio pixel art piešinys šiame ekrane dar mažėja (žemiau langelis – jau 1 px,
         piešinys nebemažėja); None – ekranai dar nežinomi ar nustatymas nuo to nepriklauso."""
@@ -8020,7 +8023,9 @@ class Sniegas:
                 return T("⚠ Nustatyta {k} {lemp}, bet šiame ekrane, kai dydis {d} %, telpa tik {n} – daugiau nerodoma. "
                          "Sumažinkite dydį arba lempučių skaičių.").format(
                     k=n["girliandu_kiekis"], lemp=lempuciu_forma(n["girliandu_kiekis"]), d=n["girliandu_dydis"], n=telpa)
-        riba = self.mazinimo_riba(raktas) if raktas in RIBOS else None
+        # 13.27: tik įjungtoje skiltyje – kitaip spalva perrašydavo papilkėjusio pavadinimo (disabled) spalvą
+        riba = self.mazinimo_riba(raktas) if raktas in RIBOS and self.skiltis_veikia(self.DYDZIO_SKILTIS.get(raktas, raktas)) \
+            else None
         if riba is not None and n[raktas] < riba - 1e-9:
             return T("⚠ Šiame ekrane mažiau nei {m} % piešinys nebemažėja: jo langelis jau 1 taško.").format(
                 m=math.ceil(riba - 1e-9))
@@ -13360,10 +13365,11 @@ class Sniegas:
                 # Tolygumas: kiek tarpas tarp kadrų nukrypsta nuo idealaus (1/fps). Net kai kadrų per sekundę
                 # pakanka, nevienodi tarpai akiai atrodo kaip trūkčiojimas.
                 if intervalas < 0.5:
-                    nuokr = (intervalas - (self.vsync_kas * P if P else 1 / self.n["fps"])) * 1000
+                    tikslas = (self.vsync_kas * P if P else 1 / self.n["fps"]) * 1000  # tikrasis kadro periodas, ms
+                    nuokr = intervalas * 1000 - tikslas
                     self.d_nuokr_kv += nuokr * nuokr
                     self.d_nuokr_n += 1
-                    if nuokr > 0.5 * 1000 / self.n["fps"]:
+                    if nuokr > 0.5 * tikslas:  # 13.27: ne pagal fps (240 kadr./s 60 Hz ekrane – periodas 16,7 ms)
                         self.d_velu_kadrai += 1
                 # Laiko skaidinys: fizika (judėjimas, kaupimas), buferis (piešimas atmintyje) ir ekranas
                 # (kopijavimas į langą) – kad optimizuotume tai, kas iš tikrųjų lėta, o ne spėliotume.
@@ -16192,6 +16198,7 @@ class Sniegas:
         self.atnaujinti_bumbulu_valdiklius()
         self.atnaujinti_fejerverku_valdiklius()
         self.atnaujinti_senio_valdiklius()
+        self.atnaujinti_ispejimus()  # 13.27: skilties varnelė (ir dėklo meniu) – oranžinis pavadinimas pagal ją
 
     def atnaujinti_senio_valdiklius(self):
         """Lempučių animacijos pasirinkimas – tik kai lemputės įjungtos (ir įjungta senio skiltis)."""

@@ -357,7 +357,7 @@ for r, v in ribos.items():  # tikrai: žemiau ribos – tas pats langelis (1 px)
     else: f_ = lambda d: sn.bumbulo_matmenys(6, a.P, d)[1:]
     if not (f_(m - 1) == f_(m - 2) and f_(m + 1) != f_(m)): blogi.append((r, m, f_(m - 2), f_(m - 1), f_(m), f_(m + 1)))
 tikrinti("ribos atitinka piešimą (žemiau nekinta, virš – keičiasi)", not blogi, blogi)
-a.n["senio_dydis"] = 30; a.n["dydis"] = 100
+a.n["senio_dydis"] = 30; a.n["dydis"] = 100; a.n["sniego_senis"] = a.n["snaiges"] = True
 tikrinti("⚠ žemiau ribos, ne ties ja", a.ispejimas("senio_dydis") and "34 %" in a.ispejimas("senio_dydis")
          and a.ispejimas("dydis") is None and "senio_dydis" in a.ISPEJIMU_RAKTAI)
 a.n["dydis"] = 50
@@ -378,6 +378,21 @@ k1 = kadru_mygtukai()
 a.n["be_apribojimu"] = False; a.kurti_sasaja(); root.update()
 tikrinti("kadrų mygtukai: išplėstose 15–240, įprastose 30–120", k1 == [15, 30, 60, 120, 240] and kadru_mygtukai() == [30, 60, 120],
          (k1, kadru_mygtukai()))
+
+# 13.27: išjungtoje skiltyje – be įspėjimo; skilties varnelė atnaujina spalvą
+a.k, a.P = 1.0, 2
+a.n["senio_dydis"] = 30; a.n["sniego_senis"] = True
+et = a.etiketes.get("senio_dydis")
+a.atnaujinti_skiltis(); root.update()
+buvo_oranz = et is not None and str(et.cget("foreground")) == sn.ISPEJIMO_SPALVA
+a.n["sniego_senis"] = False; a.atnaujinti_skiltis(); root.update()
+tikrinti("13.27: išjungus skiltį – ⚠ nebėra, pavadinimas nebe oranžinis", buvo_oranz and a.ispejimas("senio_dydis") is None
+         and str(et.cget("foreground")) != sn.ISPEJIMO_SPALVA, (buvo_oranz, str(et.cget("foreground")) if et else None))
+tikrinti("13.27: kiekvienam dydžiui – jo skiltis", all(a.n.get(sk) is not None for sk in a.DYDZIO_SKILTIS.values())
+         and set(a.DYDZIO_SKILTIS) <= set(a.ISPEJIMU_RAKTAI))
+a.n["sniego_senis"] = True; a.n["senio_dydis"] = 100
+tikrinti("13.27: vėluojantis kadras – pagal tikrąjį periodą", "if nuokr > 0.5 * tikslas:" in src
+         and "nuokr > 0.5 * 1000 / self.n[\"fps\"]" not in src)
 
 print(f"{sum(REZ)}/{len(REZ)}")
 root.destroy()
