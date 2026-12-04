@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.18"
+VERSIJA = "13.19"
 DATA = "2026-12-04"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -4658,6 +4658,7 @@ def matuoti_sasaja(programa):
         # laikmačio darbas: tkinter callit.__name__ pakeičia į darbo vardą, todėl atpažįstamas pagal __qualname__
         if p is None or not ZURNALAS.ijungtas or getattr(cw.func, "__qualname__", "").endswith("after.<locals>.callit"):
             return tikras(cw, *args)
+        senas = p.__dict__.get("_sasajos_veiksmas")  # 13.19: įdėtas kvietimas neištrina išorinio veiksmo vardo
         p._sasajos_veiksmas = None
         t = time.perf_counter()
         try:
@@ -4665,6 +4666,8 @@ def matuoti_sasaja(programa):
         finally:
             t2 = time.perf_counter()
             pav = p.__dict__.pop("_sasajos_veiksmas", None)
+            if senas is not None:
+                p._sasajos_veiksmas = senas
             darbai = p.__dict__.get("_kitu_darbai")
             if t2 - t > 0.001 and darbai is not None and len(darbai) < 200:
                 if not pav:
@@ -4883,7 +4886,7 @@ SENIO_SPALVOS = frozendict({"W": "#ffffff", "V": "#e1ebf7", "w": "#c4d8ee", "g":
                  "c": "#18468c", "k": "#f4aaaf", "Y": "#ffd21a", "y": "#ff8a1a",
                  "T": "#8a5a2b", "Q": "#6e4826", "q": "#a0703a", "Z": "#5a3a1c",
                  "L": "#2f9a44", "l": "#1d6a2c", "M": "#e02a2a", "m": "#9a1414",
-                 "P": "#ff8fc7", "p": "#d0569a"})  # 13.16: gėlės žiedlapiai  # šluota: kotas, rykštės; lapeliai, uogos
+                 "P": "#ff8fc7", "p": "#d0569a"})  # šluota: kotas, rykštės; lapeliai, uogos; 13.16: gėlės žiedlapiai
 SENIO_RANKA_METANT = (23, 24)   # langelis, iš kurio išskrenda gniūžtė (žiūrint į dešinę)
 # Visas senis piešinyje nuleistas 1 langeliu (SENIO_POSLINKIS): apatinis gumulas baigdavosi priešpaskutinėje
 # eilutėje, o šluotos kotas – paskutinėje, todėl senis visada kabojo 1 langeliu virš sniego, „pasirėmęs ant šluotos“.
@@ -11058,6 +11061,7 @@ class Sniegas:
                     nauja = self.permatomas_kopijavimas((W, H), x0, y0, vaizdas["dc"], 0, 0,
                                                         y_max=self.senio_apacia(s_))
                 else:  # nepavyko sukurti – kaip anksčiau: juostos kadras ir puošmenos ant viršaus
+                    self.senio_kadras_juostoje(sp, nr)  # 13.19: kadras juostoje gal dar nenupieštas (13.15 – tingiai)
                     nauja = self.permatomas_kopijavimas((W, H), x0, y0, sp["dc"],
                                                         nr % n * W, nr // n * H,  # juostoje – 2 eilutės (kryptys)
                                                         y_max=self.senio_apacia(s_))

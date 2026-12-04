@@ -1,4 +1,4 @@
-"""13.14–13.18 audito pataisų bandymai (audito4_testas.py): visa programa su netikru Windows API ir tikru Tk (Xvfb)."""
+"""13.14–13.19 audito pataisų bandymai (audito4_testas.py): visa programa su netikru Windows API ir tikru Tk (Xvfb)."""
 from tkinter import messagebox
 import json
 for nm in ("showinfo", "showerror", "showwarning"): setattr(messagebox, nm, lambda *a_, **k: None)
@@ -181,6 +181,35 @@ for _ in range(20):
 tikrinti("kitas papuošimas, nesutampa su kito senio", not blogi, blogi[:3])
 eiti(10)
 tikrinti("vėl iškrito", s1["busena"] != "nera", s1["busena"])
+
+print("11. (13.19) Atsarginis senio piešimas ir įdėti sąsajos kvietimai")
+langai.clear(); nustatyti(sniego_senis=True, senio_kiekis=1); eiti(1)
+for j in a.senio_juostos.values(): j["nupiesti"].clear()  # kaip ką tik sukurtos
+sena_v = a.senio_vaizdas
+a.senio_vaizdas = lambda *x, **k: None  # nepavyko sukurti vaizdo
+try:
+    eiti(0.5)
+finally:
+    del a.senio_vaizdas
+s1 = a.seniai[0]
+tikrinti("atsarginiame kelyje kadras nupieštas juostoje",
+         s1["busena"] == "nera" or any(j["nupiesti"] for j in a.senio_juostos.values()), s1["busena"])
+buvo = sn.ZURNALAS.ijungtas; sn.ZURNALAS.ijungtas = True
+import tkinter as _tk
+def vidinis():
+    laikas[0] += 0.002
+def isorinis():
+    a._sasajos_veiksmas = "nustatymų langas: bandymas"
+    _tk.CallWrapper(vidinis, None, root)()
+    laikas[0] += 0.005
+try:
+    a._kitu_darbai.clear(); _tk.CallWrapper(isorinis, None, root)()
+finally:
+    sn.ZURNALAS.ijungtas = buvo
+tikrinti("išorinio veiksmo vardas išliko", any(p_ == "nustatymų langas: bandymas" for p_, *_ in a._kitu_darbai),
+         [p_ for p_, *_ in a._kitu_darbai])
+tikrinti("vidinis užrašytas atskirai", any("vidinis" in p_ for p_, *_ in a._kitu_darbai))
+tikrinti("po visko vardas nebeliko", not a.__dict__.get("_sasajos_veiksmas"))
 
 print(f"{sum(REZ)}/{len(REZ)}")
 root.destroy()
