@@ -289,6 +289,33 @@ for i in range(30 * 20):
 tikrinti("140 % 1440p: piešiniai telpa (be naujų kartų), po 10 s nebekuriami", A2.d_kartos == 0 and len(A2.lapai) <= 12
          and not [i for i in sukurta if i >= 300], (A2.d_kartos, len(A2.lapai), len(sukurta), len([i for i in sukurta if i >= 300])))
 A2.lapai = []; buf2.clear()
+# 13.25: pakeitus dydį – senieji piešiniai lieka pakaitalais
+A3 = sn.AlfaSniegas(); buf3 = []
+def naujas3(L):
+    b = _ct.create_string_buffer(16); buf3.append(b)
+    lap = {"dc": 30000 + len(buf3), "bmp": 0, "bits": _ct.addressof(b), "gp": None, "dydis": L, "x": 0, "y": 0, "eil": 0}
+    A3.lapai.append(lap); return lap
+A3.naujas_lapas = naujas3; A3.naikinti_lapus = lambda lapai: None
+A3.nustatyti_dydzius(1.0, 100)
+z0 = list(A3.zingsniai)
+for q in (3, 4, 5):
+    for k_ in range(3):
+        lap_, x_, y_ = A3.vieta(96); A3.kesas[(5, q, k_)] = (lap_["dc"], x_, y_, 24, 13)
+seni_l = list(A3.lapai)
+A3.nustatyti_dydzius(1.0, 300)
+pk = A3.pakaitalai.get((5, 1))
+tikrinti("pakeitus dydį – piešiniai tampa pakaitalais (spindulys pagal seną žingsnį), kartų skaičius nekinta",
+         not A3.kesas and A3.seni_lapai == seni_l and not A3.seni_kesas and A3.d_kartos == 0 and pk is not None
+         and sorted(r for r, v in pk) == [q * z0[5] for q in (3, 4, 5)], (pk, A3.d_kartos))
+lap_, x_, y_ = A3.vieta(96); A3.kesas[(5, 9, 0)] = (lap_["dc"], x_, y_, 24, 13)
+A3.nustatyti_dydzius(1.0, 500)
+tikrinti("vėl pakeitus (nauji dar nespėjo) – lieka ankstesni pakaitalai", A3.pakaitalai.get((5, 1)) == pk and A3.seni_lapai == seni_l
+         and not A3.kesas and not A3.lapai)
+tikrinti("piešiant: pirma ±posūkis, tada pakaitalas, tada bet kuris; po 60 kadrų be jų – lapai atlaisvinami",
+         src.index("pk = self.pakaitalai.get((tipas, k_))") < src.index("v = bet_kuris.get((tipas, q))")
+         and "self.be_pakaitalu > 60 and not self.seni_kesas" in src)
+A3.isvalyti_kesa()
+tikrinti("išvalius – pakaitalų nelieka", not A3.pakaitalai and not A3.seni_lapai)
 A.isvalyti_kesa()
 tikrinti("išvalius – abi kartos tuščios", not A.lapai and not A.seni_lapai and not A.seni_kesas and not A.kesas)
 

@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.25"
+VERSIJA = "13.26"
 DATA = "2026-12-04"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -6148,6 +6148,9 @@ class AlfaSniegas:
         self.kesas = {}
         self.bet_kuris = {}
         self.seni_lapai, self.seni_kesas = [], {}  # senoji piešinių karta (nauja_karta)
+        # 13.25: pakeitus dydį – senojo dydžio piešiniai {(tipas, posūkis): [(spindulys, piešinys)]}, rodomi, kol
+        # naujieji dar nesukurti (užuot snaigių visai nerodžius); be_pakaitalu – kadrai, kai jų neprireikė
+        self.pakaitalai, self.be_pakaitalu = {}, 0
         self.lentynos, self.lapas_l = {}, None  # vieta: dabartinė kiekvieno bloko dydžio eilė, paskutinis lapas
         self.zingsniai = [0.5] * len(TIPAI)
         self.astrumas, self.s_lentele = 0.0, bytes(range(256))
@@ -6262,6 +6265,7 @@ class AlfaSniegas:
         finally:
             self.naikinti_lapus(self.seni_lapai)
             self.lapai, self.seni_lapai, self.seni_kesas = [], [], {}
+            self.pakaitalai = {}
             self.kesas.clear()  # ne nauji žodynai: piesti() kadro viduryje laiko nuorodas – senuose liktų ištrinti piešiniai
             self.bet_kuris.clear()
             self.lentynos, self.lapas_l = {}, None
@@ -6272,6 +6276,7 @@ class AlfaSniegas:
         būdavo išmetama iš karto: kelis kadrus dalis snaigių nerodyta ar rodyta kitu posūkiu – padidintos glotnios
         snaigės (daug piešinių, lapai pildėsi nuolat) trūkčiojo."""
         self.naikinti_lapus(self.seni_lapai)
+        self.pakaitalai = {}  # jų lapai ką tik sunaikinti
         self.seni_lapai, self.lapai = self.lapai, []
         self.seni_kesas = dict(self.kesas)
         self.kesas.clear()
@@ -6317,7 +6322,26 @@ class AlfaSniegas:
             if rusis in ("kristalas", "kontura"):
                 self.zingsniai[tipas] = max(0.5, round(forma[0] * dk0 * 1.15 * 0.04 * 2) / 2)
         if self.lapai and self.zingsniai != buvo:  # nepasikeitus – piešiniai lieka (taikyti_nustatymus kviečia kaskart)
-            self.isvalyti_kesa()
+            self.keisti_dydi(buvo)
+
+    def keisti_dydi(self, buvo):
+        """13.25: pasikeitus dydžiui dabartiniai piešiniai lieka pakaitalais (artimiausio spindulio, tuo pačiu posūkiu),
+        kol nauji sukuriami – iki tol 1–2 s dalis snaigių nerodyta ar rodyta kitu posūkiu. Jei dydis keičiamas vėl
+        (slankiklis), o nauji dar nespėjo prisipildyti – lieka ankstesni pakaitalai, o nebaigti išmetami."""
+        if self.pakaitalai and len(self.kesas) < sum(map(len, self.pakaitalai.values())):
+            self.naikinti_lapus(self.lapai)
+            self.lapai = []
+            self.kesas.clear()
+            self.bet_kuris.clear()
+            self.lentynos, self.lapas_l = {}, None
+            return
+        pk = {}
+        for (tipas, q, k_), v in self.kesas.items():
+            r = q * buvo[tipas] if TIPAI[tipas][1] in ("kristalas", "kontura") else q
+            pk.setdefault((tipas, k_), []).append((r, v))
+        self.nauja_karta()
+        self.seni_kesas, self.pakaitalai, self.be_pakaitalu = {}, pk, 0
+        self.d_kartos -= 1  # ne prisipildymas
 
     def naikinti(self):
         try:
@@ -6629,7 +6653,13 @@ class AlfaSniegas:
                             if v is not None:
                                 break
                         else:
-                            v = bet_kuris.get((tipas, q))
+                            pk = self.pakaitalai.get((tipas, k_)) if self.pakaitalai else None
+                            if pk:  # 13.25: ankstesnio dydžio, tuo pačiu posūkiu
+                                r_ = q * zingsniai[tipas] if f[STASKAI] is not None else q
+                                v = min(pk, key=lambda e: abs(e[0] - r_))[1]
+                                self.be_pakaitalu = 0
+                            else:
+                                v = bet_kuris.get((tipas, q))
                         if v is not None:
                             self.d_pakaitalai += 1
                         else:  # jokio jos piešinio dar nėra: šį kadrą nepiešiama (pasirodys po kelių kadrų), užuot
@@ -6680,6 +6710,11 @@ class AlfaSniegas:
                 self.rodomas = True
         t3 = pc()
         self.d_kadrai += 1
+        if self.pakaitalai:  # visi nauji jau sukurti (2 s nereikėjo) – senojo dydžio lapai atlaisvinami
+            self.be_pakaitalu += 1
+            if self.be_pakaitalu > 60 and not self.seni_kesas:
+                self.naikinti_lapus(self.seni_lapai)
+                self.seni_lapai, self.pakaitalai = [], {}
         self.d_piesimas += (t2 - t0 - kaukes_s - kurimo_s) * 1000
         self.d_kauke += kaukes_s * 1000
         self.d_kurimas += kurimo_s * 1000
