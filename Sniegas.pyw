@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.21"
+VERSIJA = "13.22"
 DATA = "2026-12-04"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -6681,9 +6681,10 @@ def ziburelio_taskai(rusis, t, spalva=None, ramiai=False):
 
 def bumbulu_smugis(a, c, k):
     """Susidūrę rutuliukai (vienodos masės) atšoka pagal smūgio kryptį ir atskiriami (bumbulu_susidurimai, peržiūra).
-    13.21: kai vienas ore, o kitas guli – gulintis vertikaliai kaip nejudama atrama: ore esančiam visa vertikali
-    impulso dalis (krentantis ant gulinčio atšoka, ne „įsminga“), jis atskiriamas ir pagal y, o beveik tiesiai ant
-    viršaus nukritęs nuslysta į šoną (kitaip abu likdavo sulipę)."""
+    13.21: kai vienas ore, o kitas guli – gulintis vertikaliai kaip nejudama atrama (krentantis ant gulinčio atšoka,
+    ne „įsminga“), ore esantis atskiriamas ir pagal y, o beveik tiesiai ant viršaus nukritęs nuslysta į šoną (kitaip
+    abu likdavo sulipę). 13.22: impulsas – išilgai normalės, atvirkštinė masių suma 1 + nx² (gulinčio vertikalioji
+    masė begalinė): įstrižas smūgis nebeprideda energijos (buvo iki +31 %)."""
     dx = c["x"] - a["x"]
     dy = (c["y"] - c["r"]) - (a["y"] - a["r"])
     riba = a["r"] + c["r"]
@@ -6696,14 +6697,13 @@ def bumbulu_smugis(a, c, k):
     vienas_ore = a["ore"] != c["ore"]
     sant = (c["v"] - a["v"]) * nx + (c["vy"] - a["vy"]) * ny
     if sant < 0:
-        j = -(1 + 0.8) * sant / 2
+        j = -(1 + 0.8) * sant / (1 + nx * nx if vienas_ore else 2)
         a["v"] -= j * nx
         c["v"] += j * nx
-        jv = 2 * j if vienas_ore else j
         if a["ore"]:  # gulinčiam ant sniego – ne (kitaip „fantominis“ vy kituose susidūrimuose)
-            a["vy"] -= jv * ny
+            a["vy"] -= j * ny
         if c["ore"]:
-            c["vy"] += jv * ny
+            c["vy"] += j * ny
         for x_ in (a, c):
             if abs(x_["v"]) > 2 * k:
                 x_["kryptis"] = -1 if x_["v"] < 0 else 1
@@ -10497,10 +10497,12 @@ class Sniegas:
         # (gniūžtė per kadrą nulekia iki ~15 px – riba kiek platesnė, kad nepraskristų kiaurai ar nesudužtų prie pat jo)
         # Atsarga – kadro kelias savo kryptimi: horizontali – į šonus, vertikali – tik žemyn (13.11: horizontalioji
         # buvo pridėta ir po bumbuliuku – greita gniūžtė numušdavo jį skrisdama 30–45 px žemiau lango viršaus).
-        # 13.21: kelias – per tikrąjį kadro laiką dt (buvo visada 1/30 s – 120 kadrų/s sudužo per anksti)
-        uz, uy = abs(d.get("vx") or 0.0) * dt, max(0.0, d.get("vy") or 0.0) * dt
+        # 13.21: kelias – per tikrąjį kadro laiką dt (buvo visada 1/30 s – 120 kadrų/s sudužo per anksti). 13.22: x – visas
+        # šio kadro kelias (kaip seniui): nesudūžta nei per anksti, nei jau praskridusi bumbuliuką
+        uy = max(0.0, d.get("vy") or 0.0) * dt
+        x1, x2 = sorted((d["x"], d["x"] + (d.get("vx") or 0.0) * dt))
         for b in self.bumbulai:
-            if b["busena"] != "rieda" or b["y"] is None or abs(d["x"] - b["x"]) > b["r"] + 2 * k + uz \
+            if b["busena"] != "rieda" or b["y"] is None or x1 > b["x"] + b["r"] + 2 * k or x2 < b["x"] - b["r"] - 2 * k \
                     or not b["y"] - 2 * b["r"] - 2 * k < d["y"] < b["y"] + 2 * k + uy:
                 continue
             d["i_seni"] = True

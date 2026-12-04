@@ -45,6 +45,18 @@ sn.bumbulu_smugis(o_, g_, 1.0)
 tikrinti("abu ant žemės – kaip anksčiau (atšoka, atskiriami per pusę)", o_["v"] < 0 < g_["v"] and abs(o_["x"] - 497.5) < 0.01
          and o_["vy"] == 0.0, (o_["v"], g_["v"], o_["x"]))
 
+blogi = []  # 13.22: įstrižas smūgis energijos neprideda
+for kampas in range(5, 90, 5):
+    nx_, ny_ = math.cos(math.radians(kampas)), math.sin(math.radians(kampas))
+    for vx_, vy_ in ((300.0, 0.0), (0.0, 200.0), (200.0, 150.0)):
+        o_ = {"x": 500.0, "y": 600.0, "r": 10.0, "v": vx_, "vy": vy_, "ore": True, "kryptis": 1}
+        g_ = {"x": 500.0 + 19.9 * nx_, "y": 600.0 + 19.9 * ny_, "r": 10.0, "v": 0.0, "vy": 0.0, "ore": False, "kryptis": 1}
+        ke0 = vx_ ** 2 + vy_ ** 2
+        sn.bumbulu_smugis(o_, g_, 0.0)  # k = 0 – be šoninio postūmio (jis prideda greičio tyčia)
+        ke1 = o_["v"] ** 2 + o_["vy"] ** 2 + g_["v"] ** 2
+        if ke1 > ke0 * 1.0001: blogi.append((kampas, vx_, vy_, round(ke1 / ke0, 3)))
+tikrinti("įstrižas smūgis ore ↔ ant žemės – energija nedidėja", not blogi, blogi[:4])
+
 print("2. Vėjui kertant nulį juostos nepersiverčia")
 a.vejo_ist = None; a._vejo_w = None
 t_ = 100.0; suoliai = []; pries = None
@@ -133,6 +145,9 @@ a.gniuzte_pataike_kitur(dd, 1 / 120)
 tikrinti("120 kadrų/s – per 15 px nuo bumbuliuko dar nesudūžta", not dd.get("i_seni"))
 a.gniuzte_pataike_kitur(dd, 1 / 30)
 tikrinti("30 kadrų/s – sudūžta (kaip anksčiau)", dd.get("i_seni"))
+dd = {"tipas": "gniuzte", "x": 800.0 + b_["r"] + 2 * a.k + 5, "y": 895.0, "vx": 600.0, "vy": 0.0}
+a.gniuzte_pataike_kitur(dd, 1 / 30)
+tikrinti("(13.22) jau praskridusi bumbuliuką – nesudūžta", not dd.get("i_seni"))
 random.seed(7); nustatyti(sniego_senis=True, senio_kiekis=2, senio_dydis=50, senio_stovi=True); eiti(4)
 s1, s2 = a.seniai
 while not all(o["busena"] in sn.SENIO_ANT_PAVIRSIAUS for o in a.seniai): eiti(0.3)
