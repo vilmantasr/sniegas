@@ -1,4 +1,4 @@
-"""13.14–13.19 audito pataisų bandymai (audito4_testas.py): visa programa su netikru Windows API ir tikru Tk (Xvfb)."""
+"""13.14–13.20 audito pataisų bandymai (audito4_testas.py): visa programa su netikru Windows API ir tikru Tk (Xvfb)."""
 from tkinter import messagebox
 import json
 for nm in ("showinfo", "showerror", "showwarning"): setattr(messagebox, nm, lambda *a_, **k: None)
@@ -210,6 +210,47 @@ tikrinti("išorinio veiksmo vardas išliko", any(p_ == "nustatymų langas: bandy
          [p_ for p_, *_ in a._kitu_darbai])
 tikrinti("vidinis užrašytas atskirai", any("vidinis" in p_ for p_, *_ in a._kitu_darbai))
 tikrinti("po visko vardas nebeliko", not a.__dict__.get("_sasajos_veiksmas"))
+
+print("12. (13.20) Penktas auditas")
+langai.clear(); nustatyti(sniego_senis=True, senio_kiekis=1, bumbulai=True, fejerverkai=True); eiti(0.5)
+a.fejerverkai_dabar(); eiti(0.3); a.atnaujinti_fejerverku_valdiklius(); root.update()
+tikrinti("šou vyksta – „■ Sustabdyti“", a.fj.aktyvus and a.fj_mygtukas.forma == "sustabdyti", a.fj_mygtukas.forma)
+a.perjungti_rodyma(); root.update()
+tikrinti("paslėpus – „▶ Paleisti“", not a.fj.aktyvus and a.fj_mygtukas.forma == "paleisti", a.fj_mygtukas.forma)
+a.perjungti_rodyma(); eiti(0.2)
+nustatyti(bumbulai=True, bumbulai_languose=True, kaupti_languose=True); root.update()
+tikrinti("sninga – bumbuliukai ant langų", a.bumbulai_ant_langu())
+a.perjungti_sniega(); root.update()
+tikrinti("be snaigių – ne ant langų", not a.bumbulai_ant_langu())
+tikrinti("„Ir ant langų“ papilkėjo, su ⚠", "disabled" in a.valdikliai["bumbulai_languose"].state()
+         and "Snaigės" in (a.papildomi_aprasai["bumbulai_languose"]() or ""))
+a.perjungti_sniega(); root.update()
+tikrinti("vėl sninga – aktyvu", a.bumbulai_ant_langu() and "disabled" not in a.valdikliai["bumbulai_languose"].state())
+p_ = a.senio_perziura
+nustatyti(sniego_senis=True, senio_stovi=False); root.update()
+p_.update(busena="meta", t=0.0, jega=1.0, taiko=True)
+a.n["senio_stovi"] = True; a.senio_perz_sustoti()
+tikrinti("peržiūra: metantis įjungus „Tik stovi“ – stovi, veiksmas nutrauktas",
+         p_["busena"] == "stovi" and p_.get("jega") is None and not p_.get("taiko"), (p_["busena"], p_.get("jega")))
+a.uzvesta.discard("senis"); p_.update(busena="nukrenta", t=0.0)
+mirk = []
+sena_m = sn.senio_mirksnio_langeliai
+sn.senio_mirksnio_langeliai = lambda *x: (mirk.append(1), sena_m(*x))[1]
+try:
+    a.piesti_senio_perziura()
+finally:
+    sn.senio_mirksnio_langeliai = sena_m
+tikrinti("peržiūra: nukritęs nenuvedus pelės – užsimerkęs", mirk)
+langai.update({1: [200, 400, 1600, 900, False]})
+nustatyti(valytuvai=True, kaupti_languose=False); eiti(0.5)
+tikrinti("tik valytuvai, nekaupiant – langai nesekami", not a.langai, list(a.langai))
+nustatyti(sniego_senis=True, kaupti_languose=False); eiti(0.5)
+tikrinti("su seniais – sekami", bool(a.langai))
+nustatyti(sniego_senis=True, senio_stovi=True, senio_lemputes=False); root.update()
+tikrinti("animacijos sąrašas: ⚠ be lempučių", "Lemputės ant šluotos" in (a.papildomi_aprasai["senio_lempuciu_animacija"]() or ""))
+a.n["senio_lemputes"] = True
+tikrinti("su lemputėmis – be ⚠", a.papildomi_aprasai["senio_lempuciu_animacija"]() is None)
+langai.clear(); eiti(0.5)
 
 print(f"{sum(REZ)}/{len(REZ)}")
 root.destroy()

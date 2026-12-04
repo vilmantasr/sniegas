@@ -74,7 +74,8 @@ tikrinti("„arti“ dalelė pralekia lango viršų ir gyvuoja", d in a.valyt_da
 
 print("4. Be snaigių ant langų ledas nesusidaro")
 random.seed(4); langai.clear(); langai.update({1: [200, 500, 1600, 900, False]})
-nustatyti(snaiges=False, valytuvai=True, valytuvu_kiekis=1, ledas_languose=True); eiti(1)
+# 13.20: be snaigių langai sekami tik dėl senių (ne dėl valytuvų) – kad langas būtų
+nustatyti(snaiges=False, valytuvai=True, valytuvu_kiekis=1, ledas_languose=True, sniego_senis=True, senio_kiekis=1); eiti(1)
 h1, st1 = langas(500)
 n_ = len(st1["h"]); st1["valyta"] = bytearray(b"\x01" * n_); st1["pliko_laikas"] = [999.0] * n_; st1["apsnigta"] = [0.0] * n_
 for _ in range(40):

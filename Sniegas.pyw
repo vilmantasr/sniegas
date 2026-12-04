@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.19"
+VERSIJA = "13.20"
 DATA = "2026-12-04"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -495,6 +495,7 @@ EN = frozendict({
     "⚠ Reikia įjungti „Kaupti ant langų viršaus“ (skiltyje „Sniego kaupimasis“).":
         "⚠ Turn on “Pile up on top of windows” (in “Snow accumulation”) first.",
     "⚠ Veikia, tik kai įjungta „Tik stovi vietoje“.": "⚠ Only works when “Just stands still” is on.",
+    "⚠ Veikia, tik kai įjungtos „Lemputės ant šluotos“.": "⚠ Only works when “Lights on the broom” is on.",
     "⚠ Veikia, tik kai įjungtos „Snaigės“.": "⚠ Only works when “Snowflakes” is on.",
     "↶ Atšaukti": "↶ Undo",
     "Grąžinti nustatymus, buvusius prieš paskutinį pritaikytą paruoštuką („{p}“).":
@@ -7750,6 +7751,7 @@ class Sniegas:
         if self.__dict__.get("valdikliai"):  # „Gūsis dabar“, „Žiburėliai dabar“ – aktyvūs tik rodant
             try:
                 self.atnaujinti_bumbulu_valdiklius()
+                self.atnaujinti_fejerverku_valdiklius()  # 13.20: sustabdytas šou – „▶ Paleisti“, be užrašų peržiūrose
             except tk.TclError:
                 pass
         for s_ in self.seniai:  # sniego senių pagavimo langeliai – kartu su perdanga
@@ -8553,8 +8555,8 @@ class Sniegas:
         return sar or (list(range(kiek)) if visi_jei_nieko else [])
 
     def bumbulai_ant_langu(self):
-        """Bumbuliukai rieda ant langų tik ten, kur sniegas (langai sekami ir be jo – dėl senių ir valytuvų)."""
-        return self.n["bumbulai_languose"] and kaupia(self.n, "kaupti_languose")
+        """Bumbuliukai rieda ant langų tik ten, kur sniegas, ir tik kai sninga (13.20 – kaip valytuvai ir ledas)."""
+        return self.n["bumbulai_languose"] and kaupia(self.n, "kaupti_languose") and not self.sniegas_isjungtas
 
     def bumbulu_pavirsiai(self, aukstis=None):
         """Kur gali riedėti bumbuliukai: (raktas, langas, kairė x, dešinė x). aukstis – bumbuliuko aukštis su
@@ -14627,10 +14629,11 @@ class Sniegas:
 
             S = STULPELIS
             maks_l = self.n["max_aukstis_languose"] * self.k
-            kaupti = kaupia(self.n, "kaupti_languose")
-            # langai sekami ir nekaupiant ant jų sniego, jei juose vaikšto seniai ar važinėja valytuvai – kitaip
-            # išjungus kaupimąsi visi nukrisdavo nuo langų (sniegas ant jų tada tiesiog nesikaupia: be segs)
-            sekti = kaupti or self.n["sniego_senis"] or self.n["valytuvai"]
+            kaupti = kaupia(self.n, "kaupti_languose") and not self.sniegas_isjungtas  # be snaigių – nuvalyta
+            # langai sekami ir nekaupiant ant jų sniego, jei juose vaikšto seniai – kitaip išjungus kaupimąsi jie
+            # nukrisdavo nuo langų (sniegas ant jų tada tiesiog nesikaupia: be segs). Valytuvai ir bumbuliukai ant
+            # langų – tik kai ten kaupiasi ir sninga (valyt_languose, bumbulai_ant_langu), todėl dėl jų nesekama (13.20)
+            sekti = kaupti or self.n["sniego_senis"]
             uzdengia = []
             nauji = {}
             buvo = set(self.langai)  # žurnalui (cikle pajudėję langai iš self.langai išimami)
@@ -16710,8 +16713,10 @@ class Sniegas:
             if not reiksme:  # „Ir ant langų“ – pagal taisyklę atnaujinti_bumbulu_valdiklius (reikia sniego ant langų)
                 self.valdikliu_grupes.setdefault("bumbulu_vieta", []).append(rb)
         self.valdikliai["bumbulai_languose"] = rb  # „Ir ant langų“ – papilkėja, jei sniegas ant langų nesikaupia
-        self.papildomi_aprasai["bumbulai_languose"] = lambda: None if kaupia(self.n, "kaupti_languose") else T(
-            "⚠ Reikia įjungti „Kaupti ant langų viršaus“ (skiltyje „Sniego kaupimasis“).")
+        self.papildomi_aprasai["bumbulai_languose"] = lambda: (  # 13.20: kaip ledas_languose
+            T("⚠ Veikia, tik kai įjungtos „Snaigės“.") if not self.n["snaiges"] else
+            None if kaupia(self.n, "kaupti_languose") else
+            T("⚠ Reikia įjungti „Kaupti ant langų viršaus“ (skiltyje „Sniego kaupimasis“)."))
         self.tipu_varneles = {"bumbulu_rastai": [], "bumbulu_spalvos": [], "bumbulu_dingimai": []}
         # „Kartais pradingsta…“ – varnelė rėmelio antraštėje, po ja – kaip pradingsta (eilute žemiau nei buvo)
         dg = ttk.LabelFrame(g, padding=(4, 2))
@@ -16775,7 +16780,7 @@ class Sniegas:
             "valytuvu_kiekis": n["valytuvai"], "valytuvu_dydis": n["valytuvai"],
             "ledas_languose": n["valytuvai"] and kaupia(n, "kaupti_languose") and n["snaiges"],  # tik ant langų, kai sninga
             "nuvalyti": n["snaiges"] and (kaupia(n, "kaupti_apacioje") or kaupia(n, "kaupti_languose")),
-            "bumbulu_juda": bumb, "bumbulai_languose": bumb and kaupia(n, "kaupti_languose"), "bumbulu_dingsta": bumb,
+            "bumbulu_juda": bumb, "bumbulai_languose": bumb and kaupia(n, "kaupti_languose") and n["snaiges"], "bumbulu_dingsta": bumb,
             "bumbulu_kiekis": bumb, "bumbulu_dydis": bumb, "bumbulu_greitis": juda,
             "gusis_dabar": n["gusio_stiprumas"] > 0 and self.rodoma,  # paslėpus – kaip dėklo meniu (papilkėja)
             "ziburelis_dabar": n["ziburelu_kiekis"] > 0 and self.rodoma,
@@ -17178,7 +17183,8 @@ class Sniegas:
             self.papildomi_aprasai[raktas] = lambda raktas=raktas: (
                 T("⚠ Veikia, tik kai įjungta „Tik stovi vietoje“.") if not self.n["senio_stovi"] else
                 T("⚠ Veikia, tik kai įjungtos „Snaigės“.") if raktas == "sniegas_ant_senio" and not self.n["snaiges"]
-                else None)
+                else T("⚠ Veikia, tik kai įjungtos „Lemputės ant šluotos“.")  # 13.20
+                if raktas == "senio_lempuciu_animacija" and not self.n["senio_lemputes"] else None)
         # varnelė ir animacija – vienoje eilutėje: „☑ Lemputės ant šluotos [Mirksi ▾]“
         self.zymimasis(g, "senio_lemputes", "Lemputės ant šluotos", 6, ilgis=1)
         v = tk.StringVar(value=self.n["senio_lempuciu_animacija"])
@@ -17305,7 +17311,8 @@ class Sniegas:
                 break
             c.create_rectangle(x0 + x * Pp, y0 + y * Pp, x0 + (x + 1) * Pp, y0 + (y + 1) * Pp, fill=SNIEGAS, outline="")
         # nuvedus pelę peržiūra sustoja – atmerktomis akimis; nukritęs (13.13) – užsimerkęs, kaip ekrane
-        mirksi = "senis" in self.uzvesta and (senio_mirksi(p) or p["busena"] == "nukrenta")
+        # 13.20: nukritęs – užsimerkęs ir nuvedus pelę (paleistas už drobės ribų krenta ir tada)
+        mirksi = p["busena"] == "nukrenta" or ("senis" in self.uzvesta and senio_mirksi(p))
         for x, y, sp in senio_mirksnio_langeliai(poza, kadras, nr >= n) if mirksi else ():
             c.create_rectangle(x0 + x * Pp, y0 + y * Pp, x0 + (x + 1) * Pp, y0 + (y + 1) * Pp, fill=sp, outline="")
         if self.n["senio_lemputes"]:
@@ -17327,7 +17334,8 @@ class Sniegas:
     def senio_perz_sustoti(self):
         """„Tik stovi vietoje“ – peržiūros senis iškart stovi su šluota (ne einantis be jos, kol neužvesta pelė)."""
         p = getattr(self, "senio_perziura", None)
-        if self.n["senio_stovi"] and p is not None and p.get("busena") == "eina":
+        if self.n["senio_stovi"] and p is not None and p.get("busena") in ("eina", "meta", "sauna"):  # 13.20: kaip ekrane
+            self.senio_nutraukti(p)
             p.update(busena="stovi", t=0.0, stoveti=random.uniform(1.5, 4))
 
     def senio_perz_griebimo_sritis(self):
