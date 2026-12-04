@@ -1,4 +1,4 @@
-"""13.14–13.15 audito pataisų bandymai (audito4_testas.py): visa programa su netikru Windows API ir tikru Tk (Xvfb)."""
+"""13.14–13.18 audito pataisų bandymai (audito4_testas.py): visa programa su netikru Windows API ir tikru Tk (Xvfb)."""
 from tkinter import messagebox
 import json
 for nm in ("showinfo", "showerror", "showwarning"): setattr(messagebox, nm, lambda *a_, **k: None)
@@ -151,6 +151,36 @@ a.kint["senio_storas_salikas"].set(not a.n["senio_storas_salikas"]); a.pakeista(
 tikrinti("pakeitus šaliką – naujos juostos, dar tuščios", all(not j["nupiesti"] for j in a.senio_juostos.values())
          and all(j["storas"] == sn.SENIO_SALIKAS_STORAS[0] for j in a.senio_juostos.values()))
 eiti(1)
+
+print("9. (13.16) Senės papuošimai: gėlytės ir dažytos lūpos")
+P_ = sn.SENIO_PUOSMENOS
+tikrinti("naujos puošmenos yra, „plika“ – paskutinė", {"gele", "gele_balta", "dazytos"} <= set(P_) and P_[-1] == "plika")
+tikrinti("ne mažiau nei daugiausia senių", len(P_) >= sn.RIBOS["senio_kiekis"][1])
+blogi = []
+for poza, k in (("stovi", 0), ("kabo", 12), ("dreba", 1), ("ciaudi", 1), ("dairosi", 0), ("eina", 3)):
+    a_, b_ = sn.senio_tinklelis(poza, k, False), sn.senio_tinklelis(poza, k, False, 0, 0, "dazytos")
+    burna = [(x, y) for y in range(sn.SENIO_H) for x in range(sn.SENIO_W) if a_[y][x] == sn.SENIO_SPALVOS["K"]
+             and b_[y][x] == sn.SENIO_SPALVOS["M"]]
+    if not burna: blogi.append(poza)
+tikrinti("lūpos nudažomos visose pozose", not blogi, blogi)
+for p in ("gele", "gele_balta", "dazytos"):
+    tikrinti(f"„{p}“ – papuošimo langeliai yra", len(sn.senio_puosmenos_langeliai("stovi", 0, False, p)) > 0)
+langai.clear(); nustatyti(sniego_senis=True, senio_kiekis=5); eiti(1)
+tikrinti("5 seniai – visi skirtingi papuošimai", len({s_["puosmena"] for s_ in a.seniai}) == 5)
+eiti(2)
+
+print("10. (13.18) Subyrėjęs senis iškrenta su kitu papuošimu")
+langai.clear(); nustatyti(sniego_senis=True, senio_kiekis=2); eiti(2)
+s1, s2 = a.seniai
+while s1["busena"] == "nera" or s1["y"] is None: eiti(0.5)
+blogi = []
+for _ in range(20):
+    pries = s1["puosmena"]
+    s1["busena"] = "stovi"; a.senio_subyreti(s1, a.senio_Ps(s1))
+    if s1["puosmena"] == pries or s1["puosmena"] == s2["puosmena"]: blogi.append((pries, s1["puosmena"], s2["puosmena"]))
+tikrinti("kitas papuošimas, nesutampa su kito senio", not blogi, blogi[:3])
+eiti(10)
+tikrinti("vėl iškrito", s1["busena"] != "nera", s1["busena"])
 
 print(f"{sum(REZ)}/{len(REZ)}")
 root.destroy()

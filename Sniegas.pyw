@@ -58,8 +58,8 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.15"
-DATA = "2026-12-03"
+VERSIJA = "13.18"
+DATA = "2026-12-04"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
 AUTORIUS = "Vilmantas Ramonas"
@@ -4882,7 +4882,8 @@ SENIO_SPALVOS = frozendict({"W": "#ffffff", "V": "#e1ebf7", "w": "#c4d8ee", "g":
                  "B": "#7e5630", "b": "#462c16", "R": "#c82832", "C": "#3478d2",
                  "c": "#18468c", "k": "#f4aaaf", "Y": "#ffd21a", "y": "#ff8a1a",
                  "T": "#8a5a2b", "Q": "#6e4826", "q": "#a0703a", "Z": "#5a3a1c",
-                 "L": "#2f9a44", "l": "#1d6a2c", "M": "#e02a2a", "m": "#9a1414"})  # šluota: kotas, rykštės; lapeliai, uogos
+                 "L": "#2f9a44", "l": "#1d6a2c", "M": "#e02a2a", "m": "#9a1414",
+                 "P": "#ff8fc7", "p": "#d0569a"})  # 13.16: gėlės žiedlapiai  # šluota: kotas, rykštės; lapeliai, uogos
 SENIO_RANKA_METANT = (23, 24)   # langelis, iš kurio išskrenda gniūžtė (žiūrint į dešinę)
 # Visas senis piešinyje nuleistas 1 langeliu (SENIO_POSLINKIS): apatinis gumulas baigdavosi priešpaskutinėje
 # eilutėje, o šluotos kotas – paskutinėje, todėl senis visada kabojo 1 langeliu virš sniego, „pasirėmęs ant šluotos“.
@@ -4895,9 +4896,11 @@ SENIO_TUTA = (25, 19)           # konfeti „pabūklo“ anga
 SENIO_RANKA_SEMIANT = (22, 32)  # sauja prie žemės, kai grebia sniegą
 KONFETI_SPALVOS = ("#ff3b30", "#ffcc00", "#34c759", "#1e90ff", "#af52de", "#ff2d92", "#5ac8fa", "#ff9500")
 # Galvos papuošimai: seniai paeiliui gauna vis kitą.
-# trys šakelės / bugienio šakelė su uogomis / viena palinkusi šaka / šakelė galvos šone / be nieko.
-# Tiek pat, kiek daugiausia senių įprastose ribose (RIBOS["senio_kiekis"]) – visi seniai vienu metu skirtingi.
-SENIO_PUOSMENOS = ("trys", "uogos", "viena", "sonu", "plika")
+# trys šakelės / bugienio šakelė su uogomis / viena palinkusi šaka / šakelė galvos šone / (13.16, senės) rausva
+# gėlytė viršugalvyje / balta gėlytė / gėlė už ausies ir dažytos lūpos / be nieko. Ne mažiau, nei daugiausia senių
+# įprastose ribose (RIBOS["senio_kiekis"]) – visi seniai vienu metu skirtingi. „plika“ – paskutinė (peržiūroje
+# imamos visos, išskyrus ją).
+SENIO_PUOSMENOS = ("trys", "uogos", "viena", "sonu", "gele", "gele_balta", "dazytos", "plika")
 # Sagos (iš viršaus į apačią): 1-o senio – anglys, 2-o – trispalvė, kitų – raudonos, mėlynos, spalvotos
 SENIO_SAGOS = (("#1e1e22", "#1e1e22", "#1e1e22"), ("#fdb913", "#006a44", "#c1272d"),
                ("#c82832", "#c82832", "#c82832"), ("#18468c", "#18468c", "#18468c"),
@@ -5100,6 +5103,27 @@ def _sn_puosmena(t, gx, gy, puosmena):
         _sn_linija(t, gx - 4, th + 1, gx - 7, th - 3, "B")
         _sn_linija(t, gx - 6, th - 1, gx - 8, th - 1, "b")
         t[(gx - 5, th - 2)] = "b"
+    elif puosmena in ("gele", "gele_balta"):  # 13.16: senė – žiedelis viršugalvio šone (toliau nuo akies), su lapeliu
+        cx, cy = gx - 4, th
+        for dx, dy in ((0, -1), (-1, 0), (1, 0), (0, 1)):
+            t[(cx + dx, cy + dy)] = "W" if puosmena == "gele_balta" else "P"
+        t[(cx + 1, cy + 1)] = "w" if puosmena == "gele_balta" else "p"  # šešėlinis žiedlapis
+        t[(cx, cy)] = "Y"
+        t[(cx - 1, cy + 1)] = "L"
+    elif puosmena == "dazytos":  # 13.16: senė – rausva gėlė už ausies ir raudonai pasidažiusi lūpas
+        cx, cy = gx - 5, th + 2
+        for dx, dy in ((0, -1), (-1, 0), (1, 0), (0, 1), (-1, -1), (1, 1)):
+            t[(cx + dx, cy + dy)] = "P"
+        t[(cx + 1, cy - 1)] = t[(cx - 1, cy + 1)] = "p"
+        t[(cx, cy)] = "Y"
+        # lapelis – už žiedo, atgal (ne šalia akies: ten stačias žalias brūkšnelis susiliedavo su akimi)
+        t[(cx - 2, cy - 1)] = "L"
+        t[(cx - 2, cy)] = "l"
+        # lūpos – esama burna (bet kurios pozos: šypsosi, „o“, kalena dantimis, atsisukusi) nudažoma raudonai
+        for y in (gy + 3, gy + 4):
+            for x in range(gx - 3, gx + 4):
+                if t.get((x, y)) == "K":
+                    t[(x, y)] = "M"
 
 
 # Šaliko storis (13.11, nustatymas „senio_storas_salikas“): [True] – dviejų eilių (13.09), [False] – plonas (iki 13.08).
@@ -10270,6 +10294,12 @@ class Sniegas:
         self.senio_nutraukti(s_)
         s_.update(busena="nera", t=0.0, laukti=random.uniform(4, 8), pav=None, st=None, tikslas_x=None,
                   susitikimas=None, y_fiks=None, paspausta=None, tempimas=None)
+        # 13.18: iškris jau kitas – su kitu galvos papuošimu (dar neturimu kitų senių); kitaip numetus senį ant senio
+        # vis „atgimdavo“ tie patys
+        kiti = {o.get("puosmena") for o in self.seniai if o is not s_}
+        laisvos = [p for p in SENIO_PUOSMENOS if p not in kiti and p != s_.get("puosmena")]
+        if laisvos:
+            s_["puosmena"] = random.choice(laisvos)
 
     def senio_kauburys(self, s_, Ps):
         """Subyrėjusio senio sniegas – kauburėlis sniego sluoksnyje (sniego valytuvai jį vėliau nustums).
