@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.32"
+VERSIJA = "13.33"
 DATA = "2026-12-05"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -16370,7 +16370,7 @@ class Sniegas:
             # slinkties juostos takelis – kiek tamsesnis (tamsiame fone – šviesesnis) skilties fono atspalvis
             takelis = _maisyti(fonas, "#ffffff", 0.22) if tamsus else \
                 "#%02x%02x%02x" % tuple(int(int(fonas[i:i + 2], 16) * 0.86) for i in (1, 3, 5))
-            self.slinkties_takelis(f"{pr}.{SLINKTIES_STILIUS}", takelis)
+            self.slinkties_takelis(f"{pr}.{SLINKTIES_STILIUS}", _maisyti(takelis, "#000000", 0.12), fonas)
         if antraste:
             st.configure(f"{pr}.Antraste.TCheckbutton", foreground=antraste, font=("Segoe UI", 10, "bold"))
             st.configure(f"{pr}.Antraste.TLabelframe.Label", foreground=antraste, font=("Segoe UI", 10, "bold"))
@@ -18164,7 +18164,8 @@ class Sniegas:
         Takelis – „default“ temos elementas (jis yra visose temose), rankenėlė – savas vienspalvis paveikslėlis.
         13.32: Tk 9 (Python 3.14) „default“ tema rankenėlę piešia apvalią, takelį – siaurą griovelį su mėlynu
         užpildu ir fonu, kuris užvedus pelę keičiasi; todėl juostos atrodė nevienodai (kartais mėlynas indikatorius,
-        kartais – tik juostelė viršuje). Dabar griovelis per visą aukštį ir visos jo spalvos – takelio spalva."""
+        kartais – tik juostelė viršuje). Dabar visos griovelio spalvos – takelio spalva, fonas – skilties fonas.
+        13.33: griovelis plonas (3 px) – Tk 9 jį piešia plona linija; Tk 8.6 „groovewidth“ nepaiso – takelis platus."""
         st = ttk.Style(self.root)
         if not self.slinkties_stilius_sukurtas:
             self.slinkties_stilius_sukurtas = True
@@ -18184,16 +18185,18 @@ class Sniegas:
                 pass  # jau sukurti
             st.layout(SLINKTIES_STILIUS, [("Maza.Horizontal.Scale.trough", {"sticky": "nswe", "children": [
                 ("Maza.Horizontal.Scale.slider", {"side": "left", "sticky": ""})]})])
-            st.configure(SLINKTIES_STILIUS, borderwidth=0, troughrelief="flat", groovewidth=11)
-            self.slinkties_takelis(SLINKTIES_STILIUS, "#c6cfdb")
+            st.configure(SLINKTIES_STILIUS, borderwidth=0, troughrelief="flat", groovewidth=3)
+            self.slinkties_takelis(SLINKTIES_STILIUS, "#aebccd", str(st.lookup("TFrame", "background")) or None)
         return SLINKTIES_STILIUS
 
-    def slinkties_takelis(self, stilius, spalva):
+    def slinkties_takelis(self, stilius, spalva, fonas=None):
         """Takelio spalva: Tk 9 griovelį piešia ir krašto, šviesia, tamsia spalvomis – visos vienodos, visose būsenose."""
         st = ttk.Style(self.root)
         sp = dict(troughcolor=spalva, bordercolor=spalva, lightcolor=spalva, darkcolor=spalva)
+        if fonas:  # aplink ploną griovelį – skilties fonas (Tk 9 užvedus pelę jį keisdavo)
+            sp["background"] = fonas
         st.configure(stilius, **sp)
-        st.map(stilius, **{k_: [("disabled", spalva), ("active", spalva), ("pressed", spalva)] for k_ in sp})
+        st.map(stilius, **{k_: [("disabled", v_), ("active", v_), ("pressed", v_)] for k_, v_ in sp.items()})
 
     def skaicius_su_juosta(self, tevas, v, nuo, iki, dabartine, zingsnis=1):
         """Slinkties juosta (greitai nustatyti tempiant) ir šalia – skaičiaus laukelis (tiksliai įvesti).
