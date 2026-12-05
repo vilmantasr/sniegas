@@ -470,5 +470,8 @@ tikrinti("13.29: čiaudulys apačioje – zeme; sargai: rankos, dreba; LUBOS –
          'else:  # 13.29: ekrano apačioje' in src and '"rankos", "dreba") else None' in src
          and '("senių", "senio_daleles", MAKS_SENIO_DALELIU)' in src and '("blizgesių", "blizgesiai", BLIZG_MAKS)' in src)
 
+tikrinti("13.30: sveikinimasis – pagal valytuvo laiką e[t]; bumbuliuko kritimas – ne mažiau už pusnies aukštį",
+         'not 0 <= e["t"] - sv[1] < 5' in src and 'max(o.get("W", 30), self.n["max_aukstis"] * self.k)' in src)
+
 print(f"{sum(REZ)}/{len(REZ)}")
 root.destroy()

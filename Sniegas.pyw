@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.29"
+VERSIJA = "13.30"
 DATA = "2026-12-05"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -12515,19 +12515,20 @@ class Sniegas:
 
     def valyt_sveikinasi(self, e, d, pus):
         """13.08: privažiavęs prie sniego senio (tame pačiame paviršiuje) kartais (VALYT_SVEIKINASI) sustoja, dukart
-        mirkteli švyturėliu, senis pamojuoja, tada valytuvas atsitraukia ir apsisuka. True – šį kadrą nevažiuoja."""
+        mirkteli švyturėliu, senis pamojuoja, tada valytuvas atsitraukia ir apsisuka. True – šį kadrą nevažiuoja.
+        13.30: laikas – valytuvo e["t"] (sukauptas dt), ne sieninis laikrodis (po miego ar pilno ekrano nesutapdavo)."""
         sv = e.get("sveikinasi")
-        if sv is not None and (e.get("atgal", 0) > 0 or s_nebe_cia(sv[0], e) or not 0 <= time.perf_counter() - sv[1] < 5):
+        if sv is not None and (e.get("atgal", 0) > 0 or s_nebe_cia(sv[0], e) or not 0 <= e["t"] - sv[1] < 5):
             # nukrito, kitas valytuvas atsitrenkė, senis nuėjo (ar laikas iš kitos kelionės) – sveikinimas nutrūksta
             e.update(sveikinasi=None, pamojavo=False)
             sv = None
         if sv is not None:
             s_, t0 = sv
-            if time.perf_counter() - t0 >= 0.35 and not e.get("pamojavo"):
+            if e["t"] - t0 >= 0.35 and not e.get("pamojavo"):
                 e["pamojavo"] = True
                 if s_ in self.seniai and self.senis_gali_sveikintis(s_):
                     s_.update(busena="mojuoja", t=0.0, kryptis=1 if e["x"] > s_["x"] else -1)
-            if time.perf_counter() - t0 >= VALYT_SVEIKINIMAS:
+            if e["t"] - t0 >= VALYT_SVEIKINIMAS:
                 e.update(sveikinasi=None, pamojavo=False, atgal=random.uniform(0.6, 1.0), kruvos_ilgis=0)
                 self.ivykis("valytuvai: pasisveikino su seniu")
             return True
@@ -12540,15 +12541,15 @@ class Sniegas:
             if not 0 < tarpas < 40 * self.k:
                 continue
             buvo = e.setdefault("sveikinta", {})  # tam pačiam seniui – ne dažniau kaip kas VALYT_SVEIKINIMO_PERTRAUKA
-            if 0 <= time.perf_counter() - buvo.get(id(s_), -1e9) < VALYT_SVEIKINIMO_PERTRAUKA:
+            if 0 <= e["t"] - buvo.get(id(s_), -1e9) < VALYT_SVEIKINIMO_PERTRAUKA:
                 continue
             if self.senio_uz_egles(s_["x"], s_["y"], self.senio_Ps(s_)) > 0:
                 continue  # už eglės – mojavimo nesimatytų
-            buvo[id(s_)] = time.perf_counter()
+            buvo[id(s_)] = e["t"]
             if len(buvo) > 50:
                 buvo.clear()
             if random.random() < VALYT_SVEIKINASI:
-                e.update(sveikinasi=(s_, time.perf_counter()), mirksi_iki=time.perf_counter() + 0.45, pamojavo=False)
+                e.update(sveikinasi=(s_, e["t"]), mirksi_iki=time.perf_counter() + 0.45, pamojavo=False)
                 return True
         return False
 
@@ -15222,7 +15223,8 @@ class Sniegas:
                     # iškritęs iš dangaus (pradeti_atsiradima, „nukrenta“) – tik ką prasidėjęs
                     sg["ore_y"], sg["ore_is_dangaus"] = y, o.get("anim") == "nukrenta" and o.get("t", 1.0) < 0.1
                 naujas = not krenta and sg.get("krito") and b == "rieda" and y is not None \
-                    and sg.get("ore_y") is not None and y - sg["ore_y"] > o.get("W", 30)
+                    and sg.get("ore_y") is not None and y - sg["ore_y"] > max(o.get("W", 30), self.n["max_aukstis"] * self.k)
+                # 13.30: ne mažiau už pusnies aukštį – nuo keteros į daubą nušokęs (iki ~40 px) nėra kritimas
             # 1. krenta vis į tą pačią vietą: ≥ 3 kartus per minutę, ≤ 60 px vienas nuo kito. Prie kiekvieno – kaip
             # pradėjo kristi (iškrito iš dangaus, nukrito nuo paviršiaus, nušoko ar numestas) ir nuo ko
             if naujas and rusis_o != "bumbuliukas" and sg.get("pries") == "kabo":

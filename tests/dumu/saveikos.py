@@ -501,15 +501,15 @@ try:
     tikrinti("valytuvas ir senis: sustoja, senis pamojuoja, valytuvas atsitraukia", _mojavo and
              ivykiai().get("valytuvai: pasisveikino su seniu", 0) >= 1, (_mojavo, _e.get("sveikinasi"), _e["busena"]))
     # sveikinantis atsitrenkė kitas valytuvas (atgal) arba nukrito (kitas paviršius) – sveikinimas nutrūksta
-    _e.update(sveikinasi=(_s, sn.time.perf_counter()), pamojavo=False, atgal=0.5)
+    _e.update(sveikinasi=(_s, _e["t"]), pamojavo=False, atgal=0.5)
     _r = a.valyt_sveikinasi(_e, _e["kryptis"], _pus)
     _e["atgal"] = 0
-    _e.update(sveikinasi=(_s, sn.time.perf_counter()), pamojavo=False); _pv = _e["pav"]; _e["pav"] = ("langas", -1)
+    _e.update(sveikinasi=(_s, _e["t"]), pamojavo=False); _pv = _e["pav"]; _e["pav"] = ("langas", -1)
     _r2 = a.valyt_sveikinasi(_e, _e["kryptis"], _pus); _e["pav"] = _pv
     tikrinti("valytuvas ir senis: atsitrenkus kitam ar nukritus – sveikinimas nutrūksta (nestovi įstrigęs)",
              not _r and not _r2 and _e.get("sveikinasi") is None, (_r, _r2, _e.get("sveikinasi")))
     # 13.12: langas užsidarė sveikinantis – krenta ir sveikinimo nebetęsia
-    _e.update(sveikinasi=(_s, sn.time.perf_counter()), pamojavo=True, busena="vaziuoja")
+    _e.update(sveikinasi=(_s, _e["t"]), pamojavo=True, busena="vaziuoja")
     _vp_ = a.valyt_pavirsius; a.valyt_pavirsius = lambda e_: None
     try:
         a.valytuvu_zingsnis(1 / 30)
