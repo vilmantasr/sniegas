@@ -505,10 +505,7 @@ tikrinti("A: įvedus skaičių juosta pasislenka", sc is not None and abs(float(
 print("13.31: bumbuliukas monitorių riboje – aukštesnė gretimo ruožo žemė yra siena")
 sena_f = sn.gauti_monitorius
 sn.gauti_monitorius = lambda: [((0, 0, 2560, 1440), (0, 0, 2560, 1400)), ((-1920, 200, 0, 1280), (-1920, 200, 0, 1240))]
-try:
-    a.tikrinti_ekranus()
-finally:
-    sn.gauti_monitorius = sena_f
+a.tikrinti_ekranus()  # gauti_monitorius grąžinamas tik bandymo gale – kitaip kadrų ekranų patikra juos atstatytų
 langai.clear(); random.seed(1331)
 nustatyti(bumbulai=True, bumbulu_kiekis=1, bumbulu_dingsta=False, vejas_ijungtas=False, kaupimasis=False)
 eiti(3)
@@ -540,6 +537,7 @@ b.update(busena="rieda", ore=False, pav=("zeme", i1 - 1), st=None, x=1920 - b["r
 b["y"] = a.bumbulo_pavirsius(b, b["x"])[0]; a.bumbulo_ribos(b)
 fizika(3)
 tikrinti("B: nuo aukštesnės žemės nurieda ir nukrenta ant žemesnės", b["pav"] == ("zeme", i1) and abs(b["y"] - 1400) < 20, (b["pav"], b["y"]))
+sn.gauti_monitorius = sena_f; a.tikrinti_ekranus()
 
 a.slinkties_stilius()
 _st = sn.ttk.Style(root)
@@ -547,6 +545,45 @@ tikrinti("13.32: slinkties rankenėlė – savas paveikslėlis (Tk 9 „default�
          len(a.__dict__.get("slinkties_rankeneles", ())) == 3 and "Maza.Horizontal.Scale.slider" in _st.element_names()
          and len({str(_st.lookup(sn.SLINKTIES_STILIUS, o_)) for o_ in ("troughcolor", "bordercolor", "lightcolor", "darkcolor")}) == 1,
          [str(_st.lookup(sn.SLINKTIES_STILIUS, o_)) for o_ in ("troughcolor", "bordercolor", "lightcolor", "darkcolor")])
+
+print("13.34: slinkties juostą pagauti lengviau")
+langai.clear()
+nustatyti(bumbulai=True, bumbulu_kiekis=4)
+a.kurti_sasaja()
+for _ in range(10): root.update()
+sb = a.valdikliai["bumbulu_kiekis"]; sc = sb.slankiklis
+def ev(seq, x, y=None):
+    sc.event_generate(seq, x=x, y=sc.winfo_height() // 2 if y is None else y); root.update()
+def kiek():
+    return int(float(a.kint["bumbulu_kiekis"].get()))
+def palaukti():
+    root.update(); _t.sleep(0.9); root.update()
+root.deiconify(); root.update(); w = sc.winfo_width(); h = sc.winfo_height(); 
+x0, x1 = sc.coords(0.0)[0], sc.coords(1.0)[0]
+ev("<Button-1>", x1 - 2); ev("<B1-Motion>", x1); ev("<ButtonRelease-1>", x1); palaukti()
+tikrinti("C: spustelėjus takelio gale – iškart 12", kiek() == 12, kiek())
+ev("<Button-1>", (x0 + x1) // 2); ev("<B1-Motion>", x0 + 2); ev("<B1-Motion>", x0 - 10); ev("<ButtonRelease-1>", x0 - 10); palaukti()
+tikrinti("C: spustelėjus viduryje ir tempiant į kairę – 1", kiek() == 1, kiek())
+xt = int(x0 + (x1 - x0) / 3)
+ev("<Button-1>", xt); ev("<ButtonRelease-1>", xt); palaukti()
+tikrinti("C: spustelėjus trečdalyje (be tempimo) – reikšmė ties trečdaliu, ne kraštas", 4 <= kiek() <= 5, kiek())
+ev("<Button-1>", x0 - 3); ev("<ButtonRelease-1>", x0 - 3); palaukti()
+xr = sc.coords(float(sc.get()))[0]
+ev("<Button-1>", int(xr) + 3, 1); ev("<ButtonRelease-1>", int(xr) + 3, 1); palaukti()
+tikrinti("C: pagavus pačią rankenėlę (net viršutiniame krašte) – nešokteli", kiek() == 1, kiek())
+ev("<Button-1>", int(xr) + 3, h - 1); ev("<B1-Motion>", int(xr) + 3 + int((x1 - x0) / 2), h - 1); ev("<ButtonRelease-1>", 0); palaukti()
+tikrinti("C: tempiant rankenėlę puse juostos – vidurio reikšmė", 5 <= kiek() <= 8, kiek())
+ev("<Enter>", 5)
+tikrinti("C: užvedus – rodyklė ranka", str(sc.cget("cursor")) == "hand2")
+sc.state(["disabled"]); sb.state(["disabled"]); v0 = kiek()
+ev("<Enter>", 5); ev("<Button-1>", x1); ev("<ButtonRelease-1>", x1); palaukti()
+tikrinti("C: papilkėjusi – nekeičia, rodyklė įprasta", kiek() == v0 and str(sc.cget("cursor")) == "", (kiek(), sc.cget("cursor")))
+sc.state(["!disabled"]); sb.state(["!disabled"])
+tikrinti("C: juostos aukštis ≤ laukelio, eilutė nepaaukštėjo", h <= sb.winfo_height() + 1, (h, sb.winfo_height()))
+v0 = kiek(); sc.focus_force(); root.update()
+sc.event_generate("<<NextChar>>"); palaukti()
+v1 = kiek(); sc.event_generate("<<PrevWord>>"); palaukti()
+tikrinti("C: rodyklės – po vieną (→ +1), Ctrl+← – 10 atgal iki ribos", v1 == v0 + 1 and kiek() == 1, (v0, v1, kiek()))
 
 print(f"{sum(REZ)}/{len(REZ)}")
 root.destroy()

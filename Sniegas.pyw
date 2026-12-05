@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.33"
+VERSIJA = "13.34"
 DATA = "2026-12-05"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -18170,12 +18170,16 @@ class Sniegas:
         if not self.slinkties_stilius_sukurtas:
             self.slinkties_stilius_sukurtas = True
 
-            def vienspalvis(spalva):
-                im = tk.PhotoImage(master=self.root, width=9, height=11)
-                im.put(spalva, to=(0, 0, 9, 11))
+            def rankenele(spalva, platesne=False):
+                # 13.34: paveikslėlis 11×19 (skaidrus kraštas – didesnis paspaudimo laukas, eilutė nepaaukštėja),
+                # matoma rankenėlė 9×13 nukirstais kampais; užvedus pelę – 11 px pločio
+                im = tk.PhotoImage(master=self.root, width=11, height=19)
+                k_ = 0 if platesne else 1
+                im.put(spalva, to=(k_, 4, 11 - k_, 15))
+                im.put(spalva, to=(k_ + 1, 3, 10 - k_, 16))
                 return im
             # paveikslėliai laikomi objekte – kitaip Python juos išmestų ir rankenėlė dingtų
-            self.slinkties_rankeneles = [vienspalvis(c) for c in ("#2f6fbf", "#1f5aa6", "#b9c1cb")]
+            self.slinkties_rankeneles = [rankenele("#2f6fbf"), rankenele("#1a4f96", True), rankenele("#b9c1cb")]
             rank, aktyvi, pilka = self.slinkties_rankeneles
             try:
                 st.element_create("Maza.Horizontal.Scale.trough", "from", "default")
@@ -18219,7 +18223,7 @@ class Sniegas:
         sc.set(i_juosta(float(dabartine())))
         sb = ttk.Spinbox(remas, from_=nuo, to=iki, increment=zingsnis, width=4, textvariable=v, validate="key",
                          validatecommand=self.ribu_tikrinimas(iki))
-        sc.pack(side="left")
+        sc.pack(side="left", fill="y")  # 13.34: per visą eilutės aukštį – paspausti galima ir virš / po takeliu
         sb.pack(side="left", padx=(4, 0))
 
         sekama = [False]
@@ -18247,6 +18251,57 @@ class Sniegas:
                 pass
         sc.configure(command=tempiama)
         v.trace_add("write", lambda *_: remas.after_idle(pasikeite))
+
+        # 13.34: ttk.Scale tempia tik pagavus pačią rankenėlę, o spustelėjus takelį – tik peršoka žingsniu.
+        # Dabar spustelėjus bet kur juosta iškart pagaunama: rankenėlė peršoka po pele ir tempiasi toliau
+        # (pagavus pačią rankenėlę – nešokteli, išlaikomas poslinkis).
+        poslinkis = [0.0]
+
+        def vieta(x):
+            x0, x1 = sc.coords(0.0)[0], sc.coords(1.0)[0]  # rankenėlės centras kraštuose
+            return min(1.0, max(0.0, (x - x0) / max(1.0, x1 - x0)))
+
+        def paspausta(e):
+            if sc.instate(["disabled"]):
+                return "break"
+            sc.focus_set()  # jei buvo renkama laukelyje – įvedimas užbaigiamas
+            sc.state(["pressed"])
+            xr = sc.coords(float(sc.get()))[0]
+            if abs(e.x - xr) <= 7:
+                poslinkis[0] = e.x - xr
+            else:
+                poslinkis[0] = 0.0
+                sc.set(vieta(e.x))
+            return "break"
+
+        def velkama(e):
+            if sc.instate(["pressed"]) and not sc.instate(["disabled"]):
+                sc.set(vieta(e.x - poslinkis[0]))
+            return "break"
+
+        def paleista(_e):
+            sc.state(["!pressed"])
+            return "break"
+
+        def uzvesta(_e):  # rodyklė-ranka – tik kai juostą galima keisti
+            sc.configure(cursor="" if sc.instate(["disabled"]) else "hand2")
+        sc.bind("<Button-1>", paspausta)
+        sc.bind("<B1-Motion>", velkama)
+        sc.bind("<ButtonRelease-1>", paleista)
+        sc.bind("<Enter>", uzvesta)
+
+        def klavisas(d):  # rodyklės – po vieną žingsnį (ttk.Scale žingsnis būtų visa juosta 0–1)
+            if not sc.instate(["disabled"]):
+                try:
+                    sk = float(v.get())
+                except ValueError:
+                    sk = float(dabartine())
+                sk = min(iki, max(nuo, round(sk) + d * zingsnis))
+                v.set(str(int(sk) if float(sk).is_integer() else sk))
+            return "break"
+        for seka, d in (("<<PrevChar>>", -1), ("<<NextChar>>", 1), ("<<PrevLine>>", -1), ("<<NextLine>>", 1),
+                        ("<<PrevWord>>", -10), ("<<NextWord>>", 10), ("<<PrevPara>>", -10), ("<<NextPara>>", 10)):
+            sc.bind(seka, lambda _e, d=d: klavisas(d))
         sb.slankiklis = sc
         return remas, sb
 
