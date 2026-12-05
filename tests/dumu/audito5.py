@@ -541,10 +541,10 @@ sn.gauti_monitorius = sena_f; a.tikrinti_ekranus()
 
 a.slinkties_stilius()
 _st = sn.ttk.Style(root)
-tikrinti("13.32: slinkties rankenėlė – savas paveikslėlis (Tk 9 „default“ – apvali), takelio spalvos vienodos",
+tikrinti("13.32/13.35: slinkties rankenėlė ir takelis – savi paveikslėliai (vienodi Tk 8.6 ir Tk 9)",
          len(a.__dict__.get("slinkties_rankeneles", ())) == 3 and "Maza.Horizontal.Scale.slider" in _st.element_names()
-         and len({str(_st.lookup(sn.SLINKTIES_STILIUS, o_)) for o_ in ("troughcolor", "bordercolor", "lightcolor", "darkcolor")}) == 1,
-         [str(_st.lookup(sn.SLINKTIES_STILIUS, o_)) for o_ in ("troughcolor", "bordercolor", "lightcolor", "darkcolor")])
+         and str(_st.layout(sn.SLINKTIES_STILIUS)).count(".Maza.Horizontal.Scale.trough") == 1
+         and all(e_ in _st.element_names() for e_ in a.slinkties_takeliai.values()), (_st.layout(sn.SLINKTIES_STILIUS), a.__dict__.get("slinkties_takeliai")))
 
 print("13.34: slinkties juostą pagauti lengviau")
 langai.clear()
@@ -582,6 +582,9 @@ sc.state(["!disabled"]); sb.state(["!disabled"])
 tikrinti("C: juostos aukštis ≤ laukelio, eilutė nepaaukštėjo", h <= sb.winfo_height() + 1, (h, sb.winfo_height()))
 v0 = kiek(); sc.focus_force(); root.update()
 sc.event_generate("<<NextChar>>"); palaukti()
+sc.event_generate("<<PrevLine>>"); palaukti(); v_aukst = kiek()
+sc.event_generate("<<NextLine>>"); palaukti()
+tikrinti("13.35: ↑ didina, ↓ mažina – kaip skaičiaus laukelyje", v_aukst == v0 + 2 and kiek() == v0 + 1, (v0, v_aukst, kiek()))
 v1 = kiek(); sc.event_generate("<<PrevWord>>"); palaukti()
 tikrinti("C: rodyklės – po vieną (→ +1), Ctrl+← – 10 atgal iki ribos", v1 == v0 + 1 and kiek() == 1, (v0, v1, kiek()))
 
