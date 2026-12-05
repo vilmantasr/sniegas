@@ -466,5 +466,9 @@ a.vsync_periodas, a.vsync_kas = P0, k0_
 tikrinti("lėto kadro ir stabtelėjimo ribos – pagal kadro periodą", r120 == (20.0, 16.0) and abs(r15[0] - 80) < 0.1
          and abs(r15[1] - 66.7) < 0.1, (r120, r15))
 
+tikrinti("13.29: čiaudulys apačioje – zeme; sargai: rankos, dreba; LUBOS – ir seniams, blizgesiams",
+         'else:  # 13.29: ekrano apačioje' in src and '"rankos", "dreba") else None' in src
+         and '("senių", "senio_daleles", MAKS_SENIO_DALELIU)' in src and '("blizgesių", "blizgesiai", BLIZG_MAKS)' in src)
+
 print(f"{sum(REZ)}/{len(REZ)}")
 root.destroy()

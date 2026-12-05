@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.28"
+VERSIJA = "13.29"
 DATA = "2026-12-05"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -10395,6 +10395,8 @@ class Sniegas:
                      "gyv": 2.5, "d": max(2, round(Ps * random.choice((1.5, 2.0, 2.5))))}
                 if lange:
                     d["l"], d["is_lango"] = True, s_["st"]["t"] if s_.get("st") else self.lango_t_po(d["x"], d["y"])
+                else:  # 13.29: ekrano apačioje – ant langų nenusileidžia (kaip valyt_debesis)
+                    d["zeme"] = True
                 self.valyt_daleles.append(d)
         n0 = len(self.pustomos)
         self.senio_nupusti(s_, lygis, lygis * SENIO_CIAUDI_LIEKA, Ps)
@@ -15103,8 +15105,8 @@ class Sniegas:
                 eil.append(f"RAM {proc[0]:.0f} MB, GDI {proc[1]}, USER {proc[2]}")
             # 13.28: dalelių kiekiai (ir kuris pasiekė lubas) – išaugusius ar užstrigusius matyti iš karto
             dal = [(v, len(self.__dict__.get(a_) or ()), r_) for v, a_, r_ in (
-                ("valytuvų", "valyt_daleles", MAKS_VALYT_DALELIU), ("senių", "senio_daleles", None),
-                ("pustomų", "pustomos", None), ("blizgesių", "blizgesiai", None))]
+                ("valytuvų", "valyt_daleles", MAKS_VALYT_DALELIU), ("senių", "senio_daleles", MAKS_SENIO_DALELIU),
+                ("pustomų", "pustomos", None), ("blizgesių", "blizgesiai", BLIZG_MAKS))]
             eil.append("dalelių " + ", ".join(f"{v} {n_}" + (" (LUBOS)" if r_ and n_ >= r_ else "") for v, n_, r_ in dal))
             if self.__dict__.get("alfa") is not None and (self.alfa.veikia or self.alfa.klaida):
                 eil.append(self.alfa.suvestine())
@@ -15285,7 +15287,8 @@ class Sniegas:
             # 5a. (13.28) užstrigo tarpinėje būsenoje: senis meta, čiaudi, mojuoja… ilgiau nei 20 s (pele laikomas – 120 s);
             # valytuvas – verstuvas pakeltas > 20 s arba sveikinasi ir kartu važiuoja atbulas (prieštaringa)
             if rusis_o == "senis":
-                riba = 120 if b == "kabo" else 20 if b in ("meta", "sauna", "ciaudi", "mojuoja", "dairosi", "nukrenta") else None
+                riba = 120 if b == "kabo" else 20 if b in ("meta", "sauna", "ciaudi", "mojuoja", "dairosi", "nukrenta",
+                                                      "rankos", "dreba") else None
                 if riba is not None and sg.get("busena_b") == b:
                     if t - sg["busena_nuo"] > riba:
                         self.sargo_pranesimas(o, "busena", kas, f"„{b}“ jau {t - sg['busena_nuo']:.0f} s")
