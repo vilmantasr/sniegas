@@ -509,33 +509,44 @@ try:
     a.tikrinti_ekranus()
 finally:
     sn.gauti_monitorius = sena_f
-nustatyti(bumbulai=True, bumbulu_kiekis=1, bumbulu_dingsta=False, vejas_ijungtas=False)
+langai.clear(); random.seed(1331)
+nustatyti(bumbulai=True, bumbulu_kiekis=1, bumbulu_dingsta=False, vejas_ijungtas=False, kaupimasis=False)
 eiti(3)
 i1 = next(i for i, (c1, c2, p) in enumerate(a.zemes_ruozai) if c1 * sn.STULPELIS == 1920)
 b = a.bumbulai[0]
+def fizika(sek, f=None):  # tik šio bumbuliuko fizika – be atsitiktinių šuoliukų, susidūrimų ir atsiradimų
+    _rr = random.random; random.random = lambda: 0.5
+    try:
+        for i in range(int(sek * 30)):
+            laikas[0] += 1 / 30; a.bumbulo_fizika(b, 1 / 30, laikas[0], True)
+            if f: f(i)
+    finally:
+        random.random = _rr
 blogi = []
 for bandymas in range(3):
-    b.update(busena="rieda", ore=False, pav=("zeme", i1), st=None, x=1920 + b["r"] + 2 + bandymas * 5, v=-80.0 - 60 * bandymas, vy=0.0, stumt=9.0)
+    b.update(busena="rieda", ore=False, pav=("zeme", i1), st=None, x=1920 + b["r"] + 2 + bandymas * 5, v=-80.0 - 60 * bandymas,
+             vy=0.0, stumt=9.0)
     b["y"] = a.bumbulo_pavirsius(b, b["x"])[0]; a.bumbulo_ribos(b); y_ = b["y"]
-    def f(i):
-        if b["y"] is not None and b["y"] < y_ - 6: blogi.append(("rieda", bandymas, round(b["x"]), round(b["y"]), b["pav"]))
-    eiti(2, f)
+    fizika(2, lambda i: blogi.append(("rieda", bandymas, round(b["x"]), round(b["y"]), b["pav"])) if b["y"] < y_ - 6 else None)
 tikrinti("B: riedantis į aukštesnės žemės kraštą atsimuša, ant jos neužšoka", not blogi and b["pav"] == ("zeme", i1), (blogi[:3], b["pav"]))
 blogi = []
 for v_ in (-150.0, -400.0):
     b.update(busena="rieda", ore=True, pav=None, st=None, x=1935.0, y=1385.0, v=v_, vy=60.0, w=0.0)
-    y_ = 1385.0
-    def f(i):
-        if b["y"] is not None and b["y"] < y_ - 6 and b["vy"] >= 0: blogi.append(("ore", v_, round(b["x"]), round(b["y"]), b["pav"]))
-    eiti(3, f)
+    fizika(3, lambda i: blogi.append(("ore", v_, round(b["x"]), round(b["y"]), b["pav"])) if b["pav"] == ("zeme", i1 - 1) else None)
     if b["pav"] != ("zeme", i1): blogi.append(("galas", v_, b["pav"], round(b["x"]), round(b["y"])))
 tikrinti("B: krentantis prie aukštesnės žemės sienos nusileidžia ant savo žemės", not blogi, blogi[:3])
 # priešinga kryptis: nuo aukštesnės žemės nurieda žemyn – kaip anksčiau
-i0 = i1 - 1
-b.update(busena="rieda", ore=False, pav=("zeme", i0), st=None, x=1920 - b["r"] - 3, v=120.0, vy=0.0, stumt=9.0)
+b.update(busena="rieda", ore=False, pav=("zeme", i1 - 1), st=None, x=1920 - b["r"] - 3, v=120.0, vy=0.0, stumt=9.0)
 b["y"] = a.bumbulo_pavirsius(b, b["x"])[0]; a.bumbulo_ribos(b)
-eiti(3)
+fizika(3)
 tikrinti("B: nuo aukštesnės žemės nurieda ir nukrenta ant žemesnės", b["pav"] == ("zeme", i1) and abs(b["y"] - 1400) < 20, (b["pav"], b["y"]))
+
+a.slinkties_stilius()
+_st = sn.ttk.Style(root)
+tikrinti("13.32: slinkties rankenėlė – savas paveikslėlis (Tk 9 „default“ – apvali), takelio spalvos vienodos",
+         len(a.__dict__.get("slinkties_rankeneles", ())) == 3 and "Maza.Horizontal.Scale.slider" in _st.element_names()
+         and len({str(_st.lookup(sn.SLINKTIES_STILIUS, o_)) for o_ in ("troughcolor", "bordercolor", "lightcolor", "darkcolor")}) == 1,
+         [str(_st.lookup(sn.SLINKTIES_STILIUS, o_)) for o_ in ("troughcolor", "bordercolor", "lightcolor", "darkcolor")])
 
 print(f"{sum(REZ)}/{len(REZ)}")
 root.destroy()

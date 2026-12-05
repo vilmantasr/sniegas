@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.31"
+VERSIJA = "13.32"
 DATA = "2026-12-05"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -16370,8 +16370,7 @@ class Sniegas:
             # slinkties juostos takelis – kiek tamsesnis (tamsiame fone – šviesesnis) skilties fono atspalvis
             takelis = _maisyti(fonas, "#ffffff", 0.22) if tamsus else \
                 "#%02x%02x%02x" % tuple(int(int(fonas[i:i + 2], 16) * 0.86) for i in (1, 3, 5))
-            st.configure(f"{pr}.{SLINKTIES_STILIUS}", troughcolor=takelis)
-            st.map(f"{pr}.{SLINKTIES_STILIUS}", troughcolor=[("disabled", takelis)])
+            self.slinkties_takelis(f"{pr}.{SLINKTIES_STILIUS}", takelis)
         if antraste:
             st.configure(f"{pr}.Antraste.TCheckbutton", foreground=antraste, font=("Segoe UI", 10, "bold"))
             st.configure(f"{pr}.Antraste.TLabelframe.Label", foreground=antraste, font=("Segoe UI", 10, "bold"))
@@ -18162,21 +18161,39 @@ class Sniegas:
 
     def slinkties_stilius(self):
         """Windows (vista) juosta stambi – jos rankenėlė aukštesnė už skaičiaus laukelį, todėl eilutės išsiplečia.
-        Juosta sudedama iš „default“ temos elementų (jie yra visose temose): plonas takelis ir maža rankenėlė."""
+        Takelis – „default“ temos elementas (jis yra visose temose), rankenėlė – savas vienspalvis paveikslėlis.
+        13.32: Tk 9 (Python 3.14) „default“ tema rankenėlę piešia apvalią, takelį – siaurą griovelį su mėlynu
+        užpildu ir fonu, kuris užvedus pelę keičiasi; todėl juostos atrodė nevienodai (kartais mėlynas indikatorius,
+        kartais – tik juostelė viršuje). Dabar griovelis per visą aukštį ir visos jo spalvos – takelio spalva."""
         st = ttk.Style(self.root)
         if not self.slinkties_stilius_sukurtas:
             self.slinkties_stilius_sukurtas = True
+
+            def vienspalvis(spalva):
+                im = tk.PhotoImage(master=self.root, width=9, height=11)
+                im.put(spalva, to=(0, 0, 9, 11))
+                return im
+            # paveikslėliai laikomi objekte – kitaip Python juos išmestų ir rankenėlė dingtų
+            self.slinkties_rankeneles = [vienspalvis(c) for c in ("#2f6fbf", "#1f5aa6", "#b9c1cb")]
+            rank, aktyvi, pilka = self.slinkties_rankeneles
             try:
-                for el in ("trough", "slider"):
-                    st.element_create(f"Maza.Horizontal.Scale.{el}", "from", "default")
+                st.element_create("Maza.Horizontal.Scale.trough", "from", "default")
+                st.element_create("Maza.Horizontal.Scale.slider", "image", rank, ("disabled", pilka),
+                                  ("pressed", aktyvi), ("active", aktyvi))
             except tk.TclError:
                 pass  # jau sukurti
             st.layout(SLINKTIES_STILIUS, [("Maza.Horizontal.Scale.trough", {"sticky": "nswe", "children": [
                 ("Maza.Horizontal.Scale.slider", {"side": "left", "sticky": ""})]})])
-            st.configure(SLINKTIES_STILIUS, sliderlength=9, sliderthickness=11, sliderrelief="flat", borderwidth=0,
-                         troughcolor="#c6cfdb", troughrelief="flat", background="#2f6fbf")
-            st.map(SLINKTIES_STILIUS, background=[("disabled", "#b9c1cb"), ("active", "#1f5aa6")])
+            st.configure(SLINKTIES_STILIUS, borderwidth=0, troughrelief="flat", groovewidth=11)
+            self.slinkties_takelis(SLINKTIES_STILIUS, "#c6cfdb")
         return SLINKTIES_STILIUS
+
+    def slinkties_takelis(self, stilius, spalva):
+        """Takelio spalva: Tk 9 griovelį piešia ir krašto, šviesia, tamsia spalvomis – visos vienodos, visose būsenose."""
+        st = ttk.Style(self.root)
+        sp = dict(troughcolor=spalva, bordercolor=spalva, lightcolor=spalva, darkcolor=spalva)
+        st.configure(stilius, **sp)
+        st.map(stilius, **{k_: [("disabled", spalva), ("active", spalva), ("pressed", spalva)] for k_ in sp})
 
     def skaicius_su_juosta(self, tevas, v, nuo, iki, dabartine, zingsnis=1):
         """Slinkties juosta (greitai nustatyti tempiant) ir šalia – skaičiaus laukelis (tiksliai įvesti).
