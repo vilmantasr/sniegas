@@ -394,5 +394,77 @@ a.n["sniego_senis"] = True; a.n["senio_dydis"] = 100
 tikrinti("13.27: vėluojantis kadras – pagal tikrąjį periodą", "if nuokr > 0.5 * tikslas:" in src
          and "nuokr > 0.5 * 1000 / self.n[\"fps\"]" not in src)
 
+
+print("12. (13.28) Septinto audito pataisos")
+src = open(sys.argv[1], encoding="utf-8").read()
+e1 = {"x": 500.0, "kryptis": 1, "pav": ("zeme",), "sveikinasi": ("s", 0.0), "pamojavo": True}
+e2 = {"x": 560.0, "kryptis": -1, "pav": ("zeme",), "sveikinasi": ("s", 0.0), "pamojavo": True}
+a.valyt_susidurimas(e1, e2, ([0.0] * 400, 0, 1000, 0, 1200))
+tikrinti("susidūrus – sveikinimasis nutraukiamas abiem", not e1["sveikinasi"] and not e2["sveikinasi"] and e1["atgal"] > 0
+         and not e1["pamojavo"])
+tikrinti("išvengiant – sveikinimasis nutraukiamas, besisveikinantis nevengia",
+         'e.update(kryptis=-d, sveikinasi=None, pamojavo=False)' in src and 'and not e.get("sveikinasi") \\' in src)
+tikrinti("atkarpa kerta stačiakampį", sn.atkarpa_kerta(0, 0, 100, 0, 40, -5, 50, 5) and not sn.atkarpa_kerta(0, 0, 30, 0, 40, -5, 50, 5)
+         and sn.atkarpa_kerta(45, -20, 45, 20, 40, -5, 50, 5) and not sn.atkarpa_kerta(0, 10, 100, 10, 40, -5, 50, 5)
+         and sn.atkarpa_kerta(45, 0, 45, 0, 40, -5, 50, 5))
+tirpo = []
+_zi = a.ziburelis_istirpsta; a.ziburelis_istirpsta = tirpo.append
+a.ziburelai.append({"busena": "budi", "x": 300.0, "y": 200.0}); a.P = 2
+d_ = {"x": 270.0, "y": 200.0, "vx": 1500.0, "vy": 0.0}  # per 1/15 s – 100 px, kiaurai pro 24 px zoną
+a.gniuzte_pataike_kitur(d_, 1 / 15)
+a.ziburelai.pop(); a.ziburelis_istirpsta = _zi
+tikrinti("greita gniūžtė nebepraskrenda kiaurai žiburėlio", d_.get("i_seni") and len(tirpo) == 1)
+s_ = {"mina": 0.0}
+tikrinti("senio minos kaupiklis – %= (nebeauga)", 's_["mina"] %= S' in src)
+tikrinti("nuo žemės pažerti purslai ant langų nenusileidžia, nuo lango – tik ant ne aukštesnio",
+         'not d.get("zeme")' in src and 'st["t"] >= lt - 0.5:' in src and 'd["zeme"] = True' in src)
+pg = dict(sn.PARUOSTUKAI)
+nust_puga = sn.paruostuko_nustatymai(pg["Pūga"])
+nust_ramus = sn.paruostuko_nustatymai(pg["Ramus vakaras"])
+tikrinti("paruoštukai: „Pūga“ nebekeičia lempučių animacijos, „Ramus vakaras“ – keičia", "senio_lempuciu_animacija" not in nust_puga
+         and nust_ramus.get("senio_lempuciu_animacija") == "sviecia")
+a.k, a.P = 1.0, 2; a.n["snaigiu_stilius"] = "pikseliai"
+tikrinti("paruoštukai: „Darbui“ 1080p „Pixel art“ – be ⚠, „Pūga“ / „Šventė“ – 90 %", pg["Darbui"]["dydis"] >= a.mazinimo_riba("dydis")
+         and pg["Pūga"]["dydis"] == pg["Šventė"]["dydis"] == 90)
+a.n["snaigiu_stilius"] = "iprastos"
+tikrinti("kalba: „Veikia tik tada, kai“, be „pikseliai“, EN – „Sniegas“, „Stand still“, be tarpo prieš %",
+         "Veikia, tik kai" not in src and "pikseliai išnyksta" not in src and "the Snow icon" not in src
+         and '"Snow – performance' not in src and "Just stands still" not in src and "below {m} %" not in src
+         and "sniego seniai paslysta" in src and "30 – maža apkrova" in src)
+tikrinti("išverstas kiekvienas naujas tekstas", all(t_ in sn.EN for t_ in (
+    "⚠ Veikia tik tada, kai įjungtos „Snaigės“.", "Sninga lėtai, eglutės, sniego seniai",
+    "Ištirpsta – taškai išnyksta po vieną; kitur taip pat po vieną susidaro.")))
+# diagnostika
+k0 = a.__dict__.get("d_kabliuku_klaidos", 0)
+for _ in range(5): a.kabliuko_klaida("bandymas", ValueError("x"))
+tikrinti("kabliuko klaidos skaičiuojamos", a.d_kabliuku_klaidos == k0 + 5)
+tikrinti("kabliukuose – nebe tylus „pass“", src.count('self.kabliuko_klaida("_lango_ivykis", e_)') == 4
+         and 'self.kabliuko_klaida("_perdangos_procedura_", e_)' in src)
+irasai = []
+_r = sn.ZURNALAS.rasyti; sn.ZURNALAS.rasyti = lambda t_, **kw: irasai.append(t_)
+a.__dict__.pop("istekliu_baze", None); a.__dict__.pop("istekliu_pradzia", None)
+a.istekliu_sargas((100.0, 500, 300, 0), 1000.0); a.istekliu_sargas((100.0, 500, 300, 0), 1120.0)
+a.istekliu_sargas((120.0, 650, 310, 0), 1180.0); n1 = len(irasai)
+a.istekliu_sargas((130.0, 900, 310, 0), 1240.0); n2 = len(irasai)
+a.istekliu_sargas((130.0, 950, 310, 0), 1300.0); n3 = len(irasai)
+tikrinti("GDI nutekėjimo sargas: bazė po ~2 min, pranešama kartą kiekvienam dvigubėjimui", n1 == 0 and n2 == 1 and n3 == 1
+         and "GDI auga (+400" in irasai[0], irasai)
+irasai.clear()
+a.sargai_visada = True
+v_ = {"busena": "eina", "x": float("nan"), "y": 100.0, "kryptis": 1}
+pr0 = len(a.__dict__.get("sargu_pranesimai", []))
+a.seniai.append(v_); a.sargu_zingsnis(1 / 30); a.seniai.remove(v_)
+pr = a.__dict__.get("sargu_pranesimai", [])[pr0:]
+tikrinti("sargas: nan koordinatė pranešama (ir nenulaužia pranešimo)", any("neskaitinė" in e_[2] and "nan" in e_[2] for e_ in pr), pr)
+sn.ZURNALAS.rasyti = _r
+P0, k0_ = a.vsync_periodas, a.vsync_kas
+a.vsync_periodas, a.vsync_kas = 1 / 120, 1
+laikas[0] += 1 / 120; a._kadras(); r120 = a.diag_ribos
+a.vsync_periodas, a.vsync_kas = 1 / 60, 4
+laikas[0] += 1 / 15; a._kadras(); r15 = a.diag_ribos
+a.vsync_periodas, a.vsync_kas = P0, k0_
+tikrinti("lėto kadro ir stabtelėjimo ribos – pagal kadro periodą", r120 == (20.0, 16.0) and abs(r15[0] - 80) < 0.1
+         and abs(r15[1] - 66.7) < 0.1, (r120, r15))
+
 print(f"{sum(REZ)}/{len(REZ)}")
 root.destroy()
