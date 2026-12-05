@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.30"
+VERSIJA = "13.31"
 DATA = "2026-12-05"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -9056,6 +9056,14 @@ class Sniegas:
             return 0.0
         return max(-1.0, min(1.0, (d_[0] - k_[0]) / (1.6 * b["r"])))
 
+    def bumbulo_siena(self, x, y):
+        """13.31: ar ekrano apačioje ties x žemė aukščiau už y (gretimo, žemesnio monitoriaus apačia) – tai siena.
+        Anksčiau bumbuliukas nuo tokio ruožo krašto „nuriedėdavo“ ir kitame kadre atsidurdavo ant aukštesnės žemės."""
+        c = int(x // STULPELIS)
+        if 0 <= c < len(self.pagrindas) and self.pagrindas[c] is not None:
+            return self.pagrindas[c] - self.virsus_be_kruvu(c) < y - 3 * self.k
+        return False
+
     def bumbulo_nusileidimas(self, b, y0):
         """Krentantis bumbuliukas – ar kirto kokį nors paviršių (langą ar žemę). Grąžina (raktas, langas, y)."""
         x, y1, S = b["x"], b["y"], STULPELIS
@@ -9126,12 +9134,15 @@ class Sniegas:
             y0 = b["y"]
             b["vy"] += g * dt
             b["v"] += (vejas - b["v"]) * 0.1 * dt
+            x0 = b["x"]
             b["x"] += b["v"] * dt
             b["y"] += b["vy"] * dt
             b["kampas"] += b["w"] * dt
             if b["x"] < r or b["x"] > self.vw - r:  # ekrano kraštas – atsimuša
                 b["x"] = max(r, min(self.vw - r, b["x"]))
                 b["v"] = -b["v"] * 0.5
+            elif b["v"] and self.bumbulo_siena(b["x"] + math.copysign(r, b["v"]), y0):  # aukštesnė žemė – atsimuša
+                b["x"], b["v"] = x0, -b["v"] * 0.5
             if b["vy"] > 0:
                 kur = self.bumbulo_nusileidimas(b, y0)
                 if kur is not None:
@@ -9196,10 +9207,10 @@ class Sniegas:
         dx = b["v"] * dt
         b["x"] += dx
         b["kampas"] += dx / r  # rieda, o ne slysta: pasisukimas atitinka nuriedėtą kelią
-        if pav[0] == "zeme":  # ekrano kraštai – sienos; kitur (ruožo, lango kraštas) – nurieda
-            if b["x"] - r < 0 or (b["x"] - r < lo and lo <= 0):
+        if pav[0] == "zeme":  # ekrano kraštai ir aukštesnė gretimo ruožo žemė – sienos; kitur – nurieda
+            if b["x"] - r < 0 or (b["x"] - r < lo and (lo <= 0 or self.bumbulo_siena(lo - 1, b["y"]))):
                 b["x"], b["v"], b["kryptis"] = max(lo, 0) + r, abs(b["v"]) * 0.5, 1
-            elif b["x"] + r > self.vw or (b["x"] + r > hi and hi >= self.vw):
+            elif b["x"] + r > self.vw or (b["x"] + r > hi and (hi >= self.vw or self.bumbulo_siena(hi, b["y"]))):
                 b["x"], b["v"], b["kryptis"] = min(hi, self.vw) - r, -abs(b["v"]) * 0.5, -1
             if abs(b["v"]) > 5 * k:
                 self.bumbulas_aria(b, dabar)
@@ -18191,16 +18202,27 @@ class Sniegas:
         sc.pack(side="left")
         sb.pack(side="left", padx=(4, 0))
 
+        sekama = [False]
+
         def tempiama(p):
+            if sekama[0]:  # juostą pastūmė pati programa (pasikeite), ne naudotojas
+                return
             sk = str(int(round(is_juostos(float(p)))))
             if sk != v.get():
                 v.set(sk)
 
         def pasikeite():
+            # 13.31: juosta tik seka reikšmę ir jos neperrašo. Anksčiau sc.set() iškviesdavo tempiama(), o ši – reikšmę,
+            # apribotą senomis juostos ribomis: pritaikius ar importavus nustatymus su išplėstomis ribomis, kol sąsaja
+            # dar nesukurta iš naujo, kiekiai būdavo nukerpami (24 bumbuliukai → 12, 10 senių → 5).
             try:
                 sk = float(dabartine())
                 if abs(is_juostos(float(sc.get())) - sk) >= 0.5:  # juosta – ten, kur tikroji (apribota) reikšmė
-                    sc.set(i_juosta(sk))
+                    sekama[0] = True
+                    try:
+                        sc.set(i_juosta(sk))
+                    finally:
+                        sekama[0] = False
             except (tk.TclError, ValueError):
                 pass
         sc.configure(command=tempiama)

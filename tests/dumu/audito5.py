@@ -473,5 +473,69 @@ tikrinti("13.29: čiaudulys apačioje – zeme; sargai: rankos, dreba; LUBOS –
 tikrinti("13.30: sveikinimasis – pagal valytuvo laiką e[t]; bumbuliuko kritimas – ne mažiau už pusnies aukštį",
          'not 0 <= e["t"] - sv[1] < 5' in src and 'max(o.get("W", 30), self.n["max_aukstis"] * self.k)' in src)
 
+print("13.31: išplėstos ribos nenukerpamos senų valdiklių juostomis")
+import time as _t
+a.n["be_apribojimu"] = False; a.be_apribojimu_kint.set(False); a.kurti_sasaja(); root.update()
+for (r, v) in (("bumbulu_kiekis", 24), ("senio_kiekis", 10), ("valytuvu_kiekis", 12)):
+    nustatyti(**{"bumbulai": True, "sniego_senis": True, "valytuvai": True, "be_apribojimu": True, r: v})
+    for _ in range(5): root.update()
+    _t.sleep(1.0)
+    for _ in range(5): root.update()
+    tikrinti(f"A: {r}={v} su išplėstomis ribomis išlieka", a.n[r] == v, (a.n[r], a.n["be_apribojimu"]))
+    nustatyti(be_apribojimu=False)
+    for _ in range(5): root.update()
+    _t.sleep(1.0)
+    for _ in range(5): root.update()
+    tikrinti(f"A: grįžus į įprastas – {r} ribose", a.leistinos(r)[0] <= a.n[r] <= a.leistinos(r)[1], (a.n[r], a.leistinos(r)))
+nustatyti(bumbulai=True, be_apribojimu=False, bumbulu_kiekis=24); root.update(); _t.sleep(1); root.update()
+tikrinti("A: įprastos ribos + 24 → apribota iki 12", a.n["bumbulu_kiekis"] == 12, a.n["bumbulu_kiekis"])
+nustatyti(bumbulai=True, be_apribojimu=True, bumbulu_kiekis=24); root.update(); _t.sleep(1); root.update()
+a.be_apribojimu_kint.set(False); a.perjungti_apribojimus(); root.update(); _t.sleep(1); root.update()
+tikrinti("A: išjungus išplėstas varnele – 24 → 12", a.n["bumbulu_kiekis"] == 12, a.n["bumbulu_kiekis"])
+sb = a.valdikliai.get("bumbulu_kiekis"); sc = getattr(sb, "slankiklis", None)
+blog = []
+if sc is not None:
+    for p_, lauk in ((1.0, "12"), (0.0, "1")):
+        sc.set(p_); root.update(); _t.sleep(1); root.update()
+        if a.kint["bumbulu_kiekis"].get() != lauk or a.n["bumbulu_kiekis"] != int(lauk): blog.append((p_, a.kint["bumbulu_kiekis"].get(), a.n["bumbulu_kiekis"]))
+tikrinti("A: naudotojo tempiama juosta tebekeičia reikšmę", sc is not None and not blog, blog)
+a.kint["bumbulu_kiekis"].set("9"); a.pakeista("bumbulu_kiekis"); root.update(); _t.sleep(0.5); root.update()
+tikrinti("A: įvedus skaičių juosta pasislenka", sc is not None and abs(float(sc.get()) - 8 / 11) < 0.02, sc.get() if sc else None)
+
+print("13.31: bumbuliukas monitorių riboje – aukštesnė gretimo ruožo žemė yra siena")
+sena_f = sn.gauti_monitorius
+sn.gauti_monitorius = lambda: [((0, 0, 2560, 1440), (0, 0, 2560, 1400)), ((-1920, 200, 0, 1280), (-1920, 200, 0, 1240))]
+try:
+    a.tikrinti_ekranus()
+finally:
+    sn.gauti_monitorius = sena_f
+nustatyti(bumbulai=True, bumbulu_kiekis=1, bumbulu_dingsta=False, vejas_ijungtas=False)
+eiti(3)
+i1 = next(i for i, (c1, c2, p) in enumerate(a.zemes_ruozai) if c1 * sn.STULPELIS == 1920)
+b = a.bumbulai[0]
+blogi = []
+for bandymas in range(3):
+    b.update(busena="rieda", ore=False, pav=("zeme", i1), st=None, x=1920 + b["r"] + 2 + bandymas * 5, v=-80.0 - 60 * bandymas, vy=0.0, stumt=9.0)
+    b["y"] = a.bumbulo_pavirsius(b, b["x"])[0]; a.bumbulo_ribos(b); y_ = b["y"]
+    def f(i):
+        if b["y"] is not None and b["y"] < y_ - 6: blogi.append(("rieda", bandymas, round(b["x"]), round(b["y"]), b["pav"]))
+    eiti(2, f)
+tikrinti("B: riedantis į aukštesnės žemės kraštą atsimuša, ant jos neužšoka", not blogi and b["pav"] == ("zeme", i1), (blogi[:3], b["pav"]))
+blogi = []
+for v_ in (-150.0, -400.0):
+    b.update(busena="rieda", ore=True, pav=None, st=None, x=1935.0, y=1385.0, v=v_, vy=60.0, w=0.0)
+    y_ = 1385.0
+    def f(i):
+        if b["y"] is not None and b["y"] < y_ - 6 and b["vy"] >= 0: blogi.append(("ore", v_, round(b["x"]), round(b["y"]), b["pav"]))
+    eiti(3, f)
+    if b["pav"] != ("zeme", i1): blogi.append(("galas", v_, b["pav"], round(b["x"]), round(b["y"])))
+tikrinti("B: krentantis prie aukštesnės žemės sienos nusileidžia ant savo žemės", not blogi, blogi[:3])
+# priešinga kryptis: nuo aukštesnės žemės nurieda žemyn – kaip anksčiau
+i0 = i1 - 1
+b.update(busena="rieda", ore=False, pav=("zeme", i0), st=None, x=1920 - b["r"] - 3, v=120.0, vy=0.0, stumt=9.0)
+b["y"] = a.bumbulo_pavirsius(b, b["x"])[0]; a.bumbulo_ribos(b)
+eiti(3)
+tikrinti("B: nuo aukštesnės žemės nurieda ir nukrenta ant žemesnės", b["pav"] == ("zeme", i1) and abs(b["y"] - 1400) < 20, (b["pav"], b["y"]))
+
 print(f"{sum(REZ)}/{len(REZ)}")
 root.destroy()
