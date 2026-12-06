@@ -11,7 +11,7 @@ Sniegas paverčia Windows darbalaukį žiema: snaigės krenta virš langų, kaup
 - Vėjas pusto sniegą nuo langų ir pusnių, ant langų susidaro ledas, o sniegas kartais sužiba kibirkštėle – prie lempučių ir per fejerverkus jų spalva.
 - Sniegu rieda bumbuliukai.
 - Vaikšto sniego seniai, mėtosi gniūžtėmis. Juos galima pačiupti pele už šaliko.
-- Seniai spardo bumbuliukus, paslysta, šaudo konfeti, rankoje laiko šluotą, čiaudo o susidūrę - subyra.
+- Seniai spardo bumbuliukus, paslysta, šaudo konfeti, rankoje laiko šluotą, čiaudo, o susidūrę – subyra.
 - Ilgai stovintis senis užsnūsta: kyla „z“ raidės, pabudęs apsidairo.
 - Sniego valytuvai stumia sniego krūvą, o kartu ir pakeliui pasitaikiusius bumbuliukus. Kartais sustoja pasisveikinti su seniu, o šis pamojuoja.
 - Retkarčiais atskrenda žiburėliai – šviesos kamuoliukai ir žvaigždelės. Žvaigždelė nutupia ant eglės viršūnės – tada sužimba visos tos eglės lemputės. Kartais ji pasidalija į kelias žvaigždeles, kurios nuskrenda ant kitų eglių.
@@ -19,8 +19,8 @@ Sniegas paverčia Windows darbalaukį žiema: snaigės krenta virš langų, kaup
 - Pagal laikrodį danguje iššaunami fejerverkai.
 - Yra paruošti nustatymų rinkiniai: nuo ramaus snygio iki pūgos.
 - Sąsaja lietuvių arba anglų kalba.
-
-<img width="1532" height="1003" alt="pythonw_PCn7xHkYzY" src="https://github.com/user-attachments/assets/2465dd59-eb21-4e6d-a8bb-172d83964889" />
+- 
+<img width="1532" height="1003" alt="sniegas1339" src="https://github.com/user-attachments/assets/bb7caf87-fb21-4125-9c42-507149ba045c" />
 
 ## Reikalavimai
 
