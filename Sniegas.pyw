@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.38"
+VERSIJA = "13.39"
 DATA = "2026-12-06"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -1080,9 +1080,9 @@ NUMATYTI = frozendict({
     "glotniu_astrumas": 90,  # glotnių snaigių kraštų aštrumas, %: 0 – visai minkšti, 100 – beveik kaip įprastų
     "dydis": 90,
     "vejas_ijungtas": True,  # išjungus – jokio vėjo, gūsių ir sūkurių (oras ramus)
-    "vejas": 3,  # įprastas (ramaus meto) vėjas
+    "vejas": 4,  # įprastas (ramaus meto) vėjas
     "gusiai": 3,  # „Sūkuriai“ (raktas „gusiai“ – istorinis, paliktas dėl nustatymų bylų suderinamumo)
-    "gusio_stiprumas": 2,  # 0 – gūsių nėra
+    "gusio_stiprumas": 4,  # 0 – gūsių nėra
     "vejo_kryptis": "kintanti",  # „kintanti“, „desine“ arba „kaire“
     "kaupimasis": True,  # išjungus sniegas niekur nesikaupia (žemiau – kur kaupti, kai įjungta)
     "kaupti_apacioje": True,
@@ -1305,7 +1305,6 @@ TEKSTINES_REIKSMES = frozendict({"snaigiu_stilius": SNAIGIU_STILIAI, "kryzelis":
 MAKS_SNAIGIU_TIPO = 1000
 # Iš viso snaigių – daugiau procesorius nebespėja: ~20–30 µs vienai snaigei per kadrą, 30 kadrų/s → ~1000
 MAKS_SNAIGIU_IS_VISO = 1000
-SNAIGIU_IBEGIMAS = 8.0  # s – per tiek daugiausia pasirodo padidinus kiekį pridėtos snaigės (ne visos iš karto)
 
 
 def apriboti_iprastai(n):
@@ -8698,21 +8697,18 @@ class Sniegas:
             pagal_tipa[f[STIPAS]].append(f)
         nauji = []
         # Padidinus kiekį naujos snaigės ne visos iš karto ties ekrano viršumi (krisdavo kaip lavina, viena banga),
-        # o išbarstomos virš ekrano tokiame aukštyje, kad pasirodytų palaipsniui per kelias sekundes – kuo daugiau
-        # pridėta, tuo ilgiau (iki SNAIGIU_IBEGIMAS s).
-        pridedama = 0 if visame_ekrane else sum(
-            max(0, (0 if self.sniegas_isjungtas else norima) - len(pagal_tipa[t]))
-            for t, norima in enumerate(self.n["tipai"]))
-        ibegimas = SNAIGIU_IBEGIMAS * min(1.0, 0.3 + pridedama / 400) if pridedama > 20 else 0.0
-        gk = self.n["greitis"] / 100
+        # o išbarstomos virš ekrano per visą ekrano aukštį: kiekviena atkrenta per vieną savo kritimo laiką, todėl už
+        # krintančio fronto tankis iškart toks, koks bus visada. 13.39: anksčiau – per ≤ 8 s (trumpiau už kritimą per
+        # ekraną), ir tanki banga su tuščiu ruožu už jos sukosi ratu dar ilgai.
+        aukstis = self.min_pagrindas
         for tipas, norima in enumerate(self.n["tipai"]):
             if self.sniegas_isjungtas:
                 norima = 0
             sar = pagal_tipa[tipas]
             while len(sar) < norima:
                 f = self.sukurti_snaige(tipas, visame_ekrane)
-                if ibegimas:
-                    f[SY] -= f[SVY] * gk * random.uniform(0, ibegimas)
+                if not visame_ekrane:
+                    f[SY] -= random.uniform(0, aukstis)
                 sar.append(f)
             while len(sar) > norima:
                 f = sar.pop()

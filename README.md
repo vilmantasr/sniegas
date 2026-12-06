@@ -7,10 +7,13 @@ Sniegas paverčia Windows darbalaukį žiema: snaigės krenta virš langų, kaup
 - Snaigės krenta ir svyruoja. Jas neša vėjas, gūsiai ir sūkuriai.
 - Galima įjungti glotnų snaigių judėjimą: kraštai glotnūs, snaigės juda tolygiai, ne taškas po taško (labiau apkrauna kompiuterį).
 - Sniegas kaupiasi ekrano apačioje (virš užduočių juostos) ir ant atidarytų langų viršaus.
-- Apačioje stovi *pixel art* eglutės su mirksinčiomis lemputėmis.
+- Apačioje stovi *pixel art* eglutės su mirksinčiomis lemputėmis; ant jų šakų prisninga.
+- Vėjas pusto sniegą nuo langų ir pusnių, ant langų susidaro ledas, o sniegas kartais sužiba kibirkštėle – prie lempučių ir per fejerverkus jų spalva.
 - Sniegu rieda bumbuliukai.
 - Vaikšto sniego seniai, mėtosi gniūžtėmis. Juos galima pačiupti pele už šaliko.
-- Sniegą stumia sniego valytuvai. Kartais jie sustoja pasisveikinti su seniu, o šis pamojuoja.
+- Seniai spardo bumbuliukus, paslysta, šaudo konfeti, nešioja šluotą. Gniūžtė į galvą – ir senis nusičiaudo, o susidūrę seniai subyra.
+- Ilgai stovintis senis užsnūsta: kyla „z“ raidės, pabudęs apsidairo.
+- Sniego valytuvai stumia sniego krūvą, o kartu ir pakeliui pasitaikiusius bumbuliukus. Kartais sustoja pasisveikinti su seniu, o šis pamojuoja.
 - Retkarčiais atskrenda žiburėliai – šviesos kamuoliukai ir žvaigždelės. Žvaigždelė nutupia ant eglės viršūnės – tada sužimba visos tos eglės lemputės. Kartais ji pasidalija į kelias žvaigždeles, kurios nuskrenda ant kitų eglių.
 - Ekrano šonuose kabo girliandos.
 - Pagal laikrodį danguje iššaunami fejerverkai.
@@ -71,10 +74,13 @@ Sniegas turns the Windows desktop into a winter scene: snowflakes fall over your
 - Snowflakes fall and sway, carried by wind, gusts and eddies.
 - Optional smooth flake motion: smooth edges and even movement instead of pixel steps (uses more CPU).
 - Snow builds up at the bottom of the screen (above the taskbar) and on top of open windows.
-- Pixel art Christmas trees with blinking lights stand at the bottom.
+- Pixel art Christmas trees with blinking lights stand at the bottom; snow settles on their branches.
+- Wind blows snow off windows and drifts, ice forms on windows, and the snow now and then sparkles – in the colour of nearby lights or fireworks.
 - Glass baubles roll through the snow.
 - Snowmen walk around and throw snowballs; you can grab them by the scarf with the mouse.
-- Snowplows push the snow. Now and then one stops to greet a snowman, who waves back.
+- Snowmen kick baubles, slip, shoot confetti and carry brooms. A snowball to the head makes a snowman sneeze, and colliding snowmen shatter.
+- A snowman standing still for a while dozes off: “z”s float up, and when it wakes it looks around.
+- Snowplows push the snow, shoving a heap and any baubles ahead of them. Now and then one stops to greet a snowman, who waves back.
 - Wisps drop by from time to time – balls of light and little stars. A star lands on a tree top and all of that tree’s lights shine; sometimes it splits into several stars that fly off to other trees.
 - Light strings hang along the sides of the screen.
 - Fireworks are launched on a schedule.
