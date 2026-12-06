@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.37"
+VERSIJA = "13.38"
 DATA = "2026-12-06"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -14019,6 +14019,15 @@ class Sniegas:
                 c = int((b["x"] - led_st["l"]) // STULPELIS)
                 if not self.ant_ledo(led_st, b["x"]) or not any(c1 <= c < c2 for c1, c2 in led_st["matomi"]):
                     persikele = True
+            zk = b.get("zeme_kel")
+            if zk is not None:  # apačios kibirkštėlė: ją užstūmė valytuvo krūva (kelio sniegas pakilo priešais) arba
+                c = int(b["x"] // STULPELIS)  # sniegas po ja nuvalytas
+                kel = self.__dict__.get("kelias") or ()
+                base = self.pagrindas
+                kv = kel[c] if c < len(kel) else 0.0
+                if c >= len(base) or base[c] is None or (kv > zk + 0.5 and b["y"] >= base[c] - kv) \
+                        or max(self.aukstis[c], kv) < base[c] - b["y"] - 1:
+                    persikele = True
             if b["t"] >= b["trukme"] or persikele:
                 if b["sena"]:
                     self.papildomos.append(b["sena"])
@@ -14031,9 +14040,10 @@ class Sniegas:
         def kiek(norma):  # Puasono skirstinys mažai normai: dažniausiai 0, kartais 1
             return int(norma) + (random.random() < norma % 1)
 
-        def naujas(x, y, snaige=None, ledas=None, langas=None):  # ledas / langas – lango st (ledo, sniego)
+        def naujas(x, y, snaige=None, ledas=None, langas=None, zeme_kel=None):  # ledas / langas – lango st
             self.blizgesiai.append({"x": x, "y": y, "t": 0.0, "trukme": random.uniform(0.45, 0.9),
                                     "snaige": snaige, "sena": None, "ledas": ledas, "langas": langas,
+                                    "zeme_kel": zeme_kel,
                                     "spalva": None if ledas else self.blizgesio_spalva(x, y)})
 
         S = STULPELIS
@@ -14053,7 +14063,7 @@ class Sniegas:
             y = base[c] - v * random.uniform(0.75, 1.0)
             if h[c] > kv:
                 y = min(y, base[c] - kv - 1)
-            naujas(c * S + random.uniform(0, S), y)
+            naujas(c * S + random.uniform(0, S), y, zeme_kel=kv)
         segs = self.langu_segmentai
         plotis = sum(x2 - x1 for _, x1, x2, _, _, _ in segs)
         for _ in range(kiek(BLIZG_DAZNIS_PAVIRSIUS * plotis / 1000 * dt)):
