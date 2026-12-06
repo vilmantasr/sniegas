@@ -78,7 +78,7 @@ Sniegas turns the Windows desktop into a winter scene: snowflakes fall over your
 - Wind blows snow off windows and drifts, ice forms on windows, and the snow now and then sparkles – in the colour of nearby lights or fireworks.
 - Glass baubles roll through the snow.
 - Snowmen walk around and throw snowballs; you can grab them by the scarf with the mouse.
-- Snowmen kick baubles, slip, shoot confetti and carry brooms. A snowball to the head makes a snowman sneeze, and colliding snowmen shatter.
+- Snowmen kick baubles, slip, shoot confetti, hold a broom, sneeze, and shatter when they collide.
 - A snowman standing still for a while dozes off: “z”s float up, and when it wakes it looks around.
 - Snowplows push the snow, shoving a heap and any baubles ahead of them. Now and then one stops to greet a snowman, who waves back.
 - Wisps drop by from time to time – balls of light and little stars. A star lands on a tree top and all of that tree’s lights shine; sometimes it splits into several stars that fly off to other trees.
