@@ -11,7 +11,7 @@ Sniegas paverčia Windows darbalaukį žiema: snaigės krenta virš langų, kaup
 - Vėjas pusto sniegą nuo langų ir pusnių, ant langų susidaro ledas, o sniegas kartais sužiba kibirkštėle – prie lempučių ir per fejerverkus jų spalva.
 - Sniegu rieda bumbuliukai.
 - Vaikšto sniego seniai, mėtosi gniūžtėmis. Juos galima pačiupti pele už šaliko.
-- Seniai spardo bumbuliukus, paslysta, šaudo konfeti, nešioja šluotą. Gniūžtė į galvą – ir senis nusičiaudo, o susidūrę seniai subyra.
+- Seniai spardo bumbuliukus, paslysta, šaudo konfeti, rankoje laiko šluotą, čiaudo o susidūrę - subyra.
 - Ilgai stovintis senis užsnūsta: kyla „z“ raidės, pabudęs apsidairo.
 - Sniego valytuvai stumia sniego krūvą, o kartu ir pakeliui pasitaikiusius bumbuliukus. Kartais sustoja pasisveikinti su seniu, o šis pamojuoja.
 - Retkarčiais atskrenda žiburėliai – šviesos kamuoliukai ir žvaigždelės. Žvaigždelė nutupia ant eglės viršūnės – tada sužimba visos tos eglės lemputės. Kartais ji pasidalija į kelias žvaigždeles, kurios nuskrenda ant kitų eglių.
