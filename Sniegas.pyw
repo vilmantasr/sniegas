@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.41"
+VERSIJA = "13.45"
 DATA = "2026-12-07"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -1376,6 +1376,8 @@ NE_ISKYLANTYS = {"Shell_TrayWnd", "Shell_SecondaryTrayWnd", "Progman", "WorkerW"
 SX, SY, SVY, SR, SFAZE, SAMP, SDAZN, STASKAI, SDYDIS, SSENA, STIPAS, SSUK_FAZE, SSUKIMAS, SVX, SREAKCIJA, \
     SPLASNOJIMAS, SSKERSMUO, SGYLIS, SLETOS = range(19)
 VSYNC_FAZE = 0.002     # kadras pradedamas tiek s po ekrano atnaujinimo (vblank)
+STATINIO_BIUDZETAS = 240  # px (×mastelis) – tiek žemės sniego pločio daugiausia perpiešiama per vieną kartą (13.42;
+                          # 13.43: 480 → 240 – nešiojamajame 480 px vis tiek ~8 ms; likutis perpiešiamas jau kitą kadrą)
 SUKIMO_KADRAI = 20      # įprastos snaigės: iš anksto apskaičiuoti posūkiai per vieną simetrijos periodą
                         # (20 – ne 10: daugiau pradinių padėčių ir tolygesnis sukimasis; atlasas ~2,6 MB)
 
@@ -3810,6 +3812,19 @@ def atimti(intervalai, a, b):
         if b < x2:
             rez.append((b, x2))
     return rez
+
+
+def stulpelio_parasas(h, q, pagrindas, k, slenkstis):
+    """13.44: kaip stulpelis q atrodo ekrane (sveiki pikseliai: viršus, klodai, šešėlio gylis – kaip piesti_sluoksni).
+    Pustymas ir kopos kas 0,5–2 s pajudina beveik visus stulpelius dalimis pikselio – tokių perpiešti nereikia."""
+    v = h[q]
+    if v < slenkstis:
+        return 0
+    d = h[min(len(h) - 1, q + 3)] - h[max(0, q - 3)]
+    g = int(min(v * 0.55, (1.5 + min(8.0, -d * 1.2)) * k)) if d < -0.6 * k else 0
+    if v >= 5 * k:
+        return (int(pagrindas - v), int(pagrindas - v * 0.42), int(pagrindas - v * 0.18), g)
+    return (int(pagrindas - v), g)
 
 
 def sluoksnio_atkarpos(h, a, b, slenkstis):
@@ -7062,6 +7077,7 @@ class Sniegas:
         # Kas perpieština statiniame sluoksnyje (žemė, langų sniegas, eglės) ir ką nuvalyti nuo ekrano.
         self.pilnas_perpiesimas = True
         self.zemes_nesvaru = False
+        self.zemes_likutis = False  # 13.43: žemės perpiešimui nepakako biudžeto – tęsiama kitą kadrą, ne tik kas trečią
         self.nesvarus_langai = []
         self.nesvarios_sritys = []
         self.papildomos = []
@@ -7096,6 +7112,10 @@ class Sniegas:
         self.kaina_staciakampio = 0.02  # ms; tikslinama kiekvieną dalinį kadrą
         self.kaina_pilno = None         # ms; nežinoma iki pirmo viso kadro kopijavimo
         self.pilni_is_eiles = 0
+        # 13.45: jei pagal įvertį dalinis kopijavimas daug brangesnis, jis vis tiek kartais išbandomas (įvertis gali būti
+        # pasenęs), bet su didėjančia pertrauka: kiekvienas patvirtinęs brangumą bandymas ją padvigubina (4 s … ~1 min.)
+        self.bandymo_tarpas, self.bandymas = 240, False
+        self.bandymo_tarpas_atst, self.bandymas_atst = 240, False
         # Tas pats fono atstatymui buferyje: vieno stačiakampio ir viso buferio kopijavimo kaina.
         self.kaina_atstatymo = 0.005    # ms
         self.kaina_pilno_atst = None    # ms
@@ -8589,39 +8609,110 @@ class Sniegas:
             if r:
                 sritys.append(r)
         self.nesvarios_sritys = []
-        if not visi:  # kaupimasis – kas trečią kadrą, užtenka
+        if self.valytuvai:  # 13.44: valytuvo stumiama krūva – kiekvieną kadrą (kas trečią ji atsilikdavo nuo valytuvo)
+            visi = True
+        if not visi and not self.zemes_likutis:  # kaupimasis – kas trečią kadrą, užtenka
             return sritys
+        self.zemes_likutis = False
         if self.zemes_nesvaru:
             self.zemes_nesvaru = False
             kauke = self.zemes_kauke
             maks = int(self.n["max_aukstis"] * self.k * 1.05)
             # Perpiešiamos tik pasikeitusių stulpelių atkarpos (artimos – kartu), atskirai kiekvienam ekranų apačios
             # ruožui. Anksčiau – visa juosta nuo kairiausio iki dešiniausio pakitimo, net jei tarp jų nieko nebuvo.
-            for c1, c2, pagrindas in self.zemes_ruozai:
+            # 13.42: per vieną kartą – ne daugiau nei STATINIO_BIUDZETAS taškų pločio (likusios – kitą kartą): pustymas
+            # ir kopos kas 0,5–2 s pakeičia beveik visą juostą, ir jos perpiešimas vienu kadru (~10 ms) vėlavo
+            biudzetas = STATINIO_BIUDZETAS * self.k
+            h, kel, k = self.aukstis, self.kelias, self.k
+            prs = self.__dict__.setdefault("_zemes_parasai", {})
+            for c1, c2, pagrindas in self.zemes_ruozai:  # 13.44: nepakitę ekrane stulpeliai neperpiešiami
                 i = kauke.find(1, c1, c2)
                 while i >= 0:
-                    j = kauke.find(0, i, c2)
+                    keitesi = False
+                    for q in (i - 3, i, i + 3):  # nuo i priklauso ir i±3 šešėlis
+                        if c1 <= q < c2:
+                            p_ = (stulpelio_parasas(h, q, pagrindas, k, 0.7),
+                                  stulpelio_parasas(kel, q, pagrindas, k, 1.0), kel[q] >= h[q] - 0.5)
+                            if prs.get(q) != p_:
+                                prs[q], keitesi = p_, True
+                    if not keitesi:
+                        kauke[i] = 0
+                    i = kauke.find(1, i + 1, c2)
+            for c1, c2, pagrindas in self.zemes_ruozai:
+                if biudzetas <= 0:
+                    self.zemes_nesvaru = self.zemes_likutis = True
+                    break
+                i = kauke.find(1, c1, c2)
+                while i >= 0:
+                    j_maks = min(c2, i + max(1, int(biudzetas // S) - 8))  # 13.45: biudžetas riboja ir ištisinį ruožą
+                    j = kauke.find(0, i, j_maks)
                     if j < 0:
-                        j = c2
-                    while True:  # tarpai iki 6 stulpelių sujungiami
-                        k_ = kauke.find(1, j, c2)
+                        j = j_maks
+                    while j < j_maks:  # tarpai iki 6 stulpelių sujungiami
+                        k_ = kauke.find(1, j, j_maks)
                         if k_ < 0 or k_ - j > 6:
                             break
-                        j = kauke.find(0, k_, c2)
+                        j = kauke.find(0, k_, j_maks)
                         if j < 0:
-                            j = c2
+                            j = j_maks
                     # ±4 stulpeliai: šlaito šešėlis priklauso nuo kaimynų (±3)
                     r = self.perpiesti_statini((i * S - 4 * S, pagrindas - maks - 3, j * S + 4 * S, pagrindas + 1))
                     if r:
                         sritys.append(r)
+                    kauke[i:j] = bytes(j - i)
+                    biudzetas -= (j - i + 8) * S
+                    if biudzetas <= 0:
+                        self.zemes_nesvaru = self.zemes_likutis = kauke.find(1) >= 0
+                        break
                     i = kauke.find(1, j, c2)
-            kauke[:] = bytes(len(kauke))
+            if self.zemes_likutis:  # neperpiešti stulpeliai: parašai pamirštami, kad kitą kartą nebūtų praleisti
+                i = kauke.find(1)
+                while i >= 0:
+                    for q in range(i - 3, i + 4):
+                        prs.pop(q, None)
+                    i = kauke.find(1, i + 1)
+        if not visi:
+            return sritys
         for st in self.nesvarus_langai:
             st["nesvarus"] = False
-            r = self.perpiesti_statini(st["sritis"])
-            if r:
-                sritys.append(r)
+            for sr_ in self.lango_pakitusios_sritys(st):
+                r = self.perpiesti_statini(sr_)
+                if r:
+                    sritys.append(r)
         self.nesvarus_langai = []
+        return sritys
+
+    def lango_pakitusios_sritys(self, st):
+        """13.42: lango sniegą perpiešti tik ten, kur jis pakito nuo praeito piešimo (±4 stulpeliai – šlaito šešėlis),
+        o ne per visą lango plotį: snaigės ir pustymas langą pažymi kelis kartus per sekundę, o 1500 taškų pločio
+        lango perpiešimas užtrukdavo 5–10 ms. Pasikeitus kitam nei aukščiai (ledas, matomos dalys, padėtis) – visas."""
+        h, k, t = st["h"], self.k, st["t"]
+        buvo = st.get("_piesta")
+        dabar = (st["sritis"], st.get("R", 0), tuple(st["matomi"]),
+                 tuple(v > 0 for v in st.get("ledas") or ()))  # 13.45: ne likęs tirpimo laikas (kinta kas sekundę)
+        dengia = LEDO_DENGIA * k
+        pars = [(stulpelio_parasas(h, c, t, k, 1.0), h[c] < dengia) for c in range(len(h))]  # 13.44: ekrano pikseliai
+        st["_piesta"] = (dabar, pars)
+        if buvo is None or buvo[0] != dabar or len(buvo[1]) != len(h):
+            return [st["sritis"]]
+        S, sen = STULPELIS, buvo[1]
+        pak = [c for c in range(len(h)) if pars[c] != sen[c]]
+        if not pak:
+            return []
+        sl, stt, sr, sb = st["sritis"]
+        R = st.get("R", 0)
+        kamp_st = int(2 * R // S) + 4 if R > 0 else 0  # kaip perpiesti_statini: suapvalintas galas siekia tiek stulpelių
+        sritys, a = [], pak[0]
+        for i, c in enumerate(pak):
+            if i + 1 == len(pak) or pak[i + 1] - c > 6:
+                a_, c_ = (0 if a < kamp_st else a - 4), (len(h) if c >= len(h) - kamp_st else c + 5)
+                if a < kamp_st:  # 13.45: palietus kampą – visas kampo galas (dideliu masteliu jis platesnis už ±4)
+                    c_ = max(c_, kamp_st)
+                if c >= len(h) - kamp_st:
+                    a_ = min(a_, len(h) - kamp_st)
+                sritys.append((max(sl, st["l"] + a_ * S), stt, min(sr, st["l"] + c_ * S), sb))
+                if i + 1 < len(pak):
+                    a = pak[i + 1]
         return sritys
 
     def nuvalyti(self, tik_zeme=False):
@@ -13608,7 +13699,7 @@ class Sniegas:
         dalys = sorted(self._fizikos_dalys.items(), key=lambda kv: -kv[1])[:4]
         ZURNALAS.rasyti(f"LĖTAS KADRAS: {darbas:.0f} ms | langų skaitymas {langai:.1f} | fizika {fizika:.1f} ("
                         + ", ".join(f"{k} {v:.1f}" for k, v in dalys) + f") | atstatymas {atstatymas:.1f} | piešimas "
-                        f"{piesimas:.1f} | ekranas {ekranas:.1f} ms ({self._ekrano_kv} kop.) | viso kadro perpiešimas: "
+                        f"{piesimas:.1f} (iš jo statinis {self._statinio_ms:.1f}) | ekranas {ekranas:.1f} ms ({self._ekrano_kv} kop.) | viso kadro perpiešimas: "
                         f"{'taip' if pilnas else 'ne'} | šiukšlių surinkimas {self._gc_ms:.0f} ms | snaigės {len(self.snaiges)}"
                         f" | langai {len(self.langai)}" + self.alfa_leto_kadro_dalys())
 
@@ -14608,6 +14699,9 @@ class Sniegas:
             self.pilnas_perpiesimas = False
             self.zemes_nesvaru = False
             self.zemes_kauke[:] = bytes(len(self.zemes_kauke))
+            self._zemes_parasai = {}
+            for st in self.langai.values():  # 13.45: ir langų (kitaip po nukirpimo lygintų su senu aukščiu)
+                st.pop("_piesta", None)
             for st in self.nesvarus_langai:
                 st["nesvarus"] = False
             self.nesvarus_langai = []
@@ -14650,8 +14744,9 @@ class Sniegas:
             if self.kaina_pilno_atst is not None:
                 dalinis = len(atstatyti) * self.kaina_atstatymo
                 pilnas_atst = dalinis > self.kaina_pilno_atst * 1.15
-                if pilnas_atst and self.pilni_atst_is_eiles >= 60 and dalinis < self.kaina_pilno_atst * 3:
-                    pilnas_atst = False
+                if pilnas_atst and self.pilni_atst_is_eiles >= 60:
+                    if dalinis < self.kaina_pilno_atst * 3 or self.pilni_atst_is_eiles >= self.bandymo_tarpas_atst:
+                        pilnas_atst, self.bandymas_atst = False, True
             # Viso buferio kaina kitaip matuojama tik per pilną perpiešimą (paleidus – „šaltą“, kelis kartus
             # didesnę), todėl kas 5 s visas buferis atstatomas ir taip – tai pigu ir visada teisinga.
             if not pilnas_atst and a0 - self.atst_pilno_laikas >= 5:
@@ -14668,7 +14763,13 @@ class Sniegas:
                 self.pilni_atst_is_eiles += 1
                 self.atst_pilno_laikas = a0
             elif atstatyti:
-                self.kaina_atstatymo = self.kaina_atstatymo * 0.9 + ms / len(atstatyti) * 0.1
+                if self.bandymas_atst:  # bandymas po ilgos pertraukos – tikra dabartinė kaina, ne vidurkis su pasenusia
+                    self.kaina_atstatymo = ms / len(atstatyti)
+                    brangu = ms > self.kaina_pilno_atst * 1.15
+                    self.bandymo_tarpas_atst = min(3840, self.bandymo_tarpas_atst * 2) if brangu else 240
+                    self.bandymas_atst = False
+                else:
+                    self.kaina_atstatymo = self.kaina_atstatymo * 0.9 + ms / len(atstatyti) * 0.1
                 self.pilni_atst_is_eiles = 0
             i_langa += statiniai
 
@@ -14764,8 +14865,9 @@ class Sniegas:
             if not visas and self.kaina_pilno is not None:
                 dalinis = len(i_langa) * self.kaina_staciakampio
                 visas = dalinis > self.kaina_pilno * 1.15
-                if visas and self.pilni_is_eiles >= 60 and dalinis < self.kaina_pilno * 3:
-                    visas = False
+                if visas and self.pilni_is_eiles >= 60:
+                    if dalinis < self.kaina_pilno * 3 or self.pilni_is_eiles >= self.bandymo_tarpas:
+                        visas, self.bandymas = False, True
             # Bandymui (vaizdo plokštės apkrovai palyginti): SNIEGAS_KOPIJAVIMAS=dalinis – visada tik pasikeitę
             # stačiakampiai (DWM gauna mažiau pikselių, bet daugiau kvietimų), =pilnas – visada visas kadras
             rezimas = self.__dict__.get("kopijavimo_rezimas") or KOPIJAVIMO_REZIMAS  # našumo testas – savo
@@ -14796,7 +14898,13 @@ class Sniegas:
             self.kaina_pilno = ms if self.kaina_pilno is None else self.kaina_pilno * 0.7 + ms * 0.3
             self.pilni_is_eiles += 1
         elif i_langa:
-            self.kaina_staciakampio = self.kaina_staciakampio * 0.9 + ms / len(i_langa) * 0.1
+            if self.bandymas:  # kaip atstatyme: bandymo matavimas – tikra kaina, brangus – pertrauka dvigubinama
+                self.kaina_staciakampio = ms / len(i_langa)
+                brangu = ms > self.kaina_pilno * 1.15
+                self.bandymo_tarpas = min(3840, self.bandymo_tarpas * 2) if brangu else 240
+                self.bandymas = False
+            else:
+                self.kaina_staciakampio = self.kaina_staciakampio * 0.9 + ms / len(i_langa) * 0.1
             self.pilni_is_eiles = 0
 
     # ------------------------------------------------------------ langai
