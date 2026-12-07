@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.45"
+VERSIJA = "13.47"
 DATA = "2026-12-07"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -1355,13 +1355,14 @@ ISIMTOS_KLASES = {
     "Progman", "WorkerW", "Shell_TrayWnd", "Shell_SecondaryTrayWnd",
     "Windows.UI.Core.CoreWindow", "XamlExplorerHostIslandWindow",
     "TopLevelWindowForOverflowXamlIsland",
+    "Microsoft.UI.Content.PopupWindowSiteBridge",  # 13.46: Windows 11 (WinUI 3) kontekstinis meniu
 }
 # Sistemos iškylantys langai (paslėptų piktogramų sąrašas, kontekstiniai meniu, „Start“, miniatiūros, patarimai):
 # kol kuris nors jų atidarytas virš perdangos, perdanga nekeliama – kitaip po ≤2 s ji juos uždengdavo.
 ISKYLANTYS_LANGAI = {
     "TopLevelWindowForOverflowXamlIsland", "NotifyIconOverflowWindow", "Xaml_WindowedPopupClass",
     "Windows.UI.Core.CoreWindow", "XamlExplorerHostIslandWindow", "#32768", "TaskListThumbnailWnd",
-    "tooltips_class32",
+    "tooltips_class32", "Microsoft.UI.Content.PopupWindowSiteBridge",
 }
 # Patarimai, kurie z tvarkoje būna po atidarytais langais (bet ekrane – virš visko): juos keliame virš perdangos
 PAKELIAMI_PATARIMAI = {"Xaml_WindowedPopupClass", "tooltips_class32"}
@@ -8845,6 +8846,7 @@ class Sniegas:
                 f[SX], f[SY] = x, y
         if kiek > 0 or any(v > 0.01 for v in h) or any(st.get("ledas") or ()):  # tuščias langas nieko nepiešė
             self.nesvarios_sritys.append(st["sritis"])
+        st.pop("_piesta", None)  # 13.47: ir perpiešimo nuotrauka
         st.pop("ledas", None)  # senasis lango sniegas nebegalioja – jo ledo kibirkštėlės užgęsta (blizgesiu_zingsnis)
 
     # ------------------------------------------------------------ vėjas
@@ -9983,6 +9985,8 @@ class Sniegas:
         j = int((x - st["l"]) // S)
         for c1, c2 in st["matomi"]:
             if c1 <= j < c2:
+                if (c2 - c1) * S < SENIO_W * self.senio_Ps(s_) * 0.64:  # 13.46: kraštelis siauresnis už senį – krenta
+                    return None
                 return st["t"] - st["h"][j], st["l"] + c1 * S, st["l"] + c2 * S
         return None
 
@@ -11035,12 +11039,17 @@ class Sniegas:
         likusios, suduzo = senio_daleliu_zingsnis(self.senio_daleles, dt, self.k, zeme, vejas_px)
         self.gulincios_su_langais(likusios, tik_naujos=True)
         blizg = self.__dict__.get("blizgesiai")
-        for d in likusios if blizg is not None else ():  # gulintis metalinis konfeti kartais sužiba (kaip sniegas)
+        for d in likusios if blizg is not None and self.n["sniegas_blizga"] else ():  # gulintis metalinis konfeti
+            # kartais sužiba (kaip sniegas)
             if d.get("metalas") and d["guli"] and d["gyv"] > KONFETI_MIRKSI and random.random() < 0.7 * dt \
                     and len(blizg) < BLIZG_MAKS and not self.blizgesys_uzdengtas(d["x"] + Ps, d["y"] - Ps * 0.5, ant_lango(d)):
                 # ant lango gulintį (jis už pusnių) dengia ir pusnis; ant pusnies gulinčio – ne ta pati pusnis
+                # 13.46: pririštas prie konfeti (dingo, pajudėjo su langu – užgęsta), ant žemės – ir prie kelio (užstūmė)
+                c = int(d["x"] // STULPELIS)
+                kel = self.__dict__.get("kelias") or ()
                 blizg.append({"x": d["x"] + Ps, "y": d["y"] - Ps * 0.5, "t": 0.0,
-                                        "trukme": random.uniform(0.45, 0.9), "snaige": None, "sena": None})
+                              "trukme": random.uniform(0.45, 0.9), "snaige": None, "sena": None, "konfeti": d,
+                              "zeme_kel": None if ant_lango(d) or not 0 <= c < len(kel) else kel[c]})
         gyvos = {id(d) for d in likusios}  # ne „d in likusios“ – tai lygintų žodynus (O(n²))
         self.papildomos += [d["sena"] for d in self.senio_daleles if d["sena"] and id(d) not in gyvos]
         self.senio_daleles = likusios
@@ -11433,6 +11442,11 @@ class Sniegas:
         # siauri tarpai tarp krūvų (du sniego valytuvai stumia vienas priešais kitą – viršūnė tarp jų) – ta pati krūva
         sujungti(3)
         return [(ca, cb) for ca, cb in ruoz]
+
+    def kelio_virsus(self):
+        """13.46: aukščiausias kelio sniego (ir valytuvų krūvų) taškas ekrane – žemiau jo daiktai „už kelio“ dengiami."""
+        kel = self.__dict__.get("kelias")
+        return self.min_pagrindas - max(kel) - 1 if kel else self.vh
 
     def uzdengti_keliu(self, sritis):
         """Kelio sniegas (ir sniego valytuvų krūvos) – priešais senius ir bumbuliukus (jie – pusnyse, toliau už eglių):
@@ -12716,7 +12730,12 @@ class Sniegas:
                     self.valyt_nauja_kelione(e, lo, hi, pus)
                 elif e["atgal"] <= 0:
                     e["kryptis"], e["kruvos_ilgis"] = -d, 0
+                    e["isib"], e["pauze"] = 0.0, random.uniform(0.2, 0.5)  # 13.46: apsisukęs stabteli
                     self.valyt_nauja_kelione(e, lo, hi, pus)
+                    # 13.46: užspaustas tarp kitų (3 atsitraukimai per 8 s) – nesiblaško, o išvažiuoja kitur
+                    e["atsitrauke"] = [t_ for t_ in e.get("atsitrauke", ()) if 0 <= e["t"] - t_ < 8] + [e["t"]]
+                    if len(e["atsitrauke"]) >= 3 and self.valyt_ieskoti(e, privaloma=True):
+                        e["atsitrauke"] = []
                 continue
             S = STULPELIS
             vengia = False
@@ -12820,11 +12839,13 @@ class Sniegas:
         """Verstuvas sklandžiai pakeliamas (ties sniego seniu) ar nuleidžiamas; grąžina pakėlimo dalį (0…1)."""
         v_ = e.get("verstuvas", 0.0)
         if v_ > 0:
-            reikia = self.valyt_po_seniu(e, priekis, e.get("kruva_pakeliant", 0))
+            kp = e.get("kruva_pakeliant")  # 13.46: (kryptis, ilgis) – apsisukus ar atbulas senas kauburys nebegalioja
+            reikia = self.valyt_po_seniu(e, priekis, kp[1] if kp and kp[0] == e["kryptis"] and e.get("atgal", 0) <= 0
+                                         else 0)
         else:
             reikia = self.valyt_po_seniu(e, priekis)
             if reikia:
-                e["kruva_pakeliant"] = e.get("kruvos_ilgis", 0)
+                e["kruva_pakeliant"] = (e["kryptis"], e.get("kruvos_ilgis", 0))
         zings = dt / VALYT_VERSTUVO_LAIKAS
         v_ = e["verstuvas"] = min(1.0, v_ + zings) if reikia else max(0.0, v_ - zings)
         e["pakeltas"] = int(round(v_ * VALYT_PAKELIMAS))
@@ -13544,6 +13565,7 @@ class Sniegas:
         # Pūgoje sujungta sritis apimtų visą ekrano plotį ir kas kadrą būtų perpiešiamas kelias)
         egles = [e["ribos"] for e in self.egles]
         egliu_virsus = min((et for _, et, _, _ in egles), default=None)
+        kelio_virsus = self.kelio_virsus()
         dengti = []
         for p in self.pustomos:
             lt = p.get("is_lango")
@@ -13558,7 +13580,7 @@ class Sniegas:
                 # nuo eglės – priešais ją; nuo žemai nuleisto lango (žemiau eglių viršaus) – už eglių ir kelio, kaip
                 # to lango daiktai ir šukės
                 if not p.get("egle") and (kerta_egles(nauja, egles, egliu_virsus) or (
-                        lt is not None and egliu_virsus is not None and nauja[3] > egliu_virsus)):
+                        lt is not None and nauja[3] > min(kelio_virsus, egliu_virsus or kelio_virsus))):
                     dengti.append(nauja)
             if not visas:
                 if p["sena"]:
@@ -13597,7 +13619,8 @@ class Sniegas:
             b["sena"] = nauja
         egles = [e["ribos"] for e in self.egles] if self.skeveldros else ()
         egliu_virsus = min((et for _, et, _, _ in egles), default=None)
-        dengti = []  # šukės – bumbuliuko gylyje, už eglių (kaip jis pats)
+        kelio_virsus = self.kelio_virsus() if self.skeveldros else None
+        dengti = []  # šukės – bumbuliuko gylyje, už eglių ir kelio (kaip jis pats)
         for sk in self.skeveldros:
             if lange is not None and ant_lango(sk) != lange:
                 continue
@@ -13610,7 +13633,7 @@ class Sniegas:
                 if nauja:
                     user32.FillRect(self.fdc, ctypes.byref(wintypes.RECT(*nauja)), self.g.teptukas(sk["spalva"]))
                     # ant lango – visada (kaip bumbuliukas): žemai nuleistame lange šukė tarp eglių būtų priešais kelią
-                    if ant_lango(sk) or kerta_egles(nauja, egles, egliu_virsus):
+                    if ant_lango(sk) or kerta_egles(nauja, egles, egliu_virsus) or nauja[3] > kelio_virsus:
                         dengti.append(nauja)
             if not visas:
                 if sk["sena"]:
@@ -14090,6 +14113,7 @@ class Sniegas:
         įsižiebia, trumpam išskleidžia spindulius ir užgęsta. Vieta renkama atsitiktinai, todėl ten, kur sniego
         daugiau, žiba dažniau, o kur jo nėra – nežiba visai."""
         gyvos = []
+        gyvi_konfeti = {id(d) for d in self.senio_daleles} if any(b.get("konfeti") for b in self.blizgesiai) else ()
         langu_id = {id(st) for st in self.langai.values()} if any(b.get("langas") is not None for b in self.blizgesiai) \
             else None
         for b in self.blizgesiai:
@@ -14112,6 +14136,10 @@ class Sniegas:
                 c = int((b["x"] - led_st["l"]) // STULPELIS)
                 if not self.ant_ledo(led_st, b["x"]) or not any(c1 <= c < c2 for c1, c2 in led_st["matomi"]):
                     persikele = True
+            kf = b.get("konfeti")
+            if kf is not None and (id(kf) not in gyvi_konfeti or not kf["guli"]
+                                   or abs(kf["x"] - b["x"]) > 8 * self.k or abs(kf["y"] - b["y"]) > 8 * self.k):
+                persikele = True
             zk = b.get("zeme_kel")
             if zk is not None:  # apačios kibirkštėlė: ją užstūmė valytuvo krūva (kelio sniegas pakilo priešais) arba
                 c = int(b["x"] // STULPELIS)  # sniegas po ja nuvalytas
@@ -14119,7 +14147,7 @@ class Sniegas:
                 base = self.pagrindas
                 kv = kel[c] if c < len(kel) else 0.0
                 if c >= len(base) or base[c] is None or (kv > zk + 0.5 and b["y"] >= base[c] - kv) \
-                        or max(self.aukstis[c], kv) < base[c] - b["y"] - 1:
+                        or (kf is None and max(self.aukstis[c], kv) < base[c] - b["y"] - 1):  # 13.47: konfeti – pats
                     persikele = True
             if b["t"] >= b["trukme"] or persikele:
                 if b["sena"]:
