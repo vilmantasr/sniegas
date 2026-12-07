@@ -58,8 +58,8 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.39"
-DATA = "2026-12-06"
+VERSIJA = "13.41"
+DATA = "2026-12-07"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
 AUTORIUS = "Vilmantas Ramonas"
@@ -1070,14 +1070,14 @@ NUMATYTI = frozendict({
     # iš viso 200: dauguma smulkių (tolimos snaigės), stambių (≥ 6) – ketvirtadalis, didžiausių – mažiausiai
     "tipai": [40, 30, 12, 25, 10, 18, 12, 8, 14, 12, 7, 4, 8],
     "greitis": 90,
-    "svyravimas": 20,  # %, svyravimas į šonus (netolygus – ne švytuoklė)
+    "svyravimas": 50,  # %, svyravimas į šonus (netolygus – ne švytuoklė); 13.40: buvo 20 – kritimas atrodė monotoniškas
     "plasnojimas": 10,  # %, kristalų lėtėjimas / greitėjimas krentant (stiprus atrodo kaip snaigė ant siūlo)
     "snaigiu_stilius": "iprastos",  # „pikseliai“ arba „iprastos“
     "snaiges_sukasi": True,
     "sniego_konturas": True,  # sukaupto sniego kontūras apačioje – matosi ant baltų langų
     "sniegas_blizga": True,  # ant sukaupto sniego ir krentančių snaigių kartais sužiba kibirkštėlė
     "snaiges_glotnios": False,  # krentančios snaigės – pusskaidriame lange: glotnūs kraštai, juda tarp taškų
-    "glotniu_astrumas": 90,  # glotnių snaigių kraštų aštrumas, %: 0 – visai minkšti, 100 – beveik kaip įprastų
+    "glotniu_astrumas": 60,  # 13.41: buvo 90 – kraštai šokinėdavo kaip paprastų; glotnių snaigių kraštų aštrumas, %: 0 – visai minkšti, 100 – beveik kaip įprastų
     "dydis": 90,
     "vejas_ijungtas": True,  # išjungus – jokio vėjo, gūsių ir sūkurių (oras ramus)
     "vejas": 4,  # įprastas (ramaus meto) vėjas
@@ -6733,7 +6733,7 @@ class AlfaSniegas:
                         ctypes.memset(self.bits + (yy * vw + l) * 4, 0, (r - l) * 4)
         n = sn.n
         sukasi = n["snaiges_sukasi"]
-        supimas = 0.0 if sukasi else min(SUPIMOSI_MAX, SUPIMOSI_KAMPAS * n["svyravimas"] / NUMATYTI["svyravimas"])
+        supimas = 0.0 if sukasi else min(SUPIMOSI_MAX, SUPIMOSI_KAMPAS * n["svyravimas"] / 20)
         sukimo_k = SUKIMO_KADRAI / (2 * math.pi)
         AB, floor, sin = msimg32.AlphaBlend, math.floor, math.sin
         kesas, bet_kuris, zingsniai = self.kesas, self.bet_kuris, self.zingsniai
@@ -13322,7 +13322,7 @@ class Sniegas:
         sukasi = self.n["snaiges_sukasi"]
         laikas = time.perf_counter()
         # supimasis (tik nesisukant): kampas laipsniais pagal svyravimą; 0 – išjungta
-        supimas = 0.0 if sukasi else min(SUPIMOSI_MAX, SUPIMOSI_KAMPAS * self.n["svyravimas"] / NUMATYTI["svyravimas"])
+        supimas = 0.0 if sukasi else min(SUPIMOSI_MAX, SUPIMOSI_KAMPAS * self.n["svyravimas"] / 20)
         sin = math.sin
         esamas_tipas = -1
         iprastos = None
@@ -13637,12 +13637,18 @@ class Sniegas:
 
     def _kadras(self):
         pradzia = time.perf_counter()
-        intervalas = pradzia - self.paskutinis
-        dt = min(0.1, intervalas)
         P = self.vsync_periodas
+        # 13.40: sinchronizuotas kadras, pabudęs kiek vėliau nei suplanuota (bet dar spėjantis į tą patį ekrano
+        # atnaujinimą), skaičiuojamas nuo suplanuoto laiko – kitaip pavėlavus > ½ atnaujinimo dt šokdavo į (n+1)·P,
+        # o kitas kadras – į (n−1)·P (snaigės trūktelėdavo), nors ekrane kadrai ėjo lygiai
+        efekt = self.kitas_kadras if P and -P * 0.25 <= pradzia - self.kitas_kadras < P * 0.75 else pradzia  # after() – sveikos ms
+        intervalas = efekt - self.paskutinis
+        dt = min(0.1, intervalas)
         if P:  # ekranas sniegą parodo tik atnaujinimo metu – judėjimas tiksliai tiek, kiek ekrano atnaujinimų praėjo
             dt = min(0.1, max(1, round(intervalas / P)) * P)
-        self.paskutinis = pradzia
+        self.paskutinis = efekt
+        tikras_int = pradzia - self.__dict__.get("_tikras_paskutinis", pradzia - intervalas)  # diagnostikai – tikrasis
+        self._tikras_paskutinis = pradzia
         # 13.28: diagnostikos ribos – pagal tikrąjį kadro periodą (buvo pastovios 40 / 33 ms – pritaikytos 30 kadr./s:
         # 120 kadr./s 25 ms kadras jau praleidžia 2–3 atnaujinimus, o 15 kadr./s 35 ms – visai ne lėtas)
         periodas_ms = (self.vsync_kas * P if P else 1 / self.n["fps"]) * 1000
@@ -13669,9 +13675,9 @@ class Sniegas:
                     self.stabtelejimas(self.kitas_kadras, pradzia)
                 # Tolygumas: kiek tarpas tarp kadrų nukrypsta nuo idealaus (1/fps). Net kai kadrų per sekundę
                 # pakanka, nevienodi tarpai akiai atrodo kaip trūkčiojimas.
-                if intervalas < 0.5:
+                if tikras_int < 0.5:  # 13.41: pagal tikrąjį pabudimą (fizikos dt – nuo suplanuoto laiko)
                     tikslas = (self.vsync_kas * P if P else 1 / self.n["fps"]) * 1000  # tikrasis kadro periodas, ms
-                    nuokr = intervalas * 1000 - tikslas
+                    nuokr = tikras_int * 1000 - tikslas
                     self.d_nuokr_kv += nuokr * nuokr
                     self.d_nuokr_n += 1
                     if nuokr > 0.5 * tikslas:  # 13.27: ne pagal fps (240 kadr./s 60 Hz ekrane – periodas 16,7 ms)
@@ -13748,7 +13754,7 @@ class Sniegas:
             P, vblank = ritmas
             n = max(1, round(periodas / P))
             self.vsync_periodas, self.vsync_kas = P, n
-            anksciausiai = pradzia + n * P - P * 0.5
+            anksciausiai = efekt + n * P - P * 0.5  # nuo suplanuoto (13.40)
             faze = min(VSYNC_FAZE, P * 0.15)  # 120 Hz ir daugiau – arčiau atnaujinimo, kad liktų laiko darbui
             k = math.ceil((anksciausiai - vblank - faze) / P)
             self.kitas_kadras = vblank + k * P + faze
