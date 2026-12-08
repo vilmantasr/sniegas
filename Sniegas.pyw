@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.48"
+VERSIJA = "13.49"
 DATA = "2026-12-08"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -10357,6 +10357,23 @@ class Sniegas:
                 s_["faze"] += dt * s_.get("tempas", 1.0) / 0.7
                 self.senis_mina(s_, dx, Ps)
                 continue
+            # 13.49: ankštame lango lopinėlyje (pvz. kyšantis už kito lango kraštas) senis nebeleidžia viso laiko –
+            # po 15–30 s nušoka per tikrąjį lango kraštą (jei toks yra); kitaip taip ir trypčiodavo vietoje
+            if pav[0] == "langas" and hi - lo < SENIO_ANKSTA * SENIO_W * Ps:
+                ank = s_.get("ankstoje")
+                if ank is None or ank[0] != pav:
+                    ank = s_["ankstoje"] = (pav, time.perf_counter() + random.uniform(15, 30))
+                if time.perf_counter() >= ank[1]:
+                    kr0 = s_["kryptis"]
+                    for s_["kryptis"] in random.sample((-1, 1), 2):
+                        if self.senis_nusoka(s_, lo, hi, Ps, butinai=True):
+                            break
+                    else:
+                        s_["kryptis"] = kr0
+                        s_["ankstoje"] = (pav, time.perf_counter() + random.uniform(15, 30))
+                    if s_["busena"] == "krenta":
+                        s_.pop("ankstoje", None)
+                        continue
             # per siaura vaikščioti (mažiau nei SENIO_ERDVE senio pločių): buvo 4 * pus (~1,3 pločio) – mažame lango
             # lopinėlyje senis vaikščiodavo po kelis žingsnius pirmyn atgal, atrodė, lyg drebėtų
             s_["tikslas_x"] = None  # išjungus „Tik stovi vietoje“ einant iš už eglės (kitaip nesisveikintų, nesuktų)
@@ -10514,11 +10531,11 @@ class Sniegas:
         self.valyt_debesis(d["x"], galva, 4, -60 * self.k, gyv=0.5, dydis=max(1, round(Po)), lange=self.lango_gylis(o))
         self.ivykis("seniai: gumulas ant galvos")
 
-    def senis_nusoka(self, s_, lo, hi, Ps):
+    def senis_nusoka(self, s_, lo, hi, Ps, butinai=False):
         """Priėjęs tikrąjį lango kraštą (ne kito lango uždengtą vietą) senis kartais ne apsisuka, o nušoka lanku –
         ant žemiau esančio lango ar ekrano apačios (senio_kristi). Taip jie keliauja tarp langų."""
         st, S, k = s_.get("st"), STULPELIS, self.k
-        if st is None or s_["pav"][0] != "langas" or random.random() >= SENIO_SUOLIO_TIKIMYBE:
+        if st is None or s_["pav"][0] != "langas" or (not butinai and random.random() >= SENIO_SUOLIO_TIKIMYBE):
             return False
         kr = s_["kryptis"]
         if not (lo <= st["l"] + 2 * S if kr < 0 else hi >= st["r"] - 2 * S):  # ten – kitas langas, ne kraštas
