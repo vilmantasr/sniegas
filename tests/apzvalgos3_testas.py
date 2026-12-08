@@ -1,7 +1,7 @@
 """12.35 apžvalga: GDI įstatyti objektai, kampų geometrija, dalinis perpiešimas, ekranų kartojimas, bumbuliukų patarimai."""
 import sys, ctypes, importlib.util, importlib.machinery
 from unittest import mock
-ctypes.windll = mock.MagicMock(); sys.modules["winreg"] = mock.MagicMock(); ctypes.WINFUNCTYPE = ctypes.CFUNCTYPE
+ctypes.windll = mock.MagicMock(); ctypes.WinDLL = mock.MagicMock(); sys.modules["winreg"] = mock.MagicMock(); ctypes.WINFUNCTYPE = ctypes.CFUNCTYPE
 byla = sys.argv[1]
 spec = importlib.util.spec_from_file_location("sn", byla, loader=importlib.machinery.SourceFileLoader("sn", byla))
 sn = importlib.util.module_from_spec(spec); sys.modules["sn"] = sn; spec.loader.exec_module(sn)

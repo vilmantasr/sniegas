@@ -7,6 +7,10 @@ class F:
         s.kv += 1
         KV[s.name] = KV.get(s.name, 0) + 1
         r = SPEC.get(s.name)
+        if r is None and s.name.startswith("Gdip"):  # GDI+: išvesties rankenos (kaip tikrame) – nauji skaičiai
+            for x in a:
+                o = getattr(x, "_obj", None)
+                if isinstance(o, ctypes.c_void_p) and not o.value: o.value = nauja()
         return r(*a) if callable(r) else ((0 if s.name.startswith('Gdip') else 1) if r is None else r)
 class Lib:
     def __init__(s, n): s._n = n; s._f = {}
@@ -29,8 +33,23 @@ def kur(rusis):
     def f(*a):
         h[0] += 1; GYVI[h[0]] = rusis; return h[0]
     return f
+DIB = {}  # CreateDIBSection rankena → tikras taškų buferis (kad AlfaSniegas veiktų ir dūmų testuose)
 def trinti(x):
-    return 1 if GYVI.pop(x, None) is not None else 1
+    DIB.pop(x, None)
+    if GYVI.pop(x, None) is None and isinstance(x, int) and x > 1000:
+        blogas("trinama nežinoma ar jau ištrinta rankena", x)  # dvigubas trynimas
+    return 1
+def dib(dc, pbmi, usage, ppv, *r):
+    hh = kur("dib")()
+    try:
+        bi = getattr(pbmi, "_obj", pbmi)
+        w, hgt = bi.biWidth, abs(bi.biHeight)
+        buf = (ctypes.c_uint32 * max(1, w * hgt))()
+        DIB[hh] = buf; BMP[hh] = (w, hgt)
+        getattr(ppv, "_obj", ppv).value = ctypes.addressof(buf)
+    except Exception:
+        pass
+    return hh
 BLOGI = {}
 def blogas(kas, *a):
     import traceback as tb
@@ -70,7 +89,7 @@ SPEC = {"CreateCompatibleDC": kur("dc"), "CreateCompatibleBitmap": ccb, "BitBlt"
         "GetDC": nauja, "SelectObject": selobj, "GetStockObject": 5, "CreateMutexW": 11, "GetDpiForWindow": 96,
         "GetForegroundWindow": 0, "EnumWindows": 1, "GetAncestor": 0, "GetParent": 0, "IsWindow": 1, "IsIconic": 0, "IsZoomed": 0,
         "DwmGetWindowAttribute": 1, "GetLastError": 0, "RegisterWindowMessageW": 50000, "SetWinEventHook": nauja,
-        "CallWindowProcW": 0, "DefWindowProcW": 0, "GetSystemMetrics": 32, "CreateDIBSection": kur("dib"), "timeBeginPeriod": 0,
+        "CallWindowProcW": 0, "DefWindowProcW": 0, "GetSystemMetrics": 32, "CreateDIBSection": dib, "timeBeginPeriod": 0,
         "GdiplusStartup": 0, "Shell_NotifyIconW": 1, "CreateIconFromResourceEx": kur("ikona"), "CreateIcon": kur("ikona"),
          "GetCurrentThreadId": 1, "GetCurrentProcessId": 1, "AvSetMmThreadCharacteristicsW": 0}
 ctypes.windll = W(); ctypes.WINFUNCTYPE = ctypes.CFUNCTYPE
@@ -88,6 +107,7 @@ wr.HKEY_CURRENT_USER = 1; wr.KEY_READ = 1; wr.KEY_SET_VALUE = 2; wr.REG_SZ = 1; 
 sys.modules["winreg"] = wr
 byla = sys.argv[1]
 tmp = tempfile.mkdtemp()
+import atexit, shutil as _sh; atexit.register(_sh.rmtree, tmp, True)
 os.environ["APPDATA"] = tmp; os.environ["LOCALAPPDATA"] = tmp
 spec = importlib.util.spec_from_file_location("sn", byla, loader=importlib.machinery.SourceFileLoader("sn", byla))
 sn = importlib.util.module_from_spec(spec); sys.modules["sn"] = sn; spec.loader.exec_module(sn)

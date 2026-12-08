@@ -1,6 +1,6 @@
 import faulthandler; faulthandler.dump_traceback_later(int(__import__("os").environ.get("FH","40")), exit=True)
 import shutil, sys, tempfile, os
-_d = tempfile.mkdtemp(); _b = os.path.join(_d, "Sniegas.pyw"); shutil.copy(sys.argv[1], _b); sys.argv[1] = _b
+_d = tempfile.mkdtemp(); __import__("atexit").register(shutil.rmtree, _d, True); _b = os.path.join(_d, "Sniegas.pyw"); shutil.copy(sys.argv[1], _b); sys.argv[1] = _b
 _cia = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(_cia, "dumas.py"), encoding="utf-8").read())
 import tkinter as tk

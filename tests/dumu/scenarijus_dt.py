@@ -9,13 +9,16 @@ filedialog.askopenfilename = lambda *a, **k: os.path.join(_d, "eksp.json") if os
 ZK = []
 _r = sn.ZURNALAS.rasyti
 def rasyti(tekstas, visada=False):
-    if (tekstas.startswith("KLAIDA") or "Traceback" in tekstas or "NEPAGAUTA" in tekstas) and "GLOTNUS JUD" not in tekstas: ZK.append(tekstas)
+    if (tekstas.startswith("KLAIDA") or "Traceback" in tekstas or "NEPAGAUTA" in tekstas): ZK.append(tekstas)
     return None
 sn.ZURNALAS.rasyti = rasyti
 # netikras laikrodis: kiekvienas kadras – 1/30 s
 laikas = [time.perf_counter()]
 _pc = time.perf_counter
 time.perf_counter = lambda: laikas[0]
+if os.environ.get("RITMAS"):  # netikras ekrano ritmas (DWM): vykdoma ir sinchronizuoto kadro (VSync) logika
+    _P = 1 / float(os.environ["RITMAS"])
+    a.ekrano_ritmas = _t.SimpleNamespace(veikia=True, gauti=lambda: (_P, (laikas[0] // _P) * _P))
 # netikri langai
 langai = {}
 def nauji_langai():
@@ -39,10 +42,10 @@ def keisti():
     if k not in a.kint: return
     if isinstance(v0, bool): nv = rnd.random() < 0.5
     elif isinstance(v0, int):
-        if k in sn.RIBOS:
+        if k == "fps" and rnd.random() < 0.7: nv = rnd.choice((30, 60, 120))  # dažniausiai – tikros reikšmės
+        elif k == "egliu_plotis_min" and rnd.random() < 0.7: nv = rnd.choice(sn.EGLIU_PLOCIAI)
+        elif k in sn.RIBOS:
             nuo, iki = a.leistinos(k); nv = rnd.choice((nuo, iki, rnd.randint(nuo, iki), rnd.randint(nuo, iki), nuo - 1, iki + 5))
-        elif k == "fps": nv = rnd.choice((30, 60, 120))
-        elif k == "egliu_plotis_min": nv = rnd.choice(sn.EGLIU_PLOCIAI)
         else: return
     elif isinstance(v0, str):
         nv = rnd.choice(sn.TEKSTINES_REIKSMES[k]) if k in sn.TEKSTINES_REIKSMES else None
@@ -150,19 +153,23 @@ LEDAI = [0]  # kiek kartų tikrinant rastas langas su ledu
 SLYDO = [0]  # kiek senio kadrų slysta ledu
 GRIUVO = [0]  # kiek senio kadrų griūva ant ledo
 def tikrinti_busena(kadras):
+    global klaidu
+    pr = _tikrinti_busena(kadras)
+    if pr: print(pr); klaidu += 1
+def _tikrinti_busena(kadras):
     for vardas in ("aukstis", "kelias"):
         v = getattr(a, vardas, None)
         if v and any((x != x) or x in (float("inf"), float("-inf")) or x < -0.01 for x in v):
-            print(f"--- BLOGA REIKŠMĖ {vardas} kadre {kadras}: {ZURN[-6:]}"); return
+            return f"--- BLOGA REIKŠMĖ {vardas} kadre {kadras}: {ZURN[-6:]}"
     for st in a.langai.values():
         if any((x != x) or x < -0.01 or x > 5000 for x in st["h"]):
-            print(f"--- BLOGA lango h kadre {kadras}: {ZURN[-6:]}"); return
+            return f"--- BLOGA lango h kadre {kadras}: {ZURN[-6:]}"
         if any(len(st.get(r, st["h"])) != len(st["h"]) for r in ("ledas", "valyta", "pliko_laikas", "apsnigta")):
-            print(f"--- BLOGAS lango ledo masyvas kadre {kadras}: {ZURN[-6:]}"); return
+            return f"--- BLOGAS lango ledo masyvas kadre {kadras}: {ZURN[-6:]}"
         if st.get("ledas"): LEDAI[0] += 1
     for f in a.snaiges:
         if f[sn.SX] != f[sn.SX] or f[sn.SY] != f[sn.SY]:
-            print(f"--- NaN snaigė kadre {kadras}: {ZURN[-6:]}"); return
+            return f"--- NaN snaigė kadre {kadras}: {ZURN[-6:]}"
 for kadras in range(KADRU):
     SLYDO[0] += sum(1 for s_ in getattr(a, "seniai", ()) if s_.get("slysta") is not None and s_["busena"] == "eina")
     GRIUVO[0] += sum(1 for s_ in getattr(a, "seniai", ()) if s_.get("griuva") is not None)
@@ -182,8 +189,6 @@ for kadras in range(KADRU):
         if klaidu > 8: break
     if KLAIDOS:
         print(f"--- TK KLAIDA kadre {kadras}: {ZURN[-6:]}"); print("\n".join(KLAIDOS)); KLAIDOS.clear(); klaidu += 1
-print(f"BAIGTA sėkla={SEKLA} kadrų={kadras + 1} klaidų={klaidu} veiksmų={len(ZURN)} trukmė={_pc() - t0:.0f}s GDI kvietimų={sum(KV.values())} ledas={LEDAI[0]} slydo={SLYDO[0]} griuvo={GRIUVO[0]} sargų={len(a.__dict__.get('sargu_pranesimai', ()))}")
-for _r, _k, _e in a.__dict__.get("sargu_pranesimai", ())[:8]: print("  ", _e)
 
 if len(ISTORIJA) >= 6:
     pr, pb = ISTORIJA[len(ISTORIJA) // 3], ISTORIJA[-1]
@@ -191,6 +196,11 @@ if len(ISTORIJA) >= 6:
         eil = [h_.get(k, 0) for h_ in ISTORIJA]
         if pb.get(k, 0) > 2 * max(50, pr.get(k, 0)) or (k.startswith(("GDI", "tk_")) and pb[k] > 1.5 * pr.get(k, 0) + 30):
             print("AUGA?", k, eil[::max(1, len(eil) // 10)])
+        # nutekėjimas – ne svyravimas: GDI / tk_after paskutiniai 3 matavimai visi > 3× ankstesnių medianos ir > 300
+        if k.startswith(("GDI", "tk_after")) and len(eil) >= 6:
+            pirm = sorted(eil[:-3])[len(eil[:-3]) // 2]
+            if min(eil[-3:]) > max(300, 3 * pirm):
+                print("--- NUTEKĖJIMAS", k, eil); klaidu += 1
     print("GDI pabaigoje:", dict(collections.Counter(GYVI.values())), "tk_after:", pb.get("tk_after"))
 if os.environ.get("TESTAS"):
     messagebox.askokcancel = lambda *a_, **k: True  # (nvidia-smi – tik žinomose Windows vietose, čia jų nėra)
@@ -213,6 +223,10 @@ if os.environ.get("BAIGTI"):
     except Exception: traceback.print_exc()
 
 for (kas, eil_), (kiek, arg, fn) in sorted(BLOGI.items(), key=lambda x: -x[1][0])[:25]:
-    print(f"BLOGAS GDI: {kas} ×{kiek} eil. {eil_} ({fn}) pvz. {arg}")
+    print(f"--- BLOGAS GDI: {kas} ×{kiek} eil. {eil_} ({fn}) pvz. {arg}")
+klaidu += len(BLOGI)
 
 print("after tvarkaraštis (dažniausi):", AFT.most_common(12))
+print(f"glotnus judėjimas: UpdateLayeredWindow ×{KV.get('UpdateLayeredWindow', 0)}, ekrano ritmas: {'netikras' if os.environ.get('RITMAS') else 'nėra'}")
+print(f"BAIGTA sėkla={SEKLA} kadrų={kadras + 1} klaidų={klaidu} veiksmų={len(ZURN)} trukmė={_pc() - t0:.0f}s GDI kvietimų={sum(KV.values())} ledas={LEDAI[0]} slydo={SLYDO[0]} griuvo={GRIUVO[0]} sargų={len(a.__dict__.get('sargu_pranesimai', ()))}")
+for _r, _k, _e in a.__dict__.get("sargu_pranesimai", ())[:8]: print("  ", _e)
