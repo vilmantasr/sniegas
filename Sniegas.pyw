@@ -58,8 +58,8 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.47"
-DATA = "2026-12-07"
+VERSIJA = "13.48"
+DATA = "2026-12-08"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
 AUTORIUS = "Vilmantas Ramonas"
@@ -5849,7 +5849,8 @@ def senio_daleliu_zingsnis(daleles, dt, k, zeme, vejas_px=0.0):
             if d["gyv"] <= 0 or d["y"] > d["riba_y"] or not -50 < d["x"] < d["riba_x"] + 50:
                 continue
         else:  # konfeti: popieriukai sklando – didelis oro pasipriešinimas, siūbuoja, neša vėjas
-            d["gyv"] -= dt
+            if d["guli"] or d["y"] < 0:  # 13.48: ore (ekrane) negęsta – iš aukštai krisdavo ~30 s ir dingdavo visi kartu
+                d["gyv"] -= dt
             if not d["guli"]:
                 d["faze"] += dt * d.get("suk", 9.0)
                 # krenta kaip lapelis: plokščias – lėtai ir slysta į šoną, briauna žemyn – trumpam paspartėja
