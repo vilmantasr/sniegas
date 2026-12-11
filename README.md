@@ -20,8 +20,7 @@ Sniegas paverčia Windows darbalaukį žiema: snaigės krenta virš langų, kaup
 - Yra paruošti nustatymų rinkiniai: nuo ramaus snygio iki pūgos.
 - Sąsaja lietuvių arba anglų kalba.
 
-<img width="1532" height="1049" alt="sniegas1362" src="https://github.com/user-attachments/assets/07797b9c-fda0-47ee-b8e7-0f38dff293c6" />
-
+<img width="1532" height="1049" alt="pythonw_rWrtaSL5M6" src="https://github.com/user-attachments/assets/b100fa87-51c0-451e-a7d0-ea01eeda82a8" />
 
 ## Reikalavimai
 
