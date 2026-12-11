@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.63"
+VERSIJA = "13.64"
 DATA = "2026-12-11"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -12535,6 +12535,7 @@ class Sniegas:
         if st is not e["st"]:  # langas pajudėjo – važiuojame kartu su juo
             e["x"] += lango_dx(e["st"], st)
             e["st"] = st
+            e.pop("kruva_pakeliant", None)  # 13.64: palikto kauburio vieta (ekrano x) nebegalioja
         xr = e["x"] - st["l"]
         for c1, c2 in st["matomi"]:
             if c1 * S <= xr <= c2 * S and (c2 - c1) * S >= 2 * self.valyt_tarpas():
@@ -14023,18 +14024,31 @@ class Sniegas:
     def stabtelejimas(self, planuota, pradzia):
         """Kadras pavėlavo daugiau nei diag_ribos[0] (30 kadr./s – 40 ms): kas vyko tarp suplanuoto laiko ir tikrosios pradžios."""
         velavo = (pradzia - planuota) * 1000
-        darbai = []
+        darbai, ruozai = [], []
         for pav, a, b in self._kitu_darbai:
             persidengia = (min(b, pradzia) - max(a, planuota)) * 1000  # kiek šis darbas užėmė vėlavimo laiko
             if persidengia > 0.5:
                 darbai.append((persidengia, pav))
+                ruozai.append((max(a, planuota), min(b, pradzia)))
         # 13.63: kadras įvyko įdėtiniame tkinter cikle (update(), wait_window()) – išorinis darbas dar nebaigtas
+        # (atviro klausimo lango laukimas – irgi jam)
         for pav, a in self.__dict__.get("_vykdomi", ()):
             persidengia = (pradzia - max(a, planuota)) * 1000
             if persidengia > 0.5:
                 darbai.append((persidengia, pav + " (dar vyksta)"))
+                ruozai.append((max(a, planuota), pradzia))
         darbai.sort(reverse=True)
-        paaiskinta = sum(ms for ms, _ in darbai)
+        # 13.64: įdėtiniai darbai persidengia su išoriniu – skaičiuojama jų laikų sąjunga, ne suma (kitaip „programos
+        # darbai“ galėjo viršyti patį vėlavimą)
+        paaiskinta, iki = 0.0, None
+        for a, b in sorted(ruozai):
+            if iki is None or a > iki:
+                paaiskinta += b - a
+                iki = b
+            elif b > iki:
+                paaiskinta += b - iki
+                iki = b
+        paaiskinta *= 1000
         self.d_stabtelejimai += 1
         if self.d_stabt_irasyta >= 20:  # per vieną suvestinės laikotarpį – ne daugiau (kad žurnalas neišpūstų)
             return
@@ -15599,7 +15613,12 @@ class Sniegas:
                 # anksčiau perdanga buvo pakišta po juo ir minutę sniegas buvo už naršyklės lango
                 sw = lango_staciakampis(w) if pid.value != os.getpid() and \
                     (pid.value != jo_pid or not self.sistemos_iskylantis(w)) else None
-                if sw and sw[0] < sh[2] and sw[2] > sh[0] and sw[1] < sh[3] and sw[3] > sh[1] \
+                # 13.64: tikras programos langas (su antrašte ar ≥ 1/16 ekrano) virš jo – net ir nesikertant: pakišta
+                # perdanga atsidurtų po juo (dengia_perdanga ją vis tiek grąžintų – be reikalo du SetWindowPos)
+                tikras = sw is not None and sw[2] - sw[0] > 2 and sw[3] - sw[1] > 2 and (
+                    (sw[2] - sw[0]) * (sw[3] - sw[1]) >= self.vw * self.vh / 16
+                    or GetWindowLong(w, GWL_STYLE) & WS_CAPTION == WS_CAPTION)
+                if sw and (tikras or sw[0] < sh[2] and sw[2] > sh[0] and sw[1] < sh[3] and sw[3] > sh[1]) \
                         and not self.sistemos_iskylantis(w):
                     try:
                         ZURNALAS.rasyti(f"iškylantis langas „{lango_klase(h)}“ po perdanga, bet jį dengia "
