@@ -58,7 +58,7 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "13.62"
+VERSIJA = "13.63"
 DATA = "2026-12-11"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
@@ -4925,9 +4925,14 @@ def matuoti_sasaja(programa):
         senas = p.__dict__.get("_sasajos_veiksmas")  # 13.19: įdėtas kvietimas neištrina išorinio veiksmo vardo
         p._sasajos_veiksmas = None
         t = time.perf_counter()
+        vykd = p.__dict__.setdefault("_vykdomi", [])  # 13.63: kol vyksta (update(), wait_window() viduje – kadrai)
+        irasas = ("sąsaja: " + getattr(cw.func, "__qualname__", "?").replace("Sniegas.", ""), t)
+        vykd.append(irasas)
         try:
             return tikras(cw, *args)
         finally:
+            if irasas in vykd:
+                vykd.remove(irasas)
             t2 = time.perf_counter()
             pav = p.__dict__.pop("_sasajos_veiksmas", None)
             if senas is not None:
@@ -13151,12 +13156,17 @@ class Sniegas:
         v_ = e.get("verstuvas", 0.0)
         if v_ > 0:
             kp = e.get("kruva_pakeliant")  # 13.46: (kryptis, ilgis) – apsisukus ar atbulas senas kauburys nebegalioja
-            reikia = self.valyt_po_seniu(e, priekis, kp[1] if kp and kp[0] == e["kryptis"] and e.get("atgal", 0) <= 0
-                                         else 0)
+            # 13.63: kauburys paliktas vietoje (kp[2] – jo galas, px), todėl skaičiuojama tik iki jo: anksčiau visas
+            # buvęs ilgis keliavo kartu su valytuvu ir pakėlimo zona „pagaudavo“ vis kitus senius (pakeltas 20 s)
+            kruva = 0
+            if kp and kp[0] == e["kryptis"] and e.get("atgal", 0) <= 0:
+                kruva = max(0.0, (kp[2] - priekis) * e["kryptis"] / STULPELIS - 2) if len(kp) > 2 else kp[1]
+            reikia = self.valyt_po_seniu(e, priekis, kruva)
         else:
             reikia = self.valyt_po_seniu(e, priekis)
             if reikia:
-                e["kruva_pakeliant"] = (e["kryptis"], e.get("kruvos_ilgis", 0))
+                ilgis = e.get("kruvos_ilgis", 0)
+                e["kruva_pakeliant"] = (e["kryptis"], ilgis, priekis + e["kryptis"] * (ilgis + 2) * STULPELIS)
         zings = dt / VALYT_VERSTUVO_LAIKAS
         v_ = e["verstuvas"] = min(1.0, v_ + zings) if reikia else max(0.0, v_ - zings)
         e["pakeltas"] = int(round(v_ * VALYT_PAKELIMAS))
@@ -13984,9 +13994,14 @@ class Sniegas:
 
             def matuojamas(*a):
                 t = time.perf_counter()
+                irasas = (getattr(func, "__qualname__", "?").replace("Sniegas.", ""), t)
+                vykd = self.__dict__.setdefault("_vykdomi", [])
+                vykd.append(irasas)
                 try:
                     return func(*a)
                 finally:
+                    if irasas in vykd:
+                        vykd.remove(irasas)
                     if len(self._kitu_darbai) < 200:
                         self._kitu_darbai.append((getattr(func, "__qualname__", "?").replace("Sniegas.", ""), t,
                                                   time.perf_counter()))
@@ -14013,6 +14028,11 @@ class Sniegas:
             persidengia = (min(b, pradzia) - max(a, planuota)) * 1000  # kiek šis darbas užėmė vėlavimo laiko
             if persidengia > 0.5:
                 darbai.append((persidengia, pav))
+        # 13.63: kadras įvyko įdėtiniame tkinter cikle (update(), wait_window()) – išorinis darbas dar nebaigtas
+        for pav, a in self.__dict__.get("_vykdomi", ()):
+            persidengia = (pradzia - max(a, planuota)) * 1000
+            if persidengia > 0.5:
+                darbai.append((persidengia, pav + " (dar vyksta)"))
         darbai.sort(reverse=True)
         paaiskinta = sum(ms for ms, _ in darbai)
         self.d_stabtelejimai += 1
@@ -15459,9 +15479,10 @@ class Sniegas:
                     pirma = iskyl.setdefault(h, time.monotonic())
                     if len(iskyl) > 100:
                         iskyl.clear()
-                    if time.monotonic() - pirma < 60:
-                        return None
-                    return h
+                    if time.monotonic() - pirma >= 60:
+                        return h
+                    # 13.63: jo neuždengiame, bet ieškome toliau aukštyn (anksčiau – return None: virš jo stovintis
+                    # tikras langas minutę likdavo nepastebėtas)
             h = user32.GetWindow(h, GW_HWNDPREV)
         return None
 
@@ -15573,7 +15594,11 @@ class Sniegas:
             if user32.IsWindowVisible(w) and w not in self.senio_hwnd and not paslepta_dwm(w) \
                     and not GetWindowLong(w, GWL_EXSTYLE) & WS_EX_TOPMOST:
                 user32.GetWindowThreadProcessId(w, ctypes.byref(pid))
-                sw = lango_staciakampis(w) if pid.value not in (os.getpid(), jo_pid) else None
+                # 13.63: to paties proceso langai praleidžiami tik tada, kai jie patys iškylantys (meniu iš kelių
+                # langų); įprastas jo langas (pvz. „File Explorer“ virš savo WinUI iškylančio langelio) – skaitosi:
+                # anksčiau perdanga buvo pakišta po juo ir minutę sniegas buvo už naršyklės lango
+                sw = lango_staciakampis(w) if pid.value != os.getpid() and \
+                    (pid.value != jo_pid or not self.sistemos_iskylantis(w)) else None
                 if sw and sw[0] < sh[2] and sw[2] > sh[0] and sw[1] < sh[3] and sw[3] > sh[1] \
                         and not self.sistemos_iskylantis(w):
                     try:
@@ -15602,7 +15627,11 @@ class Sniegas:
                            f"{', visada viršuje' if virsuje else ''})" if st else f"„{klase}“")
                     if len(virs) < 6:
                         virs.append(apr)
-                    didelis = st is not None and (st[2] - st[0]) * (st[3] - st[1]) >= self.vw * self.vh / 4
+                    # 13.63: buvo ≥ ¼ ekrano – 23 % ekrano „File Explorer“ langas liko virš pakištos perdangos minutę;
+                    # dabar – bet koks programos langas su antrašte arba ≥ 1/16 ekrano (ne iškylantis)
+                    didelis = st is not None and (
+                        (st[2] - st[0]) * (st[3] - st[1]) >= self.vw * self.vh / 16
+                        or GetWindowLong(w, GWL_STYLE) & WS_CAPTION == WS_CAPTION) and not self.sistemos_iskylantis(w)
                     if w != h and (klase in ("Progman", "WorkerW") or (didelis and not virsuje)):
                         dengia.append(apr)
                         if len(dengia) >= 3:
@@ -15676,6 +15705,7 @@ class Sniegas:
                 pass
         for hw in [self.perdangos_hwnd] + self.alfa_hwnd():  # glotnios snaigės – tiesiai virš perdangos
             user32.SetWindowPos(hw, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE)
+        self.nuleista_po = None  # 13.63: perdanga jau viršuje – iškylančiam užsidarius nebereikia grąžinti
         if self.__dict__.get("seniai_nuleisti"):  # po sistemos meniu nuleisti senių langeliai – vėl į viršų
             self.seniai_nuleisti = False
             for s_ in self.seniai:
@@ -16122,7 +16152,8 @@ class Sniegas:
                 else:
                     sg["busena_b"], sg["busena_nuo"] = b, t
             else:
-                pakeltas = o.get("verstuvas", 0.0) > 0
+                pakeltas = o.get("verstuvas", 0.0) >= 0.5  # 13.63: nuleistas bent iki pusės – ne „įstrigo“ (trumpos
+                # pauzės < VALYT_VERSTUVO_LAIKAS jo iki 0 nenuleidžia, nors jis juda aukštyn ir žemyn)
                 sg["verst_nuo"] = (sg.get("verst_nuo") or t) if pakeltas else None
                 if pakeltas and t - sg["verst_nuo"] > 20:
                     self.sargo_pranesimas(o, "verstuvas", kas, f"verstuvas pakeltas jau {t - sg['verst_nuo']:.0f} s")
