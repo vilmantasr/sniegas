@@ -15,8 +15,8 @@ class B(sn.Sniegas):
         if k.startswith("__"): raise AttributeError(k)
         m = mock.MagicMock(name=k); object.__setattr__(s, k, m); return m
 sn.piks_piesti = lambda *a, **k: None; sn.GdiPiesejas = mock.MagicMock()
-print("1. Valytuvų spraitas (4K, išplėstos ribos, 600 %, 6 spalvos)")
-a = B(); a.n.update(valytuvai=True, valytuvu_dydis=600, valytuvu_kiekis=6)
+print("1. Valytuvų spraitas (4K, didžiausias dydis, 6 spalvos)")
+a = B(); a.n.update(valytuvai=True, valytuvu_dydis=5, valytuvu_kiekis=6)
 dydziai = []
 a.naujas_dc = lambda w, h: dydziai.append((w, h)) or {"dc": 1, "bmp": 1}
 a.valytuvai = []; a.valyt_sprite = None
@@ -24,7 +24,7 @@ a.kurti_valytuvus()
 w, h = dydziai[-1]
 tikrinti("plotis ≤ 32 767 px", w <= 32767, f"{w}×{h}")
 tikrinti("6 eilutės (po vieną spalvai)", h == 6 * round(sn.VALYT_AUKSTIS * a.valyt_Pe))
-a2 = B(); a2.n.update(valytuvai=True, valytuvu_dydis=600, valytuvu_kiekis=6)
+a2 = B(); a2.n.update(valytuvai=True, valytuvu_dydis=5, valytuvu_kiekis=6)
 a2.naujas_dc = lambda w, h: {"dc": 1, "bmp": 0}; a2.naikinti_dc = mock.MagicMock(); a2.valytuvai = []; a2.valyt_sprite = None
 a2.kurti_valytuvus()
 tikrinti("nepavykus sukurti – valytuvų nėra (ne švyturėliai be korpuso)", not a2.valytuvai and a2.valyt_sprite is None)

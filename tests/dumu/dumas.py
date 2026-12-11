@@ -78,6 +78,19 @@ def fillrect(dc, r, br):
     if max(abs(r.left), abs(r.right), abs(r.top), abs(r.bottom)) > 30000: blogas("FillRect milžiniškas", r.left, r.top, r.right, r.bottom)
     if not br: blogas("FillRect be teptuko")
     return 1
+def ablt(d, x, y, w, h, s_, sx, sy, sw, sh, bl):  # 13.53 (iš „Gemini“ testų): AlphaBlend ribos
+    if w <= 0 or h <= 0 or sw <= 0 or sh <= 0: blogas("AlphaBlend tuščias", w, h, sw, sh)
+    if s_ in DCB and (sx < 0 or sy < 0 or sx + sw > DCB[s_][0] or sy + sh > DCB[s_][1]): blogas("AlphaBlend už šaltinio ribų", sx, sy, sw, sh, DCB[s_])
+    return 1
+def _unbox(x):
+    return x.value if isinstance(x, ctypes.c_void_p) else x
+def _gp_kur(rusis):  # GDI+ objektai – žinomos rūšies (alfa_testas tikrina, kad visi atlaisvinami)
+    def f(*a):
+        getattr(a[-1], "_obj", a[-1]).value = kur(rusis)()
+        return 0
+    return f
+def trinti_gp(x):
+    trinti(_unbox(x)); return 0
 def polygon(dc, arr, n):
     if n < 3: blogas("Polygon < 3 taškų", n)
     if any(abs(v) > 30000 for v in arr[:2 * n]): blogas("Polygon milžiniškas", n)
@@ -85,12 +98,15 @@ def polygon(dc, arr, n):
 def polyline(dc, arr, n):
     if n < 2: blogas("Polyline < 2 taškų", n)
     return 1
-SPEC = {"CreateCompatibleDC": kur("dc"), "CreateCompatibleBitmap": ccb, "BitBlt": bitblt, "TransparentBlt": tblt, "FillRect": fillrect, "Polygon": polygon, "Polyline": polyline, "CreateSolidBrush": kur("tept"), "CreatePen": kur("piest"), "DeleteObject": trinti, "DeleteDC": trinti, "CreateRectRgn": kur("rgn"), "CreateFontW": kur("font"), "DestroyIcon": trinti,
+SPEC = {"CreateCompatibleDC": kur("dc"), "CreateCompatibleBitmap": ccb, "BitBlt": bitblt, "TransparentBlt": tblt, "AlphaBlend": ablt, "FillRect": fillrect, "Polygon": polygon, "Polyline": polyline, "CreateSolidBrush": kur("tept"), "CreatePen": kur("piest"), "DeleteObject": trinti, "DeleteDC": trinti, "CreateRectRgn": kur("rgn"), "CreateFontW": kur("font"), "DestroyIcon": trinti,
         "GetDC": nauja, "SelectObject": selobj, "GetStockObject": 5, "CreateMutexW": 11, "GetDpiForWindow": 96,
         "GetForegroundWindow": 0, "EnumWindows": 1, "GetAncestor": 0, "GetParent": 0, "IsWindow": 1, "IsIconic": 0, "IsZoomed": 0,
         "DwmGetWindowAttribute": 1, "GetLastError": 0, "RegisterWindowMessageW": 50000, "SetWinEventHook": nauja,
         "CallWindowProcW": 0, "DefWindowProcW": 0, "GetSystemMetrics": 32, "CreateDIBSection": dib, "timeBeginPeriod": 0,
-        "GdiplusStartup": 0, "Shell_NotifyIconW": 1, "CreateIconFromResourceEx": kur("ikona"), "CreateIcon": kur("ikona"),
+        "GdiplusStartup": 0, "GdipCreateBitmapFromScan0": _gp_kur("gp"), "GdipGetImageGraphicsContext": _gp_kur("gpg"),
+        "GdipCreatePen1": _gp_kur("gppen"), "GdipCreateSolidFill": _gp_kur("gpbr"),
+        "GdipDisposeImage": trinti_gp, "GdipDeleteGraphics": trinti_gp, "GdipDeletePen": trinti_gp, "GdipDeleteBrush": trinti_gp,
+        "Shell_NotifyIconW": 1, "CreateIconFromResourceEx": kur("ikona"), "CreateIcon": kur("ikona"),
          "GetCurrentThreadId": 1, "GetCurrentProcessId": 1, "AvSetMmThreadCharacteristicsW": 0}
 ctypes.windll = W(); ctypes.WINFUNCTYPE = ctypes.CFUNCTYPE
 ctypes.WinDLL = lambda *a, **k: Lib("x")
@@ -102,8 +118,8 @@ class _K:
     def __enter__(s): return s
     def __exit__(s, *a): return False
 def _raise(*a, **k): raise FileNotFoundError
-for n in ("OpenKey", "QueryValueEx", "CreateKey", "SetValueEx", "DeleteValue", "CloseKey"): setattr(wr, n, _raise)
-wr.HKEY_CURRENT_USER = 1; wr.KEY_READ = 1; wr.KEY_SET_VALUE = 2; wr.REG_SZ = 1; wr.KEY_WRITE = 2
+for n in ("OpenKey", "OpenKeyEx", "QueryValueEx", "CreateKey", "SetValueEx", "DeleteValue", "CloseKey"): setattr(wr, n, _raise)
+wr.HKEY_CURRENT_USER = 1; wr.HKEY_LOCAL_MACHINE = 2; wr.KEY_READ = 1; wr.KEY_SET_VALUE = 2; wr.REG_SZ = 1; wr.KEY_WRITE = 2
 sys.modules["winreg"] = wr
 byla = sys.argv[1]
 tmp = tempfile.mkdtemp()

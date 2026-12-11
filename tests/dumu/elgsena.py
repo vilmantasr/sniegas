@@ -40,7 +40,7 @@ def klaidos(): return list(ZK) + list(KLAIDOS)
 # 1. Siaura matoma lango dalis (150 px, senis ~78 px): stovi, nevaikšto pirmyn atgal
 random.seed(3); isvalyti()
 langai.clear(); langai.update({3: [100, 300, 300, 1050, False], 2: [450, 300, 1900, 1050, False], 1: [300, 600, 1300, 1000, False]})
-nustatyti(senio_dydis=100); eiti(1)
+nustatyti(senio_dydis=2); eiti(1)
 s_ = a.seniai[0]; s_.update(busena="krenta", x=375.0, y=400.0, vy=0.0, vx=0.0, pav=None, st=None)
 xs = []; eiti(20, lambda i: xs.append(s_["x"]) if i > 60 else None)
 tikrinti("siaura vieta: senis stovi (nevaikšto pirmyn atgal)", max(xs) - min(xs) < 2, (round(min(xs)), round(max(xs))))
@@ -57,7 +57,7 @@ tikrinti("vidutinė vieta: sargai tylūs", not sargai(), sargai()[:2])
 
 # 3. Langas tarp mažo ir didelio senio aukščio: niekas nekrenta vis į tą pačią vietą ir nekrenta be galo
 isvalyti(); langai.clear(); langai[1] = [300, 500, 1600, 900, False]
-nustatyti(senio_kiekis=5, senio_dydziai=True, senio_dydis=150); eiti(1)
+nustatyti(senio_kiekis=5, senio_dydziai=True, senio_dydis=3); eiti(1)
 auk = [sn.senio_aukstis_langeliais(a.senio_puosmena(o), False) * a.senio_Ps(o) for o in a.seniai]
 t = int((min(auk) + max(auk)) / 2) + 2; langai[1] = [300, t, 1600, t + 500, False]; a.langai_judejo = True
 eiti(90)
@@ -93,7 +93,7 @@ tikrinti("daug visko: seniai vaikšto (ne visi stovi)", busenos.get("eina", 0) >
 
 # 5a. Didelis senis (200 %) nušoka nuo lango krašto – nusileidžia už lango, o ne atgal ant jo (kitaip šoktų vėl ir vėl)
 isvalyti(); langai.clear(); langai[1] = [300, 500, 1600, 900, False]
-nustatyti(senio_dydis=200); eiti(1)
+nustatyti(senio_dydis=5); eiti(1)
 s_ = a.seniai[0]; _tik = sn.SENIO_SUOLIO_TIKIMYBE; sn.SENIO_SUOLIO_TIKIMYBE = 1.0
 grizo = suoliai = 0
 for _ in range(6):

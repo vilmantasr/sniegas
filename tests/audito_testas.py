@@ -34,6 +34,19 @@ def gw(h, k): skaicius[0] += 1; return 77
 sn.user32 = mock.MagicMock(); sn.user32.GetWindow = gw; sn.user32.IsWindowVisible = lambda h: False
 tikrinti("užsisukus GetWindow ratui – ciklas baigiasi (≤ 3000)", a.kas_nors_virs_perdangos() is None and skaicius[0] <= 3001,
          str(skaicius[0]))
-src = open(byla, encoding="utf-8").read()
-tikrinti("Explorer patarimas keliamas su SWP_ASYNCWINDOWPOS", "SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS)" in src and sn.SWP_ASYNCWINDOWPOS == 0x4000)
+# 13.53 (iš „Gemini“ testų): ne teksto paieška, o elgsena – Explorer patarimas po perdanga keliamas su SWP_ASYNCWINDOWPOS
+a = B(); a.perdangos_hwnd = 10; a.rodoma = True; a.sistemos_iskylantis = lambda h: True
+swp = []
+sn.user32 = mock.MagicMock()
+sn.user32.GetAncestor = lambda h, f: h
+sn.user32.IsWindowVisible = lambda h: True
+sn.user32.GetWindow = lambda h, k: 10 if h == 99 else 0
+sn.user32.SetWindowPos = lambda *x: swp.append(x)
+sn.paslepta_dwm = lambda h: False
+sn.lango_staciakampis = lambda h: (10, 10, 110, 40)
+sn.lango_klase = lambda h: "tooltips_class32"
+if not hasattr(sn, "HWND_TOPMOST"): sn.HWND_TOPMOST = -1  # apibrėžiamas tik Windows (if sys.platform == "win32")
+a.po_iskylancio(99)
+tikrinti("Explorer patarimas keliamas su SWP_ASYNCWINDOWPOS",
+         sn.SWP_ASYNCWINDOWPOS == 0x4000 and swp and bool(swp[0][6] & sn.SWP_ASYNCWINDOWPOS), swp[:1])
 print(f"{sum(REZ)}/{len(REZ)}")

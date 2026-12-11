@@ -6,6 +6,7 @@ Testai tikrina programos logiką be Windows: Windows API pakeičiamas netikru (`
 python tests/paleisti_testus.py            # visi *_testas.py su ../Sniegas.pyw
 python tests/paleisti_testus.py --dumai    # + dūmų bandymai, invariantai, pikseliai, sluoksniai (~10 min.)
 python tests/vertimu_testas.py Sniegas.pyw # vienas testas
+python tests/paleisti_testus.py --gijos 4 --zurnalas rez.txt  # 4 lygiagrečiai, išvestis ir į UTF-8 bylą
 ```
 
 Reikia Python 3.12 ar naujesnio su tkinter. `ivedimo_testas.py` ir dūmų bandymams reikia tikro lango (Linux – Xvfb, pvz. `Xvfb :99 &` ir `DISPLAY=:99`).
@@ -23,4 +24,8 @@ Reikia Python 3.12 ar naujesnio su tkinter. `ivedimo_testas.py` ir dūmų bandym
 - `dumu/invariantai.py` (13.37) – šuolių ir „pasenusios būsenos“ ieškiklis dūmų bandymui: `GYVAS=1 SEKLA=n SCENARIJUS=tests/dumu/invariantai.py paleisti.py Sniegas.pyw`; matuoja simuliacijos laikrodžiais. `dumu/scenarijus_dt.py` – tas pats su kitu kadro žingsniu (`DT`, pvz. 1/240 ar 1/15) ir monitoriais neigiamose koordinatėse.
 - `laiko_testas.py` (13.41, papildyta 13.47) – tikras `_kadras()` su netikru ekrano ritmu: dt pagal ekrano atnaujinimus, pavėlavus / pabudus anksčiau, judėjimo suma, tolygumo diagnostika, be ritmo.
 - `--dumai` dar paleidžia `dumu/invariantai.py` (sėkla 4, 120 Hz), `dumu/pikseliai.py` (dalinis statinio perpiešimas = pilnas taškas į tašką, reikia Pillow) ir `dumu/dengimas.py` (kas paskutinis nupiešė kiekvieną tašką – niekas nesimato pro kelio sniegą).
+- `alfa_testas.py` + `dumu/alfa.py` (13.53, iš „Gemini“ testų) – `AlfaSniegas` (glotnios snaigės): įjungimas/išjungimas be GDI/DIB/GDI+ nutekėjimų, aštrumas, dydis, kaukė.
+- `dydziu_testas.py` (13.51) – senių ir valytuvų dydžio padėtys 1–5 (2-oji = buvęs 100 %), senų % perkėlimas, vienodo pločio akys.
+- `_pagalba.py` – bendras programos užkrovimas su netikru Windows API naujiems testams (`uzkrauti`, `Tikrintojas`, `baze`).
+- `--gijos N` – *_testas.py lygiagrečiai (numatyta 1: viename Xvfb lygiagretūs Tk testai vienas kitam trukdo).
 - `irankiai/` – vertimų .po bylos (`po_eksportas.py`, `po_en.py`, `po_pritaikymas.py`) ir nustatymų lango nuotrauka (`visas_langas.py`).

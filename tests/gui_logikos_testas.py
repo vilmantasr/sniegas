@@ -36,5 +36,12 @@ a.n.update(kaupimasis=True, kaupti_apacioje=False); a.atnaujinti_bumbulu_valdikl
 tikrinti("nesikaupiant apačioje – „Sniego kontūras“ papilkėja", busenos["kont"] is False)
 a.n.update(kaupti_apacioje=True); a.atnaujinti_bumbulu_valdiklius()
 tikrinti("kaupiantis – aktyvus", busenos["kont"] is True)
-tikrinti("girliandų mirksėjimo pavadinimas be dvigubų skliaustų", '"Mirksėjimas, %", 4)' in src)
+# 13.53 (iš „Gemini“ testų): AST – slankiklio etiketė be dvigubų skliaustų (neprisirišant prie eilutės)
+import ast
+_slank_etiketes = [n_.args[2].value for n_ in ast.walk(ast.parse(src))
+                   if isinstance(n_, ast.Call) and isinstance(n_.func, ast.Attribute) and n_.func.attr == "slankiklis"
+                   and len(n_.args) >= 3 and isinstance(n_.args[1], ast.Constant)
+                   and n_.args[1].value == "girliandu_mirksejimas" and isinstance(n_.args[2], ast.Constant)]
+tikrinti("girliandų mirksėjimo pavadinimas be dvigubų skliaustų",
+         bool(_slank_etiketes) and "(" not in _slank_etiketes[0] and "%" in _slank_etiketes[0], _slank_etiketes)
 print(f"{sum(REZ)}/{len(REZ)}")

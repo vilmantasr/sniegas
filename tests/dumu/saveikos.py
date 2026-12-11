@@ -269,25 +269,29 @@ tikrinti("vertikalūs monitoriai: apatinio ekrano viršuje – netelpa", not a.l
 a.monitoriai, a.vy = _mon0, _vy0
 # eglių skilties ↺: 20–40 → 60–120 (mažesnė riba neapribojama senąja didesne), net kai fokusas laukelyje
 nustatyti(egles=True, egliu_min=20, egliu_max=40); eiti(0.5)
+# 13.53 (iš „Gemini“ testų): fokusas – pakaitalu (focus_force priklausė nuo lango tvarkyklės; Windows krisdavo)
+_fg0 = root.focus_get
 _ask = messagebox.askyesno; messagebox.askyesno = lambda *a_, **k: True
 try:
-    a.valdikliai["egliu_min"].focus_force(); root.update()
+    root.focus_get = lambda: a.valdikliai["egliu_min"]
     a.atkurti_skilti("egles", "Eglutės"); root.update()
 finally:
-    messagebox.askyesno = _ask
+    messagebox.askyesno = _ask; root.focus_get = _fg0
 tikrinti("eglių ↺: abi ribos – numatytosios", (a.n["egliu_min"], a.n["egliu_max"]) == (sn.NUMATYTI["egliu_min"],
          sn.NUMATYTI["egliu_max"]) and a.kint["egliu_min"].get() == str(sn.NUMATYTI["egliu_min"]),
          (a.n["egliu_min"], a.n["egliu_max"], a.kint["egliu_min"].get()))
 # 13.12: kitame (dar numatytajame) laukelyje – nebaigtas įvesti tekstas už ribų; ↺ jo nebepritaiko
 nustatyti(egles=True, egliu_kiekis=15); eiti(0.5)
 _ask = messagebox.askyesno; messagebox.askyesno = lambda *a_, **k: True
+_fg0 = root.focus_get
 try:
-    a.valdikliai["egliu_min"].focus_force(); root.update()
+    root.focus_get = lambda: a.valdikliai["egliu_min"]
     a.kint["egliu_min"].set("1"); root.update()
     a.atkurti_skilti("egles", "Eglutės"); root.update()
-    a.valdikliai["egliu_kiekis"].focus_force(); root.update()
+    root.focus_get = lambda: a.valdikliai["egliu_kiekis"]
+    a.baigti_ivedima("egliu_min"); root.update()  # išėjus iš laukelio (FocusOut)
 finally:
-    messagebox.askyesno = _ask
+    messagebox.askyesno = _ask; root.focus_get = _fg0
 tikrinti("↺: nebaigtas įvesti tekstas kitame laukelyje nepritaikomas", a.n["egliu_min"] == sn.NUMATYTI["egliu_min"]
          and a.kint["egliu_min"].get() == str(sn.NUMATYTI["egliu_min"]) and not a.skiltis_pakeista("egles"),
          (a.n["egliu_min"], a.kint["egliu_min"].get()))
@@ -355,10 +359,14 @@ for _ in range(300):
 tikrinti("konfeti: išeinantis pro kraštą neatsisuka", _ats == 0, _ats)
 # laukelyje paliktas nepritaikytas (per mažas) skaičius neperrašo paruoštuko / ↺ reikšmės, išėjus iš laukelio
 nustatyti(egles=True); eiti(0.3)
-a.valdikliai["egliu_min"].focus_force(); root.update()
-a.kint["egliu_min"].set("1"); root.update()
-_buvo = a.n["egliu_min"]
-a.nustatyti_laukelius({"egliu_min": sn.NUMATYTI["egliu_min"]}); root.update(); root.update()
+_fg0 = root.focus_get
+try:
+    root.focus_get = lambda: a.valdikliai["egliu_min"]
+    a.kint["egliu_min"].set("1"); root.update()
+    _buvo = a.n["egliu_min"]
+    a.nustatyti_laukelius({"egliu_min": sn.NUMATYTI["egliu_min"]}); root.update(); root.update()
+finally:
+    root.focus_get = _fg0
 tikrinti("laukelyje nebaigtas rinkti tekstas paruoštuko neperrašo", _buvo == sn.NUMATYTI["egliu_min"]
          and a.n["egliu_min"] == sn.NUMATYTI["egliu_min"] and a.kint["egliu_min"].get() == str(sn.NUMATYTI["egliu_min"]),
          (_buvo, a.n["egliu_min"], a.kint["egliu_min"].get()))
@@ -540,7 +548,7 @@ for _ in range(1800):  # iki 60 s (nuo senio iki eglės per visą ekraną – ~2
     _mojavo = _mojavo or (_s["busena"] == "mojuoja")
     if _z.get("egle") is a.egles[0]:
         _tupejo = True
-        _sviesi = _sviesi or all(l_ == 2 for l_ in a.egles[0]["mirk"]["lygiai"])
+        _sviesi = _sviesi or all(l_ == sn.LEMPUCIU_PILNA for l_ in a.egles[0]["mirk"]["lygiai"])
     if _tupejo and _sviesi: break
 tikrinti("žiburėliai: aplanko senį – jis pamojuoja", _mojavo, (_s["busena"], _z["busena"], _z["planas"][:1]))
 tikrinti("žiburėliai: nutupia ant eglės – lemputės šviečia visos", _tupejo and _sviesi, (_tupejo, _sviesi))

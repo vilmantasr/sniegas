@@ -15,7 +15,8 @@ with tempfile.TemporaryDirectory() as d:
     p = pathlib.Path(d) / "s.json"
     p.write_text(json.dumps({"ekskavatoriai": False, "ekskavatoriu_kiekis": 5, "ekskavatoriu_dydis": 150}), encoding="utf-8")
     n = B().ikelti_nustatymus(importuojama=str(p))
-    tikrinti("seni raktai perkelti", (n["valytuvai"], n["valytuvu_kiekis"], n["valytuvu_dydis"]) == (False, 5, 150),
+    tikrinti("seni raktai perkelti", (n["valytuvai"], n["valytuvu_kiekis"], n["valytuvu_dydis"]) == (False, 5, 3),  # 13.51: 150 % → padėtis 3
+
              (n["valytuvai"], n["valytuvu_kiekis"], n["valytuvu_dydis"]))
     tikrinti("senų raktų nebelieka", not any(k.startswith("ekskav") for k in n))
     p.write_text(json.dumps({"ekskavatoriu_kiekis": 5, "valytuvu_kiekis": 2}), encoding="utf-8")

@@ -79,16 +79,25 @@ a.perjungti_sniega(); eiti(0.2)
 
 print("4. Žuvytės posūkis nepriklauso nuo kadrų dažnio")
 src = open(sys.argv[1], encoding="utf-8").read()
-tikrinti("sukimasis ∝ √dt", "rnd.uniform(-7, 7) * math.sqrt(dt / 30)" in src)
-rms = {}
+rms = {}  # 13.53 (iš „Gemini“ testų): tikra žuvytė (Fejerverkai.zingsnis), ne teksto paieška
 for dt_ in (1 / 30, 1 / 120):
     kampai = []
-    for _ in range(400):
-        k_ = 0.0
-        for _ in range(int(1.5 / dt_)): k_ += random.uniform(-7, 7) * math.sqrt(dt_ / 30)
-        kampai.append(k_)
+    for s_ in range(250):
+        fj = sn.Fejerverkai(1.0, 2, rnd=random.Random(1000 + s_))
+        g = sn.FjGrupe()
+        p = sn.Kibirkstis(500.0, 500.0, 100.0, 0.0, 5.0, sn.FJ_PALETES["sidabrinė"], oras=0.0, trauka=0.0, zuvis=True)
+        g.dalys.append(p); fj.grupes.append(g)
+        ang = 0.0
+        for _ in range(int(1.2 / dt_)):
+            a0 = math.atan2(p.vy, p.vx)
+            fj.zingsnis(dt_)
+            da = (math.atan2(p.vy, p.vx) - a0 + math.pi) % (2 * math.pi) - math.pi
+            ang += da
+        kampai.append(ang)
     rms[dt_] = math.sqrt(sum(x * x for x in kampai) / len(kampai))
-tikrinti("30 ir 120 kadrų/s – panašus vingiavimas (±15 %)", abs(rms[1 / 30] / rms[1 / 120] - 1) < 0.15, rms)
+tikrinti("30 ir 120 kadrų/s – panašus tikros žuvytės vingiavimas (±20 %)",
+         rms[1 / 120] > 0 and abs(rms[1 / 30] / rms[1 / 120] - 1) < 0.20,
+         {round(1 / k): round(v, 3) for k, v in rms.items()})
 
 print("5. Krūvų slinkimas ir trupiniai – pagal laiką")
 nustatyti(valytuvai=True, valytuvu_kiekis=1); eiti(0.5)
@@ -127,7 +136,21 @@ tikrinti("trupinių per 10 s – panašiai (30 ir 120 kadrų/s)", 60 < rms[1 / 3
 a.valyt_daleles.clear()
 
 print("6. Pasidalijusi žvaigždelė ant eglės pulsuoja ramiai")
-tikrinti("ramiai – nutūpusioms", 'ziburelio_taskai("zvaigzde", v["t"], ramiai=v["busena"] == "budi")' in src)
+_zt0 = sn.ziburelio_taskai; _zt_kv = []  # 13.53 (iš „Gemini“ testų): elgsena, ne teksto paieška
+def _zt_w(*x, **k):
+    _zt_kv.append((x[0], k.get("ramiai", False)))
+    return _zt0(*x, **k)
+sn.ziburelio_taskai = _zt_w
+_zv0, _z0 = list(a.ziburelu_vaikai), list(a.ziburelai)
+try:
+    a.ziburelai = [{"busena": "nera", "rusis": "zvaigzde", "t": 0.0, "pedsakas": [], "ziezirbos": [], "sena": None}]
+    a.ziburelu_vaikai = [{"busena": "budi", "x": 400.0, "y": 400.0, "t": 1.0, "pedsakas": [], "sena": None},
+                         {"busena": "skrenda", "x": 500.0, "y": 400.0, "t": 1.0, "pedsakas": [], "sena": None}]
+    a.piesti_ziburelius([], True)
+finally:
+    sn.ziburelio_taskai = _zt0; a.ziburelu_vaikai = _zv0; a.ziburelai = _z0
+tikrinti("ramiai – nutūpusioms, skrendančioms – ne",
+         ("zvaigzde", True) in _zt_kv and ("zvaigzde", False) in _zt_kv, _zt_kv)
 
 print("7. Gniūžtė – ne per nugarą; pataikymas pagal kadro laiką")
 s_ = {"busena": "meta", "t": 0.0, "x": 500.0, "y": 800.0, "kryptis": 1}
@@ -148,7 +171,7 @@ tikrinti("30 kadrų/s – sudūžta (kaip anksčiau)", dd.get("i_seni"))
 dd = {"tipas": "gniuzte", "x": 800.0 + b_["r"] + 2 * a.k + 5, "y": 895.0, "vx": 600.0, "vy": 0.0}
 a.gniuzte_pataike_kitur(dd, 1 / 30)
 tikrinti("(13.22) jau praskridusi bumbuliuką – nesudūžta", not dd.get("i_seni"))
-random.seed(7); nustatyti(sniego_senis=True, senio_kiekis=2, senio_dydis=50, senio_stovi=True); eiti(4)
+random.seed(7); nustatyti(sniego_senis=True, senio_kiekis=2, senio_dydis=1, senio_stovi=True); eiti(4)
 s1, s2 = a.seniai
 while not all(o["busena"] in sn.SENIO_ANT_PAVIRSIAUS for o in a.seniai): eiti(0.3)
 Po = a.senio_Ps(s2); w_ = sn.SENIO_W * Po * 0.3
@@ -187,8 +210,20 @@ tikrinti("pixel art Žvaigždinė plokštelė sukasi", 10 in sn.PIKS_SNAIGES_PAS
          and sn.PIKS_SNAIGES_PASUKTOS[10] != sn.PIKS_SNAIGES[10])
 neapvalios = [i for i, r in enumerate(sn.PIKS_SNAIGES) if i >= 3 and sn.transponuoti(r) != r]
 tikrinti("sukasi visos neapvalios", all(i in sn.PIKS_SNAIGES_PASUKTOS for i in neapvalios), neapvalios)
-tikrinti("plasnojimas – pasvirę lėtėja (kaip komentare)", "max(0.15, 1 + f[SPLASNOJIMAS] * plasn * (0.358 - 2.0 * sfz * sfz))" in src)
-tikrinti("AlfaSniegas: q ≥ 1", "q = max(1, int(f[SR] / zingsniai[tipas] + 0.5))" in src)
+# 13.53 (iš „Gemini“ testų): plasnojimas – elgsena: pasviręs kristalas (didelis |sfz|) krenta lėčiau nei tiesus
+# (AlfaSniegas q ≥ 1 – alfa_testas.py)
+nustatyti(snaiges=True, vejas_ijungtas=False, gusiai=0, svyravimas=100, plasnojimas=100); eiti(0.2)
+_kr = next(f_ for f_ in a.snaiges if f_[sn.STASKAI] is not None)
+_saug = list(a.snaiges)
+try:
+    _f0, _f1 = list(_kr), list(_kr)
+    _f0[sn.SX] = _f1[sn.SX] = 500.0; _f0[sn.SY] = _f1[sn.SY] = 200.0
+    _f0[sn.SDAZN] = _f1[sn.SDAZN] = 0.0; _f0[sn.SFAZE] = 0.0; _f1[sn.SFAZE] = math.pi / 2  # sfz≈0 vs sfz didelis
+    a.snaiges = [_f0, _f1]; a.zingsnis(1 / 30, 0.0)
+    tikrinti("plasnojimas – pasvirę kristalai krenta lėčiau", (_f1[sn.SY] - 200.0) < (_f0[sn.SY] - 200.0),
+             (round(_f0[sn.SY] - 200.0, 3), round(_f1[sn.SY] - 200.0, 3)))
+finally:
+    a.snaiges = _saug
 nustatyti(snaiges=True); eiti(0.3)
 f = list(a.snaiges[0]); f[sn.SDYDIS] = 25
 a.vejas = 0.0
@@ -342,11 +377,12 @@ n_ = dict(sn.numatytieji()); n_.update(fps=240, gusiai=20, max_aukstis=3); sn.ap
 tikrinti("išjungus išplėstas – kadrai, sūkuriai, aukštis į įprastas", (n_["fps"], n_["gusiai"], n_["max_aukstis"]) == (120, 10, 5))
 # negyvosios zonos – 1080p (k = 1, P = 2)
 a.k, a.P = 1.0, 2
-ribos = {r: a.mazinimo_riba(r) for r in ("girliandu_dydis", "senio_dydis", "valytuvu_dydis", "bumbulu_dydis")}
+ribos = {r: a.mazinimo_riba(r) for r in ("girliandu_dydis", "bumbulu_dydis")}
+tikrinti("13.51: seniai ir valytuvai – padėtys 1–5, be % ribos", a.mazinimo_riba("senio_dydis") is None
+         and a.mazinimo_riba("valytuvu_dydis") is None)
 a.n["snaigiu_stilius"] = "pikseliai"; ribos["dydis"] = a.mazinimo_riba("dydis")
-tikrinti("1080p ribos: snaigės 58, girliandos 45, senis ir valytuvai 34, bumbuliukai 33",
-         {r: math.ceil(v - 1e-9) for r, v in ribos.items()} == {"dydis": 58, "girliandu_dydis": 45, "senio_dydis": 34,
-                                                               "valytuvu_dydis": 34, "bumbulu_dydis": 33}, ribos)
+tikrinti("1080p ribos: snaigės 58, girliandos 45, bumbuliukai 33",
+         {r: math.ceil(v - 1e-9) for r, v in ribos.items()} == {"dydis": 58, "girliandu_dydis": 45, "bumbulu_dydis": 33}, ribos)
 blogi = []
 for r, v in ribos.items():  # tikrai: žemiau ribos – tas pats langelis (1 px), virš – didesnis
     m = math.ceil(v - 1e-9)
@@ -357,15 +393,15 @@ for r, v in ribos.items():  # tikrai: žemiau ribos – tas pats langelis (1 px)
     else: f_ = lambda d: sn.bumbulo_matmenys(6, a.P, d)[1:]
     if not (f_(m - 1) == f_(m - 2) and f_(m + 1) != f_(m)): blogi.append((r, m, f_(m - 2), f_(m - 1), f_(m), f_(m + 1)))
 tikrinti("ribos atitinka piešimą (žemiau nekinta, virš – keičiasi)", not blogi, blogi)
-a.n["senio_dydis"] = 30; a.n["dydis"] = 100; a.n["sniego_senis"] = a.n["snaiges"] = True
-tikrinti("⚠ žemiau ribos, ne ties ja", a.ispejimas("senio_dydis") and "34 %" in a.ispejimas("senio_dydis")
-         and a.ispejimas("dydis") is None and "senio_dydis" in a.ISPEJIMU_RAKTAI)
+a.n["bumbulu_dydis"] = 20; a.n["dydis"] = 100; a.n["bumbulai"] = a.n["snaiges"] = True
+tikrinti("⚠ žemiau ribos, ne ties ja", a.ispejimas("bumbulu_dydis") and "33 %" in a.ispejimas("bumbulu_dydis")
+         and a.ispejimas("dydis") is None and "bumbulu_dydis" in a.ISPEJIMU_RAKTAI)
 a.n["dydis"] = 50
 tikrinti("pixel art snaigės 50 % – ⚠, glotnios – ne", a.ispejimas("dydis") is not None and
          (a.n.__setitem__("snaigiu_stilius", "iprastos") or a.ispejimas("dydis") is None))
 a.k, a.P = 2.0, 5
-a.n["senio_dydis"] = 20; a.n["snaigiu_stilius"] = "pikseliai"
-tikrinti("4K – 20 % jau mažėja (be ⚠)", a.ispejimas("senio_dydis") is None and a.ispejimas("dydis") is None)
+a.n["bumbulu_dydis"] = 20; a.n["snaigiu_stilius"] = "pikseliai"
+tikrinti("4K – 20 % jau mažėja (be ⚠)", a.ispejimas("bumbulu_dydis") is None and a.ispejimas("dydis") is None)
 a.n["be_apribojimu"] = True; a.kurti_sasaja(); root.update()
 def kadru_mygtukai():
     rez = []
@@ -381,16 +417,16 @@ tikrinti("kadrų mygtukai: išplėstose 15–240, įprastose 30–120", k1 == [1
 
 # 13.27: išjungtoje skiltyje – be įspėjimo; skilties varnelė atnaujina spalvą
 a.k, a.P = 1.0, 2
-a.n["senio_dydis"] = 30; a.n["sniego_senis"] = True
-et = a.etiketes.get("senio_dydis")
+a.n["bumbulu_dydis"] = 20; a.n["bumbulai"] = True
+et = a.etiketes.get("bumbulu_dydis")
 a.atnaujinti_skiltis(); root.update()
 buvo_oranz = et is not None and str(et.cget("foreground")) == sn.ISPEJIMO_SPALVA
-a.n["sniego_senis"] = False; a.atnaujinti_skiltis(); root.update()
-tikrinti("13.27: išjungus skiltį – ⚠ nebėra, pavadinimas nebe oranžinis", buvo_oranz and a.ispejimas("senio_dydis") is None
+a.n["bumbulai"] = False; a.atnaujinti_skiltis(); root.update()
+tikrinti("13.27: išjungus skiltį – ⚠ nebėra, pavadinimas nebe oranžinis", buvo_oranz and a.ispejimas("bumbulu_dydis") is None
          and str(et.cget("foreground")) != sn.ISPEJIMO_SPALVA, (buvo_oranz, str(et.cget("foreground")) if et else None))
 tikrinti("13.27: kiekvienam dydžiui – jo skiltis", all(a.n.get(sk) is not None for sk in a.DYDZIO_SKILTIS.values())
          and set(a.DYDZIO_SKILTIS) <= set(a.ISPEJIMU_RAKTAI))
-a.n["sniego_senis"] = True; a.n["senio_dydis"] = 100
+a.n["bumbulai"] = True; a.n["bumbulu_dydis"] = 100
 tikrinti("13.27: vėluojantis kadras – pagal tikrąjį periodą", "if nuokr > 0.5 * tikslas:" in src
          and "nuokr > 0.5 * 1000 / self.n[\"fps\"]" not in src)
 
@@ -580,13 +616,18 @@ ev("<Enter>", 5); ev("<Button-1>", x1); ev("<ButtonRelease-1>", x1); palaukti()
 tikrinti("C: papilkėjusi – nekeičia, rodyklė įprasta", kiek() == v0 and str(sc.cget("cursor")) == "", (kiek(), sc.cget("cursor")))
 sc.state(["!disabled"]); sb.state(["!disabled"])
 tikrinti("C: juostos aukštis ≤ laukelio, eilutė nepaaukštėjo", h <= sb.winfo_height() + 1, (h, sb.winfo_height()))
-v0 = kiek(); sc.focus_force(); root.update()
-sc.event_generate("<<NextChar>>"); palaukti()
-sc.event_generate("<<PrevLine>>"); palaukti(); v_aukst = kiek()
-sc.event_generate("<<NextLine>>"); palaukti()
-tikrinti("13.35: ↑ didina, ↓ mažina – kaip skaičiaus laukelyje", v_aukst == v0 + 2 and kiek() == v0 + 1, (v0, v_aukst, kiek()))
-v1 = kiek(); sc.event_generate("<<PrevWord>>"); palaukti()
-tikrinti("C: rodyklės – po vieną (→ +1), Ctrl+← – 10 atgal iki ribos", v1 == v0 + 1 and kiek() == 1, (v0, v1, kiek()))
+v0 = kiek()
+_fg0 = root.focus_get  # 13.53 (iš „Gemini“ testų): fokusas – pakaitalu, ne focus_force
+root.focus_get = lambda: sc
+try:
+    sc.event_generate("<<NextChar>>"); palaukti()
+    sc.event_generate("<<PrevLine>>"); palaukti(); v_aukst = kiek()
+    sc.event_generate("<<NextLine>>"); palaukti()
+    tikrinti("13.35: ↑ didina, ↓ mažina – kaip skaičiaus laukelyje", v_aukst == v0 + 2 and kiek() == v0 + 1, (v0, v_aukst, kiek()))
+    v1 = kiek(); sc.event_generate("<<PrevWord>>"); palaukti()
+    tikrinti("C: rodyklės – po vieną (→ +1), Ctrl+← – 10 atgal iki ribos", v1 == v0 + 1 and kiek() == 1, (v0, v1, kiek()))
+finally:
+    root.focus_get = _fg0
 
 print(f"{sum(REZ)}/{len(REZ)}")
 root.destroy()
