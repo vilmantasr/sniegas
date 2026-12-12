@@ -359,7 +359,7 @@ print("11. (13.25) Ribos: negyvosios zonos, sniego minimumai, kadrų dažniai")
 R, L = sn.RIBOS, sn.RIBOS_LAISVOS
 tikrinti("sniego minimumai: languose 4 / 2, apačioje 5 / 3", R["max_aukstis_languose"][0] == 4 and L["max_aukstis_languose"][0] == 2
          and R["max_aukstis"][0] == 5 and L["max_aukstis"][0] == 3)
-tikrinti("bumbuliukai iki 150 %, girliandose iki 60 lempučių", R["bumbulu_dydis"] == (40, 150) and R["girliandu_kiekis"] == (4, 60))
+tikrinti("bumbuliukai – padėtys 1–8 (13.68), girliandose iki 60 lempučių", R["bumbulu_dydis"] == (1, 8) and R["girliandu_kiekis"] == (4, 60))
 tikrinti("išplėstose: sūkuriai iki 20, šou nuo 10 s, kadrai 15–240", L["gusiai"] == (0, 20) and L["fejerverku_trukme"][0] == 10
          and L["fps"] == (15, 240) and R["fps"] == (30, 120))
 tikrinti("išplėstos ribos ne siauresnės už įprastas", all(L[r][0] <= R[r][0] and L[r][1] >= R[r][1] for r in R), 
@@ -377,12 +377,12 @@ n_ = dict(sn.numatytieji()); n_.update(fps=240, gusiai=20, max_aukstis=3); sn.ap
 tikrinti("išjungus išplėstas – kadrai, sūkuriai, aukštis į įprastas", (n_["fps"], n_["gusiai"], n_["max_aukstis"]) == (120, 10, 5))
 # negyvosios zonos – 1080p (k = 1, P = 2)
 a.k, a.P = 1.0, 2
-ribos = {r: a.mazinimo_riba(r) for r in ("girliandu_dydis", "bumbulu_dydis")}
-tikrinti("13.51: seniai ir valytuvai – padėtys 1–5, be % ribos", a.mazinimo_riba("senio_dydis") is None
-         and a.mazinimo_riba("valytuvu_dydis") is None)
+ribos = {}
+tikrinti("13.51: seniai ir valytuvai – padėtys 1–5, 13.65: girliandos, 13.68: bumbuliukai 1–8, be % ribos",
+         a.mazinimo_riba("senio_dydis") is None and a.mazinimo_riba("valytuvu_dydis") is None
+         and a.mazinimo_riba("girliandu_dydis") is None and a.mazinimo_riba("bumbulu_dydis") is None)
 a.n["snaigiu_stilius"] = "pikseliai"; ribos["dydis"] = a.mazinimo_riba("dydis")
-tikrinti("1080p ribos: snaigės 58, girliandos 45, bumbuliukai 33",
-         {r: math.ceil(v - 1e-9) for r, v in ribos.items()} == {"dydis": 58, "girliandu_dydis": 45, "bumbulu_dydis": 33}, ribos)
+tikrinti("1080p riba: snaigės 58", {r: math.ceil(v - 1e-9) for r, v in ribos.items()} == {"dydis": 58}, ribos)
 blogi = []
 for r, v in ribos.items():  # tikrai: žemiau ribos – tas pats langelis (1 px), virš – didesnis
     m = math.ceil(v - 1e-9)
@@ -393,15 +393,15 @@ for r, v in ribos.items():  # tikrai: žemiau ribos – tas pats langelis (1 px)
     else: f_ = lambda d: sn.bumbulo_matmenys(6, a.P, d)[1:]
     if not (f_(m - 1) == f_(m - 2) and f_(m + 1) != f_(m)): blogi.append((r, m, f_(m - 2), f_(m - 1), f_(m), f_(m + 1)))
 tikrinti("ribos atitinka piešimą (žemiau nekinta, virš – keičiasi)", not blogi, blogi)
-a.n["bumbulu_dydis"] = 20; a.n["dydis"] = 100; a.n["bumbulai"] = a.n["snaiges"] = True
-tikrinti("⚠ žemiau ribos, ne ties ja", a.ispejimas("bumbulu_dydis") and "33 %" in a.ispejimas("bumbulu_dydis")
-         and a.ispejimas("dydis") is None and "bumbulu_dydis" in a.ISPEJIMU_RAKTAI)
+a.n["dydis"] = 58; a.n["bumbulai"] = a.n["snaiges"] = True
+tikrinti("⚠ žemiau ribos, ne ties ja", a.ispejimas("dydis") is None and a.ispejimas("bumbulu_dydis") is None
+         and "dydis" in a.ISPEJIMU_RAKTAI)
 a.n["dydis"] = 50
 tikrinti("pixel art snaigės 50 % – ⚠, glotnios – ne", a.ispejimas("dydis") is not None and
          (a.n.__setitem__("snaigiu_stilius", "iprastos") or a.ispejimas("dydis") is None))
 a.k, a.P = 2.0, 5
-a.n["bumbulu_dydis"] = 20; a.n["snaigiu_stilius"] = "pikseliai"
-tikrinti("4K – 20 % jau mažėja (be ⚠)", a.ispejimas("bumbulu_dydis") is None and a.ispejimas("dydis") is None)
+a.n["dydis"] = 50; a.n["snaigiu_stilius"] = "pikseliai"
+tikrinti("4K – 50 % jau mažėja (be ⚠)", a.ispejimas("dydis") is None)
 a.n["be_apribojimu"] = True; a.kurti_sasaja(); root.update()
 def kadru_mygtukai():
     rez = []
@@ -417,16 +417,16 @@ tikrinti("kadrų mygtukai: išplėstose 15–240, įprastose 30–120", k1 == [1
 
 # 13.27: išjungtoje skiltyje – be įspėjimo; skilties varnelė atnaujina spalvą
 a.k, a.P = 1.0, 2
-a.n["bumbulu_dydis"] = 20; a.n["bumbulai"] = True
-et = a.etiketes.get("bumbulu_dydis")
+a.n["dydis"] = 20; a.n["snaiges"] = True; a.n["snaigiu_stilius"] = "pikseliai"
+et = a.etiketes.get("dydis")
 a.atnaujinti_skiltis(); root.update()
 buvo_oranz = et is not None and str(et.cget("foreground")) == sn.ISPEJIMO_SPALVA
-a.n["bumbulai"] = False; a.atnaujinti_skiltis(); root.update()
-tikrinti("13.27: išjungus skiltį – ⚠ nebėra, pavadinimas nebe oranžinis", buvo_oranz and a.ispejimas("bumbulu_dydis") is None
+a.n["snaiges"] = False; a.atnaujinti_skiltis(); root.update()
+tikrinti("13.27: išjungus skiltį – ⚠ nebėra, pavadinimas nebe oranžinis", buvo_oranz and a.ispejimas("dydis") is None
          and str(et.cget("foreground")) != sn.ISPEJIMO_SPALVA, (buvo_oranz, str(et.cget("foreground")) if et else None))
 tikrinti("13.27: kiekvienam dydžiui – jo skiltis", all(a.n.get(sk) is not None for sk in a.DYDZIO_SKILTIS.values())
          and set(a.DYDZIO_SKILTIS) <= set(a.ISPEJIMU_RAKTAI))
-a.n["bumbulai"] = True; a.n["bumbulu_dydis"] = 100
+a.n["snaiges"] = True; a.n["dydis"] = 100
 tikrinti("13.27: vėluojantis kadras – pagal tikrąjį periodą", "if nuokr > 0.5 * tikslas:" in src
          and "nuokr > 0.5 * 1000 / self.n[\"fps\"]" not in src)
 

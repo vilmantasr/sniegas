@@ -11,13 +11,14 @@ def tikrinti(pav, sal, info=""):
 def langeliai(g): return sum(c is not None for e in g for c in e)
 # kilputė – visuose sukimosi kadruose, visų dydžių, ir tinklelis vienodo dydžio su mažėjančiais ir tirpimo kadrais
 truksta = []
-for R in range(3, 17):
+for R in range(3, 31):
     for k in range(sn.BUMBULU_KADRAI):
         su = sn.bumbulo_tinklelis(R, 0, "juosta", k, kilpute=True)
         be = sn.bumbulo_tinklelis(R, 0, "juosta", k, sn.bumbulo_krastine(R))
-        if langeliai(su) != langeliai(be) + 1:
+        prideta = langeliai(su) - langeliai(be)
+        if not (prideta == 1 if sn.bumbulo_kepures_dydis(R) == 2 else 5 <= prideta <= 6):  # 13.73: didelei – „Π“
             truksta.append((R, k))
-tikrinti("kilputė – 1 langelis visuose kadruose (R 3–16)", not truksta, truksta[:5])
+tikrinti("kilputė – 1 langelis (13.73: didelei kepurėlei „Π“) visuose kadruose (R 3–30)", not truksta, truksta[:5])
 R = 6
 n = sn.bumbulo_krastine(R)
 tikrinti("kadrų tinkleliai vienodo dydžio", {len(sn.bumbulo_tinklelis(R, 0, "juosta", 0, kilpute=True)),

@@ -29,3 +29,15 @@ Reikia Python 3.12 ar naujesnio su tkinter. `ivedimo_testas.py` ir dūmų bandym
 - `_pagalba.py` – bendras programos užkrovimas su netikru Windows API naujiems testams (`uzkrauti`, `Tikrintojas`, `baze`).
 - `--gijos N` – *_testas.py lygiagrečiai (numatyta 1: viename Xvfb lygiagretūs Tk testai vienas kitam trukdo).
 - `irankiai/` – vertimų .po bylos (`po_eksportas.py`, `po_en.py`, `po_pritaikymas.py`) ir nustatymų lango nuotrauka (`visas_langas.py`).
+
+### 13.85: testai, žiūrintys ten, kur klysta naudotojo akis
+
+- `perziuru_testas.py` + `dumu/perziuros.py` (Xvfb) – nustatymų lango peržiūros: kiekviena judanti peržiūra
+  perpiešiama ≥ 25 k./s; senis ir valytuvas juda vienodais žingsniais; į kairę žiūrintis senis – tikslus veidrodinis
+  atvaizdas; visų peržiūrų užrašai vieno šrifto, spalvos ir atstumo nuo krašto, kintantis vėjo užrašas nešokinėja;
+  bumbuliukų ženkliukų langelis ≥ 2 px. Su 13.76–13.84 kiekvienas patikrinimas pagauna bent vieną tą dieną rastą klaidą.
+- `patarimo_testas.py` – „Windows 11“ užduočių juostos patarimas po atvertu „File Explorer“ langu keliamas virš sniego.
+- `irankiai/zurnalo_tikrintuvas.py sniegas_diagnostika.log [Sniegas.pyw]` – perskaito naudotojo diagnostikos žurnalą
+  ir praneša, kas tikrame „Windows“ buvo blogai (patarimai po sniegu, ilgi stabtelėjimai su priežastimi, klaidos,
+  GDI / USER nuotėkis, mažai kadrų, DWM). `zurnalo_testas.py` – jo taisyklių bandymai.
+
