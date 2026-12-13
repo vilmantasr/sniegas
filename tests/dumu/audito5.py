@@ -294,9 +294,9 @@ tikrinti("13.25: padėčių tarp taškų – pagal dydį (blokas ≤ 128 px)", [
          == [4, 4, 3, 3, 2, 2, 1, 1] and max(sn.alfa_fazes(w) * w for w in range(8, 129)) <= 128)
 tikrinti("13.25: piešiant ir perkeliant – tas pats alfa_fazes", "F = alfa_fazes(w)" in src and "B = alfa_fazes(w) * w" in src
          and "F = 4 if w <= 24 else 3 if w <= 32 else 2 if w <= 64 else 1" in src and sn.ALFA_MAKS_LAPU == 16)
-tikrinti("piešiant – pirma žiūrima senoji karta", "sv = self.seni_kesas.get((tipas, q, k_))" in src)
+tikrinti("piešiant – pirma žiūrima senoji karta", "sv = self.seni_kesas.get((tipas, q, kk))" in src)
 # 13.25: tikra apkrova – 1440p ekrane 140 % (k = 1, 187 %), 200 besisukančių snaigių: visi posūkiai telpa į vieną kartą
-nn = dict(sn.numatytieji()); nn.update(tipai=[40, 30, 12, 25, 10, 18, 12, 8, 14, 12, 7, 4, 8], dydis=187, snaiges_glotnios=True,
+nn = dict(sn.numatytieji()); nn.update(tipai=[40, 30, 12, 25, 10, 18, 12, 8, 14, 12, 7, 4, 8] + [0] * (len(sn.TIPAI) - 13), dydis=187, snaiges_glotnios=True,
     snaiges_sukasi=True, be_apribojimu=True, sniego_senis=False, valytuvai=False, bumbulai=False, egles=False, girliandos=False,
     fejerverkai=False)
 a.taikyti_nustatymus(nn)
@@ -347,7 +347,7 @@ A3.nustatyti_dydzius(1.0, 500)
 tikrinti("vėl pakeitus (nauji dar nespėjo) – lieka ankstesni pakaitalai", A3.pakaitalai.get((5, 1)) == pk and A3.seni_lapai == seni_l
          and not A3.kesas and not A3.lapai)
 tikrinti("piešiant: pirma ±posūkis, tada pakaitalas, tada bet kuris; po 60 kadrų be jų – lapai atlaisvinami",
-         src.index("pk = self.pakaitalai.get((tipas, k_))") < src.index("v = bet_kuris.get((tipas, q))")
+         src.index("pk = self.pakaitalai.get((tipas, kk))") < src.index("v = bet_kuris.get((tipas, q, var))")
          and "self.be_pakaitalu > 60 and not self.seni_kesas" in src)
 A3.isvalyti_kesa()
 tikrinti("išvalius – pakaitalų nelieka", not A3.pakaitalai and not A3.seni_lapai)
