@@ -19,8 +19,8 @@ Sniegas paverčia Windows darbalaukį žiema: snaigės krenta virš langų, kaup
 - Pagal laikrodį danguje iššaunami fejerverkai.
 - Yra paruošti nustatymų rinkiniai: nuo ramaus snygio iki pūgos.
 - Sąsaja lietuvių arba anglų kalba.
-- 
-<img width="1532" height="1049" alt="pythonw_br88vt2iu5" src="https://github.com/user-attachments/assets/5dcb578a-6a61-4a5f-becf-421355092cbe" />
+
+<img width="1532" height="947" alt="sniegas14" src="https://github.com/user-attachments/assets/ed780cc1-011d-4d60-b2de-053b459f0d1e" />
 
 ## Reikalavimai
 
