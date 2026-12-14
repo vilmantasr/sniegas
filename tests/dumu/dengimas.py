@@ -65,6 +65,19 @@ for i in range(kadru):
     a._kadras()
     if i % 30 == 0: root.update()
     kel = a.kelias
+    # 14.12: stumiamos krūvos stulpeliai piešiami kas 1 px (tarp stulpelių vidurių – tiesiškai) – jų viršus kitoks
+    kr_, po_v = a.kruvu_stulpeliai(0, len(kel)) if hasattr(a, "kruvu_stulpeliai") else (set(), set())
+
+    def kel_top(c, x):
+        v = kel[c]
+        if c not in kr_:
+            return int(a.pagrindas[c] - v)
+        def kk(j):
+            j = min(len(kel) - 1, max(0, j))
+            return v if j in po_v and kel[j] < 1.0 else kel[j]
+        t_ = (x - c * S + 0.5) / S - 0.5
+        vv = v + (kk(c + 1) - v) * t_ if t_ >= 0 else v + (v - kk(c - 1)) * t_
+        return int(a.pagrindas[c] - vv) if vv >= 1.0 else int(a.pagrindas[c])
     stat[0] += len([v for v in a.valytuvai if not sn.ant_lango(v)])
     for bu in a.bumbulai:
         if bu.get("sena") and not sn.ant_lango(bu) and any(bu["sena"][0] < e["ribos"][2] and bu["sena"][2] > e["ribos"][0] for e in a.egles): stat[1] += 1
@@ -76,7 +89,7 @@ for i in range(kadru):
             x = scr.find(2, y * W, y * W + W)
             while x >= 0:
                 xx = x - y * W; c = xx // S
-                if c < len(kel) and a.pagrindas[c] is not None and kel[c] >= 1 and int(a.pagrindas[c] - kel[c]) <= y < a.pagrindas[c]:
+                if c < len(kel) and a.pagrindas[c] is not None and kel[c] >= 1 and kel_top(c, xx) <= y < a.pagrindas[c]:
                     blogi2[0] += 1
                     if len(pvz2) < 5: pvz2.append((i, xx, y))
                 x = scr.find(2, x + 1, y * W + W)
@@ -87,7 +100,7 @@ for i in range(kadru):
         for x in range(max(0, l), min(W, r)):
             c = x // S
             if c >= len(kel) or a.pagrindas[c] is None or kel[c] < 1: continue
-            y0 = int(a.pagrindas[c] - kel[c])
+            y0 = kel_top(c, x)
             for y in range(max(t, y0), min(b, int(a.pagrindas[c]))):
                 tikrinta += 1
                 if lab[y * W + x] == 2:

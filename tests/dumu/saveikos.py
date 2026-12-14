@@ -158,11 +158,15 @@ vejas(None)
 # 5. Sniegas ant eglių: prisninga pakopomis, stipriu vėju nupučiamas (dulkės nuo šakų)
 random.seed(5); langai.clear()
 nustatyti(senio_kiekis=0, sniego_senis=False, egles=True, sniegas_ant_egliu=True, kaupimo_greitis=800); vejas(0.0)
-a.egliu_sniegas = 0.0; eiti(1)
+a.egliu_sniegas = 0.0
+for e in a.egles: e["sniegas"] = 0.0
+eiti(1)
 pak0 = {e.get("sniego_pakopa") for e in a.egles}
 eiti(35)
 pak1 = {e.get("sniego_pakopa") for e in a.egles}
-a.egliu_sniegas = 0.99; eiti(3)
+a.egliu_sniegas = 0.99
+for e in a.egles: e["sniegas"] = 0.99  # 14.4: kiekviena eglė – savo lygiu
+eiti(3)
 pak3 = {e.get("sniego_pakopa") for e in a.egles}
 tikrinti("eglės: sniegas prisninga pakopomis (iki visų)", pak0 == {0} and min(pak1) >= 2 and pak3 == {sn.EGLIU_SNIEGO_PAKOPOS},
          (pak0, pak1, pak3))
@@ -500,6 +504,9 @@ try:
         eiti(0.5)
     _r1, _r2 = a.zemes_ruozai[_e["pav"][1]][:2]
     _d = _e["kryptis"]; _pus = sn.VALYT_PLOTIS * a.valyt_Pe / 2
+    # 14.16: valytuvas – ruožo viduryje (prie krašto jis per 90 kadrų spėdavo apsisukti nepravažiavęs senio; testas
+    # nepraeidavo ~1 iš 3 kartų)
+    _e["x"] = (_r1 + _r2) * sn.STULPELIS / 2
     _s.update(x=_e["x"] + _d * (_pus + sn.SENIO_W * a.senio_Ps(_s) * 0.4 + 20), busena="stovi", stoveti=99.0, t=0.0,
               tikslas_x=None)
     _e.update(pauze=0.0, atgal=0, verstuvas=0.0, sveikinta={}); _mojavo = False

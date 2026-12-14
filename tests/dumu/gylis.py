@@ -31,6 +31,8 @@ SPEC["EnumWindows"] = enum
 
 def daikto_gylis(o):
     pav, st = o.get("pav"), o.get("st")
+    if pav is None and o.get("is_lango") is not None:  # 14.2: krentantis nuo lango – to lango gylyje, kol nusileis
+        return o["is_lango"]
     return st["t"] if pav and pav[0] == "langas" and st is not None else ARTI
 
 def daikto_deze(o, rusis):

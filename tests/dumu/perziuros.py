@@ -83,7 +83,13 @@ for lyg in (1, 3, 5):
     tikrinti(f"B. valytuvas (dydis {lyg}) važiuoja be sustojimų", bool(zingsniai) and len(set(zingsniai)) <= 2
              and min(zingsniai) >= 0.99, sorted(set(zingsniai))[:6])
 
-# ---------- C. senis apsisukęs – veidrodinis atvaizdas
+# ---------- C. senis apsisukęs – veidrodinis atvaizdas (14.14: forma; šviesa iš kairės – tonai sulyginami)
+TONAI = {sn.SENIO_SPALVOS[k]: "sniegas" for k in "WVw"}
+TONAI.update({sn.SENIO_SPALVOS[k]: "gele" for k in "Pp" if k in sn.SENIO_SPALVOS})
+TONAI.update({sn.SENIO_SPALVOS[k]: "saka" for k in "Bb"}); TONAI.update({sn.SENIO_SPALVOS[k]: "uoga" for k in "Mm"})  # 14.15
+for _s in sn.SENIO_SALIKAI:
+    for _c in (_s[0], _s[1], sn._maisyti(_s[0], "#ffffff", 0.4)):
+        TONAI[_c] = "salikas" + _s[0]
 def taskai(c):
     px = {}
     for i in c.find_all():
@@ -91,6 +97,7 @@ def taskai(c):
         x1, y1, x2, y2 = [round(v) for v in c.coords(i)]
         if y1 >= sn.PERZ_SENIO_ZEME - 1 and y2 >= sn.PERZ_SENIO_H - 1: continue  # žemė
         f = c.itemcget(i, "fill")
+        f = TONAI.get(f, TONAI.get(f.lower(), f))
         for yy in range(y1, y2):
             for xx in range(x1, x2): px[(xx, yy)] = f
     return px
