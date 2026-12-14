@@ -31,7 +31,15 @@ def eiti(sek, f=None):
         if f: f(i)
 def langas(t_):  # lango (st) su viršumi ties t_ (fake API gali paslinkti px)
     return min(a.langai.items(), key=lambda kv: abs(kv[1]["t"] - t_))
-def ivykiai(): return dict(a.__dict__.get("d_ivykiai") or {})
+# 14.22: savas kaupiamasis skaitiklis – programos d_ivykiai kas minutę (suvestinėje) nunulinamas, todėl ilgai
+# veikiant skirtumas „po − prieš“ būdavo neigiamas (gumulo patikros kartais nepraeidavo, pvz. [-2])
+_IVYKIAI = {}
+_ivykis_o = a.ivykis
+def _ivykis(kas):
+    _IVYKIAI[kas] = _IVYKIAI.get(kas, 0) + 1
+    _ivykis_o(kas)
+a.ivykis = _ivykis
+def ivykiai(): return dict(_IVYKIAI)
 vejo_zingsnis = a.vejo_zingsnis
 def vejas(v):  # pastovus vėjas (be gūsių); None – vėl įprastas
     if v is None:

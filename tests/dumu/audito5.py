@@ -118,11 +118,18 @@ po120 = list(kel)
 siena(1); a.kelio_slinkimas(1 / 30)
 tikrinti("4 kadrai × 1/120 s = 1 kadras × 1/30 s", po120 == list(kel))
 skirt = []
+# 14.22: abiem kryptims – vienoda (plokščia) kelio riba ir veidrodinė perėjų tvarka; kitaip skirtumą lėmė atsitiktinis
+# kauburiukų profilis ar eglės kamieno duobutė prie c0 (naudotojo kompiuteryje [20, 17]), ne slinkimas
+_kr_o = a.kelio_ribos
+_rb = [a.kelio_maks()] * len(a.kelias)
+a.kelio_ribos = lambda: _rb
 for kr in (1, -1):
     kel, c0 = siena(kr)
+    a.kelio_slinkimo_atgal = kr < 0
     for _ in range(6): a.kelio_slinkimas(1 / 30)
     paveikta = [c for c in range(len(kel)) if abs(kel[c] - (30.0 + a.kelio_ribos()[c] if (c >= c0) == (kr > 0) and c0 - 20 <= c < c0 + 20 else 0.0)) > 0.5]
     skirt.append(len(paveikta))
+a.kelio_ribos = _kr_o
 tikrinti("šlaitai į abi puses nuslenka panašiai", abs(skirt[0] - skirt[1]) <= 2, skirt)
 kel[:] = [0.0] * len(kel); a.kelio_slinkimas(0.1)
 for dt_, n_ in ((1 / 30, 300), (1 / 120, 1200)):
