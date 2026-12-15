@@ -67,6 +67,20 @@ for i in range(kadru):
     kel = a.kelias
     # 14.12: stumiamos krūvos stulpeliai piešiami kas 1 px (tarp stulpelių vidurių – tiesiškai) – jų viršus kitoks
     kr_, po_v = a.kruvu_stulpeliai(0, len(kel)) if hasattr(a, "kruvu_stulpeliai") else (set(), set())
+    # 14.33: valytuvo piešinys (permatomas_kopijavimas) čia nežymimas – jo vietoje (krūva iki pat verstuvo sienelės,
+    # 14.23+) liktų po juo nupiešto bumbuliuko žymė, nors ekrane jį dengia valytuvas
+    _Pe = getattr(a, "valyt_Pe", 0) or 0
+    _W, _H = round(sn.VALYT_PLOTIS * _Pe), round(sn.VALYT_AUKSTIS * _Pe)
+    valyt_rib = [(int(v["x"] - _W / 2), int(v["y"]) - _H + 1, v["kryptis"] < 0)
+                 for v in a.valytuvai if v["busena"] != "nera" and v.get("y") is not None and _Pe]
+    def po_valytuvu(x, y):  # tik nepermatomi valytuvo langeliai (pro permatomus bumbuliukas ir turi matytis)
+        for l_, t_, kaire in valyt_rib:
+            if l_ <= x < l_ + _W and t_ <= y < t_ + _H:
+                cx, ry = min(13, int((x - l_) / _Pe)), min(9, int((y - t_) / _Pe))
+                if kaire: cx = 13 - cx
+                eil = sn.VALYT_RASTAS[ry] or sn.VALYT_RATAI[0]
+                if eil[cx] != ".": return True
+        return False
 
     def kel_top(c, x):
         v = kel[c]
@@ -89,7 +103,8 @@ for i in range(kadru):
             x = scr.find(2, y * W, y * W + W)
             while x >= 0:
                 xx = x - y * W; c = xx // S
-                if c < len(kel) and a.pagrindas[c] is not None and kel[c] >= 1 and kel_top(c, xx) <= y < a.pagrindas[c]:
+                if c < len(kel) and a.pagrindas[c] is not None and kel[c] >= 1 and kel_top(c, xx) <= y < a.pagrindas[c] \
+                        and not po_valytuvu(xx, y):
                     blogi2[0] += 1
                     if len(pvz2) < 5: pvz2.append((i, xx, y))
                 x = scr.find(2, x + 1, y * W + W)
@@ -102,6 +117,7 @@ for i in range(kadru):
             if c >= len(kel) or a.pagrindas[c] is None or kel[c] < 1: continue
             y0 = kel_top(c, x)
             for y in range(max(t, y0), min(b, int(a.pagrindas[c]))):
+                if po_valytuvu(x, y): continue
                 tikrinta += 1
                 if lab[y * W + x] == 2:
                     blogi += 1

@@ -85,7 +85,14 @@ def priskirti_tiesa(dezes_pries, tevai=()):
         # nuo kitos dalelės atskilęs trupinys (byra) – jos gylyje, jei visos šalia esančios to paties gylio
         if any(abs(hx - x) <= 30 and abs(hy - y) <= 30 for hx, hy in GALVOS):
             continue  # gumulas sutyžo ant senio galvos – purslai senio gylyje (kilmė dviprasmiška – programos žyma)
-        tev = {g for tx, ty, g, i_ in tevai if abs(tx - x) <= 12 and abs(ty - y) <= 12} if "kiekis" in d and id(d) not in PUST \
+        # 14.35: dalelės, kurios niekada neatskyla nuo kitos dalelės, o gimsta prie daikto ar lango – verstuvo pudra,
+        # krūvos perviršis, lango kaskada („lengvas“), krūva riedantys grumsteliai („rieda“), ore atsirandančio senio ar
+        # valytuvo pūstelėjimas („arti“). Nei šalia praskriejęs kito lango gumulas, nei artimesnio lango senio
+        # stačiakampis (perviršis atsiranda prieš verstuvą, už jo stačiakampio) jų kilmės nenusako – programos žyma
+        if d.get("lengvas") or d.get("rieda") or d.get("arti"):
+            continue
+        tev = {g for tx, ty, g, i_ in tevai if abs(tx - x) <= 12 and abs(ty - y) <= 12} \
+            if "kiekis" in d and id(d) not in PUST \
             else set()  # trupiniai – tik sniego gumulų (valyt_daleles), ne pustomas sniegas
         if tev:
             if len(tev) == 1:

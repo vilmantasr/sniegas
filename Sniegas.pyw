@@ -58,8 +58,8 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "14.22"
-DATA = "2026-12-13"
+VERSIJA = "14.34"
+DATA = "2026-12-15"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
 AUTORIUS = "Vilmantas Ramonas"
@@ -107,7 +107,7 @@ EN = frozendict({
     "Ekranai": "Screens",
     "Vaizdo plokštė": "Graphics card",
     "nežinoma (galia matuojama tik NVIDIA su nvidia-smi)": "unknown (power is measured only on NVIDIA with nvidia-smi)",
-    "Kiekvienas etapas: {a} s įsibėgėjimas, {b} s matavimas. Kadro darbas – ms per kadrą (vidurkis ir 95 % kadrų ne ilgiau), CPU – viso proceso, % vieno branduolio.":
+    "Kiekvienas etapas: {a} s įsibėgėjimas, {b} s matavimas. Kadro darbas – ms kadrui (vidurkis ir 95 % kadrų ne ilgiau), CPU – viso proceso, % vieno branduolio.":
         "Each stage: {a} s warm-up, {b} s measurement. Frame work – ms per frame (average and the 95th percentile), CPU – whole process, % of one core.",
     "Piešimas = statinis (pusnių, kelio, eglių perpiešimas) + atk. (fono atkūrimas) + judantys objektai.":
         "Drawing = static (redrawing drifts, road, trees) + restore (background restore) + moving objects.",
@@ -133,7 +133,7 @@ EN = frozendict({
         "one rectangle {a} µs, whole buffer {b} ms, partial would be ≈ {c} ms",
     "Kaina, palyginti su „{p}“:": "Cost compared with “{p}”:",
     "kadrą": "frame",
-    "GPU W ir MHz stulpeliai – tik informacijai: vaizdo plokštės dažnis kinta savaime, todėl jų skirtumai tarp etapų nepatikimi.":
+    "GPU W ir MHz stulpeliai – tik orientaciniai: vaizdo plokštės dažnis kinta savaime, todėl jų skirtumai tarp etapų nepatikimi.":
         "The GPU W and MHz columns are for reference only: the graphics card clock changes on its own, so their differences between stages are unreliable.",
     "Programa bus paleista iš naujo su našumo profiliuotuvu. Naudokite ją kaip įprastai 1–3 minutes, tada išjunkite (piktograma prie laikrodžio → „Išjungti“). Profilis bus įrašytas čia:":
         "The program will restart with the performance profiler. Use it as usual for 1–3 minutes, then quit it (icon next to the clock → “Exit”). The profile will be saved here:",
@@ -585,7 +585,7 @@ EN = frozendict({
     "Sniego valytuvų dydis: 1 – mažesni, 2 – įprasti, 3–5 – vis didesni.":
         "Snowplow size: 1 – smaller, 2 – normal, 3–5 – bigger and bigger.",
     "Nuvalytos langų vietos apledėja": "Cleared spots on windows ice over",
-    "Kur sniego valytuvas nuvalė lango viršų ir apie 30 s neprisnigo, susidaro 50–100 px ilgio ledo ruoželis. Ant jo bumbuliukai beveik nelėtėja, sniego seniai paslysta, o sniego valytuvų ratai prasisuka. Užsnigtas ledas neslidus, po kelių minučių ištirpsta.":
+    "Kur sniego valytuvas nuvalė lango viršų ir apie 30 s neprisnigo, susidaro 50–100 px ilgio ledo ruoželis. Ant jo bumbuliukai beveik nelėtėja, sniego seniai paslysta, o sniego valytuvų ratai buksuoja. Užsnigtas ledas neslidus, po kelių minučių ištirpsta.":
         "Where a snowplow has cleared the top of a window and no snow has settled for about 30 s, a 50–100 px patch of ice forms. Baubles barely slow down on it, snowmen slip and snowplows spin their wheels. Ice covered with snow is not slippery; it melts after a few minutes.",
     "60 – sklandžiau, bet procesorius dirba maždaug dvigubai daugiau.": "60 is smoother, but uses about twice the CPU.",
     "30 – maža apkrova: vaizdo plokštė lieka ramybės būsenoje.": "30 uses little CPU, and the graphics card stays idle.",
@@ -662,6 +662,7 @@ def atomiskai_irasyti(kelias, tekstas):
     įrašymui senoji lieka sveika. Unikalus vardas (13.12): ankstesnės laikinos bylos dar laikanti OneDrive ar
     antivirusinė nebetrukdo. Keitimas pakartojamas, jei bylą trumpam laiko atvėrusi kita programa."""
     kelias = Path(kelias)
+    kelias.parent.mkdir(parents=True, exist_ok=True)  # 14.34: %APPDATA%\Sniegas galėjo būti ištrintas programai veikiant
     fd, laikina = tempfile.mkstemp(dir=kelias.parent, prefix="." + kelias.name + ".", suffix=".tmp")
     laikina = Path(laikina)
     try:
@@ -683,6 +684,22 @@ def atomiskai_irasyti(kelias, tekstas):
         except OSError:
             pass
         raise
+
+
+def laikina_ico(duomenys, vardas):
+    """14.34: laikina .ico – unikaliu vardu (mkstemp; buvo sniegas_<pid>.ico – likusi sena ar antivirusinės laikoma
+    byla trukdydavo), deskriptorius uždaromas prieš LoadImageW / iconbitmap. Ištrina kviečiantysis."""
+    fd, kelias = tempfile.mkstemp(prefix=f"sniegas_{vardas}_", suffix=".ico")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(duomenys)
+    except BaseException:
+        try:
+            os.unlink(kelias)
+        except OSError:
+            pass
+        raise
+    return Path(kelias)
 
 
 def bylai_galima_rasyti(byla):
@@ -821,10 +838,17 @@ class Zurnalas:
     def __init__(self, kelias):
         self.kelias = kelias
         self.ijungtas = True
+        # 14.34: rašo ir gijos (threading.excepthook, sargai) – be užrakto du įrašai vienu metu galėjo susipinti, o
+        # bylos pervadinimas (.old.log) – vykti tuo pačiu metu, kai kita gija dar rašo
+        self._uzraktas = threading.Lock()
 
     def rasyti(self, tekstas, visada=False):
         if not (self.ijungtas or visada):
             return
+        with self._uzraktas:
+            self._rasyti(tekstas)
+
+    def _rasyti(self, tekstas):
         try:
             try:  # nepavykus pervadinti (byla atverta kitoje programoje, OneDrive) – rašoma toliau į tą pačią
                 if self.kelias.exists() and self.kelias.stat().st_size > self.MAKS:
@@ -1245,7 +1269,7 @@ APRASAI = frozendict({
     "senio_storas_salikas": "Sniego seniai ryši storą dviejų eilių šaliką su mazgu. Išjungus – plonas vienos eilės šalikas.",
     "valytuvu_kiekis": "Kiek sniego valytuvų važinėja ekrane.",
     "valytuvu_dydis": "Sniego valytuvų dydis: 1 – mažesni, 2 – įprasti, 3–5 – vis didesni.",
-    "ledas_languose": "Kur sniego valytuvas nuvalė lango viršų ir apie 30 s neprisnigo, susidaro 50–100 px ilgio ledo ruoželis. Ant jo bumbuliukai beveik nelėtėja, sniego seniai paslysta, o sniego valytuvų ratai prasisuka. Užsnigtas ledas neslidus, po kelių minučių ištirpsta.",
+    "ledas_languose": "Kur sniego valytuvas nuvalė lango viršų ir apie 30 s neprisnigo, susidaro 50–100 px ilgio ledo ruoželis. Ant jo bumbuliukai beveik nelėtėja, sniego seniai paslysta, o sniego valytuvų ratai buksuoja. Užsnigtas ledas neslidus, po kelių minučių ištirpsta.",
     "gusio_stiprumas": "Kaip stipriai pučia vėjo gūsis. Gūsiai būna vidutiniškai kas 30 s ir trunka apie 4 s. 0 – gūsių nėra.",
     "snaiges": "Krentančios snaigės. Žemiau – kiek ir kokių rūšių, kaip krenta ir atrodo.",
     "vejas_ijungtas": "Vėjas, gūsiai ir sūkuriai. Išjungus – oras ramus: snaigės krenta, tik svyruoja.",
@@ -1987,6 +2011,13 @@ KRUVOS_SESELIS = 1.5  # 14.13: šlaito šešėlio gylis ant stumiamos krūvos, p
 # kelio sniego riba, px (× mastelis) – ~verstuvo aukštis (buvo 8: kelias susiliedavo su pusnimis ir sniego valytuvų darbo
 # nesimatė); prie eglių kamienų – duobutės (kelio_ribos)
 KELIO_AUKSTIS = 16
+BYREJIMO_ZINGSNIS = 4  # 14.30: lango sniegui nubyrant – trupiniai iš ~kas tiek stulpelio (14.32: atsitiktinė imtis), ≤ 2 iš stulpelio, iš viso ≤ BYREJIMO_MAKS
+BYREJIMO_MAKS = 60
+KRUVOS_VOLO_TARPAS = 12  # 14.28: tarpas tarp „volo“ taškelių jų kelyje (× q px) – pastovus, ne nuo krūvos dydžio
+KRUVOS_VOLO_GREITIS = 1.5  # jų kelias krūvoje px per valytuvo nuvažiuotą px
+DULKSNOS_KIEKIS = 6.0  # 14.26: tiek į krūvą sugramdyto sniego (px·stulp., × k) – viena pjovimo dulksnos dalelė
+RIEDANCIU_ATSTUMAS = 7.0  # 14.26: kas tiek px (× k) nuvažiavus – vienas riedantis grumstelis prie verstuvo sienelės
+RIEDANCIU_GREITIS = (70.0, 120.0)  # px/s (× k): greičiau už valytuvą (55) – nurieda pirmyn ir šlaitu žemyn
 VALYT_PURSLO_KIEKIS = 12.0  # tiek pertekliaus (stulpelio px) – vienas purslas
 GRIUVIMO_NUOLYDIS = 1.0  # giliame sniege prieš verstuvą sniegas nugriūva tokiu šlaitu (px aukščio / px pločio)
 VALYT_PLOTIS, VALYT_AUKSTIS = 14, 10
@@ -2254,6 +2285,43 @@ def stumti_kauburi(h, d, c_galas, c_priekis, c_lo, c_hi, ilgis, H_maks, S, krast
     if V <= 0.05 and griuvo <= 0 and ilgis == 0 and pilti <= 0 and perteklius <= 0 and nugramdyta <= 0:
         return None
     return ilgis_n, pilti, perteklius, max(c_lo, min(lieste) - 1), min(c_hi, max(lieste) + 2)
+
+
+def kruvos_volo_taskai(kel, S, siena, d, x_val, ilgis_st, q):
+    """14.26–14.27: stumiamos krūvos „volo“ taškeliai [(x px, aukštis nuo pagrindo)] – kyla palei verstuvo sienelę
+    (siena – jos px, d – kryptis), virsta per keterą ir leidžiasi šlaitu. Fazė – nuo valytuvo padėties x_val.
+    Bendra ekranui (kruvos_volas) ir peržiūrai."""
+    def virsus(u):  # krūvos aukštis u px prieš sienelę
+        t_ = (siena + d * u) / S - 0.5
+        c0 = int(math.floor(t_))
+        if not 0 <= c0 < len(kel) - 1:
+            return 0.0
+        return kel[c0] + (kel[c0 + 1] - kel[c0]) * (t_ - c0)
+    H0 = virsus(1.5)
+    if H0 < 4 * q:
+        return []
+    galas = 1.5
+    while galas < (ilgis_st + 2) * S and virsus(galas + 1) >= 2 * q + 1:
+        galas += 1
+    kyla = 0.7 * H0  # palei sienelę: nuo 0,25·H iki keteros
+    ilgis = kyla + galas
+    # 14.28: pastovus tarpas – krūvai paaugus 1 px taškeliai nebešoka (anksčiau fazė = x / ilgis šokdavo 25–50 %);
+    # mažoje krūvoje jų mažiau, didelėje – daugiau
+    tarpas = KRUVOS_VOLO_TARPAS * q
+    rez = []
+    s_ = (d * x_val * KRUVOS_VOLO_GREITIS) % tarpas - tarpas
+    while True:
+        s_ += tarpas
+        if s_ >= ilgis:
+            break
+        if s_ < kyla:
+            u, y_ = 1.5, H0 * 0.25 + s_ - q
+        else:
+            u = 1.5 + s_ - kyla
+            y_ = virsus(u) - 1.5 * q - 1
+        if y_ >= q:
+            rez.append((int(siena + d * u), y_))
+    return rez
 
 
 def griuti_pries_verstuva(h, d, c_priekis, c_lo, c_hi, H_maks, S, griuti_iki, po=None):
@@ -5413,11 +5481,18 @@ class _MAITINIMAS(ctypes.Structure):
                 ("BatteryFullLifeTime", wintypes.DWORD)]
 
 
+@functools.lru_cache(maxsize=None)
+def privati_dll(vardas):
+    """14.34: atskiri (ne modulio kernel32/user32/gdi32) DLL objektai diagnostikai – jų argtypes keičiami čia ir
+    nepaliečia programos; sukuriami vieną kartą (buvo naujas ctypes.WinDLL kiekvieną kartą)."""
+    return ctypes.WinDLL(vardas)
+
+
 def maitinimo_busena():
     """„tinklas“ / „baterija 63 %“ (+ „taupymas“, jei įjungtas energijos taupymas) – nešiojamame tai keičia greitį."""
     try:
         m = _MAITINIMAS()
-        if not ctypes.WinDLL("kernel32").GetSystemPowerStatus(ctypes.byref(m)):
+        if not privati_dll("kernel32").GetSystemPowerStatus(ctypes.byref(m)):
             return "?"
         tekstas = "tinklas" if m.ACLineStatus == 1 else \
             f"baterija {m.BatteryLifePercent} %" if m.BatteryLifePercent <= 100 else "baterija"
@@ -5429,7 +5504,7 @@ def maitinimo_busena():
 def ekrano_daznis():
     """Pagrindinio ekrano atnaujinimo dažnis, Hz (0 – nežinomas)."""
     try:
-        u32, g32 = ctypes.WinDLL("user32"), ctypes.WinDLL("gdi32")
+        u32, g32 = privati_dll("user32"), privati_dll("gdi32")
         # be argtypes 64 bitų HDC būtų perduotas kaip 32 bitų int – kartais klaida, ir rodydavo „0 Hz“
         u32.GetDC.argtypes, u32.GetDC.restype = [wintypes.HWND], wintypes.HDC
         u32.ReleaseDC.argtypes = [wintypes.HWND, wintypes.HDC]
@@ -5519,8 +5594,8 @@ class EkranoRitmas:
 def proceso_busena():
     """(atmintis MB, GDI objektų, USER objektų, procesoriaus laikas s) – nutekėjimams ir apkrovai matyti."""
     try:
-        k32 = ctypes.WinDLL("kernel32")
-        u32 = ctypes.WinDLL("user32")
+        k32 = privati_dll("kernel32")
+        u32 = privati_dll("user32")
         k32.GetCurrentProcess.restype = wintypes.HANDLE
         h = k32.GetCurrentProcess()
         pmc = PROCESS_MEMORY_COUNTERS()
@@ -7993,7 +8068,7 @@ class Sniegas:
                 duom["bumbulu_dydis"] = bumb_lygis_is_proc(v)
         except Exception as e:
             if importuojama is not None:
-                messagebox.showerror(PAVADINIMAS, T("Nepavyko perskaityti nustatymų rinkmenos:") + f"\n\n{byla}\n\n{e!r}")
+                messagebox.showerror(PAVADINIMAS, T("Nepavyko perskaityti nustatymų rinkmenos:") + f"\n\n{byla}\n\n{e!r}", parent=self.dialogo_tevas())
                 return None
             atsargine = ""
             if byla == NUSTATYMU_BYLA:  # sugadinta byla neperrašoma be pėdsakų – pasiliekama „.bad“ kopija
@@ -8003,7 +8078,7 @@ class Sniegas:
                 except OSError:
                     pass
             messagebox.showwarning(PAVADINIMAS, T("Nepavyko perskaityti nustatymų rinkmenos – naudojami numatytieji.")
-                                   + f"\n\n{byla}\n\n{e!r}{atsargine}")
+                                   + f"\n\n{byla}\n\n{e!r}{atsargine}", parent=self.dialogo_tevas())
             return n
         blogi = []
         laisvai = duom.get("be_apribojimu") is True
@@ -8062,7 +8137,7 @@ class Sniegas:
             if importuojama is None:  # paleidžiant – jau vartotojo kalba (importuojant – dabartine sąsajos kalba)
                 nustatyti_kalba(n["kalba"])
             messagebox.showwarning(PAVADINIMAS, T("Kai kurie nustatymai rinkmenoje netinkami – jiems naudojamos numatytosios reikšmės:")
-                                   + f"\n{', '.join(blogi)}\n\n{byla}")
+                                   + f"\n{', '.join(blogi)}\n\n{byla}", parent=self.dialogo_tevas())
         return n
 
     def issaugoti(self):
@@ -8076,9 +8151,21 @@ class Sniegas:
             ZURNALAS.rasyti(f"KLAIDA: nepavyko išsaugoti nustatymų {NUSTATYMU_BYLA}: {e!r}")
             if not self.saugojimo_klaida_parodyta:
                 self.saugojimo_klaida_parodyta = True
-                messagebox.showerror(PAVADINIMAS,
-                                     T("Nepavyko išsaugoti nustatymų. Gal į programos aplanką negalima įrašyti?")
-                                     + f"\n\n{NUSTATYMU_BYLA}\n\n{e!r}")
+                tekstas = T("Nepavyko išsaugoti nustatymų. Gal į programos aplanką negalima įrašyti?")
+                pilnas = tekstas + f"\n\n{NUSTATYMU_BYLA}\n\n{e!r}"  # e po except bloko nebegalioja (lambda)
+                if self.__dict__.get("baigiama"):  # išjungiant – iš karto (after_idle nebespėtų)
+                    messagebox.showerror(PAVADINIMAS, pilnas, parent=self.root)
+                    return
+                # 14.34: ne laikmačio viduje (modalinis langas sustabdytų sniegą); nustatymų langas paslėptas – dėklo
+                # pranešimu, kad netikėtai neiššoktų langas be jokio konteksto
+                try:
+                    rodomas = self.root.winfo_viewable()
+                except tk.TclError:
+                    rodomas = False
+                if not rodomas and self.__dict__.get("deklas"):
+                    self.deklo_pranesimas(tekstas + "\n" + str(NUSTATYMU_BYLA))
+                else:
+                    self.root.after_idle(lambda: messagebox.showerror(PAVADINIMAS, pilnas, parent=self.dialogo_tevas()))
 
     def atideti(self, vardas, ms, funkcija):
         if vardas == "saugoti":  # paruoštukų paryškinimas ir ↺ žymeklis – iš karto, ne tik išsaugojus (po 1 s)
@@ -8349,8 +8436,7 @@ class Sniegas:
         """Piktograma prie laikrodžio: kairys spustelėjimas – nustatymai, dešinys – meniu."""
         try:
             if not getattr(self, "_deklo_ikona", None):
-                kelias = Path(tempfile.gettempdir()) / f"sniegas_{os.getpid()}.ico"
-                kelias.write_bytes(logo_ico())
+                kelias = laikina_ico(logo_ico(), "deklas")
                 try:
                     self._deklo_ikona = user32.LoadImageW(None, str(kelias), IMAGE_ICON,
                                                           user32.GetSystemMetrics(SM_CXSMICON),
@@ -9355,6 +9441,22 @@ class Sniegas:
         def kel_(j):  # 14.12: nuvalytas stulpelis po pačiu valytuvu – ne šlaitas (kitaip šešėlis ant keteros, kontūro laiptas)
             j = min(nh - 1, max(0, j))
             return kel[c] if j in po_v and kel[j] < 1.0 else kel[j]
+        # 14.24: stumiamos krūvos taškai po valytuvu nepiešiami – krūvos galas prie verstuvo slenka po 1 px kartu su juo
+        # (tarp verstuvo sienelės ir krūvos – pastovus tuščio priekinio langelio tarpas), ne šokinėja 3 px stulpeliais
+        po_px = []
+        if kr and self.__dict__.get("valytuvai"):
+            Pe_ = self.valyt_Pe
+            W_ = round(VALYT_PLOTIS * Pe_)
+            for e in self.valytuvai:
+                if e["busena"] != "nera" and e.get("pav") is not None and e["pav"][0] == "zeme":
+                    x0_ = int(e["x"] - W_ / 2)
+                    # 14.26: iki verstuvo sienelės (12 stulpelio) – tuščiame priekiniame langelyje krūva matoma, be tarpo
+                    # 14.33: tik vienas stulpelis (S px) už sienelės – toliau po korpusu krūvos nėra, o kirpimas
+                    # ten atidengdavo už kelio esančius bumbuliukus pro permatomus valytuvo langelius
+                    if e["kryptis"] > 0:
+                        po_px.append((x0_ + round(13 * Pe_) - S, x0_ + round(13 * Pe_)))
+                    else:
+                        po_px.append((x0_ + W_ - round(13 * Pe_), x0_ + W_ - round(13 * Pe_) + S))
         for c in range(max(0, a), min(nh, b)):
             v = kel[c]
             if c in kr and v >= 1.0:
@@ -9365,6 +9467,9 @@ class Sniegas:
                 gylis = min(KRUVOS_SESELIS * k, v * 0.55) if nuol < -0.6 else 0
                 y_ankst = ankst[1] if ankst is not None and ankst[0] == c - 1 else None
                 for q in range(S):
+                    if po_px and any(l_ <= c * S + q < r_ for l_, r_ in po_px):
+                        y_ankst = None
+                        continue
                     t_ = (q + 0.5) / S - 0.5
                     vv = v + (vd - v) * t_ if t_ >= 0 else v + (v - vk) * t_
                     if vv < 1.0:
@@ -9419,6 +9524,8 @@ class Sniegas:
                         else:  # kairysis aukštesnis – jo dešinėje
                             sluoksniai[4].append([c * S - 1, c * S, ankst[1], virsus])
                     ankst = (c, virsus)
+        if kr and po_px:
+            self.kruvos_volas(sluoksniai[3], max(0, a) * S, min(nh, b) * S, pagr)
         baltas, klodai, seselis = KELIO_SPALVOS
         tiesiai = type(p) is GdiPiesejas  # be postūmio: vienas teptukas sluoksniui + PatBlt (ne RECT kiekvienam)
         for i, spalva in enumerate((baltas, klodai[0], klodai[1], seselis, konturas)):
@@ -9431,6 +9538,23 @@ class Sniegas:
             else:
                 for x1, x2, y1, y2 in sluoksniai[i]:
                     p.staciakampis(x1, y1, x2, y2, spalva)
+
+    def kruvos_volas(self, sar, xa, xb, pagr):
+        """14.26: stumiamoje krūvoje sniegas sukasi – keli melsvi faktūros taškeliai kyla palei verstuvo sienelę ir
+        virsta per keterą pirmyn šlaitu žemyn. Fazė – nuo valytuvo padėties (stovint – stovi), ne nuo laiko."""
+        kel, S, k = self.kelias, STULPELIS, self.k
+        Pe = self.valyt_Pe
+        q = max(1, int(round(k)))
+        for e in self.valytuvai:
+            if e["busena"] != "vaziuoja" or e.get("pav") is None or e["pav"][0] != "zeme" or e.get("verstuvas", 0.0) > 0 \
+                    or e.get("kruvos_V", 0.0) < 4 * k or not e.get("kruvos_ilgis"):
+                continue
+            d = e["kryptis"]
+            siena = e["x"] + d * (self.valyt_pus() - Pe)
+            for x, y_ in kruvos_volo_taskai(kel, S, siena, d, e["x"], e["kruvos_ilgis"], q):
+                if xa <= x and x + q <= xb:  # 14.28: ne už perpiešiamos srities (q ≥ 2 – liktų taškelis)
+                    yy = int(pagr - y_)
+                    sar.append([x, x + q, yy, yy + q])
 
     def piesti_leda(self, st, a, b):
         """Neužsnigtas ledas – melsva juostelė lango viršuje su šviesiu viršumi."""
@@ -9791,16 +9915,63 @@ class Sniegas:
             f[SY] = random.uniform(-30 * self.k - d, -d)
         f[SVX] = self.vejo_dreifas(f[SGYLIS])
 
-    def nubyrinti(self, st):
-        # Lango sniegas nekrenta į niekur: kelios snaigės perkeliamos ten, kur jis gulėjo.
-        S = STULPELIS
+    def byreti_sniegui(self, st, stulpeliai, dalis, ledas=False, judesys=(0, 0)):
+        """14.30–14.32: lango sniegas nubyra kaskada iš tų vietų, kur jis gulėjo (be kontūro), ir ledo šukelės.
+        Du sluoksniai: ~25 % stambesnių gumulėlių krenta greičiau, ~75 % pudros atsilieka viršuje ir pagauna vėją; visi
+        krisdami ištirpsta. judesys – kiek langas pasislinko (px per skaitymą): kritimas susietas su pelės judesiu."""
+        S, k = STULPELIS, self.k
+        q = max(1, int(round(k)))
+        h, led = st["h"], (st.get("ledas") if ledas else None)
+        laisva = MAKS_VALYT_DALELIU - len(self.valyt_daleles)
+        # 14.34: sniego ir ledo stulpeliai – atskirai ir abu tik iš stulpeliai (ledo šukės imtos iš viso lango, o
+        # sniego imtis apimdavo ir vien ledo stulpelius – jie po to išmetami, todėl sniego byrėjo mažiau)
+        stul = [j for j in stulpeliai if 0 <= j < len(h)]
+        sar = [j for j in stul if h[j] * dalis > 1.0]
+        led_st = [j for j in stul if j < len(led) and led[j] > 0] if led else []
+        if laisva <= 0 or not (sar or led_st):
+            return 0
+        laisva = min(laisva, BYREJIMO_MAKS)
+        jdx, jdy = judesys
+        # traukiant į šoną – patempia paskui langą (14.33: jdx – jau ekrano px, be antro × k; pirmas kadras – 1–3 px)
+        pvx = max(-60.0 * k, min(60.0 * k, 5.0 * jdx))
+        n = 0
+        # 14.33: ledo šukelės – atskirai iš ledo stulpelių (iki 8), ne per sniego imtį ir ribą (pasirodydavo ~0,5)
+        for j in random.sample(led_st, min(len(led_st), 8, laisva)):
+            n += 1
+            self.valyt_daleles.append({
+                "x": st["l"] + (j + random.random()) * S, "y": st["t"], "vx": random.uniform(-40, 40) * k + pvx,
+                "vy": (random.uniform(0, 25) if jdy > 0 else -random.uniform(20, 70)) * k, "gyv": 4.0,
+                "kiekis": 0.0, "sena": None, "dyd": random.choice((1, 2)) * q, "oras": False, "l": True,
+                "is_lango": st["t"] + max(0, jdy) + 1, "ledo": True,
+                "spalva": random.choice((LEDO_SPALVA, LEDO_BLIZGESYS))})
+        # 14.32: atsitiktinė imtis (ne kas zingsnis stulpelių – plačiame lange buvo lygiais ~21 px tarpais, „šukos“)
+        sar = random.sample(sar, min(len(sar), max(1, len(sar) // BYREJIMO_ZINGSNIS), max(0, laisva - n)))
+        for j in sar:
+            v = h[j] * dalis
+            for _ in range(min(2, int(v / (10 * k)) + (1 if v > 1.0 else 0))):
+                if n >= laisva:
+                    return n
+                n += 1
+                stambus = random.random() < 0.25
+                dyd = (random.choice((3, 4)) if stambus else random.choice((1, 2))) * q
+                self.valyt_daleles.append({
+                    "x": st["l"] + (j + random.random()) * S, "y": st["t"] - h[j] + random.uniform(0, v),
+                    "vx": random.uniform(-25, 25) * k + pvx,
+                    # traukiant žemyn – nebešoka aukštyn, tiesiog atitrūksta
+                    "vy": (random.uniform(0, 25) if jdy > 0 else random.uniform(-30, 15)) * k,
+                    "gyv": random.uniform(0.8, 1.5) if stambus else random.uniform(0.35, 1.1), "tirpsta": True,
+                    "dyd": dyd, "dyd0": dyd, "trauka_k": 0.65 if stambus else 0.25,
+                    "vy_maks": (220 if stambus else 110) * k,
+                    # 14.33: lango gylis tikslus (st["t"]); ant langų nenusileidžia – ištirpsta ore (žr. „tirpsta“)
+                    "kiekis": 0.0, "sena": None, "oras": False, "lengvas": True, "l": True, "is_lango": st["t"],
+                    # stambesni – pusė melsvų (ant balto lango matosi), pudra – daugiausia balta
+                    "spalva": random.choice((SNIEGAS, SNIEGO_SESELIS) if stambus else (SNIEGAS, SNIEGAS, SNIEGO_SESELIS))})
+        return n
+
+    def nubyrinti(self, st, judesys=(0, 0)):
+        # 14.30: lango sniegas nubyra reta kaskada (byreti_sniegui), ne snaigių perkėlimu
         h = st["h"]
-        taskai = [(st["l"] + j * S, st["t"] - h[j] * random.random())
-                  for j in range(0, len(h), 2) if h[j] > 1.5]
-        kiek = min(len(taskai), 40, len(self.snaiges) // 3)
-        if kiek > 0:
-            for f, (x, y) in zip(random.sample(self.snaiges, kiek), random.sample(taskai, kiek)):
-                f[SX], f[SY] = x, y
+        kiek = self.byreti_sniegui(st, range(len(h)), 1.0, ledas=True, judesys=judesys)
         if kiek > 0 or any(v > 0.01 for v in h) or any(st.get("ledas") or ()):  # tuščias langas nieko nepiešė
             self.nesvarios_sritys.append(st["sritis"])
         st.pop("_piesta", None)  # 13.47: ir perpiešimo nuotrauka
@@ -10591,7 +10762,7 @@ class Sniegas:
         if ijungti and not messagebox.askyesno(PAVADINIMAS, T(
                 "Išplėstos ribos leidžia nustatyti daug didesnius kiekius ir dydžius (ribos vis tiek lieka – kad programa "
                 "neužstrigtų visai). Kompiuteris gali pradėti stipriai strigti, o nustatymų langas – lėtai reaguoti."
-                "\n\nĮjungti?"), icon="warning"):
+                "\n\nĮjungti?"), icon="warning", parent=self.dialogo_tevas()):
             self.be_apribojimu_kint.set(False)
             return
         self.n["be_apribojimu"] = ijungti
@@ -13322,12 +13493,17 @@ class Sniegas:
                     st["nesvarus"] = True
                     self.nesvarus_langai.append(st)
         c_lo, c_hi = max(0, int((lo - x0) // S)), min(len(h), int((hi - x0) // S))
-        c_priekis = int((priekis - x0) // S)
+        # 14.23: verstuvo priekinis langelis (VALYT_RASTAS 13 stulpelis) per vidurį tuščias – tikroji verstuvo sienelė
+        # vienu langeliu giliau; krūva prieš ją (kitaip tarp verstuvo ir krūvos tarpas, jo galas su 3 px stulpeliu
+        # šokinėjo 2–4 px), krūvos galinis stulpelis tada pasislepia už nepermatomo 12 stulpelio
+        priekis_sn = priekis - d * self.valyt_Pe  # 14.26: krūva – iki pat sienelės (be tarpo; 14.24–14.25 – su tarpu)
+        c_priekis = int((priekis_sn - x0) // S)
         c_galas = int((e["x"] - d * self.valyt_pus() - x0) // S)
-        dl = (priekis - x0) / S - c_priekis  # 14.7: kur stulpelyje verstuvo priekis – krūva slenka tolygiai
+        dl = (priekis_sn - x0) / S - c_priekis  # 14.7: kur stulpelyje verstuvo priekis – krūva slenka tolygiai
         f = dl if d > 0 else 1.0 - dl
         maks = (self.n["max_aukstis"] if e["pav"][0] == "zeme" else self.n["max_aukstis_languose"]) * k
         H_maks = max(2.0, min(maks, VALYT_VERSTUVO_AUKSTIS * self.valyt_Pe * 0.85))
+        V_pries = e.get("kruvos_V", 0.0) if e.get("kruvos_P") is not None else None
         rez = stumti_kauburi(h, d, c_galas, c_priekis, c_lo, c_hi, e["kruvos_ilgis"], H_maks, S, krastas, atmintis=e,
                              griuti_iki=maks if e["pav"][0] != "zeme" else 0.0,
                              po=(self.__dict__.get("_po_seniais") or {}).get(id(e["st"])) if e["pav"][0] != "zeme" else None,
@@ -13336,6 +13512,10 @@ class Sniegas:
             e["kruvos_ilgis"] = 0
             return
         n_telpa, pilti, perteklius, nuo, iki = rez
+        self.valyt_riedantys(e, h, x0, pagr, priekis_sn,
+                             (e["pav"][1], e["st"]) if e["pav"][0] == "langas" else None)
+        if V_pries is not None:
+            self.valyt_dulksna(e, h, x0, pagr, priekis_sn, e.get("kruvos_V", 0.0) - V_pries + max(0.0, perteklius) + pilti)
         st = self.langai.get(e["pav"][1]) if krastas and e["pav"][0] == "langas" else None
         if st is not None and (hi >= st["r"] - 2 * S if d > 0 else lo <= st["l"] + 2 * S):  # tikras lango kraštas
             # prie lango krašto stumiamas kauburys nebestovi aukšta siena, užlinkusia per kampą: jo priekis nubyra per
@@ -13356,7 +13536,7 @@ class Sniegas:
             kaupas = e.get("purslu_kaupas", 0.0) + perteklius
             n_ = min(2, int(kaupas // vnt))
             if n_:
-                self.valyt_purslai(priekis, pagr - H_maks, n_, 0.5, kryptis=d)
+                self.valyt_purslai(priekis_sn, pagr - H_maks, n_, 0.5, kryptis=d)  # 14.28: nuo keteros
             e["purslu_kaupas"] = min(kaupas - n_ * vnt, 2 * vnt)
         e["kruvos_ilgis"] = n_telpa
         self.valyt_pazymeti(e, nuo, iki)
@@ -13421,14 +13601,65 @@ class Sniegas:
         for _ in range(kiek):
             # gyv – tik atsarga: purslai nukrenta atgal ant lango / žemės, o nulėkę už lango krašto – krenta iki
             # apačios (anksčiau po ~1 s dingdavo ore)
-            dyd, smulkus = self.valyt_gumulo_dydis()
             if kryptis:
-                vx, vy = kryptis * random.uniform(20, 65) * k, -random.uniform(0, 40) * k
-            else:
-                vx = random.uniform(-90, 90) * k * stiprumas * (1.3 if smulkus else 1.0)
-                vy = -random.uniform(120, 260) * k * stiprumas
+                # 14.25: perviršis – lengvi smulkūs trupiniai nuo krūvos keteros (ne ant verstuvo metalo), greitesni už
+                # valytuvą (55·k): iššoka pirmyn per viršų ir sklendžia šlaitu žemyn (anksčiau pakildavo ~1 px ir
+                # po 5 kadrų krisdavo kaip akmuo, dauguma lėčiau už verstuvą – likdavo ant jo)
+                Pe = getattr(self, "valyt_Pi", None) or max(1, int(round(self.P * 1.5)))
+                dyd = random.randint(1, max(2, Pe - 2))
+                vx, vy = kryptis * random.uniform(65, 115) * k, -random.uniform(45, 95) * k
+                self.valyt_daleles.append({"x": x + kryptis * random.uniform(1, 5) * k, "y": y, "vx": vx, "vy": vy,
+                                            "gyv": 8.0, "kiekis": 0.0, "sena": None, "dyd": dyd, "oras": False,
+                                            "lengvas": True})
+                continue
+            dyd, smulkus = self.valyt_gumulo_dydis()
+            vx = random.uniform(-90, 90) * k * stiprumas * (1.3 if smulkus else 1.0)
+            vy = -random.uniform(120, 260) * k * stiprumas
             self.valyt_daleles.append({"x": x + random.uniform(-4, 4) * k, "y": y, "vx": vx, "vy": vy,
                                         "gyv": 8.0, "kiekis": 0.0, "sena": None, "dyd": dyd, "oras": smulkus})
+
+    def valyt_riedantys(self, e, h, x0, pagr, sienele, langas=None):
+        """14.26: stumiamos krūvos gyvumas – prie verstuvo sienelės nuo keteros nuolat atskyla smulkūs grumsteliai ir
+        rieda krūvos paviršiumi pirmyn ir šlaitu žemyn (dalelės „rieda“: visada ant paviršiaus, ne ore). Pagal nuvažiuotą
+        kelią (stovint – nėra), tik kai krūva jau yra."""
+        k, d = self.k, e["kryptis"]
+        ankst = e.get("riedu_x")
+        e["riedu_x"] = e["x"]
+        if ankst is None or abs(e["x"] - ankst) > 20 * k or e.get("kruvos_V", 0.0) < 4 * k:
+            return
+        kaupas = e.get("riedu_kaupas", 0.0) + abs(e["x"] - ankst)
+        vnt = RIEDANCIU_ATSTUMAS * k
+        while kaupas >= vnt:
+            kaupas -= vnt
+            if len(self.valyt_daleles) >= MAKS_VALYT_DALELIU:
+                kaupas = 0.0
+                break
+            Pe = getattr(self, "valyt_Pi", None) or max(1, int(round(self.P * 1.5)))
+            x_ = sienele + d * random.uniform(1, 1.5 * Pe)
+            c_ = min(len(h) - 1, max(0, int((x_ - x0) // STULPELIS)))
+            self.valyt_daleles.append({"x": x_, "y": pagr - h[c_], "vx": d * random.uniform(
+                RIEDANCIU_GREITIS[0], RIEDANCIU_GREITIS[1]) * k, "vy": 0.0, "gyv": random.uniform(0.6, 1.4),
+                "kiekis": 0.0, "sena": None, "dyd": random.randint(1, max(1, Pe // 2)), "oras": False,
+                "spalva": SNIEGO_SESELIS, "rieda": (h, x0, pagr, langas)})
+        e["riedu_kaupas"] = kaupas
+
+    def valyt_dulksna(self, e, h, x0, pagr, sienele, sugramdyta):
+        """14.26: verstuvas pjauna sniegą – nuo kaušo viršaus kyla lengva pudra (be kontūro), tiek, kiek sugramdyta
+        (storas sniegas – daugiau, nuvalytu keliu – nieko)."""
+        k, d = self.k, e["kryptis"]
+        kaupas = min(e.get("dulksnos_kaupas", 0.0) + max(0.0, sugramdyta), 4 * DULKSNOS_KIEKIS * k)
+        S = STULPELIS
+        t_ = (sienele + d * 2 - x0) / S - 0.5
+        c0 = min(len(h) - 1, max(0, int(t_)))
+        while kaupas >= DULKSNOS_KIEKIS * k and len(self.valyt_daleles) < MAKS_VALYT_DALELIU:
+            kaupas -= DULKSNOS_KIEKIS * k
+            self.valyt_daleles.append({"x": sienele + d * random.uniform(0, 2 * self.valyt_Pe),
+                                       "y": pagr - h[c0] - random.uniform(0, 2) * k,
+                                       "vx": d * random.uniform(65, 110) * k, "vy": -random.uniform(35, 80) * k,
+                                       "gyv": random.uniform(0.6, 1.1), "kiekis": 0.0, "sena": None,
+                                       "dyd": random.choice((1, 1, 2)) * max(1, int(round(k))), "oras": False,
+                                       "lengvas": True, "spalva": random.choice((SNIEGAS, SNIEGO_SESELIS))})
+        e["dulksnos_kaupas"] = kaupas
 
     def valyt_gumulo_dydis(self):
         """Purslų / debesėlių gumulas: (dydis px, ar smulkus trupinys). Pusė – smulkūs trupiniai (lėčiau krenta),
@@ -13754,6 +13985,10 @@ class Sniegas:
                 if e["busena"] == "vaziuoja" and e.get("pav") == pav and e.get("atgal", 0) <= 0 \
                         and e.get("verstuvas", 0.0) <= 0:
                     cp = int((e["x"] + e["kryptis"] * self.valyt_pus() - x0) // S)
+                    # 14.23: ir stulpeliai po pačiu valytuvu – kitaip kas antrą perėją krūvos kraštas nuslinkdavo po
+                    # verstuvu (už jo, 6–10 px), kitą kadrą verstuvas tą sniegą vėl nugramdydavo – krūva prie verstuvo mirgėjo
+                    cg = int((e["x"] - e["kryptis"] * self.valyt_pus() - x0) // S)
+                    sar.update(range(cg, cp, e["kryptis"]))
                     # 14.7: ir visa stumiama krūva – jos formą kas kadrą nustato stumti_kauburi (slinkimas jai
                     # pakeisdavo pagrindus ir priekį, o kitame kadre krūva vėl persirikiuodavo)
                     sar.update(range(cp, cp + e["kryptis"] * (e.get("kruvos_ilgis", 0) + 2), e["kryptis"]))
@@ -14217,13 +14452,42 @@ class Sniegas:
                 d["amz"] = amz
                 likusios.append(d)
                 continue
+            if "rieda" in d:  # 14.26: riedantis grumstelis – paviršiumi, lėtėja, nuriedėjęs ar sustojęs – dingsta
+                rh, rx0, rpagr, rl = d["rieda"]
+                d["gyv"] -= dt
+                if rl is not None and self.langai.get(rl[0]) is not rl[1]:  # 14.28: langas pajudėjo / užsidarė
+                    d["gyv"] = 0.0
+                d["vx"] *= max(0.0, 1 - 1.6 * dt)
+                d["x"] += d["vx"] * dt
+                u = (d["x"] - rx0) / S - 0.5
+                c0 = int(math.floor(u))
+                if d["gyv"] <= 0 or abs(d["vx"]) < 25 * self.k or not 0 <= c0 < len(rh) - 1:
+                    if d["sena"]:
+                        self.papildomos.append(d["sena"])
+                    continue
+                pav_h = rh[c0] + (rh[c0 + 1] - rh[c0]) * (u - c0)
+                if pav_h < 1.0:  # nuriedėjo iki krūvos papėdės
+                    if d["sena"]:
+                        self.papildomos.append(d["sena"])
+                    continue
+                d["y"] = rpagr - pav_h
+                likusios.append(d)
+                continue
             y0 = d["y"]
+            if d.get("ledo") and random.random() < 6 * dt:  # 14.32: krentanti ledo šukelė sukasi – kartais blyksteli
+                d["spalva"] = random.choice((LEDO_SPALVA, LEDO_BLIZGESYS, "#ffffff"))
             if d.get("garas"):  # nesveria: kyla vis lėčiau ir išsisklaido (gyv)
                 d["vx"] *= max(0.0, 1 - 1.5 * dt)
                 d["vy"] *= max(0.0, 1 - 1.5 * dt)
             elif d.get("arti"):  # atsiradimo pūstelėjimas – lengvas: išsiskleidžia, sulėtėja, pamažu leidžiasi
                 d["vx"] *= max(0.0, 1 - 2.5 * dt)
                 d["vy"] = d["vy"] * max(0.0, 1 - 2.5 * dt) + 60 * self.k * dt
+            elif d.get("lengvas"):  # 14.25: perviršio trupiniai – purus sniegas: mažesnė trauka, oro pasipriešinimas
+                # 14.32: kritimo greičio riba (pudra sklendžia, ne lekia greičiau už gumulus) ir vėjas (pavėjui)
+                d["vy"] = min(d.get("vy_maks", 140 * self.k), d["vy"] + d.get("trauka_k", 0.4) * trauka * dt)
+                d["vx"] += (self.vejas * 7 * self.k - d["vx"]) * min(1.0, 2.0 * dt)
+                if d.get("tirpsta") and "dyd0" in d:  # 14.31–14.32: tirpdamas tolygiai mažėja per paskutines 0,35 s
+                    d["dyd"] = max(1, round(d["dyd0"] * min(1.0, d["gyv"] / 0.35)))
             else:
                 d["vy"] += trauka * dt
             if d.get("oras"):
@@ -14263,7 +14527,7 @@ class Sniegas:
                     continue
             # pūstelėjimas ištirpsta pats (gyv), ne ant lango; 13.28: nuo žemės pažerti – ant langų nenusileidžia, nuo
             # lango – tik ant to paties ar žemesnio (arčiau esančio), kaip pustoma_ant_lango
-            if d["vy"] > 0 and nd and not d.get("arti") and not d.get("zeme"):
+            if d["vy"] > 0 and nd and not d.get("arti") and not d.get("zeme") and not d.get("tirpsta"):
                 di = int(d["x"]) >> DEZES_POSLINKIS
                 nusileido_ant_lango = False
                 lt = d.get("is_lango")
@@ -14404,6 +14668,15 @@ class Sniegas:
                 dal[id(d)] = t
                 if t in virsai:
                     pagal.setdefault(t, set())
+        # 14.34: užsidariusio / pasislinkusio lango dalelės (pvz. jo nubyrantis sniegas) – atskiroje (tik dalelių)
+        # grupėje tarp tolimesnio ir artimesnio lango: raktas – tolimesnio + 0,5 (tolimesnio nėra – pirmojo − 0,5);
+        # daleles_grupe jas priskiria jai. Viena tokia grupė tarpe – ir tempiant langą jų nedaugėja
+        if pagal:
+            raktai = sorted(pagal)
+            for t in set(dal.values()):
+                if t is not None and t not in pagal:
+                    k = bisect.bisect_right(raktai, t)
+                    pagal.setdefault(raktai[k - 1] + 0.5 if k else raktai[0] - 0.5, set())
         return [(k, pagal[k]) for k in sorted(pagal)] if len(pagal) > 1 else None
 
     @staticmethod
@@ -14448,8 +14721,11 @@ class Sniegas:
         t = dal[id(d)] if dal is not None and id(d) in dal else self.daleles_t(d)
         if t in virsai or t is None:
             return t if t is not None else virsai[-1]
-        # kilmės langas užsidarė ar pasislinko – pirmas ne aukščiau esantis (ne iškart arčiausias, priešais visus)
-        return next((v for v in virsai if v >= t), virsai[-1])
+        # kilmės langas užsidarė ar pasislinko – paskutinė ne arčiau esanti grupė (v ≤ t; langu_grupes tam sukuria
+        # dalelių grupę tolimesnis + 0,5): dalelė piešiama po tolimesnių langų daiktų ir prieš artimesnių. 14.34: buvo
+        # pirmas v ≥ t – užsidariusio lango byrantis sniegas (14.30) būdavo nupieštas ant žemiau esančio lango senių.
+        # Nėra tolimesnės – pirmoji grupė (langu_grupes – pirmasis − 0,5).
+        return next((v for v in reversed(virsai) if v <= t), virsai[0])
 
     def piesti_valytuvus(self, i_langa, visas, lange=None, tik=None, gylis=None):
         if not self.valytuvai and not self.valyt_daleles:
@@ -16809,7 +17085,7 @@ class Sniegas:
                     if intervalai:
                         profilis = None
                         if st is not None and (st["l"], st["t"] - st.get("B", 0), st["r"]) != (cl, ct, cr):
-                            self.nubyrinti(st)
+                            self.nubyrinti(st, (cl - st["l"], ct - (st["t"] - st.get("B", 0))))
                             self.langai.pop(hwnd, None)  # kad žemiau nebūtų nubyrintas antrą kartą
                             if st["r"] - st["l"] == cr - cl:  # tik perkeltas (tempiamas) – kopų forma ta pati
                                 profilis = st["profilis"]
@@ -17493,7 +17769,7 @@ class Sniegas:
                f"{platform.platform()} | {platform.processor()}",
                f"{T('Ekranai')}: {self.diag_ekranai()} @ {ekrano_daznis()} Hz | {T('Vaizdo plokštė')}: "
                f"{testas['gpu']['pav'] or T('nežinoma (galia matuojama tik NVIDIA su nvidia-smi)')}",
-               T("Kiekvienas etapas: {a} s įsibėgėjimas, {b} s matavimas. Kadro darbas – ms per kadrą (vidurkis ir "
+               T("Kiekvienas etapas: {a} s įsibėgėjimas, {b} s matavimas. Kadro darbas – ms kadrui (vidurkis ir "
                  "95 % kadrų ne ilgiau), CPU – viso proceso, % vieno branduolio.").format(
                    a=int(NASUMO_ISIBEGEJIMAS), b=int(NASUMO_MATAVIMAS)),
                T("Piešimas = statinis (pusnių, kelio, eglių perpiešimas) + atk. (fono atkūrimas) + judantys objektai."),
@@ -17521,7 +17797,7 @@ class Sniegas:
                 eil.append(f"  {r['pav']:<{plotis}}{f(dd, '+.2f'):>7} ms/{T('kadrą')}")
             # W palyginimų nerodome: vaizdo plokštės dažnis šokinėja nepriklausomai nuo programos (tas pats etapas
             # vienąkart 380 MHz, kitąkart 1119 MHz), todėl W skirtumai tarp etapų klaidino (dažnai net neigiami)
-            eil.append("  " + T("GPU W ir MHz stulpeliai – tik informacijai: vaizdo plokštės dažnis kinta savaime, todėl "
+            eil.append("  " + T("GPU W ir MHz stulpeliai – tik orientaciniai: vaizdo plokštės dažnis kinta savaime, todėl "
                                 "jų skirtumai tarp etapų nepatikimi."))
         # kodėl pasirinktas viso buferio / dalinis atstatymas – įverčiai, kuriais remiasi sprendimas
         if any(r.get("kaina_pil") is not None for r in rez[1:]):
@@ -17649,6 +17925,7 @@ class Sniegas:
 
     def naikinti_lango_ikonas(self):
         """LoadImageW piktogramos – ne bendrinamos (be LR_SHARED), todėl naikinamos pačios."""
+        self.root.__dict__.pop("_lango_ikonos", None)
         for ik in self.__dict__.pop("_lango_ikonos", ()):
             user32.DestroyIcon(ik)
 
@@ -17657,9 +17934,9 @@ class Sniegas:
         juostoje likdavo tkinter plunksna (ji – Tk lango klasės piktograma). Todėl .ico įkeliamas per Windows ir
         nustatomas ir langui (WM_SETICON: didelė ir maža), ir visai Tk langų klasei (tkinter numatytoji –
         nustatyti_tk_ikona)."""
-        kelias = Path(tempfile.gettempdir()) / f"sniegas_langas_{os.getpid()}.ico"
+        kelias = None
         try:
-            kelias.write_bytes(logo_ico((16, 20, 24, 32, 40, 48, 64, 128, 256)))
+            kelias = laikina_ico(logo_ico((16, 20, 24, 32, 40, 48, 64, 128, 256)), "langas")
             # tkinter numatytoji (iconbitmap default) jau nustatyta paleidžiant – nustatyti_tk_ikona
             self.root.update_idletasks()
             h = user32.GetAncestor(self.root.winfo_id(), GA_ROOT) or self.root.winfo_id()
@@ -17672,11 +17949,14 @@ class Sniegas:
                     SetClassLong(h, klases, ik)
                     ikonos.append(ik)
             self._lango_ikonos = ikonos  # laikomos iki programos pabaigos
+            # 14.34: ir prie root – nepavykus Sniegas.__init__ (objekto nėra), main() jas sunaikina po root.destroy()
+            self.root._lango_ikonos = ikonos
         except Exception as e:
             ZURNALAS.rasyti(f"KLAIDA: lango piktograma nenustatyta: {e!r}")
         finally:
             try:
-                kelias.unlink(missing_ok=True)  # piktogramos jau atmintyje
+                if kelias:
+                    kelias.unlink(missing_ok=True)  # piktogramos jau atmintyje
             except OSError:
                 pass
 
@@ -18933,7 +19213,7 @@ class Sniegas:
 
     def fejerverkai_dabar(self):
         if not self.rodoma:
-            messagebox.showinfo(PAVADINIMAS, T("Fejerverkai rodomi tik tada, kai sniegas matomas."))
+            messagebox.showinfo(PAVADINIMAS, T("Fejerverkai rodomi tik tada, kai sniegas matomas."), parent=self.dialogo_tevas())
             return
         self.papildomos += self.fj.sustabdyti()
         self.paleisti_fejerverkus()
@@ -19243,7 +19523,7 @@ class Sniegas:
         self.bumbulu_perziura, self.bumbulu_perz_skeveldros = [], []
         for i in range(3 if rastai and spalvos else 0):
             # 13.73: tinklelis – kaip ekrane, kurio pikselis BUMBULU_PERZ_P, langelis peržiūroje – 1 px
-            R, Pc = bumbulo_matmenys((6, 6, 7)[i], BUMBULU_PERZ_P / 2, bumb_dydzio_proc(self.n["bumbulu_dydis"]))[1], 2.0
+            R, Pc = bumbulo_matmenys((6, 6, 7)[i], BUMBULU_PERZ_P / Pp, bumb_dydzio_proc(self.n["bumbulu_dydis"]))[1], float(Pp)
             spalva, rastas = spalvos[i % len(spalvos)], BUMBULU_RASTAI[rastai[i % len(rastai)]]
             n = bumbulo_krastine(R)
             # 13.76: kadrai skaičiuojami tik prireikus (TingusSarasas) – kol pelė ne virš peržiūros, reikia tik 0-ojo;
@@ -19783,21 +20063,56 @@ class Sniegas:
         p["x"] = max(pus, min(W - pus, p["x"] + d * v * dt))
         p["ratai"] += v * dt
         priekis = p["x"] + d * pus
+        p.setdefault("rieda", []), p.setdefault("pudra", [])
+        priekis_sn = priekis - d * Pp  # 14.26: kaip valyt_stumti – krūva prie verstuvo sienelės (12 stulpelio)
         if p.get("kryptis_kruvos") != d:
             p["kryptis_kruvos"], p["ilgis"] = d, 0
         krastas = priekis >= W - 0.5 or priekis <= 0.5
-        dl = priekis / S - int(priekis // S)
-        rez = stumti_kauburi(h, d, int((p["x"] - d * pus) // S), int(priekis // S), 0, len(h), p["ilgis"],
+        dl = priekis_sn / S - int(priekis_sn // S)
+        V_pr = p.get("kruvos_V", 0.0) if p.get("kruvos_P") is not None else None
+        rez = stumti_kauburi(h, d, int((p["x"] - d * pus) // S), int(priekis_sn // S), 0, len(h), p["ilgis"],
                              H_maks, S, krastas, atmintis=p, f=dl if d > 0 else 1.0 - dl)  # ta pati funkcija kaip ekrane
         p["ilgis"] = rez[0] if rez else 0
+        # 14.27: kaip ekrane – pjovimo dulksna (valyt_dulksna) ir riedantys grumsteliai (valyt_riedantys)
+        if rez and V_pr is not None:
+            kaupas = min(p.get("dulksnos_kaupas", 0.0) + max(0.0, p.get("kruvos_V", 0.0) - V_pr + rez[1] + rez[2]),
+                         4 * DULKSNOS_KIEKIS * kf)
+            c0 = min(len(h) - 1, max(0, int((priekis_sn + d * 2) / S - 0.5)))
+            while kaupas >= DULKSNOS_KIEKIS * kf:
+                kaupas -= DULKSNOS_KIEKIS * kf
+                p["pudra"].append([priekis_sn + d * random.uniform(0, 2 * Pp), zeme - h[c0] - random.uniform(0, 2) * kf,
+                                   d * random.uniform(65, 110) * kf, -random.uniform(35, 80) * kf,
+                                   random.choice((1, 1, 2)) * max(1, int(round(kf))), random.uniform(0.6, 1.1),
+                                   random.choice((SNIEGAS, SNIEGO_SESELIS))])
+            p["dulksnos_kaupas"] = kaupas
+        if rez and p.get("kruvos_V", 0.0) >= 4 * kf:
+            kaupas = p.get("riedu_kaupas", 0.0) + v * dt
+            while kaupas >= RIEDANCIU_ATSTUMAS * kf:
+                kaupas -= RIEDANCIU_ATSTUMAS * kf
+                p["rieda"].append([priekis_sn + d * random.uniform(1, 1.5 * Pp),
+                                   d * random.uniform(RIEDANCIU_GREITIS[0], RIEDANCIU_GREITIS[1]) * kf,
+                                   random.uniform(0.6, 1.4), random.randint(1, max(1, int(Pp) // 2))])
+            p["riedu_kaupas"] = kaupas
+        for r_ in p["rieda"]:
+            r_[2] -= dt
+            r_[1] *= max(0.0, 1 - 1.6 * dt)
+            r_[0] += r_[1] * dt
+        p["rieda"] = [r_ for r_ in p["rieda"] if r_[2] > 0 and abs(r_[1]) >= 25 * kf and 0 <= r_[0] < W
+                      and h[min(len(h) - 1, int(r_[0] // S))] >= 1.0]
+        for u_ in p["pudra"]:
+            u_[3] += 0.4 * 700 * kf * dt
+            u_[2] *= max(0.0, 1 - 2.0 * dt)
+            u_[0] += u_[2] * dt
+            u_[1] += u_[3] * dt
+            u_[5] -= dt
+        p["pudra"] = [u_ for u_ in p["pudra"] if u_[5] > 0 and u_[1] < zeme - h[min(len(h) - 1, max(0, int(u_[0] // S)))]
+                      and -5 < u_[0] < W + 5]
         Pd = max(2, int(round(max(2, Pe) * f)))  # gumulo dydis peržiūroje; smulkūs trupiniai – perpus
         if rez and rez[2] > 0 and random.random() < 0.5 * dt / 0.09:  # netelpa prieš verstuvą – purslai (kaip ekrane)
-            for _ in range(min(3, 1 + int(rez[2] / (3 * kf)))):
-                smulkus = random.random() < 0.5
-                p["daleles"].append([priekis + random.uniform(-4, 4) * kf, zeme - H_maks,
-                                     random.uniform(-90, 90) * kf * 0.5 * (1.3 if smulkus else 1.0),
-                                     -random.uniform(120, 260) * kf * 0.5,
-                                     max(1, Pd // 2) if smulkus else random.choice((Pd, max(2, Pd - 1)))])
+            for _ in range(min(3, 1 + int(rez[2] / (3 * kf)))):  # 14.27: kaip ekrane (14.25) – lengvi, pirmyn per keterą
+                p["daleles"].append([priekis_sn + d * random.uniform(1, 5) * kf, zeme - H_maks,
+                                     d * random.uniform(65, 115) * kf, -random.uniform(45, 95) * kf,
+                                     random.randint(1, max(2, int(Pp) - 2)), True])
         if rez and rez[1] > 0.05:  # nustumiama per kraštą – kaip ekrane (valyt_pilti): ≤ 2 gumulai ir trupiniai
             p["pilti_kaupas"] = p.get("pilti_kaupas", 0.0) + rez[1]
             gabalas = max(1.0, Pd * Pd / S)  # peržiūros mastu (kauburio aukštis – irgi peržiūros px)
@@ -19822,13 +20137,20 @@ class Sniegas:
                 continue
             nusodinti(h, c, 0.4, H_maks * 1.2)  # 14.11: su kaimynais – ne dantytas pagrindas
         for dd in p["daleles"]:
+            if len(dd) > 5:  # 14.27: perviršio trupiniai – lengvi (kaip ekrane „lengvas“)
+                dd[3] += 0.4 * 700 * kf * dt
+                dd[2] *= max(0.0, 1 - 2.0 * dt)
+                dd[0] += dd[2] * dt
+                dd[1] += dd[3] * dt
+                continue
             dd[3] += 700 * kf * dt
             if len(dd) > 4 and dd[4] < Pd:  # smulkūs trupiniai – oro pasipriešinimas, kaip ekrane
                 dd[2] *= max(0.0, 1 - 1.5 * dt)
                 dd[3] = min(dd[3], 260 * kf)
             dd[0] += dd[2] * dt
             dd[1] += dd[3] * dt
-        p["daleles"] = [dd for dd in p["daleles"] if dd[1] < PERZ_MAZA[1] + 4 and -5 < dd[0] < W + 5]
+        p["daleles"] = [dd for dd in p["daleles"] if dd[1] < PERZ_MAZA[1] + 4 and -5 < dd[0] < W + 5
+                        and not (len(dd) > 5 and dd[3] > 0 and dd[1] >= zeme - h[min(len(h) - 1, max(0, int(dd[0] // S)))])]
         self.piesti_valyt_perziura()
 
     def piesti_valyt_perziura(self):
@@ -19846,6 +20168,9 @@ class Sniegas:
         p1, p2 = sorted((p["x"] - d * pus, p["x"] + d * (pus + (p.get("ilgis", 0) + 6) * 3)))
         kr = range(max(0, math.ceil(p1 / 3 - 0.5)), min(nh, math.floor(p2 / 3 - 0.5) + 1))
         po_v = range(int((p["x"] - pus) // 3), int((p["x"] + pus) // 3) + 1)
+        x0_ = int(p["x"] - VALYT_PLOTIS / 2 * Pp)  # 14.27: kaip ekrane – krūva iki verstuvo sienelės (12 stulpelio)
+        W_ = round(VALYT_PLOTIS * Pp)
+        po_px = (x0_, x0_ + round(13 * Pp)) if d > 0 else (x0_ + W_ - round(13 * Pp), x0_ + W_)
 
         def h_(j, v):
             j = min(nh - 1, max(0, j))
@@ -19868,7 +20193,7 @@ class Sniegas:
                 for q in range(3):
                     t_ = (q + 0.5) / 3 - 0.5
                     vv = v + (vd - v) * t_ if t_ >= 0 else v + (v - vk) * t_
-                    if vv < 0.5:
+                    if vv < 0.5 or po_px[0] <= i * 3 + q < po_px[1]:
                         continue
                     x, y = i * 3 + q, zeme - int(vv)
                     juosta(baltas, x, y, zeme)
@@ -19889,9 +20214,19 @@ class Sniegas:
                     c.create_rectangle(x, virsus, x + 3, virsus + int(gylis) + 1, fill=seselis, outline="")
             if konturas:
                 c.create_rectangle(x, virsus, x + 3, virsus + 1, fill=konturas, outline="")
+        q_ = max(1, int(round(k * f)))
+        if p.get("kruvos_V", 0.0) >= 4 * k * f and p.get("ilgis"):
+            for x, y_ in kruvos_volo_taskai(h, 3, p["x"] + d * (pus - Pp), d, p["x"], p["ilgis"], q_):
+                yy = zeme - int(y_)
+                juostos.setdefault(seselis, []).append([x, x + q_, yy, yy + q_])
         for sp in (baltas, seselis, konturas):
             for x1, x2, y1, y2 in juostos.get(sp, ()):
                 c.create_rectangle(x1, y1, x2, y2, fill=sp, outline="")
+        for x, _, _, dd in p.get("rieda", ()):
+            yy = zeme - int(h[min(nh - 1, max(0, int(x // 3)))])
+            c.create_rectangle(int(x), yy - dd, int(x) + dd, yy, fill=SNIEGO_SESELIS, outline="")
+        for x, y, _, _, dd, _, sp in p.get("pudra", ()):
+            c.create_rectangle(int(x), int(y) - dd, int(x) + dd, int(y), fill=sp, outline="")
         x0, y0 = int(p["x"] - VALYT_PLOTIS / 2 * Pp), zeme - VALYT_AUKSTIS * Pp + 1
         piks_piesti(DrobesPiesejas(c), valytuvo_tinklelis(int(p["ratai"] / (2 * Pp)) % 2, p["kryptis"] < 0, 0),
                     x0, y0, Pp)
@@ -20053,7 +20388,7 @@ class Sniegas:
 
     def didysis_sou(self):
         if not self.rodoma:
-            messagebox.showinfo(PAVADINIMAS, T("Fejerverkai rodomi tik tada, kai sniegas matomas."))
+            messagebox.showinfo(PAVADINIMAS, T("Fejerverkai rodomi tik tada, kai sniegas matomas."), parent=self.dialogo_tevas())
             return
         self.papildomos += self.fj.sustabdyti()
         self.fj.pradeti_didiji(self.fejerverku_sritys())
@@ -20661,7 +20996,7 @@ class Sniegas:
         self.pilnas_perpiesimas = True
 
     def atkurti_numatytuosius(self, klausti=True):
-        if klausti and not messagebox.askyesno(PAVADINIMAS, T("Atkurti visus numatytuosius nustatymus?")):
+        if klausti and not messagebox.askyesno(PAVADINIMAS, T("Atkurti visus numatytuosius nustatymus?"), parent=self.dialogo_tevas()):
             return
         nauji = numatytieji()
         nauji["kalba"] = self.n["kalba"]  # kalba – ne „nustatymas“, kurį norėtųsi atkurti
@@ -20760,7 +21095,7 @@ class Sniegas:
         if not self.skiltis_pakeista(raktas):  # nėra ką atkurti – ir neklausiama
             return
         if not messagebox.askyesno(PAVADINIMAS, T("Atkurti skilties „{s}“ numatytuosius nustatymus?").format(
-                s=T(vardas))):
+                s=T(vardas)), parent=self.dialogo_tevas()):
             return
         # ir tie, kurių laukelyje – dar nepritaikytas tekstas (13.12: kitaip nuėmus fokusą jis būdavo pritaikytas
         # jau po atkūrimo – pvz. eglių mažiausias aukštis 60 → 16, ↺ likdavo)
@@ -20792,17 +21127,17 @@ class Sniegas:
             # atomiškai – kaip nustatymai (13.12: perrašant esamą atsarginę bylą ir nutrūkus įrašymui ji būdavo prarandama)
             atomiskai_irasyti(kelias, json.dumps(self.n, ensure_ascii=False, indent=2))
         except OSError as e:
-            messagebox.showerror(PAVADINIMAS, T("Nepavyko išsaugoti:") + f"\n\n{kelias}\n\n{e!r}")
+            messagebox.showerror(PAVADINIMAS, T("Nepavyko išsaugoti:") + f"\n\n{kelias}\n\n{e!r}", parent=self.dialogo_tevas())
             return
         ZURNALAS.rasyti(f"ĮVYKIS: nustatymai eksportuoti į {kelias}")
-        messagebox.showinfo(PAVADINIMAS, T("Nustatymai išsaugoti:") + f"\n\n{kelias}")
+        messagebox.showinfo(PAVADINIMAS, T("Nustatymai išsaugoti:") + f"\n\n{kelias}", parent=self.dialogo_tevas())
 
     def importuoti_nustatymus(self):
         from tkinter import filedialog
         kelias = filedialog.askopenfilename(parent=self.root, title=T("Importuoti…"),
                                             filetypes=[(T("Nustatymų rinkmena"), "*.json"), ("*.*", "*.*")])
         if not kelias or not messagebox.askyesno(
-                PAVADINIMAS, T("Įkelti nustatymus iš šios rinkmenos? Dabartiniai nustatymai bus pakeisti.") + f"\n\n{kelias}"):
+                PAVADINIMAS, T("Įkelti nustatymus iš šios rinkmenos? Dabartiniai nustatymai bus pakeisti.") + f"\n\n{kelias}", parent=self.dialogo_tevas()):
             return
         nauji = self.ikelti_nustatymus(importuojama=kelias)
         nustatyti_kalba(self.n["kalba"])  # ikelti_nustatymus perspėjimui galėjo perjungti kalbą
@@ -20811,7 +21146,7 @@ class Sniegas:
         nauji["kalba"] = self.n["kalba"]
         if nauji["be_apribojimu"] and not self.n["be_apribojimu"] and not messagebox.askyesno(PAVADINIMAS, T(
                 "Rinkmenoje įjungtos išplėstos ribos – jos leidžia daug didesnius kiekius ir dydžius, kompiuteris "
-                "gali strigti.\n\nĮjungti? (Ne – reikšmės bus apribotos įprastomis ribomis.)"), icon="warning"):
+                "gali strigti.\n\nĮjungti? (Ne – reikšmės bus apribotos įprastomis ribomis.)"), icon="warning", parent=self.dialogo_tevas()):
             nauji["be_apribojimu"] = False
             apriboti_iprastai(nauji)
         ZURNALAS.rasyti(f"ĮVYKIS: nustatymai importuoti iš {kelias}")
@@ -20937,7 +21272,7 @@ class Sniegas:
         šalutiniai veiksmai (perkūrimai, peržiūros, išsaugojimas) – lygiai kaip keičiant ranka."""
         pav, nust = PARUOSTUKAI[i]
         if klausti and not messagebox.askyesno(PAVADINIMAS, T("Pritaikyti paruoštuką „{p}“?").format(p=T(pav)) + "\n\n"
-                                   + T("Keičiami tik šio paruoštuko nustatymai, kiti lieka tokie, kokie yra.")):
+                                   + T("Keičiami tik šio paruoštuko nustatymai, kiti lieka tokie, kokie yra."), parent=self.dialogo_tevas()):
             return
         # 13.14: įsimenamas neišverstas pavadinimas (patarime – dabartine kalba); antrą kartą spustelėjus jau galiojantį
         # paruoštuką, įsimintas savas derinys neperrašomas paties paruoštuko nustatymais
@@ -21084,7 +21419,7 @@ class Sniegas:
             nustatyti_autostarta(self.autostartas.get())
         except Exception as e:
             self.autostartas.set(autostartas_ijungtas() is not None)
-            messagebox.showerror(PAVADINIMAS, T("Nepavyko pakeisti automatinio paleidimo nustatymo.") + f"\n\n{e!r}")
+            messagebox.showerror(PAVADINIMAS, T("Nepavyko pakeisti automatinio paleidimo nustatymo.") + f"\n\n{e!r}", parent=self.dialogo_tevas())
 
     def atnaujinti_autostarto_kelia(self):
         """Po versijos atnaujinimo bylos vardas pasikeičia – įrašas nukreipiamas į šią bylą. Bet tik tada, kai
@@ -21143,15 +21478,16 @@ class Sniegas:
 
 def nustatyti_tk_ikona(root):
     """Programos piktograma – numatytoji visiems tkinter langams, nustatoma prieš parodant bet kurį langą."""
-    kelias = Path(tempfile.gettempdir()) / f"sniegas_tk_{os.getpid()}.ico"
+    kelias = None
     try:
-        kelias.write_bytes(logo_ico((16, 20, 24, 32, 40, 48, 64, 128, 256)))
+        kelias = laikina_ico(logo_ico((16, 20, 24, 32, 40, 48, 64, 128, 256)), "tk")
         root.iconbitmap(default=str(kelias))
     except (OSError, tk.TclError) as e:
         ZURNALAS.rasyti(f"KLAIDA: tkinter piktograma nenustatyta: {e!r}")
     finally:
         try:
-            kelias.unlink(missing_ok=True)
+            if kelias:
+                kelias.unlink(missing_ok=True)
         except OSError:
             pass
 
@@ -21178,14 +21514,27 @@ def sukurti_ikonos_byla(kelias):
             return True  # jau tokia pat – kompiliuoti galima
     except OSError:
         pass
-    laikina = kelias.with_name(kelias.name + ".tmp")
+    laikina = None
     try:
-        laikina.write_bytes(duomenys)
-        os.replace(laikina, kelias)
+        # 14.34: laikina – unikaliu vardu (fiksuotą sniegas.ico.tmp galėjo laikyti ankstesnis nepavykęs bandymas);
+        # keitimas kartojamas, jei bylą trumpam laiko kita programa (OneDrive, antivirusinė)
+        fd, laikina = tempfile.mkstemp(dir=kelias.parent, prefix="." + kelias.name + ".", suffix=".tmp")
+        laikina = Path(laikina)
+        with os.fdopen(fd, "wb") as f:
+            f.write(duomenys)
+        for bandymas in range(4):
+            try:
+                os.replace(laikina, kelias)
+                break
+            except PermissionError:
+                if bandymas == 3:
+                    raise
+                time.sleep(0.1)
         return True
     except OSError as e:
         try:
-            laikina.unlink()
+            if laikina:
+                laikina.unlink()
         except OSError:
             pass
         r = tk.Tk()
@@ -21252,7 +21601,10 @@ def main():
         except Exception as e:
             ZURNALAS.rasyti("KLAIDA paleidžiant: " + traceback.format_exc(), visada=True)
             messagebox.showerror(PAVADINIMAS, T("Nepavyko paleisti programos.") + f"\n\n{e!r}")
+            ikonos = root.__dict__.get("_lango_ikonos", ())
             root.destroy()
+            for ik in ikonos:  # 14.34: lango piktogramos – tik sunaikinus langą (kaip Sniegas.naikinti_lango_ikonas)
+                user32.DestroyIcon(ik)
             return
         root.mainloop()
     finally:

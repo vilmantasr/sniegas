@@ -261,7 +261,10 @@ tikrinti("paruoštukai atstato „Kaupti ekrano apačioje“", _pn.get("kaupti_a
 _mon = a.monitoriai[0][0]
 tikrinti("pusiau už ekrano nustumtas langas – vis dar ekrane", a.ant_ekrano_atkarpos(_mon[2] - 400, _mon[2] + 600, 500)
          and not a.ant_ekrano_atkarpos(_mon[2] - 40, _mon[2] + 600, 500))
-tikrinti("uždaryto lango dalelė – pirmo ne aukštesnio lango grupėje", a.daleles_grupe({"is_lango": 333}, [251, 401, 601]) == 401)
+# 14.34: tarp tolimesnio ir artimesnio lango (langu_grupes sukuria dalelių grupę tolimesnis + 0,5), ne artimesnio grupėje
+tikrinti("uždaryto lango dalelė – tarp tolimesnio ir artimesnio lango grupių",
+         a.daleles_grupe({"is_lango": 333}, [251, 251.5, 401, 601]) == 251.5
+         and a.daleles_grupe({"is_lango": 200}, [250.5, 251, 401]) == 250.5)
 
 # 12. Antros pastabų dalies pataisymai (13.05)
 random.seed(12)

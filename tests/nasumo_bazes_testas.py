@@ -29,6 +29,6 @@ tikrinti("palyginime paslėptas etapas neminimas", "pabaigoje)" not in t.split("
 # 12.42: W palyginimų nebėra (vaizdo plokštės dažnis šokinėja – skirtumai klaidino), lieka tik pastaba
 kaina = t.split("Kaina, palyginti")[1].split("Atkūrimo sprendimo")[0]
 tikrinti("kainos palyginime W nėra", " W" not in kaina.replace("GPU W", ""))
-tikrinti("pastaba apie GPU W parodyta", "tik informacijai" in kaina)
+tikrinti("pastaba apie GPU W parodyta", "tik orientaciniai" in kaina)
 tikrinti("įverčiuose paslėptų etapų nėra", "pabaigoje)" not in t.split("Atkūrimo sprendimo")[1])
 print(f"{sum(REZ)}/{len(REZ)}")
