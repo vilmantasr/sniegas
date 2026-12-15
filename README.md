@@ -13,7 +13,7 @@ Sniegas paverčia Windows darbalaukį žiema: snaigės krenta virš langų, kaup
 - Vaikšto sniego seniai, mėtosi gniūžtėmis. Juos galima pačiupti pele už šaliko.
 - Seniai spardo bumbuliukus, paslysta, šaudo konfeti, rankoje laiko šluotą, čiaudo, o susidūrę – subyra.
 - Ilgai stovintis senis užsnūsta: kyla „z“ raidės, pabudęs apsidairo.
-- Sniego valytuvai stumia sniego krūvą, o kartu ir pakeliui pasitaikiusius bumbuliukus. Krūva gyva: prie verstuvo ji vartosi, nuo jos rieda grumsteliai, kyla sniego pudra, o kas netelpa – virsta per viršų. Kartais valytuvas sustoja pasisveikinti su seniu, o šis pamojuoja.
+- Sniego valytuvai stumia sniego krūvą, o kartu ir pakeliui pasitaikiusius bumbuliukus. Krūva gyva: prie verstuvo ji vartosi, nuo jos rieda grumsteliai, lekia purslai, o kas netelpa – virsta per viršų. Kartais valytuvas sustoja pasisveikinti su seniu, o šis pamojuoja.
 - Pajudinus ar uždarius langą, jo sniegas nubyra ir krisdamas ištirpsta, pabyra ir ledo šukelės.
 - Retkarčiais atskrenda žiburėliai – šviesos kamuoliukai ir žvaigždelės. Žvaigždelė nutupia ant eglės viršūnės – tada sužimba visos tos eglės lemputės. Kartais ji pasidalija į kelias žvaigždeles, kurios nuskrenda ant kitų eglių.
 - Ekrano šonuose kabo girliandos.
@@ -81,7 +81,7 @@ Sniegas turns the Windows desktop into a winter scene: snowflakes fall over your
 - Snowmen walk around and throw snowballs; you can grab them by the scarf with the mouse.
 - Snowmen kick baubles, slip, shoot confetti, hold a broom, sneeze, and shatter when they collide.
 - A snowman standing still for a while dozes off: “z”s float up, and when it wakes it looks around.
-- Snowplows push the snow, shoving a heap and any baubles ahead of them. The heap is alive: it rolls at the blade, crumbs tumble down its front, snow dust rises, and whatever does not fit spills over the top. Now and then a plow stops to greet a snowman, who waves back.
+- Snowplows push the snow, shoving a heap and any baubles ahead of them. The heap is alive: it rolls at the blade, crumbs tumble down its front, snow sprays up, and whatever does not fit spills over the top. Now and then a plow stops to greet a snowman, who waves back.
 - When you move or close a window, its snow crumbles off and melts as it falls, along with a few ice shards.
 - Wisps drop by from time to time – balls of light and little stars. A star lands on a tree top and all of that tree’s lights shine; sometimes it splits into several stars that fly off to other trees.
 - Light strings hang along the sides of the screen.
