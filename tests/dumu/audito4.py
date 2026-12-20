@@ -16,8 +16,8 @@ def enum(cb, lp):
     return 1
 SPEC["EnumWindows"] = enum
 def nustatyti(**kw):
-    nn = dict(sn.numatytieji()); nn.update(sniego_senis=False, valytuvai=False, bumbulai=False, egles=False,
-                                           girliandos=False, fejerverkai=False)
+    nn = dict(sn.numatytieji()); nn.update(sniego_senis=False, valytuvai=False, zaisliukai=False, egles=False,
+                                           girliandos=False)
     nn.update(kw); a.taikyti_nustatymus(nn); a.langai_judejo = True
 def eiti(sek, f=None):
     for i in range(int(sek * 30)):
@@ -212,20 +212,15 @@ tikrinti("vidinis užrašytas atskirai", any("vidinis" in p_ for p_, *_ in a._ki
 tikrinti("po visko vardas nebeliko", not a.__dict__.get("_sasajos_veiksmas"))
 
 print("12. (13.20) Penktas auditas")
-langai.clear(); nustatyti(sniego_senis=True, senio_kiekis=1, bumbulai=True, fejerverkai=True); eiti(0.5)
-a.fejerverkai_dabar(); eiti(0.3); a.atnaujinti_fejerverku_valdiklius(); root.update()
-tikrinti("šou vyksta – „■ Sustabdyti“", a.fj.aktyvus and a.fj_mygtukas.forma == "sustabdyti", a.fj_mygtukas.forma)
-a.perjungti_rodyma(); root.update()
-tikrinti("paslėpus – „▶ Paleisti“", not a.fj.aktyvus and a.fj_mygtukas.forma == "paleisti", a.fj_mygtukas.forma)
-a.perjungti_rodyma(); eiti(0.2)
-nustatyti(bumbulai=True, bumbulai_languose=True, kaupti_languose=True); root.update()
-tikrinti("sninga – bumbuliukai ant langų", a.bumbulai_ant_langu())
+langai.clear(); nustatyti(sniego_senis=True, senio_kiekis=1, zaisliukai=True); eiti(0.5)
+nustatyti(zaisliukai=True, zaisliukai_languose=True, kaupti_languose=True); root.update()
+tikrinti("sninga – žaisliukai ant langų", a.zaisliukai_ant_langu())
 a.perjungti_sniega(); root.update()
-tikrinti("be snaigių – ne ant langų", not a.bumbulai_ant_langu())
-tikrinti("„Ir ant langų“ papilkėjo, su ⚠", "disabled" in a.valdikliai["bumbulai_languose"].state()
-         and "Snaigės" in (a.papildomi_aprasai["bumbulai_languose"]() or ""))
+tikrinti("be snaigių – ne ant langų", not a.zaisliukai_ant_langu())
+tikrinti("„Ir ant langų“ papilkėjo, su ⚠", "disabled" in a.valdikliai["zaisliukai_languose"].state()
+         and "Snaigės" in (a.papildomi_aprasai["zaisliukai_languose"]() or ""))
 a.perjungti_sniega(); root.update()
-tikrinti("vėl sninga – aktyvu", a.bumbulai_ant_langu() and "disabled" not in a.valdikliai["bumbulai_languose"].state())
+tikrinti("vėl sninga – aktyvu", a.zaisliukai_ant_langu() and "disabled" not in a.valdikliai["zaisliukai_languose"].state())
 p_ = a.senio_perziura
 nustatyti(sniego_senis=True, senio_stovi=False); root.update()
 p_.update(busena="meta", t=0.0, jega=1.0, taiko=True)

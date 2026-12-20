@@ -1,7 +1,7 @@
 # Būsenų invariantų sekiklis: apgaubia a._kadras, praneša apie ilgiau nei riba trunkančius nelogiškus derinius
 import collections as _col
 SIM = _col.Counter()
-for _nm, _sk in (("seniu_zingsnis", "s"), ("valytuvu_zingsnis", "v"), ("bumbulu_zingsnis", "b"), ("ziburelu_zingsnis", "z")):
+for _nm, _sk in (("seniu_zingsnis", "s"), ("valytuvu_zingsnis", "v"), ("zaisliuku_zingsnis", "b"), ("ziburelu_zingsnis", "z")):
     def _apg(dt, _f=getattr(a, _nm), _sk=_sk):
         SIM[_sk] += dt
         return _f(dt)
@@ -23,7 +23,7 @@ def _kadras_su_tikrinimu():
         b = s_.get("busena")
         _pazeidimas("senis: tikslas_x vaikštant", s_, s_.get("tikslas_x") is not None and not n["senio_stovi"] and b == "eina", 1.0,
                     lambda: f"x={s_['x']:.0f} t={s_['tikslas_x']}")
-        _pazeidimas("senis: spiria užsilikęs", s_, s_.get("spiria", 0) > 0, 1.0, lambda: f"{b} spiria={s_.get('spiria'):.2f} bumbulai={len(getattr(a, 'bumbulai', ()))}")
+        _pazeidimas("senis: spiria užsilikęs", s_, s_.get("spiria", 0) > 0, 1.0, lambda: f"{b} spiria={s_.get('spiria'):.2f} zaisliukai={len(getattr(a, 'zaisliukai', ()))}")
         _pazeidimas("senis: miega ne stovint", s_, s_.get("miega") and b != "stovi", 0.2, lambda: b)
         _pazeidimas("senis: griuva ne einant", s_, s_.get("griuva") is not None and b != "eina", 0.2, lambda: b)
         trumpi = {"mojuoja": 1.3, "rankos": 1.2, "dreba": sn.SENIO_DREBA_TRUKME, "dairosi": s_.get("dairytis") or 2.0,
@@ -43,10 +43,10 @@ def _kadras_su_tikrinimu():
         _pazeidimas("valytuvas: sveikinasi ne važiuojant", e, e.get("sveikinasi") is not None and b != "vaziuoja", 0.1, lambda: b, "v")
         _pazeidimas("valytuvas: sveikinasi >6 s", e, e.get("sveikinasi") is not None, 6.0, "", "v")
         _pazeidimas("valytuvas: stovi vietoje >20 s", e, b == "vaziuoja" and e.get("pauze", 0) > 0, 20.0, "", "v")
-    for bb in getattr(a, "bumbulai", ()):
-        _pazeidimas("bumbulas: NaN", bb, bb.get("x") is not None and (bb["x"] != bb["x"] or (bb.get("y") is not None and bb["y"] != bb["y"])), 0.0, "")
-        _pazeidimas("bumbulas: nyksta/atsiranda >10 s", bb, bb.get("busena") in ("nyksta", "atsiranda"), 10.0, lambda: bb.get("busena"), "b")
-        _pazeidimas("bumbulas: rieda be pav >8 s", bb, bb.get("busena") == "rieda" and not bb.get("pav") and not bb.get("ore"), 8.0, "", "b")
+    for bb in getattr(a, "zaisliukai", ()):
+        _pazeidimas("zaisliukas: NaN", bb, bb.get("x") is not None and (bb["x"] != bb["x"] or (bb.get("y") is not None and bb["y"] != bb["y"])), 0.0, "")
+        _pazeidimas("zaisliukas: nyksta/atsiranda >10 s", bb, bb.get("busena") in ("nyksta", "atsiranda"), 10.0, lambda: bb.get("busena"), "b")
+        _pazeidimas("zaisliukas: rieda be pav >8 s", bb, bb.get("busena") == "rieda" and not bb.get("pav") and not bb.get("ore"), 8.0, "", "b")
     for z in getattr(a, "ziburelai", ()):
         _pazeidimas("žiburėlis: budi >40 s", z, z.get("busena") == "budi", 40.0, lambda: str(z.get("planas", ""))[:80], "z")
         _pazeidimas("žiburėlis: skrenda >60 s", z, z.get("busena") == "skrenda", 60.0, lambda: f"x={z.get('x'):.0f} y={z.get('y'):.0f} planas={str(z.get('planas'))[:120]}", "z")
@@ -58,7 +58,7 @@ def _suoliai():
     k = a.k
     grupes = (("senis", getattr(a, "seniai", ()), ("nera", "kabo", "krenta"), 6 * k),
               ("valytuvas", getattr(a, "valytuvai", ()), ("nera", "krenta"), 8 * k),
-              ("bumbulas", getattr(a, "bumbulai", ()), ("nera", "nyksta", "atsiranda"), 45 * k),
+              ("zaisliukas", getattr(a, "zaisliukai", ()), ("nera", "nyksta", "atsiranda"), 45 * k),
               ("žiburėlis", getattr(a, "ziburelai", ()), ("nera",), 40 * k))
     for vardas, objs, praleisti, riba in grupes:
         for o in objs:
@@ -69,7 +69,7 @@ def _suoliai():
                 continue
             if b in praleisti or ankst[2] in praleisti or pav != ankst[3]:
                 continue
-            if vardas == "bumbulas" and (o.get("ore") or ankst[4]):
+            if vardas == "zaisliukas" and (o.get("ore") or ankst[4]):
                 continue
             if pav and pav[0] == "langas" and (st := a.langai.get(pav[1])) is not None and st.get("_judejo"):
                 continue

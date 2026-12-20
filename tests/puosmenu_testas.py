@@ -1,4 +1,4 @@
-"""12.46: bumbuliuko kilputė, senio mirksėjimas (visose pozose), pakelto senio burna."""
+"""12.46: žaisliuko kilputė, senio mirksėjimas (visose pozose), pakelto senio burna."""
 import sys, ctypes, importlib.util, importlib.machinery
 from unittest import mock
 ctypes.windll = mock.MagicMock(); sys.modules["winreg"] = mock.MagicMock(); ctypes.WINFUNCTYPE = ctypes.CFUNCTYPE
@@ -12,19 +12,19 @@ def langeliai(g): return sum(c is not None for e in g for c in e)
 # kilputė – visuose sukimosi kadruose, visų dydžių, ir tinklelis vienodo dydžio su mažėjančiais ir tirpimo kadrais
 truksta = []
 for R in range(3, 31):
-    for k in range(sn.BUMBULU_KADRAI):
-        su = sn.bumbulo_tinklelis(R, 0, "juosta", k, kilpute=True)
-        be = sn.bumbulo_tinklelis(R, 0, "juosta", k, sn.bumbulo_krastine(R))
+    for k in range(sn.ZAISLIUKU_KADRAI):
+        su = sn.zaisliuko_tinklelis(R, 0, "juosta", k, kilpute=True)
+        be = sn.zaisliuko_tinklelis(R, 0, "juosta", k, sn.zaisliuko_krastine(R))
         prideta = langeliai(su) - langeliai(be)
-        if not (prideta == 1 if sn.bumbulo_kepures_dydis(R) == 2 else 5 <= prideta <= 6):  # 13.73: didelei – „Π“
+        if not (prideta == 1 if sn.zaisliuko_kepures_dydis(R) == 2 else 5 <= prideta <= 6):  # 13.73: didelei – „Π“
             truksta.append((R, k))
 tikrinti("kilputė – 1 langelis (13.73: didelei kepurėlei „Π“) visuose kadruose (R 3–30)", not truksta, truksta[:5])
 R = 6
-n = sn.bumbulo_krastine(R)
-tikrinti("kadrų tinkleliai vienodo dydžio", {len(sn.bumbulo_tinklelis(R, 0, "juosta", 0, kilpute=True)),
-                                             len(sn.bumbulo_tinklelis(2, 0, "juosta", 0, n, True)),
+n = sn.zaisliuko_krastine(R)
+tikrinti("kadrų tinkleliai vienodo dydžio", {len(sn.zaisliuko_tinklelis(R, 0, "juosta", 0, kilpute=True)),
+                                             len(sn.zaisliuko_tinklelis(2, 0, "juosta", 0, n, True)),
                                              len(sn.tirpimo_tinklelis(R, 0, "juosta", 0)), n} == {n})
-tikrinti("nustatymų paveikslėliai – be kilputės (telpa į 32 px)", len(sn.bumbulo_tinklelis(5, 0, "juosta", 0)) * 2 <= 32)
+tikrinti("nustatymų paveikslėliai – be kilputės (telpa į 32 px)", len(sn.zaisliuko_tinklelis(5, 0, "juosta", 0)) * 2 <= 32)
 # mirksėjimas – visose pozose ir kryptyse užmerkiamos abi akys (2 langeliai); drebantis (13.10) – jau užsimerkęs
 blogi = [(p, k, i) for p, k in sn.SENIO_KADRAI for i in (False, True)
          if len(sn.senio_mirksnio_langeliai(p, k, i)) != (0 if p.startswith("dreba") else 2)]

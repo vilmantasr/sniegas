@@ -5,7 +5,7 @@ laikas = [time.perf_counter()]
 sn.time.perf_counter = lambda: laikas[0]
 a.kadras = lambda: None
 random.seed(int(os.environ.get("SEKLA", "7")))
-nn = dict(sn.numatytieji()); nn.update(sniego_senis=False, valytuvai=False, bumbulai=False, egles=False, girliandos=False, fejerverkai=False)
+nn = dict(sn.numatytieji()); nn.update(sniego_senis=False, valytuvai=False, zaisliukai=False, egles=False, girliandos=False)
 if os.environ.get("SVYR"): nn.update(svyravimas=int(os.environ["SVYR"]))
 if os.environ.get("VEJAS"): nn.update(vejas=int(os.environ["VEJAS"]), gusio_stiprumas=int(os.environ["GUSIS"]))
 a.taikyti_nustatymus(nn); a.langai_judejo = True

@@ -11,7 +11,7 @@ def enum(cb, lp):
         a.langu_sarasas.append((h_, tuple(v[:4]), v[4]))
     return 1
 SPEC["EnumWindows"] = enum
-nn = dict(sn.numatytieji()); nn.update(sniego_senis=False, valytuvai=True, bumbulai=False, fejerverkai=False, egles=False, girliandos=False)
+nn = dict(sn.numatytieji()); nn.update(sniego_senis=False, valytuvai=True, zaisliukai=False, egles=False, girliandos=False)
 a.taikyti_nustatymus(nn); a.langai_judejo = True
 a.vejo_zingsnis = lambda dt: setattr(a, "vejas", 6.0)
 def sp(c): return hash(c) & 0x7fffffff

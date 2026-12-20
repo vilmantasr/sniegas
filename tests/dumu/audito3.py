@@ -16,8 +16,8 @@ def enum(cb, lp):
     return 1
 SPEC["EnumWindows"] = enum
 def nustatyti(**kw):
-    nn = dict(sn.numatytieji()); nn.update(sniego_senis=False, valytuvai=False, bumbulai=False, egles=False,
-                                           girliandos=False, fejerverkai=False)
+    nn = dict(sn.numatytieji()); nn.update(sniego_senis=False, valytuvai=False, zaisliukai=False, egles=False,
+                                           girliandos=False)
     nn.update(kw); a.taikyti_nustatymus(nn); a.langai_judejo = True
 def eiti(sek, f=None):
     for i in range(int(sek * 30)):
@@ -83,29 +83,29 @@ for _ in range(40):
 tikrinti("be snaigių – ledo nėra (ir žymės išvalytos)", not st1.get("ledas") and "valyta" not in st1)
 tikrinti("„Nuvalytos langų vietos apledėja“ papilkėjusi", "disabled" in a.valdikliai["ledas_languose"].state())
 
-print("5. Bumbuliukai skirtinguose paviršiuose nesusiduria")
+print("5. Žaisliukai skirtinguose paviršiuose nesusiduria")
 b1 = {"busena": "rieda", "x": 500.0, "y": 600.0, "r": 10.0, "v": 50.0, "vy": 0.0, "ore": False, "pav": ("zeme", 0), "kryptis": 1}
 b2 = {"busena": "rieda", "x": 505.0, "y": 600.0, "r": 10.0, "v": -50.0, "vy": 0.0, "ore": False, "pav": ("langas", 1), "kryptis": -1}
-a.bumbulai = [b1, b2]; a.bumbulu_susidurimai()
+a.zaisliukai = [b1, b2]; a.zaisliuku_susidurimai()
 tikrinti("langas ↔ žemė – nepaveikia", b1["v"] == 50.0 and b2["v"] == -50.0 and b1["x"] == 500.0)
-b2["pav"] = ("zeme", 0); a.bumbulu_susidurimai()
+b2["pav"] = ("zeme", 0); a.zaisliuku_susidurimai()
 tikrinti("tame pačiame paviršiuje – atšoka", b1["v"] < 50.0)
-a.bumbulai = []
+a.zaisliukai = []
 
-print("6. Pakeltu verstuvu valytuvas bumbuliuko nestumia")
+print("6. Pakeltu verstuvu valytuvas žaisliuko nestumia")
 random.seed(6); langai.clear(); langai.update({1: [200, 500, 1600, 900, False]})
-nustatyti(snaiges=True, valytuvai=True, valytuvu_kiekis=1, bumbulai=True, bumbulu_kiekis=1, bumbulu_dingsta=False); eiti(2)
+nustatyti(snaiges=True, valytuvai=True, valytuvu_kiekis=1, zaisliukai=True, zaisliuku_kiekis=1, zaisliuku_dingsta=False); eiti(2)
 h1, st1 = langas(500)
-e = a.valytuvai[0]; b = a.bumbulai[0]
+e = a.valytuvai[0]; b = a.zaisliukai[0]
 pav = ("langas", h1)
 e.update(busena="vaziuoja", pav=pav, st=st1, x=800.0, y=st1["t"], kryptis=1, atgal=0, verstuvas=1.0, pauze=0.0, sveikinasi=None)
 verst = 800.0 + a.valyt_pus()
 b.update(busena="rieda", pav=pav, st=st1, x=verst + b["r"] * 0.5, y=st1["t"], v=0.0, vy=0.0, ore=False, kryptis=1)
-a.bumbulo_fizika(b, 1 / 30, laikas[0], True)
-tikrinti("pakeltas – bumbuliukas nepastumtas", abs(b["v"]) < 30 * a.k, b["v"])
+a.zaisliuko_fizika(b, 1 / 30, laikas[0], True)
+tikrinti("pakeltas – žaisliukas nepastumtas", abs(b["v"]) < 30 * a.k, b["v"])
 e["verstuvas"] = 0.0
 b.update(x=verst + b["r"] * 0.5, v=0.0, vy=0.0, ore=False)
-a.bumbulo_fizika(b, 1 / 30, laikas[0], True)
+a.zaisliuko_fizika(b, 1 / 30, laikas[0], True)
 tikrinti("nuleistas – stumia", b["v"] >= 60 * a.k * 0.99, b["v"])
 
 print("7. Taikinys – pagal taikinio dydį")

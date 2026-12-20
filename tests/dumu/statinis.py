@@ -4,7 +4,7 @@ laikas = [time.perf_counter()]
 sn.time.perf_counter = lambda: laikas[0]
 a.kadras = lambda: None
 random.seed(5)
-nn = dict(sn.numatytieji()); nn.update(sniego_senis=False, valytuvai=False, bumbulai=False, fejerverkai=False, egles=True, max_aukstis=40, vejo_kryptis="desine")
+nn = dict(sn.numatytieji()); nn.update(sniego_senis=False, valytuvai=False, zaisliukai=False, egles=True, max_aukstis=40, vejo_kryptis="desine")
 a.taikyti_nustatymus(nn); a.langai_judejo = True
 a.vejo_zingsnis = lambda dt: setattr(a, "vejas", 4.0)
 for i in range(30*40):

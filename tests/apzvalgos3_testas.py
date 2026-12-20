@@ -1,4 +1,4 @@
-"""12.35 apžvalga: GDI įstatyti objektai, kampų geometrija, dalinis perpiešimas, ekranų kartojimas, bumbuliukų patarimai."""
+"""12.35 apžvalga: GDI įstatyti objektai, kampų geometrija, dalinis perpiešimas, ekranų kartojimas, žaisliukų patarimai."""
 import sys, ctypes, importlib.util, importlib.machinery
 from unittest import mock
 ctypes.windll = mock.MagicMock(); ctypes.WinDLL = mock.MagicMock(); sys.modules["winreg"] = mock.MagicMock(); ctypes.WINFUNCTYPE = ctypes.CFUNCTYPE
@@ -91,8 +91,8 @@ class B4(sn.Sniegas):
     def __init__(s):
         s.n = sn.numatytieji(); s.k = 1.0; s.P = 2; s.baigiama = False
         for m in ("taikyti_stilius", "naikinti_kadro_buferius", "kurti_zeme", "kurti_egles", "kurti_girliandas",
-                  "kurti_bumbulus", "kurti_valytuvus", "kurti_senius", "kurti_snaigiu_atlasa", "pritaikyti_kieki",
-                  "diag_ekranai", "fejerverku_P"):
+                  "kurti_zaisliukus", "kurti_valytuvus", "kurti_senius", "kurti_snaigiu_atlasa", "pritaikyti_kieki",
+                  "diag_ekranai"):
             setattr(s, m, mock.MagicMock(return_value=""))
     def __getattr__(s, k):
         if k.startswith("__"): raise AttributeError(k)
@@ -121,13 +121,13 @@ tikrinti("pasikeitus ekranui – ir kartojant „perkuriama viskas“",
          sum("perkuriama viskas" in t for t in irasai) == 2, [t[:60] for t in irasai if "ĮVYKIS" in t])
 print(f"{sum(REZ)}/{len(REZ)}")
 
-print("5. Bumbuliukų vieta: vertimas ir patarimai")
-tikrinti("naujasis aprašas išverstas", sn.APRASAI["bumbulai_languose"] in sn.EN)
-tikrinti("senojo aprašo vertimo nebėra", "Bumbuliukai rieda ir ant langų viršaus, nuo krašto nurieda ir nukrenta." not in sn.EN)
+print("5. Žaisliukų vieta: vertimas ir patarimai")
+tikrinti("naujasis aprašas išverstas", sn.APRASAI["zaisliukai_languose"] in sn.EN)
+tikrinti("senojo aprašo vertimo nebėra", "Žaisliukai rieda ir ant langų viršaus, nuo krašto nurieda ir nukrenta." not in sn.EN)
 a6 = B4(); a6.ispejimas = lambda r: None
-a6.papildomi_aprasai = {"bumbulai_languose": lambda: "⚠ Reikia įjungti „Kaupti ant langų viršaus“."}
-tikrinti("numatytoji – „Ir ant langų“", "Ir ant langų" in a6.numatytoji_tekstu("bumbulai_languose"),
-         a6.numatytoji_tekstu("bumbulai_languose"))
-tikrinti("„Ir ant langų“ – su įspėjimu", "⚠" in a6.slankiklio_patarimas("bumbulai_languose"))
-tikrinti("„Tik ekrano apačioje“ – be įspėjimo", "⚠" not in a6.slankiklio_patarimas("bumbulai_languose", be_ispejimo=True))
+a6.papildomi_aprasai = {"zaisliukai_languose": lambda: "⚠ Reikia įjungti „Kaupti ant langų viršaus“."}
+tikrinti("numatytoji – „Ir ant langų“", "Ir ant langų" in a6.numatytoji_tekstu("zaisliukai_languose"),
+         a6.numatytoji_tekstu("zaisliukai_languose"))
+tikrinti("„Ir ant langų“ – su įspėjimu", "⚠" in a6.slankiklio_patarimas("zaisliukai_languose"))
+tikrinti("„Tik ekrano apačioje“ – be įspėjimo", "⚠" not in a6.slankiklio_patarimas("zaisliukai_languose", be_ispejimo=True))
 print(f"{sum(REZ)}/{len(REZ)}")

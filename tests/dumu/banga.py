@@ -6,7 +6,7 @@ def eiti(sek):
         laikas[0] += 1 / 30; a._kadras()
         if i % 30 == 0: root.update()
 random.seed(3)
-nn = dict(sn.numatytieji()); nn.update(sniego_senis=False, valytuvai=False, bumbulai=False, egles=False, girliandos=False, fejerverkai=False, kiekis=200)
+nn = dict(sn.numatytieji()); nn.update(sniego_senis=False, valytuvai=False, zaisliukai=False, egles=False, girliandos=False, kiekis=200)
 a.taikyti_nustatymus(nn); eiti(20)
 m = 1500 / max(1, sum(a.n["tipai"])); a.n["tipai"] = [int(x * m) for x in a.n["tipai"]]; a.pritaikyti_kieki(visame_ekrane=False); print("snaigių", len(a.snaiges))
 H = a.min_pagrindas

@@ -1,5 +1,5 @@
 """Gylio testas (gylio_testas.py): atsitiktinės scenos su keliais langais vienas virš kito, seniais, valytuvais,
-bumbuliukais ir jų dalelėmis (konfeti, gabalai, gniūžtės, purslai, gumulai, šukės). Kiekviename kadre užfiksuojama,
+žaisliukais ir jų dalelėmis (konfeti, gabalai, gniūžtės, purslai, gumulai, šukės). Kiekviename kadre užfiksuojama,
 kas kokia tvarka nupiešta, ir tikrinama viena taisyklė: kas toliau (aukštesnio lango gylyje), negali būti nupiešta
 ant to, kas arčiau (žemesnio lango ar ekrano apačios), jei jų stačiakampiai persidengia (daiktas–daiktas ir
 daiktas–dalelė; dalelė–dalelė netikrinama).
@@ -49,7 +49,7 @@ def daikto_deze(o, rusis):
     return (x - 2 * r, y - 3 * r, x + 2 * r, y + r)
 
 def daiktai():
-    return [("senis", o) for o in a.seniai] + [("valytuvas", o) for o in a.valytuvai] + [("bumbulas", o) for o in a.bumbulai]
+    return [("senis", o) for o in a.seniai] + [("valytuvas", o) for o in a.valytuvai] + [("zaisliukas", o) for o in a.zaisliukai]
 
 def dalelės():
     return list(a.senio_daleles) + list(a.valyt_daleles) + list(a.skeveldros) + list(a.pustomos)
@@ -59,7 +59,7 @@ def ore(o):
 
 def dezes_dabar():
     """Daiktų stačiakampiai ir gylis; ore esančio (krenta, pašokęs) – None: iš kur jo dalelės, nežinoma (nuo lango
-    ką tik nukritęs valytuvas ar bumbuliukas dar beria to lango sniegą)."""
+    ką tik nukritęs valytuvas ar žaisliukas dar beria to lango sniegą)."""
     return {id(o): (d, None if ore(o) else daikto_gylis(o)) for rusis, o in daiktai() if (d := daikto_deze(o, rusis))}
 
 def ties_lango(x, y, kitaip):
@@ -132,7 +132,7 @@ def apgaubti(vardas):
                 PIESIMAS.append((kv, sena, o))
         return rez
     setattr(a, vardas, w)
-for v in ("piesti_senius", "piesti_gumulus", "piesti_bumbulus_kadre", "piesti_valytuvus", "piesti_pustomas"):
+for v in ("piesti_senius", "piesti_gumulus", "piesti_zaisliukus_kadre", "piesti_valytuvus", "piesti_pustomas"):
     apgaubti(v)
 
 def tiesa(o):
@@ -181,19 +181,19 @@ def scena(sekla, sek=50):
     # z tvarka: pirmas – viršutinis; žemesnis langas (didesnis t) – virš aukštesnio, kad abiejų viršūs matytųsi
     langai_z = dict(sorted(langai.items(), key=lambda kv: -kv[1][1])); langai.clear(); langai.update(langai_z)
     nn = dict(sn.numatytieji()); nn.update(sniego_senis=True, senio_kiekis=6, senio_dydziai=True, senio_stovi=False,
-                                           valytuvai=True, valytuvu_kiekis=4, bumbulai=True, bumbulu_kiekis=10,
-                                           egles=False, girliandos=False, fejerverkai=False, kaupimo_greitis=300,
+                                           valytuvai=True, valytuvu_kiekis=4, zaisliukai=True, zaisliuku_kiekis=10,
+                                           egles=False, girliandos=False, kaupimo_greitis=300,
                                            vejas_ijungtas=True, vejas=6 if sekla % 2 else 3, gusio_stiprumas=8 if sekla % 2 else 2)
     a.taikyti_nustatymus(nn); a.langai_judejo = True
     for i in range(int(sek * 30)):
         dezes = dezes_dabar()
         tevai = [(d["x"], d["y"], d.get("_tiesa"), id(d)) for d in a.valyt_daleles]
-        # retkarčiais: senis ant lango subyra, bumbuliukas ant lango sudūžta (kad būtų gabalų, šukių, purslų)
+        # retkarčiais: senis ant lango subyra, žaisliukas ant lango sudūžta (kad būtų gabalų, šukių, purslų)
         if i % 90 == 45:
             ant = [o for o in a.seniai if o.get("pav") and o["pav"][0] == "langas" and o["busena"] == "eina"]
             if ant: a.senio_subyreti(random.choice(ant), a.senio_Ps(ant[0]))
         if i % 120 == 60:
-            ant = [b for b in a.bumbulai if b.get("pav") and b["pav"][0] == "langas" and b["busena"] == "rieda" and not b["ore"]]
+            ant = [b for b in a.zaisliukai if b.get("pav") and b["pav"][0] == "langas" and b["busena"] == "rieda" and not b["ore"]]
             if ant: a.pradeti_dingima(random.choice(ant))
         PIESIMAS.clear(); GALVOS.clear()
         laikas[0] += 1 / 30; a._kadras()

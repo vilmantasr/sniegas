@@ -43,7 +43,7 @@ for i in range(5):
         klaidos += 1
 tikrinti("pirmi 4 kartai – be klaidos (tik žurnale), 5-as – klaida", klaidos == 1 and a.ekranu_klaidos == 5, klaidos)
 a.kurti_kadro_buferius = mock.MagicMock()
-for m in ("kurti_zeme", "kurti_egles", "kurti_girliandas", "kurti_bumbulus", "kurti_valytuvus", "kurti_senius",
+for m in ("kurti_zeme", "kurti_egles", "kurti_girliandas", "kurti_zaisliukus", "kurti_valytuvus", "kurti_senius",
           "kurti_snaigiu_atlasa"):
     setattr(a, m, mock.MagicMock())
 a.tikrinti_ekranus()

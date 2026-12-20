@@ -1,10 +1,10 @@
-# SCENARIJUS=tests/dumu/dengimas.py: Kas paskutinis piešė kadro buferio taškus: ar žemės bumbuliukas kur nors matosi PO kelio sniego viršumi.
+# SCENARIJUS=tests/dumu/dengimas.py: Kas paskutinis piešė kadro buferio taškus: ar žemės žaisliukas kur nors matosi PO kelio sniego viršumi.
 laikas = [time.perf_counter()]
 sn.time.perf_counter = lambda: laikas[0]
 a.kadras = lambda: None
 random.seed(int(os.environ.get("SEKLA", "4")))
-nn = dict(sn.numatytieji()); nn.update(snaiges=False, sniego_senis=False, fejerverkai=False, egles=True, egliu_kiekis=14,
-          bumbulai=True, bumbulu_kiekis=14, valytuvai=True, valytuvu_kiekis=3, girliandos=False, bumbulai_languose=False)
+nn = dict(sn.numatytieji()); nn.update(snaiges=False, sniego_senis=False, egles=True, egliu_kiekis=14,
+          zaisliukai=True, zaisliuku_kiekis=14, valytuvai=True, valytuvu_kiekis=3, girliandos=False, zaisliukai_languose=False)
 a.taikyti_nustatymus(nn)
 for c in range(len(a.aukstis)):
     if a.pagrindas[c] is not None: a.aukstis[c] = 30.0; a.kelias[c] = 14.0
@@ -24,7 +24,7 @@ SP = sn_SPEC = SPEC
 o = {k: SP.get(k) for k in ("BitBlt", "TransparentBlt", "PatBlt", "FillRect", "SaveDC", "RestoreDC", "IntersectClipRect")}
 def call(k, *x):
     f = o[k]; return f(*x) if callable(f) else 1
-bumbsp = set()
+zaislsp = set()
 scr = bytearray(W * H)
 def bb(d, x, y, w, h, s_, *r):
     if d == a.fdc: zym(x, y, w, h, 1 if s_ == a.sdc else 6)
@@ -34,7 +34,7 @@ def bb(d, x, y, w, h, s_, *r):
     return call("BitBlt", d, x, y, w, h, s_, *r)
 def tb(d, x, y, w, h, s_, *r):
     if d == a.fdc:
-        if s_ in bumbsp: zym(x, y, w, h, 2)   # kiti permatomi (eglės, sprite) – žymės nekeičia (atsargiai)
+        if s_ in zaislsp: zym(x, y, w, h, 2)   # kiti permatomi (eglės, sprite) – žymės nekeičia (atsargiai)
     return call("TransparentBlt", d, x, y, w, h, s_, *r)
 def pb(d, x, y, w, h, *r):
     if d == a.fdc: zym(x, y, w, h, 4)
@@ -60,7 +60,7 @@ stat = [0, 0, 0]; blogi2 = [0]; pvz2 = []; blogi = 0; pvz = []; tikrinta = 0; ar
 kadru = 30 * int(os.environ.get("SEK", "120"))
 for i in range(kadru):
     laikas[0] += 1/30
-    bumbsp = {bu["sprite"]["dc"] for bu in a.bumbulai if bu.get("sprite")}
+    zaislsp = {bu["sprite"]["dc"] for bu in a.zaisliukai if bu.get("sprite")}
     eglsp = {v[2]["dc"] for v in a.__dict__.get("_egliu_paveiksleliai", {}).values() if v[2]}
     a._kadras()
     if i % 30 == 0: root.update()
@@ -68,12 +68,12 @@ for i in range(kadru):
     # 14.12: stumiamos krūvos stulpeliai piešiami kas 1 px (tarp stulpelių vidurių – tiesiškai) – jų viršus kitoks
     kr_, po_v = a.kruvu_stulpeliai(0, len(kel)) if hasattr(a, "kruvu_stulpeliai") else (set(), set())
     # 14.33: valytuvo piešinys (permatomas_kopijavimas) čia nežymimas – jo vietoje (krūva iki pat verstuvo sienelės,
-    # 14.23+) liktų po juo nupiešto bumbuliuko žymė, nors ekrane jį dengia valytuvas
+    # 14.23+) liktų po juo nupiešto žaisliuko žymė, nors ekrane jį dengia valytuvas
     _Pe = getattr(a, "valyt_Pe", 0) or 0
     _W, _H = round(sn.VALYT_PLOTIS * _Pe), round(sn.VALYT_AUKSTIS * _Pe)
     valyt_rib = [(int(v["x"] - _W / 2), int(v["y"]) - _H + 1, v["kryptis"] < 0)
                  for v in a.valytuvai if v["busena"] != "nera" and v.get("y") is not None and _Pe]
-    def po_valytuvu(x, y):  # tik nepermatomi valytuvo langeliai (pro permatomus bumbuliukas ir turi matytis)
+    def po_valytuvu(x, y):  # tik nepermatomi valytuvo langeliai (pro permatomus žaisliukas ir turi matytis)
         for l_, t_, kaire in valyt_rib:
             if l_ <= x < l_ + _W and t_ <= y < t_ + _H:
                 cx, ry = min(13, int((x - l_) / _Pe)), min(9, int((y - t_) / _Pe))
@@ -93,7 +93,7 @@ for i in range(kadru):
         vv = v + (kk(c + 1) - v) * t_ if t_ >= 0 else v + (v - kk(c - 1)) * t_
         return int(a.pagrindas[c] - vv) if vv >= 1.0 else int(a.pagrindas[c])
     stat[0] += len([v for v in a.valytuvai if not sn.ant_lango(v)])
-    for bu in a.bumbulai:
+    for bu in a.zaisliukai:
         if bu.get("sena") and not sn.ant_lango(bu) and any(bu["sena"][0] < e["ribos"][2] and bu["sena"][2] > e["ribos"][0] for e in a.egles): stat[1] += 1
     kv_ = [kel[c] for c in range(len(kel))]; stat[2] = max(stat[2], max(kv_))
     pg = [p_ for p_ in a.pagrindas if p_ is not None]
@@ -108,7 +108,7 @@ for i in range(kadru):
                     blogi2[0] += 1
                     if len(pvz2) < 5: pvz2.append((i, xx, y))
                 x = scr.find(2, x + 1, y * W + W)
-    for bu in a.bumbulai:
+    for bu in a.zaisliukai:
         s_ = bu.get("sena")
         if not s_ or sn.ant_lango(bu): continue
         l, t, r, b = s_
@@ -122,6 +122,6 @@ for i in range(kadru):
                 if lab[y * W + x] == 2:
                     blogi += 1
                     if len(pvz) < 5: pvz.append((i, x, y, y0, round(kel[c], 1), bu["busena"]))
-print("tikrinta taškų", tikrinta); print("bumbuliuko taškų po kelio sniegu:", blogi, pvz)
+print("tikrinta taškų", tikrinta); print("žaisliuko taškų po kelio sniegu:", blogi, pvz)
 print("visame kelyje:", blogi2[0], pvz2)
-print("valytuvų-kadrų", stat[0], "bumbuliukų už eglės kadrų", stat[1], "kelio maks", round(stat[2],1))
+print("valytuvų-kadrų", stat[0], "žaisliukų už eglės kadrų", stat[1], "kelio maks", round(stat[2],1))

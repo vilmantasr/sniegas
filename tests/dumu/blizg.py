@@ -12,8 +12,8 @@ def eiti(sek):
     for i in range(int(sek * 30)):
         laikas[0] += 1 / 30; a._kadras()
         if i % 10 == 0: root.update()
-nn = dict(sn.numatytieji()); nn.update(sniego_senis=False, valytuvai=False, bumbulai=False, egles=False,
-                                       girliandos=False, fejerverkai=False, sniegas_blizga=True)
+nn = dict(sn.numatytieji()); nn.update(sniego_senis=False, valytuvai=False, zaisliukai=False, egles=False,
+                                       girliandos=False, sniegas_blizga=True)
 a.taikyti_nustatymus(nn); a.langai_judejo = True
 eiti(2)
 base, h = a.pagrindas, a.aukstis

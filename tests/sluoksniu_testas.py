@@ -1,4 +1,4 @@
-"""14.15: sluoksnių sąveika – glotnios snaigės + fejerverkai + eglės/pusnys (dumu/sluoksniai.py) –
+"""14.15: sluoksnių sąveika – glotnios snaigės + eglės/pusnys (dumu/sluoksniai.py) –
 visa programa su netikru Windows API ir tikru Tk (Xvfb)."""
 import os, subprocess, sys
 cia = os.path.dirname(os.path.abspath(__file__))

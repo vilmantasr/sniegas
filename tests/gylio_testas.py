@@ -1,5 +1,5 @@
 """13.03: gylio testas (dumu/gylis.py) – visa programa su netikru Windows API ir tikru Tk (Xvfb). Atsitiktinės scenos su
-keliais langais vienas virš kito, seniais, valytuvais, bumbuliukais ir jų dalelėmis; kiekviename kadre tikrinama, kad
+keliais langais vienas virš kito, seniais, valytuvais, žaisliukais ir jų dalelėmis; kiekviename kadre tikrinama, kad
 tai, kas toliau (aukštesnio lango gylyje), nebūtų nupiešta ant to, kas arčiau."""
 import os, subprocess, sys
 cia = os.path.dirname(os.path.abspath(__file__))

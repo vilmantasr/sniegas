@@ -16,8 +16,8 @@ def enum(cb, lp):
     return 1
 SPEC["EnumWindows"] = enum
 def nustatyti(**kw):
-    nn = dict(sn.numatytieji()); nn.update(sniego_senis=False, valytuvai=False, bumbulai=False, egles=False,
-                                           girliandos=False, fejerverkai=False)
+    nn = dict(sn.numatytieji()); nn.update(sniego_senis=False, valytuvai=False, zaisliukai=False, egles=False,
+                                           girliandos=False)
     nn.update(kw); a.taikyti_nustatymus(nn); a.langai_judejo = True
 def eiti(sek, f=None):
     for i in range(int(sek * 30)):

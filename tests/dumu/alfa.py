@@ -29,7 +29,7 @@ def gp_dib():
 
 random.seed(42)
 nn = dict(sn.numatytieji())
-nn.update(sniego_senis=False, valytuvai=False, bumbulai=False, fejerverkai=False,
+nn.update(sniego_senis=False, valytuvai=False, zaisliukai=False,
           egles=True, girliandos=True, snaiges=True, snaiges_glotnios=False, glotniu_astrumas=60)
 a.taikyti_nustatymus(nn)
 eiti(5)

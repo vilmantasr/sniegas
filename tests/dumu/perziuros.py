@@ -1,10 +1,10 @@
 """13.85: nustatymų lango peržiūros – ar jos atrodo ir juda taip, kaip tikėtųsi žmogus (ne tik ar logika teisinga).
 Kiekvienas patikrinimas pagautų bent vieną 2026-12-12 naudotojo rastą klaidą:
-  A. kadrų dažnis: kiekviena judanti peržiūra perpiešiama ≥ 25 k./s (vėjas ir fejerverkai buvo 20, žiburėliai 11);
+  A. kadrų dažnis: kiekviena judanti peržiūra perpiešiama ≥ 25 k./s (vėjas buvo 20, žiburėliai 11);
   B. senis eidamas juda vienodais žingsniais (buvo 1, 1, 0 taško – „kadruoja“); valytuvas – irgi;
   C. į kairę žiūrintis senis – tikslus veidrodinis į dešinę žiūrinčio atvaizdas (apsisukus akis padidėdavo);
   D. visų peržiūrų užrašai – vieno šrifto ir spalvos, vienodai nuo krašto; kintantis užrašas nešokinėja;
-  E. bumbuliukų raštų / spalvų ženkliukų langelis – ne smulkesnis už peržiūrų (1 px atrodė „per ryškiai“)."""
+  E. žaisliukų raštų / spalvų ženkliukų langelis – ne smulkesnis už peržiūrų (1 px atrodė „per ryškiai“)."""
 from tkinter import messagebox
 for _nm in ("showinfo", "showerror", "showwarning"): setattr(messagebox, _nm, lambda *a_, **k: None)
 messagebox.askyesno = lambda *a_, **k: True
@@ -13,16 +13,16 @@ def tikrinti(pav, sal, info=""):
     REZ.append(bool(sal)); print(("  OK  " if sal else "  KLAIDA ") + pav + (f"  [{info}]" if info else ""), flush=True)
 random.seed(1)
 nn = dict(sn.numatytieji())
-nn.update(sniego_senis=True, senio_stovi=False, valytuvai=True, bumbulai=True, egles=True, ziburelu_kiekis=2,
-          fejerverkai=True, vejas_ijungtas=True)
+nn.update(sniego_senis=True, senio_stovi=False, valytuvai=True, zaisliukai=True, egles=True, ziburelu_kiekis=2,
+          vejas_ijungtas=True)
 a.taikyti_nustatymus(nn)
 a.rodyti_nustatymus()
 for _ in range(20): root.update(); time.sleep(0.02)
 DT = getattr(sn, "VALYT_PERZ_MS", 33) / 1000
 
 # ---------- A. kadrų dažnis (tikru laiku, kaip pas naudotoją: pelė virš peržiūros)
-DROBES = {"senis": "senio_drobe", "valytuvai": "valyt_drobe", "bumbulai": "bumbulu_drobe", "vejas": "vejo_drobe",
-          "fejerverkai": "fj_drobe", "egles (žiburėliai)": "egliu_drobe"}
+DROBES = {"senis": "senio_drobe", "valytuvai": "valyt_drobe", "zaisliukai": "zaisliuku_drobe", "vejas": "vejo_drobe",
+          "egles (žiburėliai)": "egliu_drobe"}
 pagal_w = {}
 for vardas, attr in DROBES.items():
     c = getattr(a, attr, None)
@@ -39,7 +39,7 @@ def skaiciuoti(self, *args):  # vienas perpiešimas gali trinti kelis kartus –
         paskutinis[v] = t_
     return _del(self, *args)
 tk.Canvas.delete = skaiciuoti
-a.uzvesta.update({"senis", "valytuvai", "bumbulai", "egles", "fejerverkai"})
+a.uzvesta.update({"senis", "valytuvai", "zaisliukai", "egles"})
 a.vejo_fokusas = True
 t0 = time.perf_counter()
 while time.perf_counter() - t0 < 3.0:
@@ -138,8 +138,7 @@ for i in range(900):  # visas vėjo ciklas (ramu → gūsis → rimsta)
     a.vejo_perziuros_zingsnis(DT); a.piesti_vejo_perziura(judama=True)
     if i % 30 == 0: rinkti()
 a.vejo_fokusas = False; a.piesti_vejo_perziura()
-for i in range(30): a.fejerverku_perziuros_zingsnis()
-a.piesti_fejerverku_perziura(); a.piesti_senio_perziura(); a.piesti_egliu_perziura()
+a.piesti_senio_perziura(); a.piesti_egliu_perziura()
 rinkti()
 sriftai = {(f, sp) for _, f, sp, *_ in uzr}
 tikrinti("D. visų peržiūrų užrašai – vieno šrifto ir spalvos", len(sriftai) == 1, sorted(sriftai))
@@ -153,7 +152,7 @@ tikrinti("D. kintantis vėjo užrašas nešokinėja (pradžia vietoje)", len(vej
          f"{len(kaires)} skirtingos pradžios, pvz. {sorted({t.split('·')[-1].strip() for _, t in vejo})}")
 
 # ---------- E. ženkliukų langelis
-L = {getattr(j, "L", 2) for g in ("bumbulu_rastai", "bumbulu_spalvos") for j in a.valdikliu_grupes.get(g, ())}
-tikrinti("E. bumbuliukų ženkliukų langelis ≥ 2 px (kaip peržiūrose)", L and min(L) >= 2, sorted(L))
+L = {getattr(j, "L", 2) for g in ("zaisliuku_rastai", "zaisliuku_spalvos") for j in a.valdikliu_grupes.get(g, ())}
+tikrinti("E. žaisliukų ženkliukų langelis ≥ 2 px (kaip peržiūrose)", L and min(L) >= 2, sorted(L))
 print(f"{sum(REZ)}/{len(REZ)}")
 a.baigti()

@@ -1,5 +1,5 @@
 """Sąveikų bandymai (saveikos_testas.py, nuo 13.04): visa programa su netikru Windows API. Nukritęs senis pašokdina
-bumbuliukus; gumulas ant senio galvos (susiūbuoja, „apči“, tik ne tolimesnio lango seniui); pustymas nuo langų
+žaisliukus; gumulas ant senio galvos (susiūbuoja, „apči“, tik ne tolimesnio lango seniui); pustymas nuo langų
 (dulkės – lango gylyje, nusėda ant langų); kylantis srautas gūsio priekyje; sniegas ant eglių prisninga ir nupučiamas.
 Paskutinė eilutė – „praėjo/iš viso“."""
 from tkinter import messagebox
@@ -22,7 +22,7 @@ def enum(cb, lp):
 SPEC["EnumWindows"] = enum
 def nustatyti(**kw):
     nn = dict(sn.numatytieji()); nn.update(sniego_senis=True, senio_kiekis=1, senio_dydziai=False, senio_stovi=False,
-                                           valytuvai=False, bumbulai=False, egles=False, girliandos=False, fejerverkai=False)
+                                           valytuvai=False, zaisliukai=False, egles=False, girliandos=False)
     nn.update(kw); a.taikyti_nustatymus(nn); a.langai_judejo = True
 def eiti(sek, f=None):
     for i in range(int(sek * 30)):
@@ -47,17 +47,17 @@ def vejas(v):  # pastovus vėjas (be gūsių); None – vėl įprastas
     else:
         a.vejo_zingsnis = lambda dt: None; a.vejas = float(v)
 
-# 1. Nukritęs senis pašokdina šalia gulintį bumbuliuką
+# 1. Nukritęs senis pašokdina šalia gulintį žaisliuką
 random.seed(1); langai.clear()
-nustatyti(bumbulai=True, bumbulu_kiekis=1, bumbulu_dingsta=False); eiti(8)
-b = a.bumbulai[0]
+nustatyti(zaisliukai=True, zaisliuku_kiekis=1, zaisliuku_dingsta=False); eiti(8)
+b = a.zaisliukai[0]
 v0 = []; _sp = a.smugis_pasokdina
-def _sp_w(s__, x_, smugis, Ps):  # smūgio akimirką: bumbuliuko greičio pokytis (jei tuo metu jis ne ore)
+def _sp_w(s__, x_, smugis, Ps):  # smūgio akimirką: žaisliuko greičio pokytis (jei tuo metu jis ne ore)
     v, ore = b["v"], b["ore"]
     _sp(s__, x_, smugis, Ps)
     if not ore: v0.append(((b["v"] - v) * (1 if b["x"] >= x_ else -1), b["vy"] if b["ore"] else 0.0))  # + – nuo senio
 a.smugis_pasokdina = _sp_w
-for _k in range(4):  # bumbuliukas kartais pats pašoka – tada bandoma iš naujo
+for _k in range(4):  # žaisliukas kartais pats pašoka – tada bandoma iš naujo
     for _ in range(200):
         if b["busena"] == "rieda" and not b["ore"] and b.get("pav") and b["pav"][0] == "zeme": break
         eiti(0.2)
@@ -66,7 +66,7 @@ for _k in range(4):  # bumbuliukas kartais pats pašoka – tada bandoma iš nau
     eiti(1.5)
     if v0: break
 a.smugis_pasokdina = _sp
-tikrinti("smūgis: bumbuliukas pašoko", v0 and v0[0][1] < -50 * a.k, v0)
+tikrinti("smūgis: žaisliukas pašoko", v0 and v0[0][1] < -50 * a.k, v0)
 tikrinti("smūgis: stumtelėtas į šalį nuo senio", v0 and v0[0][0] > 0, v0)
 
 # 2. Gumulas ant galvos: vaikštantis susiūbuoja; „Tik stovi vietoje“ – sniego daugiau, kartais „apči“
@@ -310,13 +310,13 @@ finally:
 tikrinti("↺: nebaigtas įvesti tekstas kitame laukelyje nepritaikomas", a.n["egliu_min"] == sn.NUMATYTI["egliu_min"]
          and a.kint["egliu_min"].get() == str(sn.NUMATYTI["egliu_min"]) and not a.skiltis_pakeista("egles"),
          (a.n["egliu_min"], a.kint["egliu_min"].get()))
-# bylos su visais nuliais (bumbuliukų raštai, spalvos, dingimai) – numatytosios
+# bylos su visais nuliais (žaisliukų raštai, spalvos, dingimai) – numatytosios
 import json as _js, tempfile as _tf
 _b = sn.Path(_tf.mkdtemp()) / "n.json"
-_b.write_text(_js.dumps({"bumbulu_rastai": [0] * 4, "bumbulu_spalvos": [0] * 14, "bumbulu_dingimai": [0] * 4}), encoding="utf-8")
+_b.write_text(_js.dumps({"zaisliuku_rastai": [0] * 4, "zaisliuku_spalvos": [0] * 14, "zaisliuku_dingimai": [0] * 4}), encoding="utf-8")
 _n = a.ikelti_nustatymus(_b)
-tikrinti("nustatymai: visi nuliai bumbuliukų sąrašuose – numatytieji", all(_n[k] == sn.NUMATYTI[k] for k in
-         ("bumbulu_rastai", "bumbulu_spalvos", "bumbulu_dingimai")))
+tikrinti("nustatymai: visi nuliai žaisliukų sąrašuose – numatytieji", all(_n[k] == sn.NUMATYTI[k] for k in
+         ("zaisliuku_rastai", "zaisliuku_spalvos", "zaisliuku_dingimai")))
 # iki 13.09 byla (be „senio_pirstines“): stovintiems seniams – pirštinės; byloje „false“ – paliekama
 _b.write_text(_js.dumps({"senio_stovi": True}), encoding="utf-8")
 _n1 = a.ikelti_nustatymus(_b)
@@ -476,10 +476,10 @@ _t = a.nasumo_ataskaita({"rez": [{"pav": "x", "paslepta": False, "ks": 60.0, "da
 tikrinti("našumo ataskaita lietuviškai – dešimtainis kablelis", sn.KALBA != "lt" or ("8,76" in _t and "8.76" not in _t),
          sn.KALBA)
 
-# 16. Gniūžtė pataiko į bumbuliuką ir valytuvą; valytuvas pasisveikina su seniu (13.08)
+# 16. Gniūžtė pataiko į žaisliuką ir valytuvą; valytuvas pasisveikina su seniu (13.08)
 random.seed(17); langai.clear()
-nustatyti(senio_kiekis=1, bumbulai=True, bumbulu_kiekis=1, valytuvai=True, valytuvu_kiekis=1, egles=False); eiti(8)
-_b = a.bumbulai[0]
+nustatyti(senio_kiekis=1, zaisliukai=True, zaisliuku_kiekis=1, valytuvai=True, valytuvu_kiekis=1, egles=False); eiti(8)
+_b = a.zaisliukai[0]
 for _ in range(60):
     if _b["busena"] == "rieda" and not _b["ore"] and _b["y"] is not None: break
     eiti(0.5)
@@ -487,21 +487,21 @@ _v0 = _b["v"]
 _g = {"tipas": "gniuzte", "x": _b["x"], "y": _b["y"] - _b["r"], "vx": 200.0, "vy": 50.0, "sena": None,
       "savininkas": a.seniai[0], "riba_x": (0, a.vw), "riba_y": (0, a.vh)}
 a.senio_daleles.append(_g); a.senio_daleliu_zingsnis(1 / 30)
-tikrinti("gniūžtė į bumbuliuką: sudūžta, bumbuliukas nurieda nuo smūgio", _g.get("i_seni") and _b["v"] > _v0 + 30,
+tikrinti("gniūžtė į žaisliuką: sudūžta, žaisliukas nurieda nuo smūgio", _g.get("i_seni") and _b["v"] > _v0 + 30,
          (_g.get("i_seni"), round(_v0), round(_b["v"])))
-# 13.11: greita horizontali gniūžtė 25 px po bumbuliuku (po lango viršumi) jo nenumuša
+# 13.11: greita horizontali gniūžtė 25 px po žaisliuku (po lango viršumi) jo nenumuša
 _g2 = {"tipas": "gniuzte", "x": _b["x"] + _b["r"], "y": _b["y"] + 25 * a.k, "vx": 900.0 * a.k, "vy": 0.0}
 a.gniuzte_pataike_kitur(_g2)
-tikrinti("gniūžtė: greita horizontali po bumbuliuku – nepataiko", not _g2.get("i_seni"))
+tikrinti("gniūžtė: greita horizontali po žaisliuku – nepataiko", not _g2.get("i_seni"))
 _e = a.valytuvai[0]
 for _ in range(60):
     if _e["busena"] == "vaziuoja": break
     eiti(0.5)
 _g = {"tipas": "gniuzte", "x": _e["x"], "y": _e["y"] - 5, "vx": 200.0, "vy": 50.0, "sena": None,
       "savininkas": a.seniai[0], "riba_x": (0, a.vw), "riba_y": (0, a.vh)}
-_bb, a.bumbulai = a.bumbulai, []  # kad pirma nepataikytų į šalia riedantį bumbuliuką
+_bb, a.zaisliukai = a.zaisliukai, []  # kad pirma nepataikytų į šalia riedantį žaisliuką
 a.senio_daleles.append(_g); a.senio_daleliu_zingsnis(1 / 30)
-a.bumbulai = _bb
+a.zaisliukai = _bb
 tikrinti("gniūžtė į valytuvą: sudūžta, valytuvas stabteli ir mirksi", _g.get("i_seni") and _e.get("pauze", 0) > 0
          and _e.get("mirksi_iki", 0) > sn.time.perf_counter(), (_g.get("i_seni"), _e.get("pauze")))
 eiti(2)
@@ -612,12 +612,27 @@ for z_ in a.ziburelai[2:]: z_.update(busena="nera", t=0.0, laukti=999.0, planas=
 for z_ in (_z1, _z2):
     z_.update(busena="skrenda", rusis="zvaigzde", spalva=None, t=0.0, viesnage=999.0, isskrenda=False, x=a.vw / 2, y=100.0,
               planas=[("egle", a.egles[0])])
+_ant = set()
 for _ in range(600):
     eiti(1 / 30)
-    if _z1["busena"] == "budi" and _z2["busena"] == "budi": break
+    _ant.add(sum(1 for z_ in (_z1, _z2) if z_.get("egle") is a.egles[0]))
+    if _z1["busena"] == "budi" and _z1.get("egle") is a.egles[0] and not any(
+            t_[0] == "egle" and t_[1] is a.egles[0] for t_ in _z2["planas"]): break
+    if _z2["busena"] == "budi" and _z2.get("egle") is a.egles[0] and not any(
+            t_[0] == "egle" and t_[1] is a.egles[0] for t_ in _z1["planas"]): break
+if _z2.get("egle") is a.egles[0]:  # 14.69: abi startuoja iš tos pačios vietos – eglę gali užimti bet kuri
+    _z1, _z2 = _z2, _z1
+# 14.57 (naudotojo pageidavimas): ant vienos eglės – vienas žiburėlis (anksčiau – dvi žvaigždelės, nuskrisdavo kartu)
+tikrinti("žiburėliai: ant užimtos eglės antra žvaigždelė netupia – skrenda toliau",
+         max(_ant) == 1 and _z2.get("egle") is not a.egles[0], (sorted(_ant), _z2["busena"]))
+_z2.update(busena="skrenda", t=0.0, viesnage=999.0, isskrenda=False, planas=[("egle", a.egles[1])],
+           pedsakas=[])  # 14.69: t nuo 0 – senas pėdsakas (didesni t) kitaip nebeatsinaujintų (programa t nuliuoja su pedsakas=[])
+for _ in range(600):
+    eiti(1 / 30)
+    if _z2["busena"] == "budi" and _z2.get("egle") is a.egles[1]: break
 _z1["budeti"] = 0.0; eiti(0.2)
-tikrinti("žiburėliai: dvi žvaigždelės ant eglės – vienai pakilus, lemputės šviečia toliau",
-         _z2.get("egle") is a.egles[0] and a.egles[0].get("sviesi"), (_z1["busena"], _z2["busena"]))
+tikrinti("žiburėliai: kitai pakilus, tupinti savo eglėje lieka, lemputės šviečia",
+         _z2.get("egle") is a.egles[1] and a.egles[1].get("sviesi"), (_z1["busena"], _z2["busena"]))
 _z2.update(viesnage=0.0, budeti=0.15); _xs = []; _ped = []
 for _ in range(900):
     if _z2["busena"] != "nera": _ped = [p_[0] for p_ in _z2["pedsakas"]]

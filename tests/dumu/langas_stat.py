@@ -10,7 +10,7 @@ def enum(cb, lp):
         a.langu_sarasas.append((h_, tuple(v[:4]), v[4]))
     return 1
 SPEC["EnumWindows"] = enum
-nn = dict(sn.numatytieji()); nn.update(sniego_senis=False, valytuvai=False, bumbulai=False, fejerverkai=False, egles=False)
+nn = dict(sn.numatytieji()); nn.update(sniego_senis=False, valytuvai=False, zaisliukai=False, egles=False)
 a.taikyti_nustatymus(nn); a.langai_judejo = True
 a.vejo_zingsnis = lambda dt: setattr(a, "vejas", 4.0)
 for i in range(30*60):

@@ -6,8 +6,8 @@ Autorius: Vilmantas Ramonas. Licencija: GNU General Public License v3.0 (GPL-3.0
 
 Permatomas, pro jį spaudžiamas sluoksnis virš visų langų. Sniegas krenta, jį neša vėjas ir sūkuriai, jis kaupiasi
 ekrano apačioje (virš užduočių juostos) ir ant atvertų langų viršaus. Apačioje stovi pixel art eglutės su
-mirksinčiomis lemputėmis; gali riedėti bumbuliukai, vaikščioti sniego seniai (pele pačiumpami už šaliko), važinėti
-sniegą stumiantys sniego valytuvai, ekrano šonuose kabėti girliandos, o pagal laikrodį danguje iššaunami fejerverkai.
+mirksinčiomis lemputėmis; gali riedėti žaisliukai, vaikščioti sniego seniai (pele pačiumpami už šaliko), važinėti
+sniegą stumiantys sniego valytuvai, o ekrano šonuose kabėti girliandos.
 Reikia tik Python 3 su tkinter (Windows 10/11), be papildomų bibliotekų. Piešiama tiesiogiai per Windows GDI su
 dviem atminties buferiais, perpiešiant tik pasikeitusius stačiakampius.
 
@@ -58,8 +58,8 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "14.34"
-DATA = "2026-12-15"
+VERSIJA = "15.0"
+DATA = "2026-12-20"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
 AUTORIUS = "Vilmantas Ramonas"
@@ -99,10 +99,10 @@ EN = frozendict({
     "+ glotnios snaigės": "+ smooth flakes",
     "+ eglės": "+ trees",
     "+ girliandos": "+ light strings",
-    "+ bumbuliukai": "+ baubles",
+    "+ žaisliukai": "+ baubles",
     "+ sniego seniai": "+ snowmen",
     "+ sniego valytuvai": "+ snowplows",
-    "Viskas (be fejerverkų), glotnios": "Everything (no fireworks), smooth",
+    "Viskas, glotnios": "Everything, smooth",
     "našumo testas": "performance test",
     "Ekranai": "Screens",
     "Vaizdo plokštė": "Graphics card",
@@ -141,17 +141,16 @@ EN = frozendict({
     "Nepavyko paleisti profiliuotuvo.": "Could not start the profiler.",
     "Ramus vakaras": "Calm evening",
     "Pūga": "Blizzard",
-    "Šventė": "Celebration",
     "Darbui": "For work",
+    "Žiemos naktis": "Winter night",
+    "Didelis ekranas kaip puošmena: mėnulio naktis, aukštos eglės, žiburėliai, glotnus sniegas": "A big screen as a decoration: moonlit night, tall trees, wisps, smooth snow",
     "Pritaikyti paruoštuką „{p}“?": "Apply the “{p}” preset?",
     "Keičiami tik šio paruoštuko nustatymai, kiti lieka tokie, kokie yra.": "Only this preset’s settings change; the rest stay as they are.",
     "Paruošti nustatymų rinkiniai. Keičia tik savo nustatymus – kiti lieka nepakeisti.": "Ready-made presets. Each changes only its own settings – the rest stay unchanged.",
     "Paruoštukai": "Presets",
-    "Bumbuliukai pasirodys po fejerverkų": "Baubles return after the fireworks",
     "Numatytieji nustatymai": "Default settings",
     "Retos snaigės": "Sparse snowflakes",
     "Sninga lėtai, eglutės, sniego seniai": "Slow snowfall, trees, snowmen",
-    "Eglutės, girliandos, fejerverkai": "Trees, light strings, fireworks",
     "Daug sniego, vėjas, sniego valytuvai": "Heavy snow, wind, snowplows",
     "Ryškesnis, su rėmeliu – šiuo metu galiojantis; pakeitus kurį nors jo nustatymą, tampa kaip kiti.": "Brighter, with a border – currently in effect; change any of its settings and it looks like the others again.",
     "Apie…": "About…",
@@ -170,7 +169,7 @@ EN = frozendict({
     "Sukurta padedant „Claude“ („Anthropic“) ir „Google Gemini“": "Made with the help of Claude (Anthropic) and Google Gemini",
     "Numatytasis": "Default",
     "Atkuria visus numatytuosius nustatymus (kalba lieka).": "Resets all settings to defaults (language stays).",
-    "Nėra nė vieno rašto ar spalvos – bumbuliukų nebus": "No pattern or color selected – no baubles",
+    "Nėra nė vieno rašto ar spalvos – žaisliukų nebus": "No pattern or color selected – no baubles",
     "Vidurinis pelės mygtukas – paslėpti / rodyti": "Middle mouse button – hide / show",
     # antraštė, mygtukai
     "Išjungti sniegą": "Snow off",
@@ -282,9 +281,6 @@ EN = frozendict({
         "Click (or Space) to toggle. Right-click – only this one / all again.",
     "Spustelėkite (arba paspauskite tarpo klavišą), kad pakeistumėte. Dešiniuoju – tik ši / vėl visos.":
         "Click (or Space) to toggle. Right-click – only this one / all again.",
-    "Sustabdyti": "Stop",
-    "Fejerverkai dabar": "Fireworks now",
-    "Sustabdyti fejerverkus": "Stop fireworks",
     "Dukart spustelėkite, kad išvalytumėte klaidą ir skaitiklius.": "Double-click to clear the error and counters.",
     "Atkurti šios skilties numatytuosius nustatymus (įjungimo varnelė nekeičiama).":
         "Reset this section’s settings to defaults (the on/off checkbox is not changed).",
@@ -311,28 +307,30 @@ EN = frozendict({
         "Technical log and performance test – for tracking down problems.",
     "Kadrų per sekundę": "Frames per second",
     "Slėpti, kai programa per visą ekraną": "Hide when an app is full screen",
+    "Nakties fonas": "Night background",
+    "Išjungtas": "Off",
+    "Po visais langais – tamsus nakties dangus (vietoj darbalaukio paveikslėlio): sniegas matosi ir ant šviesaus darbalaukio.":
+        "A dark night sky behind all windows (instead of the desktop wallpaper), so the snow shows even on a light desktop.",
+    "Koks nakties dangus: žvaigždės, mėnulis, šiaurės pašvaistė, sutemos, Paukščių Takas, kaimelis ar priešaušris.":
+        "Which night sky: stars, moon, northern lights, dusk, Milky Way, village or before dawn.",
+    "Fonai keičiasi pakaitomis kas tiek minučių (pradedant nuo pasirinkto). 0 – nesikeičia.":
+        "The backgrounds take turns every this many minutes (starting from the chosen one). 0 – no change.",
+    "Keisti fonus kas, min": "Change background every, min",
+    "Įjungtas fonas uždengia visą darbalaukį ir jo piktogramas – matosi tik langai ir sniegas. Išjungti jį galima čia arba sistemos dėklo meniu (dešiniu pelės klavišu ant piktogramos prie laikrodžio).":
+        "When on, the background covers the whole desktop and its icons – only windows and snow are visible. It can be turned off here or in the tray menu (right-click the icon next to the clock).",
+    "Žvaigždės": "Stars",
+    "Mėnulis": "Moon",
+    "Šiaurės pašvaistė": "Northern lights",
+    "Sutemos": "Dusk",
+    "Paukščių Takas": "Milky Way",
+    "Kaimelis": "Village",
+    "Priešaušris": "Before dawn",
     "Paleisti kartu su „Windows“": "Start with Windows",
     "Uždarymo mygtukas": "Close button",
     "Klausti": "Ask",
     "Išjungti programą": "Exit program",
-    # fejerverkai
-    "Fejerverkai": "Fireworks",
-    "Kas kiek minučių": "Every N minutes",
-    "Trukmė, s": "Duration, s",
-    "Paleisti dabar": "Launch now",
-    "Didysis šou! Liko {m}:{s}": "Grand show! {m}:{s} left",
-    "Kitas šou: {kada} (po {min} min)": "Next show: {kada} (in {min} min)",
-    "{h} val.": "{h} h", "{m} min": "{m} min",
-    "Fejerverkai rodomi tik tada, kai sniegas matomas.": "Fireworks are shown only while the snow is visible.",
-    "Bijūnas": "Peony", "Chrizantema": "Chrysanthemum", "Gluosnis": "Willow", "Palmė": "Palm", "Žiedas": "Ring",
-    "Dvigubas žiedas": "Double ring", "Širdelė": "Heart", "Žvaigždė": "Star", "Kryžminė": "Crossette",
-    "Spragsiukai": "Crackle", "Mirksintis": "Strobe", "Įvairiaspalvis": "Multicolor",
-    "Spalvą keičiantis": "Color-changing", "Šypsenėlė": "Smiley", "Snaigė": "Snowflake",
-    "Eglutė": "Christmas tree", "Spiralė": "Spiral", "Saturnas": "Saturn", "Krioklys": "Waterfall",
-    "Žuvytės": "Fish", "Jurginas": "Dahlia", "Su šerdimi": "With pistil", "Kamuras": "Kamuro",
-    "Signalinė raketa": "Signal flare", "Romėniška žvakė": "Roman candle", "Fontanas": "Fountain",
-    # bumbuliukai
-    "Bumbuliukai": "Baubles",
+    # žaisliukai
+    "Žaisliukai": "Baubles",
     "Rieda ir šokinėja": "Roll and bounce",
     "Tik apačioje": "Bottom only",
     "Kartais pradingsta ir atsiranda kitur": "Sometimes vanish and reappear elsewhere",
@@ -340,7 +338,7 @@ EN = frozendict({
     "Susitraukia": "Shrink", "Sudūžta": "Shatter", "Ištirpsta": "Melt", "Įsminga": "Sink in",
     "Skaičius": "Number",
     "Judrumas, %": "Liveliness, %",
-    "Kaip stipriai bumbuliukai retkarčiais pastumiami, kai beveik sustoja. Mažai – dažniau guli vietoje, "
+    "Kaip stipriai žaisliukai retkarčiais pastumiami, kai beveik sustoja. Mažai – dažniau guli vietoje, "
     "daug – nuolat rieda. Nuokalnėmis ir pučiant vėjui jie rieda vienodai.":
         "How hard the baubles get a nudge when they almost stop. Low – they mostly lie still, high – they keep "
         "rolling. Slopes and wind move them the same either way.",
@@ -357,10 +355,6 @@ EN = frozendict({
     "⚠ Nustatyta {k} {lemp}, bet šiame ekrane, kai dydis {d}, telpa tik {n} – daugiau nerodoma. "
     "Sumažinkite dydį arba lempučių skaičių.":
         "⚠ {k} bulbs are set, but at size {d} only {n} fit on this screen – the rest are not shown. Reduce the size or the number of bulbs.",
-    "⚠ Šou ({t} s) ne trumpesnis už tarpą tarp šou ({m} min): kol vyksta vienas, kitas praleidžiamas – "
-    "šou vyks rečiau, nei nustatyta.":
-        "⚠ The show ({t} s) is not shorter than the gap between shows ({m} min): while a show runs the next one is "
-        "skipped – shows will be less frequent than set.",
     "Tai vienintelis pasirinktas – bent vienas turi likti.": "This is the only one selected – at least one must stay.",
     "Tai vienintelė pasirinkta – bent viena turi likti.": "This is the only one selected – at least one must stay.",
     "Lygus": "Plain", "Juosta": "Stripe", "Dvispalvis": "Two-tone",
@@ -371,7 +365,7 @@ EN = frozendict({
     "Sidabrinė": "Silver", "Rožinė": "Pink", "Turkio": "Teal", "Oranžinė": "Orange", "Bordo": "Burgundy",
     "Žydra": "Sky blue", "Citrininė": "Lemon", "Perlinė": "Pearl", "Tamsiai mėlyna": "Navy",
     "naudojamas": "used", "nenaudojamas": "not used", "naudojama": "used", "nenaudojama": "not used",
-    "Bumbuliukai išjungti – įjunkite skilties antraštėje.": "Baubles are off – turn them on in the section header.",
+    "Žaisliukai išjungti – įjunkite skilties antraštėje.": "Baubles are off – turn them on in the section header.",
     "Išbarstyti iš naujo": "Scatter again",
     # eglutės
     "Eglutės": "Trees",
@@ -446,9 +440,7 @@ EN = frozendict({
         "Pixel art trees along the bottom of the screens – with lights and ornaments.",
     "Retro lempučių girliandos ekrano kairėje ir dešinėje – nuo viršaus iki užduočių juostos.":
         "Retro bulb strings on the left and right of the screen – from the top down to the taskbar.",
-    "Fejerverkų šou pagal laikrodį: kas kiek minučių ir kiek trunka – žemiau. ▶ antraštėje paleidžia ir išjungus.":
-        "Firework shows by the clock: how often and how long – below. ▶ in the header launches one even when off.",
-    "Kalėdiniai bumbuliukai, riedantys sniegu ekrano apačioje (ir ant langų).":
+    "Kalėdiniai žaisliukai, riedantys sniegu ekrano apačioje (ir ant langų).":
         "Christmas baubles rolling over the snow at the bottom of the screen (and on windows).",
     "Sniego seniai ekrano apačioje ir ant langų. Pele juos galima pačiupti už šaliko ir nunešti.":
         "Snowmen at the bottom of the screen and on windows. You can grab them by the scarf with the mouse and carry them.",
@@ -472,11 +464,11 @@ EN = frozendict({
         "Changing – the wind sometimes turns and briefly blows back; “To the right” and “To the left” – always that way.",
     "Šviečiančių lempučių stikle kartais blyksteli atspindys.":
         "A reflection now and then flashes in the glass of lit bulbs.",
-    "Bumbuliukai rieda nuokalnėmis, juos stumia vėjas, kartais pašoka. Išjungus – stovi vietoje.":
+    "Žaisliukai rieda nuokalnėmis, juos stumia vėjas, kartais pašoka. Išjungus – stovi vietoje.":
         "Baubles roll down slopes, the wind pushes them, and sometimes they hop. When off, they stand still.",
-    "Kur būna bumbuliukai: tik ekrano apačioje arba ir ant langų viršaus (nuo krašto nurieda ir nukrenta).":
+    "Kur būna žaisliukai: tik ekrano apačioje arba ir ant langų viršaus (nuo krašto nurieda ir nukrenta).":
         "Where baubles are: only at the bottom of the screen, or also on top of windows (they roll off the edge and fall).",
-    "Bumbuliukai kartais pradingsta ir atsiranda kitur. Kaip pradingsta – pažymėkite žemiau (kiekvieną kartą parenkamas vienas iš pažymėtų būdų).":
+    "Žaisliukai kartais pradingsta ir atsiranda kitur. Kaip pradingsta – pažymėkite žemiau (kiekvieną kartą parenkamas vienas iš pažymėtų būdų).":
         "Baubles now and then vanish and reappear elsewhere. How they vanish – tick below (one of the ticked ways is picked each time).",
     "Vienodo aukščio – visos eglutės vienodos; atsitiktinio – aukščiai tarp mažiausio ir didžiausio.":
         "Same height – all trees alike; random – heights between the minimum and the maximum.",
@@ -484,7 +476,7 @@ EN = frozendict({
         "Colored lights on the trees.",
     "Lemputės mirksi – kiekviena eglutė savo ritmu.":
         "The lights blink – each tree at its own rhythm.",
-    "Žaisliukai ant eglučių šakų.":
+    "Burbuliukai ant eglučių šakų.":
         "Ornaments on the branches.",
     "Ant dalies šakų viršaus – sniego juostelės.":
         "Strips of snow on top of some branches.",
@@ -548,19 +540,15 @@ EN = frozendict({
         "How fast snow piles up: 100 – normal, 200 – twice as fast, 50 – half as fast.",
     "Kaip stipriai oro sūkuriai suka snaiges – kaimyninės juda kartu, pučiant stipriau – ir sūkuriai stipresni. 0 – sūkurių nėra.":
         "How strongly air swirls turn the flakes – neighbors move together; stronger wind – stronger swirls. 0 – no swirls.",
-    "Šou paleidžiamas kas tiek minučių, skaičiuojant nuo vidurnakčio (60 – kiekvienos valandos pradžioje, 30 – kas pusvalandį).":
-        "A show starts every N minutes, counted from midnight (60 – at the start of every hour, 30 – every half hour).",
-    "Šou trukmė sekundėmis.":
-        "Show duration in seconds.",
     "Kiek lempučių kabo vienoje ekrano pusėje (kairėje ir dešinėje – po tiek).":
         "How many bulbs hang on one side of the screen (this many on the left and on the right).",
     "Lempučių dydis: 8 padėtys, 1 – mažiausios (įprastos). Kuo didesnės, tuo mažiau jų telpa.":
         "Bulb size: 8 steps, 1 – smallest (normal). The bigger they are, the fewer fit.",
     "Kaip greitai lemputės mirksi: 100 – įprastai, 200 – dvigubai greičiau, 0 – šviečia nemirksėdamos.":
         "How fast the bulbs blink: 100 – normal, 200 – twice as fast, 0 – steady light.",
-    "Kiek bumbuliukų rieda ekrane.":
+    "Kiek žaisliukų rieda ekrane.":
         "How many baubles roll on the screen.",
-    "Bumbuliukų dydis: 8 padėtys, 1 – mažiausi (įprasti).":
+    "Žaisliukų dydis: 8 padėtys, 1 – mažiausi (įprasti).":
         "Bauble size: 8 steps, 1 – smallest (normal).",
     "Žiburėliai": "Wisps",
     "Žiburėliai dabar": "Wisps now",
@@ -585,7 +573,7 @@ EN = frozendict({
     "Sniego valytuvų dydis: 1 – mažesni, 2 – įprasti, 3–5 – vis didesni.":
         "Snowplow size: 1 – smaller, 2 – normal, 3–5 – bigger and bigger.",
     "Nuvalytos langų vietos apledėja": "Cleared spots on windows ice over",
-    "Kur sniego valytuvas nuvalė lango viršų ir apie 30 s neprisnigo, susidaro 50–100 px ilgio ledo ruoželis. Ant jo bumbuliukai beveik nelėtėja, sniego seniai paslysta, o sniego valytuvų ratai buksuoja. Užsnigtas ledas neslidus, po kelių minučių ištirpsta.":
+    "Kur sniego valytuvas nuvalė lango viršų ir apie 30 s neprisnigo, susidaro 50–100 px ilgio ledo ruoželis. Ant jo žaisliukai beveik nelėtėja, sniego seniai paslysta, o sniego valytuvų ratai buksuoja. Užsnigtas ledas neslidus, po kelių minučių ištirpsta.":
         "Where a snowplow has cleared the top of a window and no snow has settled for about 30 s, a 50–100 px patch of ice forms. Baubles barely slow down on it, snowmen slip and snowplows spin their wheels. Ice covered with snow is not slippery; it melts after a few minutes.",
     "60 – sklandžiau, bet procesorius dirba maždaug dvigubai daugiau.": "60 is smoother, but uses about twice the CPU.",
     "30 – maža apkrova: vaizdo plokštė lieka ramybės būsenoje.": "30 uses little CPU, and the graphics card stays idle.",
@@ -771,10 +759,11 @@ PROFILIO_BYLA = NUSTATYMU_BYLA.with_name("sniegas_profilis.txt")
 KOPIJAVIMO_REZIMAS = os.environ.get("SNIEGAS_KOPIJAVIMAS", "auto").strip().lower()
 NASUMO_BYLA = NUSTATYMU_BYLA.with_name("sniegas_nasumas.txt")
 # s kiekvienam našumo testo etapui; matavimas 20 s, ne 10: per 10 s rezultatą ±0,3 ms keisdavo tai, kur tuo metu
-# rieda bumbuliukai ar vaikšto seniai (po eglėmis, per kelio sniegą)
+# rieda žaisliukai ar vaikšto seniai (po eglėmis, per kelio sniegą)
 NASUMO_ISIBEGEJIMAS, NASUMO_MATAVIMAS = 4.0, 20.0
 # Šių nustatymų našumo testo etapai nekeičia (kiti – numatytieji, kad paleidimus būtų galima palyginti)
-NASUMO_ISLAIKOMI = frozenset(("kalba", "diagnostika", "kryzelis", "slepti_pilname_ekrane", "be_apribojimu"))
+NASUMO_ISLAIKOMI = frozenset(("kalba", "diagnostika", "kryzelis", "slepti_pilname_ekrane", "be_apribojimu", "nakties_fonas",
+                               "nakties_fono_tipas", "nakties_fono_keitimas"))
 # Našumo profilis (Python 3.15+, profiling.sampling): programa paleidžiama iš naujo per šį paleidiklį – jis paleidžia
 # profiliuotuvą, o šiam pasibaigus (naudotojas išjungia programą) suvestinę įrašo tekstu šalia žurnalo.
 PROFILIUOTI_GALIMA = sys.version_info >= (3, 15) and not getattr(sys, "frozen", False)
@@ -867,7 +856,7 @@ AUTOSTARTO_VARDAS = PROGRAMOS_ID
 
 # Ši spalva perdangos lange tampa visiškai permatoma – jokia piešiama spalva su ja nesutampa.
 PERMATOMA = "#010203"
-SPRAITO_FONAS = "#ff00ff"  # bumbuliukų paveikslėlių fonas, kurio TransparentBlt nekopijuoja
+SPRAITO_FONAS = "#ff00ff"  # žaisliukų paveikslėlių fonas, kurio TransparentBlt nekopijuoja
 SNIEGAS = "#ffffff"
 SNIEGO_KONTURAS = "#9ab0c9"  # sukaupto sniego kontūras – kad matytųsi ir ant baltų langų
 SNIEGO_SESELIS = "#c9d7ea"   # šlaitas nuo šviesos (šviesa iš viršaus kairės)
@@ -886,50 +875,59 @@ SLINKTIES_STILIUS = "Maza.Horizontal.TScale"  # plona, plokščia juosta – vie
 IKONA = 30  # snaigių rūšių paveikslėlių dydis nustatymuose, px
 
 # Skilčių įjungimo varnelės (skilties pavadinime)
-# Iki 12.32 sniego valytuvai vadinosi „ekskavatoriai“ – senose nustatymų bylose raktai tokie (ikelti_nustatymus)
+# Iki 12.32 sniego valytuvai vadinosi „ekskavatoriai“, iki 14.36 žaisliukai – „bumbuliukai“ – senose nustatymų bylose
+# raktai tokie (ikelti_nustatymus)
 SENI_RAKTAI = {"ekskavatoriai": "valytuvai", "ekskavatoriu_kiekis": "valytuvu_kiekis",
-               "ekskavatoriu_dydis": "valytuvu_dydis"}
-SKILCIU_RAKTAI = ("snaiges", "vejas_ijungtas", "kaupimasis", "fejerverkai", "egles", "girliandos", "valytuvai",
-                  "bumbulai", "sniego_senis")
+               "ekskavatoriu_dydis": "valytuvu_dydis",
+               # iki 14.36 žaisliukai vadinosi „bumbuliukai“ (raktai „bumbul…“)
+               "bumbulai": "zaisliukai",
+               "bumbulu_dydis": "zaisliuku_dydis",
+               "bumbulu_dingimai": "zaisliuku_dingimai",
+               "bumbulu_dingsta": "zaisliuku_dingsta",
+               "bumbulu_juda": "zaisliuku_juda",
+               "bumbulai_languose": "zaisliukai_languose",
+               "bumbulu_kiekis": "zaisliuku_kiekis",
+               "bumbulu_rastai": "zaisliuku_rastai",
+               "bumbulu_greitis": "zaisliuku_greitis",
+               "bumbulu_spalvos": "zaisliuku_spalvos"}
+SKILCIU_RAKTAI = ("snaiges", "vejas_ijungtas", "kaupimasis", "egles", "girliandos", "valytuvai",
+                  "zaisliukai", "sniego_senis")
 
 # Skilčių spalvos: skiltis → (fonas, antraštės spalva). Dvi grupės: dangus (snaigės, vėjas, sniego
-# kaupimasis) – žydra, puošmenos (eglutės, fejerverkai, sniego senis ir kt.) – žalsva, „Kita“ – neutrali pilka.
+# kaupimasis) – žydra, puošmenos (eglutės, sniego senis ir kt.) – žalsva, „Kita“ – neutrali pilka.
 # Raktas – lietuviškas skilties pavadinimas.
 # 13.87: „Sniego kaupimasis“ → „Sniegas“; 13.88: sniego valytuvai – atskira skiltis iškart po ja, tų pačių spalvų
 _DANGUS_SK = ("Snaigės", "Vėjas", "Sniegas", "Sniego valytuvai")  # sniegas ir oras – kairėje, melsvai
-_PUOSMENOS_SK = ("Eglutės", "Girliandos", "Fejerverkai", "Bumbuliukai", "Sniego seniai")  # dešinėje
+_PUOSMENOS_SK = ("Eglutės", "Girliandos", "Žaisliukai", "Sniego seniai")  # dešinėje
 SKILCIU_SPALVOS = dict({k: ("#eaf2fb", "#1d4f91") for k in _DANGUS_SK},
                        **{k: ("#acc0af", "#243508") for k in _PUOSMENOS_SK}, Kita=("#f1f1f1", "#444444"))
 SKILTIES_TAMSI_TEKSTAS, SKILTIES_TAMSI_PILKA = "#eef3e4", "#8d9a78"  # tekstas tamsiame skilties fone
 # Sniego blizgesys: šviesi šerdis ir žydri spinduliai – grynai baltas ant balto sniego nesimatytų.
 BLIZG_SERDIS, BLIZG_SPINDULIAI = "#fffbe6", "#9fd6ff"
 # Šalia šviečiančios eglės ar girliandos lemputės (iki BLIZG_SVIESOS_ATSTUMAS px × mastelis; kuo arčiau, tuo dažniau)
-# kibirkštėlės spinduliai – tos lemputės spalvos; per fejerverkus – dalis jų spalvos (BLIZG_FEJERVERKAI)
-BLIZG_SVIESOS_ATSTUMAS, BLIZG_FEJERVERKAI = 90.0, 0.5
+# kibirkštėlės spinduliai – tos lemputės spalvos
+BLIZG_SVIESOS_ATSTUMAS = 90.0
 BLIZG_DAZNIS_PAVIRSIUS = 1.2  # kibirkštėlių per sekundę 1000 px ekrano pločio (kai visur sniegas)
 BLIZG_DAZNIS_SNAIGES = 0.006  # kibirkštėlių per sekundę vienai krentančiai snaigei
 BLIZG_MAKS = 40
 TRAUKA = 900  # laisvojo kritimo pagreitis, px/s² (dauginama iš k); sniego valytuvų sniego gumulams – 700 (lengvesni)
 MAKS_SENIO_DALELIU, MAKS_VALYT_DALELIU = 600, 400  # dalelių riba – kad daug senių / sniego valytuvų nestabdytų kadrų
-# Nustatymų peržiūros – dviejų dydžių: didelės (vėjas, fejerverkai – dangus) ir mažos (eglutės, girliandos,
-# sniego valytuvai, bumbuliukai). Mažose žemė (sniegas) visur tokio pat storio ir tame pačiame aukštyje.
-# 12.48: peržiūros žemesnės (nustatymų langas trumpesnis) – išskyrus eglių (kitaip eglutės per smulkios) ir
-# fejerverkų (jiems reikia dangaus)
-PERZ_DIDELE_MIN = (380, 120)  # mažiausi dydžiai; plotis padidinamas iki skilties pločio (nustatyti_perziuru_plocius)
-PERZ_MAZA_MIN = (380, 80)
+# Mažos nustatymų peržiūros (eglutės, girliandos, sniego valytuvai, žaisliukai): žemė (sniegas) visur tokio pat
+# storio ir tame pačiame aukštyje.
+# 12.48: peržiūros žemesnės (nustatymų langas trumpesnis) – išskyrus eglių (kitaip eglutės per smulkios)
+PERZ_MAZA_MIN = (380, 80)  # mažiausias dydis; plotis padidinamas iki skilties pločio (nustatyti_perziuru_plocius)
 PERZ_EGLIU_H = 100  # eglių peržiūros aukštis
 PERZ_EGLIU_ZEME = PERZ_EGLIU_H - 6
 PERZ_SENIO_H = 100  # senio – aukštesnė: pakeltas už šaliko (72 px) turi kur siūbuoti
 PERZ_SENIO_ZEME = PERZ_SENIO_H - 6
-PERZ_VEJO_H = 96  # vėjo peržiūros aukštis (fejerverkų – PERZ_DIDELE[1])
+PERZ_VEJO_H = 96  # vėjo peržiūros aukštis
 PERZ_VEJO_W = 336  # vėjo peržiūros plotis – pastovus, siauresnis už kitas (stulpelis siauresnis)
-PERZ_DIDELE = PERZ_DIDELE_MIN
 PERZ_MAZA = PERZ_MAZA_MIN
 PERZ_ZEME = PERZ_MAZA[1] - 6  # sniego paviršius mažose peržiūrose, px
 PERZ_TARPAS = (0, 8)  # tarpas po kiekviena peržiūra (visose skiltyse vienodas)
-PERZ_BUMB_H = 120  # 13.72: bumbuliukų peržiūra aukštesnė (8-oje padėtyje pašokęs bumbuliukas buvo nukerpamas)
-BUMBULU_PERZ_P = 2.6  # 13.73: peržiūros bumbuliukai – tarsi ekrano pikselis 2,6 (1-oje padėtyje 2 buvo per maži)
-PERZ_BUMB_ZEME = PERZ_BUMB_H - 6
+PERZ_ZAISL_H = 120  # 13.72: žaisliukų peržiūra aukštesnė (8-oje padėtyje pašokęs žaisliukas buvo nukerpamas)
+ZAISLIUKU_PERZ_P = 2.6  # 13.73: peržiūros žaisliukai – tarsi ekrano pikselis 2,6 (1-oje padėtyje 2 buvo per maži)
+PERZ_ZAISL_ZEME = PERZ_ZAISL_H - 6
 VEJO_PERZ_W, VEJO_PERZ_H = PERZ_VEJO_W, PERZ_VEJO_H  # vėjo peržiūra: krentančios snaigės ir dabartinis vėjas kampe
 
 
@@ -937,12 +935,10 @@ PERZ_PLOCIAI = {}  # peržiūros vardas → plotis (kiekviena – per visą savo
 
 
 def pp(vardas):
-    """Peržiūros plotis, px. Aukščiai nekinta (mažos – PERZ_MAZA[1], eglių – PERZ_EGLIU_H, vėjo – PERZ_VEJO_H,
-    fejerverkų – PERZ_DIDELE[1])."""
+    """Peržiūros plotis, px. Aukščiai nekinta (mažos – PERZ_MAZA[1], eglių – PERZ_EGLIU_H, vėjo – PERZ_VEJO_H)."""
     if vardas in ("vejas", "valytuvai"):  # 13.89: valytuvai – tame pačiame stulpelyje, todėl vėjo pločio
         return PERZ_VEJO_W
-    maz = PERZ_DIDELE_MIN[0] if vardas == "fejerverkai" else PERZ_MAZA_MIN[0]
-    return max(maz, int(PERZ_PLOCIAI.get(vardas, 0)))
+    return max(PERZ_MAZA_MIN[0], int(PERZ_PLOCIAI.get(vardas, 0)))
 
 
 def nustatyti_perziuru_plocius(plociai):
@@ -987,18 +983,24 @@ TIPU_PERIODAI = [360 / forma[1] if rusis in ("kristalas", "kontura") else 360 fo
 # Kai „Snaigės sukasi“ išjungta, kristalas vis tiek nebūna sustingęs lipdukas: svyruodamas į šoną jis
 # pasvyra į judėjimo pusę (kaip krentanti plokštelė), ±SUPIMOSI_KAMPAS laipsnių, kai svyravimas numatytasis.
 SUPIMOSI_KAMPAS, SUPIMOSI_MAX = 15.0, 30.0
+SUPIMO_SANT_K = 2.0  # 14.78: santykinis greitis mažesnis už buvusį absoliutų – posvyris jam jautresnis
+SUPIMO_PIRMAVIMAS = math.pi / 4  # 14.76: posvyrio fazė pirmauja šoniniam greičiui (krentančios plokštelės siūbavimas)
 SUPIMOSI_VEJAS, SUPIMOSI_VEJO_K = 18.0, 3.0  # 13.50: posvyris nuo vėjo – ne daugiau kaip 18°; 3° vienam vėjo vienetui (12 px/s)
 SVYRAVIMO_PLOTIS = 1.72  # netolygaus svyravimo mostų plotis – 0,58 vienos sinusoidės (išmatuota), 1 / 0,58 ≈ 1,72
 
 # Tikroviškumui svarbiausia – gylis. Smulkios snaigės yra toli: krenta lėčiau, vėjas jas ekrane neša lėčiau,
 # jos blankesnės (oras tarp mūsų ir jų). Stambios – arti: greitesnės, ryškios, labiau svyruoja.
 # Kruopos („Rutuliukas“) tikrovėje krenta greičiausiai (1–2 m/s), žvaigždiniai kristalai – lėčiausiai (0,3–0,6 m/s).
+# 14.76: ekrano kritimo greitis = gylis × tikrasis kritimo greitis (TIPU_KRITIMAS, m/s; Locatelli ir Hobbs 1974,
+# Heymsfield ir Westbrook 2010) – tame pačiame gylyje kruopa visada aplenkia šakotą žvaigždę. Anksčiau lentelė
+# TIPU_GREITIS maišė abu dalykus: arčiausia „Plunksninė“ krisdavo greičiau už kruopas.
 TIPU_GYLIS = [0.35, 0.5, 0.7, 0.6, 0.6, 0.8, 0.9, 1.0, 0.7, 0.75, 0.85, 0.95, 0.55, 0.9]  # 0 – toli, 1 – arti
-# plokštelės krinta lėčiau už kruopas, bet greičiau už šakotas žvaigždes; stulpeliai – sunkesni, krinta greičiau
-TIPU_GREITIS = [(16, 24), (22, 30), (38, 50), (24, 32), (24, 32), (32, 42), (36, 46), (40, 52),
-                (30, 38), (30, 40), (34, 44), (38, 48), (32, 42),
-                # 13.93: gniužuliukas porėtas (~95 % oro) – nors stambus, krenta ne greičiau už šakotas žvaigždes
-                (30, 40)]  # px/s, kai mastelis 1
+# kruopos 1–2 m/s; plokštelės lėčiau už kruopas, bet greičiau už šakotas žvaigždes (0,3–0,5); stulpeliai – sunkesni;
+# gniužuliukas (agregatas) – ~0,6–0,9 (porėtas, todėl lėčiau už kruopas)
+TIPU_KRITIMAS = [(0.9, 1.3), (1.0, 1.5), (1.2, 1.7), (0.35, 0.5), (0.35, 0.5), (0.35, 0.5), (0.3, 0.45), (0.3, 0.45),
+                 (0.5, 0.75), (0.5, 0.75), (0.45, 0.65), (0.4, 0.55), (0.6, 0.9), (0.6, 0.85)]  # m/s
+SNAIGIU_REAKCIJA = (2.5, 8.0, 2.6)  # 14.77: s⁻¹ – mažiausia, didžiausia, k/vₜ (vₜ m/s)
+KRITIMO_PX = 68.0  # px/s vienam m/s gylyje 1 (mastelis 1): numatytas snaigių rinkinys vidutiniškai krenta kaip iki 14.76
 
 # Tikroviškas oras: sintetinė turbulencija – kelių atsitiktinių krypčių plokščiųjų bangų suma (Kraichnan,
 # „kinematinė simuliacija“). Kiekviena banga be „šaltinių“ (div = 0), todėl snaigės nesusispiečia į kruvas.
@@ -1036,7 +1038,7 @@ TIPU_SPALVOS = [_snaiges_tonas(z) for z in TIPU_GYLIS]
 # Įprastų snaigių šešėlis: tas pats piešinys 1 tašku žemyn-dešinėn, melsvas (kaip pixel art šešėlinė spalva).
 # Be jo ploni balti brūkšniai ant šviesaus lango beveik nematomi; ant tamsaus fono suteikia apimties.
 SNAIGES_SESELIS = "#a9c8ea"
-# Tolimesnės už šią ribą snaigės krenta UŽ eglučių, sniego pusnių, girliandų, bumbuliukų ir sniego valytuvų.
+# Tolimesnės už šią ribą snaigės krenta UŽ eglučių, sniego pusnių, girliandų, žaisliukų ir sniego valytuvų.
 GILUMO_RIBA = 0.58
 
 # „SNIEGAS“ pixel art raidėmis (lango „Apie“ pavadinimas): 7 eilučių raidės, „#“ – taškas
@@ -1050,7 +1052,7 @@ PIKS_RAIDES = frozendict({
 })
 
 # Paruoštukai: pritaikius keičiami tik čia išvardyti nustatymai, kiti (spalvos, dydžiai…) lieka
-# naudotojo. Bet visi 6 ekrano objektai (eglės, girliandos, seniai, sniego valytuvai, bumbuliukai, fejerverkai) nustatomi kiekviename – kitaip rezultatas
+# naudotojo. Bet visi 5 ekrano objektai (eglės, girliandos, seniai, sniego valytuvai, žaisliukai) nustatomi kiekviename – kitaip rezultatas
 # priklausytų nuo to, kas pritaikyta prieš tai (po „Pūgos“ „Darbui“ likdavo sniego valytuvai ir seniai).
 # „kiekis“ – snaigių iš viso (rūšių proporcijos lieka). Jei paruoštukas keičia snaiges, vėją ar kaupimąsi,
 # atitinkama skiltis įjungiama (kitaip, pvz., „Pūga“ esant išjungtam vėjui būtų be vėjo).
@@ -1058,36 +1060,48 @@ PIKS_RAIDES = frozendict({
 # aprašymas, fonas, tekstas). Spalvos – nuo blyškiai pilkos iki sodriai mėlynos (pūga).
 PARUOSTUKU_PLYTOS = (  # „Numatytasis“ – viršuje, toliau nuo ramiausio iki aktyviausio
     (-2, "Numatytieji nustatymai", "#dcefd8", "#24401f"),
-    (3, "Retos snaigės", "#eceff3", "#2d3a46"),
+    (2, "Retos snaigės", "#eceff3", "#2d3a46"),
     (0, "Sninga lėtai, eglutės, sniego seniai", "#d7e6f6", "#1f3b5c"),
-    (2, "Eglutės, girliandos, fejerverkai", "#ffe0a6", "#5a3a00"),
+    (3, "Didelis ekranas kaip puošmena: mėnulio naktis, aukštos eglės, žiburėliai, glotnus sniegas", "#1b2846", "#f2f5ff"),
     (1, "Daug sniego, vėjas, sniego valytuvai", "#3f62a0", "#ffffff"),
 )
 PARUOSTUKO_REMAS = 0.5  # galiojančio paruoštuko rėmelis – plytelės spalva, tiek patamsinta
 PARUOSTUKO_FOKUSAS = "#1d6fd6"  # plytelė su klaviatūros fokusu
 NUMATYTUJU_PAV, NUMATYTIEJI = "Numatytasis", -2  # „paruoštukas“, grąžinantis VISUS nustatymus
-# 13.28: „Pūga“ ir „Šventė“ – numatytojo dydžio snaigės (90; buvo 70 – mažesnės nei be paruoštuko); „Darbui“ – 60 (55
+# 14.96: „Šventė“ pašalinta, „Pūgoje“ – girliandos ir senių pirštinės.
+# 14.97: išjungus sniego valytuvus – klaida „valyt_Pe“ (valyt_saugomi, 14.93) pataisyta.
+# 15.0: 14.35–14.97 išleista kaip 15.0 (be kodo pakeitimų).
+# 13.28: „Pūga“ – numatytojo dydžio snaigės (90; buvo 70 – mažesnės nei be paruoštuko); „Darbui“ – 60 (55
 # 1080p ekrane „Pixel art“ snaigėms – jau ⚠, nebemažėja); lempučių animacija – tik ten, kur senis stovi (tik jam šluota)
 PARUOSTUKAI = (
     ("Ramus vakaras", {"kiekis": 120, "greitis": 60, "dydis": 70, "vejas": 1, "gusiai": 0, "gusio_stiprumas": 0,
                        "kaupimo_greitis": 70, "egles": True, "egliu_mirksi": True, "ziburelu_kiekis": 2, "girliandos": False,
                        "sniego_senis": True, "senio_kiekis": 2, "senio_stovi": True, "senio_pirstines": True,
                        "senio_lempuciu_animacija": "sviecia", "valytuvai": False,
-                       "bumbulai": False, "fejerverkai": False}),
+                       "zaisliukai": False}),
     ("Pūga", {"kiekis": 450, "greitis": 130, "dydis": 90, "vejas": 7, "gusiai": 5, "gusio_stiprumas": 7, "kaupimo_greitis": 200,
-              "egles": True, "egliu_kiekis": 11, "ziburelu_kiekis": 2, "girliandos": False, "sniego_senis": True, "senio_kiekis": 3,
-              "senio_stovi": False, "senio_lemputes": False,
+              "egles": True, "egliu_kiekis": 11, "ziburelu_kiekis": 2, "girliandos": True, "sniego_senis": True, "senio_kiekis": 3,
+              "senio_stovi": False, "senio_lemputes": False, "senio_pirstines": True,
               "valytuvai": True, "valytuvu_kiekis": 3,
-              "bumbulai": True, "fejerverkai": False}),
-    ("Šventė", {"kiekis": 200, "dydis": 90, "egles": True, "egliu_kiekis": 12, "egliu_lemputes": True, "egliu_mirksi": True,
-                "egliu_burbuliukai": True, "ziburelu_kiekis": 2, "girliandos": True, "bumbulai": True, "bumbulu_kiekis": 8,
-                "fejerverkai": True, "sniego_senis": True, "senio_kiekis": 3, "senio_stovi": False,
-                "valytuvai": False}),
+              "zaisliukai": True}),
     # „Darbui“ – tik sniegas: viskas, kas juda, mirksi ar blaško, išjungiama
     ("Darbui", {"kiekis": 80, "dydis": 60, "greitis": 70, "vejas": 1, "gusiai": 0, "gusio_stiprumas": 0,
                 "kaupti_languose": False, "max_aukstis": 15, "egles": False, "girliandos": False,
-                "sniego_senis": False, "valytuvai": False, "bumbulai": False, "fejerverkai": False}),
+                "sniego_senis": False, "valytuvai": False, "zaisliukai": False}),
+    # 14.68: „Žiemos naktis“ (iki 14.70 – „Vitrina“) – didelis ekranas (televizorius, monitorius) kaip šventinė
+    # puošmena: naudotojo derinys
+    ("Žiemos naktis", {"kiekis": 300, "greitis": 130, "plasnojimas": 25, "gusiai": 6, "gusio_stiprumas": 6, "max_aukstis": 80,
+                 "egles": True, "egliu_kiekis": 9, "ziburelu_kiekis": 4, "egliu_max": 250, "egliu_atspalvis": "tamsesne",
+                 "girliandos": False, "sniego_senis": False, "valytuvai": False, "zaisliukai": False,
+                 "snaiges_glotnios": True, "fps": 60, "nakties_fonas": True,
+                 "nakties_fono_tipas": "menulis", "nakties_fono_keitimas": 7, "egliu_atsitiktinis": True,
+                 "snaigiu_stilius": "iprastos"}),
 )
+# 14.68: tik savo paruoštuko nustatymai – kiti paruoštukai jų nekeičia (neatstato į numatytuosius): kitaip, pvz.,
+# „Darbui“ išjungtų glotnias snaiges ir 60 kadrų/s, nors tai ne jų reikalas. 14.71: nakties fonas – ne čia (naudotojo
+# sprendimas): jį įjungia tik „Žiemos naktis“, kiti paruoštukai jį išjungia (fono tipas ir kaita lieka)
+PARUOSTUKU_SAVI = frozenset({"plasnojimas", "egliu_max", "egliu_atspalvis", "snaiges_glotnios", "fps",
+                             "nakties_fono_tipas", "nakties_fono_keitimas", "egliu_atsitiktinis", "snaigiu_stilius"})
 
 
 # Objekto nustatymai – paruoštukas juos nustato tik tada, kai tą objektą įjungia (išjungto nekeičia)
@@ -1095,7 +1109,7 @@ PARUOSTUKU_OBJEKTU_NUSTATYMAI = frozendict({"egles": ("egliu_kiekis", "egliu_lem
                                                      "ziburelu_kiekis"),
                                   "sniego_senis": ("senio_kiekis", "senio_stovi", "senio_lemputes", "senio_lempuciu_animacija",
                                                    "senio_pirstines"),
-                                  "valytuvai": ("valytuvu_kiekis",), "bumbulai": ("bumbulu_kiekis",)})
+                                  "valytuvai": ("valytuvu_kiekis",), "zaisliukai": ("zaisliuku_kiekis",)})
 
 
 def paruostuko_nustatymai(nust):
@@ -1105,7 +1119,7 @@ def paruostuko_nustatymai(nust):
     pritaikyta prieš tai. Išjungiamo objekto nustatymai (kiekis ir pan.) nekeičiami."""
     # ir „kaupti_apacioje“ (jo nekeičia nė vienas paruoštukas): kitaip, ją išjungus, paruoštukas įjungdavo „Sniego
     # kaupimąsi“, bet sniegas apačioje nesikaupdavo (o „Darbui“ – niekur)
-    visi = {k for _, n_ in PARUOSTUKAI for k in n_} - {"kiekis"} | {"kaupti_apacioje"}
+    visi = {k for _, n_ in PARUOSTUKAI for k in n_} - {"kiekis"} - PARUOSTUKU_SAVI | {"kaupti_apacioje"}
     objektu = {k: o for o, ks in PARUOSTUKU_OBJEKTU_NUSTATYMAI.items() for k in ks}
     papildomi = {k: NUMATYTI[k] for k in visi if k not in nust and (k not in objektu or nust.get(objektu[k]))}
     nust = {**papildomi, **{k: v for k, v in nust.items() if k != "kiekis"}}
@@ -1121,7 +1135,7 @@ def paruostuko_nustatymai(nust):
 
 NUMATYTI = frozendict({
     # Kiekviena skiltis įjungiama / išjungiama varnele savo pavadinime: snaiges, vejas_ijungtas,
-    # kaupimasis, fejerverkai, egles, girliandos, valytuvai, bumbulai, sniego_senis.
+    # kaupimasis, egles, girliandos, valytuvai, zaisliukai, sniego_senis.
     "snaiges": True,
     # iš viso 200: dauguma smulkių (tolimos snaigės), stambių (≥ 6) – ketvirtadalis, didžiausių – mažiausiai
     "tipai": [34, 26, 10, 22, 9, 16, 11, 7, 13, 11, 7, 4, 8, 22],  # 13.93: + gniužuliukai (suma ta pati – 200)
@@ -1146,16 +1160,16 @@ NUMATYTI = frozendict({
     "kaupti_languose": True,
     "max_aukstis_languose": 18,
     "kaupimo_greitis": 100,
-    "bumbulai": True,
-    "bumbulu_juda": True,
-    "bumbulu_kiekis": 7,
-    "bumbulu_dydis": 1,  # 13.68: padėtis 1–8 (BUMBULU_DYDZIAI); 1 – ≈ buvęs numatytasis 70 %
-    "bumbulu_greitis": 20,
-    "bumbulu_dingsta": True,
-    "bumbulai_languose": True,  # rieda ir ant langų viršaus, nuo jų nurieda ir nukrenta
-    "bumbulu_rastai": [1] * 4,
-    "bumbulu_spalvos": [1] * 14,
-    "bumbulu_dingimai": [1] * 4,
+    "zaisliukai": True,
+    "zaisliuku_juda": True,
+    "zaisliuku_kiekis": 7,
+    "zaisliuku_dydis": 1,  # 13.68: padėtis 1–8 (ZAISLIUKU_DYDZIAI); 1 – ≈ buvęs numatytasis 70 %
+    "zaisliuku_greitis": 20,
+    "zaisliuku_dingsta": True,
+    "zaisliukai_languose": True,  # rieda ir ant langų viršaus, nuo jų nurieda ir nukrenta
+    "zaisliuku_rastai": [1] * 4,
+    "zaisliuku_spalvos": [1] * 14,
+    "zaisliuku_dingimai": [1] * 4,
     "egles": True,
     "egliu_kiekis": 9,
     "ziburelu_kiekis": 2,  # nuo 13.08 – šviesos kamuoliukai ir žvaigždelės
@@ -1176,10 +1190,10 @@ NUMATYTI = frozendict({
     # 30: našumo testas (RTX 4070) – su 60 vaizdo plokštė nebegrįžta į ramybės dažnį (+~3 W), procesorius dirba
     # dvigubai daugiau; sklandesniam judėjimui (lėta snaigė – po ~0,5 taško per kadrą) – 60
     "fps": 30,
-    "fejerverkai": False,
-    "fejerverku_intervalas": 60,  # min; paleidžiama kas tiek minučių nuo vidurnakčio (60 – pilnomis valandomis)
-    "fejerverku_trukme": 30,  # s
     "slepti_pilname_ekrane": True,
+    "nakties_fonas": False,
+    "nakties_fono_tipas": "zvaigzdes",
+    "nakties_fono_keitimas": 0,  # 14.40: min; 0 – fonas nesikeičia
     "kryzelis": "klausti",  # ką daro uždarymo mygtukas (×): „klausti“, „deklas“ arba „baigti“
     "kalba": "lt",  # „lt“ arba „en“; numatytoji – lietuvių
     "diagnostika": False,  # rašyti sniegas_diagnostika.log
@@ -1208,33 +1222,33 @@ RIBOS = frozendict({
     "svyravimas": (0, 200), "plasnojimas": (0, 200),
     "gusio_stiprumas": (0, 10),
     "max_aukstis": (5, 200), "max_aukstis_languose": (4, 40), "kaupimo_greitis": (10, 500),
-    "bumbulu_kiekis": (1, 12), "bumbulu_dydis": (1, 8), "bumbulu_greitis": (0, 300),
+    "zaisliuku_kiekis": (1, 12), "zaisliuku_dydis": (1, 8), "zaisliuku_greitis": (0, 300),
     "egliu_kiekis": (1, 40), "ziburelu_kiekis": (0, 4), "egliu_aukstis": (16, 250), "egliu_min": (16, 249), "egliu_max": (17, 250),
     "egliu_plotis_min": (69, 100),
-    "fps": (30, 120), "fejerverku_intervalas": (1, 1440), "fejerverku_trukme": (10, 180),
+    "fps": (30, 120), "nakties_fono_keitimas": (0, 240),
     "senio_kiekis": (1, 5), "senio_dydis": (1, 5),
     "valytuvu_kiekis": (1, 6), "valytuvu_dydis": (1, 5), "girliandu_dydis": (1, 8), "girliandu_kiekis": (4, 60),
     "girliandu_mirksejimas": (0, 300), "glotniu_astrumas": (0, 100),
 })
 KADRU_DAZNIAI = (15, 30, 60, 120, 240)  # galimi „Kadrų per sekundę“ (RIBOS – 30–120, RIBOS_LAISVOS – 15–240)
 # „Išplėstos ribos“: ribos išplečiamos, bet ne iki begalybės – kitaip vienas per didelis skaičius užšaldytų programą
-# (pvz. 100 000 snaigių – ~3 s vienam kadrui) ar suėstų gigabaitus atminties (bumbuliukų piešinių juostos).
+# (pvz. 100 000 snaigių – ~3 s vienam kadrui) ar suėstų gigabaitus atminties (žaisliukų piešinių juostos).
 RIBOS_LAISVOS = frozendict({  # 12.44 – sumažintos: su didžiausiais kiekiais ir dydžiais niekas nebetilpdavo
     "greitis": (5, 600), "dydis": (10, 500), "vejas": (0, 25), "gusiai": (0, 20),
     "svyravimas": (0, 400), "plasnojimas": (0, 400),
     "gusio_stiprumas": (0, 25),
     "max_aukstis": (3, 400), "max_aukstis_languose": (2, 100), "kaupimo_greitis": (1, 2000),
-    "bumbulu_kiekis": (1, 24), "bumbulu_dydis": (1, 8), "bumbulu_greitis": (0, 600),
+    "zaisliuku_kiekis": (1, 24), "zaisliuku_dydis": (1, 8), "zaisliuku_greitis": (0, 600),
     "egliu_kiekis": (1, 80), "ziburelu_kiekis": (0, 12), "egliu_aukstis": (16, 500), "egliu_min": (16, 499), "egliu_max": (17, 500),
     "egliu_plotis_min": (69, 100),
-    "fps": (15, 240), "fejerverku_intervalas": (1, 1440), "fejerverku_trukme": (10, 3600),
+    "fps": (15, 240), "nakties_fono_keitimas": (0, 1440),
     "senio_kiekis": (1, 10), "senio_dydis": (1, 5),
     "valytuvu_kiekis": (1, 12), "valytuvu_dydis": (1, 5), "girliandu_dydis": (1, 8), "girliandu_kiekis": (2, 80),
     "girliandu_mirksejimas": (0, 1000), "glotniu_astrumas": (0, 100),
 })
 # 13.25: sniego minimumai – kad sluoksnis būtų matomas (langų sniegas piešiamas nuo 1 px, pusnys – nuo 0,7 px, o kopų
-# profilis 0,25–1 / 0,08–1 aukščio: įprastose ribose 2 px ant langų – pusė lango tuščia); fejerverkų šou trumpesnis
-# nei ~10 s nebūna (signalinė raketa + 7–10 finalo raketų); kadrai 15 ir 240 – tik išplėstose ribose.
+# profilis 0,25–1 / 0,08–1 aukščio: įprastose ribose 2 px ant langų – pusė lango tuščia); kadrai 15 ir 240 – tik
+# išplėstose ribose.
 # Eglės žemesnės nei 16 px nebūna (šablonas – 16 langelių, langelis ≥ 1 px), plotis – tik EGLIU_PLOCIAI (69–100):
 # todėl ir ribos tokios.
 ISPEJIMO_SPALVA = "#7a2e00"  # 13.58: tamsesnė (buvo #b35c00 – ant žalsvo fono 2,45:1; dabar 4,9:1)  # nustatymo pavadinimas – šia spalva, kai jo reikšmė (dalinai) neveikia; kodėl – patarime
@@ -1247,13 +1261,11 @@ APRASAI = frozendict({
     "max_aukstis_languose": "Kiek daugiausia sniego susikaupia ant langų viršaus.",
     "kaupimo_greitis": "Kaip greitai sniegas kaupiasi: 100 – įprastai, 200 – dvigubai greičiau, 50 – perpus lėčiau.",
     "gusiai": "Kaip stipriai oro sūkuriai suka snaiges – kaimyninės juda kartu, pučiant stipriau – ir sūkuriai stipresni. 0 – sūkurių nėra.",
-    "fejerverku_intervalas": "Šou paleidžiamas kas tiek minučių, skaičiuojant nuo vidurnakčio (60 – kiekvienos valandos pradžioje, 30 – kas pusvalandį).",
-    "fejerverku_trukme": "Šou trukmė sekundėmis.",
     "girliandu_kiekis": "Kiek lempučių kabo vienoje ekrano pusėje (kairėje ir dešinėje – po tiek).",
     "girliandu_dydis": "Lempučių dydis: 8 padėtys, 1 – mažiausios (įprastos). Kuo didesnės, tuo mažiau jų telpa.",
     "girliandu_mirksejimas": "Kaip greitai lemputės mirksi: 100 – įprastai, 200 – dvigubai greičiau, 0 – šviečia nemirksėdamos.",
-    "bumbulu_kiekis": "Kiek bumbuliukų rieda ekrane.",
-    "bumbulu_dydis": "Bumbuliukų dydis: 8 padėtys, 1 – mažiausi (įprasti).",
+    "zaisliuku_kiekis": "Kiek žaisliukų rieda ekrane.",
+    "zaisliuku_dydis": "Žaisliukų dydis: 8 padėtys, 1 – mažiausi (įprasti).",
     "egliu_kiekis": "Kiek eglučių išdėliojama ekranų apačioje.",
     "ziburelu_kiekis": "Kiek žiburėlių (šviesos kamuoliukų ir žvaigždelių) retkarčiais atskrenda. Jie paskraidžioja virš sniego, aplanko senį – šis pamojuoja. Žvaigždelė kartais nutupia ant eglės viršūnės – tada sužimba visos tos eglės lemputės. Artėdama prie eglės ji kartais pasidalija į kelias žvaigždeles, kurios nuskrenda ant kitų eglių ir kurį laiką ten žiba. Pataikius į žiburėlį gniūžte, jis ištirpsta žiežirbomis. 0 – nė vieno.",
     "egliu_aukstis": "Visų eglučių aukštis – tikrais ekrano taškais (didesniame ekrane eglutės santykinai mažesnės).",
@@ -1269,19 +1281,22 @@ APRASAI = frozendict({
     "senio_storas_salikas": "Sniego seniai ryši storą dviejų eilių šaliką su mazgu. Išjungus – plonas vienos eilės šalikas.",
     "valytuvu_kiekis": "Kiek sniego valytuvų važinėja ekrane.",
     "valytuvu_dydis": "Sniego valytuvų dydis: 1 – mažesni, 2 – įprasti, 3–5 – vis didesni.",
-    "ledas_languose": "Kur sniego valytuvas nuvalė lango viršų ir apie 30 s neprisnigo, susidaro 50–100 px ilgio ledo ruoželis. Ant jo bumbuliukai beveik nelėtėja, sniego seniai paslysta, o sniego valytuvų ratai buksuoja. Užsnigtas ledas neslidus, po kelių minučių ištirpsta.",
+    "ledas_languose": "Kur sniego valytuvas nuvalė lango viršų ir apie 30 s neprisnigo, susidaro 50–100 px ilgio ledo ruoželis. Ant jo žaisliukai beveik nelėtėja, sniego seniai paslysta, o sniego valytuvų ratai buksuoja. Užsnigtas ledas neslidus, po kelių minučių ištirpsta.",
     "gusio_stiprumas": "Kaip stipriai pučia vėjo gūsis. Gūsiai būna vidutiniškai kas 30 s ir trunka apie 4 s. 0 – gūsių nėra.",
     "snaiges": "Krentančios snaigės. Žemiau – kiek ir kokių rūšių, kaip krenta ir atrodo.",
     "vejas_ijungtas": "Vėjas, gūsiai ir sūkuriai. Išjungus – oras ramus: snaigės krenta, tik svyruoja.",
     "kaupimasis": "Sniegas kaupiasi ekrano apačioje ir (ar) ant langų. Išjungus – sukauptas sniegas dingsta ir nebesikaupia.",
     "egles": "„Pixel art“ eglutės ekranų apačioje – su lemputėmis ir papuošimais.",
     "girliandos": "Retro lempučių girliandos ekrano kairėje ir dešinėje – nuo viršaus iki užduočių juostos.",
-    "fejerverkai": "Fejerverkų šou pagal laikrodį: kas kiek minučių ir kiek trunka – žemiau. ▶ antraštėje paleidžia ir išjungus.",
-    "bumbulai": "Kalėdiniai bumbuliukai, riedantys sniegu ekrano apačioje (ir ant langų).",
+    "zaisliukai": "Kalėdiniai žaisliukai, riedantys sniegu ekrano apačioje (ir ant langų).",
     "sniego_senis": "Sniego seniai ekrano apačioje ir ant langų. Pele juos galima pačiupti už šaliko ir nunešti.",
     "valytuvai": "Sniego valytuvai važinėja ir stumia sniegą ekrano apačioje ir ant langų (ant langų – kai ten kaupiasi sniegas).",
     "kaupti_apacioje": "Sniegas kaupiasi ekrano apačioje pusnimis. Išjungus – apačioje sukauptas sniegas dingsta.",
     "kaupti_languose": "Sniegas kaupiasi ant atvertų langų viršutinio krašto.",
+    "nakties_fonas": "Po visais langais – tamsus nakties dangus (vietoj darbalaukio paveikslėlio): sniegas matosi ir ant šviesaus darbalaukio.",
+    "nakties_fono_tipas": "Koks nakties dangus: žvaigždės, mėnulis, šiaurės pašvaistė, sutemos, Paukščių Takas, kaimelis "
+                          "ar priešaušris.",
+    "nakties_fono_keitimas": "Fonai keičiasi pakaitomis kas tiek minučių (pradedant nuo pasirinkto). 0 – nesikeičia.",
     "slepti_pilname_ekrane": "Kai aktyvi programa užima visą ekraną (žaidimas, filmas, pristatymas), sniegas paslepiamas. Išdidinti įprasti langai – ne.",
     "diagnostika": "Rašo techninį žurnalą sniegas_diagnostika.log (kadrų trukmės, klaidos) – kai reikia ieškoti problemos. „Atverti“ – parodo žurnalą.",
     "snaiges_sukasi": "Snaigės krisdamos sukasi. Išjungus – nesisuka, tik svyruodamos lengvai pasvyra į šoną.",
@@ -1298,13 +1313,13 @@ APRASAI = frozendict({
     "snaigiu_stilius": "Įprastos – smulkiai išpieštos snaigės; „Pixel art“ – stambiais taškais, kaip senuose žaidimuose.",
     "vejo_kryptis": "Kintanti – vėjas kartais pasikeičia ir trumpam papučia atgal; „Į dešinę“ ir „Į kairę“ – visada ta kryptimi.",
     "girliandu_atspindziai": "Šviečiančių lempučių stikle kartais blyksteli atspindys.",
-    "bumbulu_juda": "Bumbuliukai rieda nuokalnėmis, juos stumia vėjas, kartais pašoka. Išjungus – stovi vietoje.",
-    "bumbulai_languose": "Kur būna bumbuliukai: tik ekrano apačioje arba ir ant langų viršaus (nuo krašto nurieda ir nukrenta).",
-    "bumbulu_dingsta": "Bumbuliukai kartais pradingsta ir atsiranda kitur. Kaip pradingsta – pažymėkite žemiau (kiekvieną kartą parenkamas vienas iš pažymėtų būdų).",
+    "zaisliuku_juda": "Žaisliukai rieda nuokalnėmis, juos stumia vėjas, kartais pašoka. Išjungus – stovi vietoje.",
+    "zaisliukai_languose": "Kur būna žaisliukai: tik ekrano apačioje arba ir ant langų viršaus (nuo krašto nurieda ir nukrenta).",
+    "zaisliuku_dingsta": "Žaisliukai kartais pradingsta ir atsiranda kitur. Kaip pradingsta – pažymėkite žemiau (kiekvieną kartą parenkamas vienas iš pažymėtų būdų).",
     "egliu_atsitiktinis": "Vienodo aukščio – visos eglutės vienodos; atsitiktinio – aukščiai tarp mažiausio ir didžiausio.",
     "egliu_lemputes": "Spalvotos lemputės ant eglučių.",
     "egliu_mirksi": "Lemputės mirksi – kiekviena eglutė savo ritmu.",
-    "egliu_burbuliukai": "Žaisliukai ant eglučių šakų.",
+    "egliu_burbuliukai": "Burbuliukai ant eglučių šakų.",
     "sniegas_ant_egliu": "Ant dalies šakų viršaus – sniego juostelės.",
     "senio_stovi": "Senis stovi vietoje (kartais pajudina rankas, pasuka galvą, užsnūsta). Išjungus – vaikšto. Pačiupti pele galima visada.",
     "sniegas_ant_senio": "Stovinčiam seniui pamažu prisninga ant galvos, šakelių joje, rankų ir šluotos. Seniui pajudėjus (pačiupus pele ar numetus), sniegas nubyra.",
@@ -1317,7 +1332,7 @@ APRASAI = frozendict({
     "svyravimas": "Kaip toli snaigės krisdamos siūbuoja į šonus – kristalai labiausiai (kaip lapelis), smulkūs taškeliai – mažiau. 0 – krenta tiesiai.",
     "plasnojimas": "Kaip stipriai kristalai krisdami tai sulėtėja, tai pagreitėja. 0 – krenta tolygiai.",
     "vejas": "Ramiu metu vėjas kas 5–12 s pasirenkamas iš naujo: nuo 0 iki 0,7 šios reikšmės (kintančios krypties – kartais trumpam ir atgal). Gūsio metu – tiek, kiek „Gūsio stiprumas“.",
-    "bumbulu_greitis": ("Kaip stipriai bumbuliukai retkarčiais pastumiami, kai beveik sustoja. Mažai – dažniau guli vietoje, daug – nuolat rieda. Nuokalnėmis ir pučiant vėjui jie rieda vienodai.",
+    "zaisliuku_greitis": ("Kaip stipriai žaisliukai retkarčiais pastumiami, kai beveik sustoja. Mažai – dažniau guli vietoje, daug – nuolat rieda. Nuokalnėmis ir pučiant vėjui jie rieda vienodai.",
                         "0 – visai nepastumiami (rieda tik nuokalnėmis ir pučiant vėjui)."),
 })
 
@@ -1353,9 +1368,8 @@ SKILCIU_NUSTATYMAI = frozendict({
     "egles": ("egliu_kiekis", "egliu_atsitiktinis", "egliu_aukstis", "egliu_min", "egliu_max", "egliu_plotis_min", "egliu_atspalvis",
               "egliu_lemputes", "egliu_mirksi", "egliu_burbuliukai", "sniegas_ant_egliu", "ziburelu_kiekis"),
     "girliandos": ("girliandu_dydis", "girliandu_kiekis", "girliandu_atspindziai", "girliandu_mirksejimas"),
-    "fejerverkai": ("fejerverku_intervalas", "fejerverku_trukme"),
-    "bumbulai": ("bumbulu_juda", "bumbulu_kiekis", "bumbulu_dydis", "bumbulu_greitis", "bumbulu_dingsta",
-                 "bumbulai_languose", "bumbulu_rastai", "bumbulu_spalvos", "bumbulu_dingimai"),
+    "zaisliukai": ("zaisliuku_juda", "zaisliuku_kiekis", "zaisliuku_dydis", "zaisliuku_greitis", "zaisliuku_dingsta",
+                 "zaisliukai_languose", "zaisliuku_rastai", "zaisliuku_spalvos", "zaisliuku_dingimai"),
     "sniego_senis": ("senio_kiekis", "senio_dydis", "senio_dydziai", "senio_stovi", "sniegas_ant_senio", "senio_lemputes",
                      "senio_lempuciu_animacija", "senio_pirstines", "senio_storas_salikas"),
     "valytuvai": ("valytuvu_kiekis", "valytuvu_dydis", "ledas_languose"),
@@ -1363,10 +1377,18 @@ SKILCIU_NUSTATYMAI = frozendict({
 # Lemputės ant senio šluotos: kaip šviečia
 SENIO_LEMPUCIU_ANIMACIJOS = ("mirksi", "lieja", "bega", "sviecia")
 SENIO_LEMPUCIU_TEKSTAI = ("Mirksi", "Lėtai įsižiebia", "Bėga aukštyn", "Nemirksi")
+# 14.40: „Tamsus“ išimtas (per liūdnas); 14.43: + Paukščių Takas, kaimelis, priešaušris (iš 14.42 bandytų 7)
+NAKTIES_FONU_RAKTAI = ("zvaigzdes", "menulis", "pasvaiste", "sutemos", "pauksciu_takas", "kaimelis", "ausra")
+NAKTIES_FONU_TEKSTAI = ("Žvaigždės", "Mėnulis", "Šiaurės pašvaistė", "Sutemos", "Paukščių Takas", "Kaimelis",
+                        "Priešaušris")
+# 14.41: išimtos reikšmės – tyliai pakeičiamos (14.42 bandyti, bet nepalikti fonai – irgi)
+SENOS_REIKSMES = frozendict({("nakties_fono_tipas", v): "zvaigzdes"
+                             for v in ("tamsus", "kalnai", "miskas", "pjautuvas", "meteorai")})
 TEKSTINES_REIKSMES = frozendict({"snaigiu_stilius": SNAIGIU_STILIAI, "kryzelis": KRYZELIO_VEIKSMAI, "kalba": KALBOS,
                       "vejo_kryptis": VEJO_KRYPTYS, "senio_lempuciu_animacija": SENIO_LEMPUCIU_ANIMACIJOS,
                       "lempuciu_palete": ("spalvotos", "silta_balta", "ledine"),
-                      "egliu_atspalvis": ("iprasta", "tamsesne")})
+                      "egliu_atspalvis": ("iprasta", "tamsesne"),
+                      "nakties_fono_tipas": NAKTIES_FONU_RAKTAI})
 MAKS_SNAIGIU_TIPO = 1000
 # Iš viso snaigių – daugiau procesorius nebespėja: ~20–30 µs vienai snaigei per kadrą, 30 kadrų/s → ~1000
 MAKS_SNAIGIU_IS_VISO = 1000
@@ -1435,12 +1457,16 @@ PAKELIAMI_PATARIMAI = {"Xaml_WindowedPopupClass", "tooltips_class32"}
 # antraštės. Pati užduočių juosta, darbalaukis ir failų naršyklės langai – ne iškylantys.
 SISTEMOS_PROCESAI = {"explorer.exe", "shellhost.exe", "shellexperiencehost.exe", "startmenuexperiencehost.exe",
                      "searchhost.exe", "searchapp.exe", "searchui.exe"}
+UZDUOCIU_JUOSTOS = ("Shell_TrayWnd", "Shell_SecondaryTrayWnd")  # 14.57: juosta – virš perdangos (automatiškai slepiama
+# užduočių juosta iškilusi buvo uždengiama eglėmis ir sniegu, o senių pagavimo langeliai „vogė“ jos spustelėjimus;
+# 14.59: z tvarka nepadeda – paslėpta juosta ne „visada viršuje“, jos pakelti Windows neleidžia; iškilusios juostos
+# vieta iškerpama iš perdangos ir glotnių snaigių lango – juostos_iskirpimas)
 NE_ISKYLANTYS = {"Shell_TrayWnd", "Shell_SecondaryTrayWnd", "Progman", "WorkerW", "CabinetWClass", "ExploreWClass",
                  "EdgeUiInputTopWndClass", "EdgeUiInputWndClass"}  # Edge UI – nematomi ekrano kraštų gestų langai
 
 # snaigės laukai
 SX, SY, SVY, SR, SFAZE, SAMP, SDAZN, STASKAI, SDYDIS, SSENA, STIPAS, SSUK_FAZE, SSUKIMAS, SVX, SREAKCIJA, \
-    SPLASNOJIMAS, SSKERSMUO, SGYLIS, SLETOS = range(19)
+    SPLASNOJIMAS, SSKERSMUO, SGYLIS, SLETOS, SSANT = range(20)  # 14.78: SSANT – oro greitis snaigės atžvilgiu (px/s)
 VSYNC_FAZE = 0.002     # kadras pradedamas tiek s po ekrano atnaujinimo (vblank)
 STATINIO_BIUDZETAS = 240  # px (×mastelis) – tiek žemės sniego pločio daugiausia perpiešiama per vieną kartą (13.42;
                           # 13.43: 480 → 240 – nešiojamajame 480 px vis tiek ~8 ms; likutis perpiešiamas jau kitą kadrą)
@@ -1452,6 +1478,10 @@ SUKIMO_KADRAI = 20      # įprastos snaigės: iš anksto apskaičiuoti posūkiai
 
 GWL_EXSTYLE = -20
 WS_EX_TRANSPARENT = 0x00000020
+SS_NOTIFY = 0x00000100  # 14.41: STATIC langas priima pelę (nakties fonas)
+WM_MOUSEACTIVATE, MA_NOACTIVATEANDEAT = 0x0021, 4  # 14.48: spustelėtas nakties fonas neaktyvuojamas
+# 14.49: fonų kaitos perėjimas – s ir ms tarp žingsnių (14.50: 2 s, ~60 žingsnių per s – 20 per s matėsi laipteliais)
+NAKTIES_PEREJIMAS, NAKTIES_PEREJIMO_ZINGSNIS = 2.0, 16
 WS_EX_TOPMOST = 0x00000008
 WS_EX_TOOLWINDOW = 0x00000080
 WS_EX_LAYERED = 0x00080000
@@ -1459,6 +1489,7 @@ WS_EX_NOACTIVATE = 0x08000000
 SWP_NOSIZE = 0x0001
 SWP_NOMOVE = 0x0002
 SWP_NOACTIVATE = 0x0010
+SWP_NOZORDER = 0x0004
 SWP_ASYNCWINDOWPOS = 0x4000  # kitos gijos (programos) langui – nelaukti, kol ji atsakys (pakibus – nepakimbame)
 SWP_FRAMECHANGED = 0x0020
 SWP_SHOWWINDOW = 0x0040
@@ -1488,6 +1519,9 @@ EVENT_OBJECT_LOCATIONCHANGE = 0x800B
 WINEVENT_OUTOFCONTEXT = 0x0000
 GA_ROOT = 2
 GW_HWNDPREV = 3
+GW_HWNDLAST = 1
+HWND_NE_VIRSUJE = wintypes.HWND(-2)  # HWND_NOTOPMOST – įprastų (ne „visada viršuje“) langų viršus
+DARBALAUKIO_KLASES = ("Progman", "WorkerW")
 WM_PAINT = 0x000F
 WM_SYSCOMMAND = 0x0112
 SC_MINIMIZE = 0xF020
@@ -1509,6 +1543,7 @@ WM_SETICON, ICON_SMALL, ICON_BIG = 0x0080, 0, 1
 GCLP_HICON, GCLP_HICONSM = -14, -34
 MF_STRING, MF_SEPARATOR = 0x0000, 0x0800
 MF_GRAYED, MF_CHECKED, MF_POPUP = 0x0001, 0x0008, 0x0010
+MENIU_FONAI = 200  # 14.68: dėklo meniu: nakties fono tipo komanda – 200 + jo eilės nr. NAKTIES_FONU_RAKTAI
 MENIU_PARUOSTUKAI = 100  # dėklo meniu: paruoštuko komanda – 100 + jo eilės nr. PARUOSTUKU_PLYTOS
 TPM_RIGHTBUTTON, TPM_NONOTIFY, TPM_RETURNCMD = 0x0002, 0x0080, 0x0100
 WS_POPUP = 0x80000000
@@ -1531,6 +1566,14 @@ class NOTIFYICONDATAW(ctypes.Structure):
 class BLENDFUNCTION(ctypes.Structure):
     _fields_ = [("BlendOp", ctypes.c_ubyte), ("BlendFlags", ctypes.c_ubyte),
                 ("SourceConstantAlpha", ctypes.c_ubyte), ("AlphaFormat", ctypes.c_ubyte)]
+
+
+class WINDOWPOS(ctypes.Structure):  # 14.64: WM_WINDOWPOSCHANGING – nakties fono z tvarkos užraktas
+    _fields_ = [("hwnd", wintypes.HWND), ("hwndInsertAfter", wintypes.HWND), ("x", ctypes.c_int),
+                ("y", ctypes.c_int), ("cx", ctypes.c_int), ("cy", ctypes.c_int), ("flags", wintypes.UINT)]
+
+
+WM_WINDOWPOSCHANGING = 0x0046
 
 
 class BITMAPINFOHEADER(ctypes.Structure):
@@ -1675,8 +1718,12 @@ if sys.platform == "win32":
     user32.TrackPopupMenu.restype = _I
     user32.DestroyMenu.argtypes = [wintypes.HANDLE]
     user32.SetForegroundWindow.argtypes = [wintypes.HWND]
+    user32.GetShellWindow.restype = wintypes.HWND
+    user32.FindWindowExW.argtypes = [wintypes.HWND, wintypes.HWND, wintypes.LPCWSTR, wintypes.LPCWSTR]
+    user32.FindWindowExW.restype = wintypes.HWND
     user32.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
     user32.CreateWindowExW.restype = wintypes.HWND
+    user32.IsWindow.argtypes = [wintypes.HWND]
     user32.CreateWindowExW.argtypes = [wintypes.DWORD, wintypes.LPCWSTR, wintypes.LPCWSTR, wintypes.DWORD,
                                        _I, _I, _I, _I, wintypes.HWND, wintypes.HANDLE, wintypes.HANDLE,
                                        ctypes.c_void_p]
@@ -2007,6 +2054,20 @@ KRUVOS_VIRSUS = 0.25
 KRUVOS_SLAITAS = 0.95
 KRUVOS_VIRSAUS_ILGIS = 0.55
 KRUVOS_SUSLEGIMAS = 0.72
+# 14.82: suslėgtas sniegas antrą kartą nebesislegia – tankio riba (1 = purus); suslėgtas krūvoje → 1/0,72
+TANKIS_MAKS = 1.0 / KRUVOS_SUSLEGIMAS
+
+
+def sniego_tankis(tankis, h, c):
+    """14.82: stulpelio c sniego tankis (1 – purus … TANKIS_MAKS – suslėgtas). tankis – {stulpelis: (tankis, aukštis,
+    kai įrašyta)}; vėliau prisnigęs (aukštesnis) sniegas – purus, todėl vidurkis skiedžiamas."""
+    if not tankis:
+        return 1.0
+    t = tankis.get(c)
+    if t is None:
+        return 1.0
+    hc = h[c]
+    return t[0] if hc <= t[1] or hc <= 0 else (t[1] * t[0] + (hc - t[1])) / hc
 KRUVOS_SESELIS = 1.5  # 14.13: šlaito šešėlio gylis ant stumiamos krūvos, px (× mastelis) – 1–2 px juostelė
 # kelio sniego riba, px (× mastelis) – ~verstuvo aukštis (buvo 8: kelias susiliedavo su pusnimis ir sniego valytuvų darbo
 # nesimatė); prie eglių kamienų – duobutės (kelio_ribos)
@@ -2045,6 +2106,9 @@ VALYT_SVYT_SPALVOS = ("#ff8a1a", "#5c2a0c")  # šviečia, užgesęs
 VALYT_SVYT_SPINDULYS = "#ffc27a"  # greitai mirksinčio švyturėlio spindulėliai
 VALYT_PAKELIMAS = 3  # kiek langelių verstuvas pakeliamas pravažiuojant pro sniego senį
 VALYT_VERSTUVO_LAIKAS = 0.3  # s – per tiek verstuvas sklandžiai pakeliamas / nuleidžiamas (po langelį)
+# 14.35: tiek s be pertraukos pakeltu verstuvu (siaurame ruože vaikšto keli seniai – vis kuris nors priekyje) – valytuvas
+# išvažiuoja valyti kitur (anksčiau taip važinėdavo nevalydamas iki sargo 20 s ir ilgiau)
+VALYT_PAKELTAS_MAKS = 8.0
 VALYT_VENGIMAS = 0.3  # tokia dalis kartų pamatęs priešpriešais atvažiuojantį sniego valytuvą apsisuka ir nesusiduria
 VALYT_VENGIMO_PERTRAUKA = 6.0  # s – tiek laiko po išvengimo kito priešpriešais atvažiuojančio nebevengia
 VALYT_ISIBEGEJIMAS = 0.7  # s – per tiek apsisukęs sniego valytuvas įsibėgėja iki visu greičio
@@ -2063,7 +2127,7 @@ LEDO_KAUPIASI = 0.1  # kokia dalis ant ledo nusileidusių snaigių prilimpa (kit
 SENIO_MOSIKAVIMAS = (("rankos", 0), ("mojuoja", 0), ("rankos", 1), ("mojuoja", 1))  # ledu slystančio senio rankos
 SENIO_SUOLIO_TIKIMYBE = 0.35  # kokia dalis priėjimų prie lango krašto baigiasi nušokimu (senis_nusoka)
 SENIO_SUOLIS = (100.0, 220.0)  # px/s (× mastelis): nušokimo greitis į šoną ir aukštyn
-SENIO_SPYRIO_TRUKME = 0.3  # s – kiek senis mosteli paspyręs bumbuliuką (seniai_spiria)
+SENIO_SPYRIO_TRUKME = 0.3  # s – kiek senis mosteli paspyręs žaisliuką (seniai_spiria)
 SENIO_SPYRIO_PERTRAUKA = (10.0, 20.0)  # s – po tiek tas pats senis vėl gali spirti
 SENIU_BALANSAS = 20.0  # s – kas tiek tikrinama, ar ne per daug senių ekrano apačioje (senis_iseiti)
 SENIO_GRIUVIMO_TIKIMYBE = 0.5  # kokia dalis slydimų ledu baigiasi pargriuvimu (jei slysta pakankamai ilgai)
@@ -2152,7 +2216,7 @@ def nuslinkti(h, a, b, riba, remia, ribos=None, atgal=False, po=None):
 
 
 def stumti_kauburi(h, d, c_galas, c_priekis, c_lo, c_hi, ilgis, H_maks, S, krastas=False, atmintis=None, griuti_iki=0.0,
-                   po=None, f=0.5):
+                   po=None, f=0.5, tankis=None):
     """Verstuvas nugramdo sniegą po savimi ir stumia jį priešais save krūva (h keičiamas vietoje).
     d – kryptis (±1), c_galas / c_priekis – verstuvo galinis ir priekinis (kuriame verstuvo priekis) stulpeliai,
     [c_lo, c_hi) – paviršius, ilgis – ankstesnės krūvos ilgis (stulpeliais prieš c_priekis), krastas – verstuvas pasiekė
@@ -2174,10 +2238,17 @@ def stumti_kauburi(h, d, c_galas, c_priekis, c_lo, c_hi, ilgis, H_maks, S, krast
     verstuvo priekio vietos, ne nuo stulpelio krašto). Netelpantis (ilgesnė viršaus dalis nei KRUVOS_VIRSAUS_ILGIS·H)
     sniegas – purslai, o pasiekus kraštą – pilamas per jį. griuti_iki – didžiausias galimas sniego aukštis: giliame
     sniege (giliau nei verstuvas) prieš verstuvą nelieka aukštesnės už jį sienos – kas virš jo, nugriūva šlaitu
-    (GRIUVIMO_NUOLYDIS) ir išbyra purslais."""
+    (GRIUVIMO_NUOLYDIS) ir išbyra purslais.
+    14.82: tankis – paviršiaus sniego tankiai (sniego_tankis): jau suslėgtas (palikta krūva) antrą kartą nebesislegia,
+    todėl kelis kartus stumiama ta pati krūva nebenyksta; paliktos krūvos stulpelių tankis įrašomas."""
     if not c_lo <= c_priekis < c_hi:
         return None
     atm = atmintis if atmintis is not None else {}
+    lieste_seni = []
+    if atm.get("kruvos_h") is not h:  # 14.83: kito paviršiaus (nukrito, perkeltas) krūva – čia nebaigiama ir netęsiama
+        atm["kruvos_pagrindai"] = atm["kruvos_priekis"] = atm["kruvos_P"] = None
+        atm["kruvos_V"] = 0.0
+    atm["kruvos_h"] = h
     ga, gb = (c_galas, c_priekis) if d > 0 else (c_priekis + 1, c_galas + 1)  # visai pravažiuoti stulpeliai
     ga, gb = max(ga, c_lo), min(gb, c_hi)
     f = min(1.0, max(0.0, f))
@@ -2186,8 +2257,23 @@ def stumti_kauburi(h, d, c_galas, c_priekis, c_lo, c_hi, ilgis, H_maks, S, krast
     nauja = ilgis == 0 or nauja_P
     pagr = {} if nauja else (atm.get("kruvos_pagrindai") or {})
     nust = {} if nauja else (atm.get("kruvos_nustatyta") or {})
+    if nauja and atm.get("kruvos_pagrindai"):
+        # 14.82: palikta krūva. Priekinio (verstuvo kertamo) stulpelio krūvoje skaičiuota tik dalis prieš verstuvą
+        # (1 − f), o nupieštas visas – paliekant likęs „paslėptas“ perteklius nebeatsiranda iš niekur
+        cf = atm.get("kruvos_priekis")
+        if cf is not None and cf[0] in atm["kruvos_pagrindai"] and 0 <= cf[0] < len(h):
+            b_ = atm["kruvos_pagrindai"][cf[0]]
+            if h[cf[0]] > b_:
+                h[cf[0]] = b_ + (h[cf[0]] - b_) * (1.0 - cf[1])
+                lieste_seni = [cf[0]]  # 14.83: perpiešti ir jį (gali būti toli už verstuvo)
+    if nauja and tankis is not None and atm.get("kruvos_pagrindai"):  # 14.82: palikta krūva – suslėgtas sniegas
+        for c, b_ in atm["kruvos_pagrindai"].items():
+            if 0 <= c < len(h) and h[c] > b_:
+                t0 = tankis.get(c)  # buvusio (po krūva) sniego tankis jo aukštyje b_
+                tb = 1.0 if t0 is None else t0[0] if b_ <= t0[1] or b_ <= 0 else (t0[1] * t0[0] + (b_ - t0[1])) / b_
+                tankis[c] = (min(TANKIS_MAKS, (b_ * tb + (h[c] - b_) * TANKIS_MAKS) / h[c]), h[c])
     V = 0.0 if nauja else atm.get("kruvos_V", 0.0)
-    lieste = [ga, gb - 1, c_priekis]
+    lieste = [ga, gb - 1, c_priekis] + lieste_seni
     for c, b_ in pagr.items():  # buvusi krūva: stulpeliai – vėl buvęs sniegas (krūva – kruvos_V); prisnigta – į krūvą
         if not c_lo <= c < c_hi:
             continue
@@ -2201,12 +2287,15 @@ def stumti_kauburi(h, d, c_galas, c_priekis, c_lo, c_hi, ilgis, H_maks, S, krast
         for c in range(max(c_lo, int(math.floor(Pa))), min(c_hi, int(math.ceil(Pb)))):
             dalis = min(Pb, c + 1) - max(Pa, c)
             if dalis > 0:
-                V += KRUVOS_SUSLEGIMAS * dalis * pagr.get(c, h[c])
+                susl = min(1.0, sniego_tankis(tankis, h, c) * KRUVOS_SUSLEGIMAS)  # 14.82: suslėgtas – nebesislegia
+                V += susl * dalis * pagr.get(c, h[c])
     atm["kruvos_P"] = P
     nugramdyta = 0.0
     for c in range(ga, gb):  # pravažiuoti – nugramdyti (jų sniegas jau krūvoje)
         nugramdyta += h[c]
         h[c] = 0.0
+        if tankis:
+            tankis.pop(c, None)
     # 14.17: pirmą kadrą (atsiradus, nuleidus verstuvą, langui pašokus) sniegas po korpusu į krūvą nededamas – 14.14
     # jį sudėjus krūva iškart išdygdavo visu dydžiu (peržiūroje kas kartą, ekrane – nuleidus verstuvą už senio);
     # tik pažymima perpiešti (grąžinama ne None)
@@ -2274,6 +2363,10 @@ def stumti_kauburi(h, d, c_galas, c_priekis, c_lo, c_hi, ilgis, H_maks, S, krast
     else:
         V = 0.0
     atm["kruvos_pagrindai"], atm["kruvos_nustatyta"], atm["kruvos_V"] = nauji, nustatyta, V
+    atm["kruvos_priekis"] = (c_priekis, f)
+    # 14.90: tikslus pleištas piešimui (kruvos_tiksliai) – stulpelių vidurkiais interpoliuotas paviršius prie verstuvo
+    # drebėjo, nes kertamo stulpelio vidurkis kinta su f
+    atm["kruvos_pleistas"] = (p, H_maks, P * S, d, time.perf_counter()) if nauji else None
     ilgis_n = max([(c - c_priekis) * d for c in nauji], default=0)
     griuvo, g_iki = griuti_pries_verstuva(h, d, c_priekis, c_lo, c_hi, H_maks, S, griuti_iki, po)
     if griuvo > 0:
@@ -2282,9 +2375,63 @@ def stumti_kauburi(h, d, c_galas, c_priekis, c_lo, c_hi, ilgis, H_maks, S, krast
         for c in nauji:
             nauji[c] = min(nauji[c], h[c])
             nustatyta[c] = h[c]
-    if V <= 0.05 and griuvo <= 0 and ilgis == 0 and pilti <= 0 and perteklius <= 0 and nugramdyta <= 0:
+    if V <= 0.05 and griuvo <= 0 and ilgis == 0 and pilti <= 0 and perteklius <= 0 and nugramdyta <= 0 \
+            and not lieste_seni:  # 14.84: ir paliktos krūvos priekinis stulpelis – perpiešti
         return None
     return ilgis_n, pilti, perteklius, max(c_lo, min(lieste) - 1), min(c_hi, max(lieste) + 2)
+
+
+def kruvos_interp(v, vk, vd, S):
+    """Stumiamos krūvos stulpelio aukščiai kas 1 px – tiesiškai tarp stulpelių vidurių (v – stulpelio, vk / vd – kaimynų)."""
+    rez = []
+    for i in range(S):
+        t_ = (i + 0.5) / S - 0.5
+        rez.append(v + (vd - v) * t_ if t_ >= 0 else v + (v - vk) * t_)
+    return rez
+
+
+def kruvos_px_aukstis(valytuvai, h, q, S, v, vk, vd):
+    """14.92: stulpelio q aukščiai kas 1 px: tikslus pleištas (kruvos_tiksliai), jei jis nenukrypsta nuo tolydaus
+    (interpoliuoto) paviršiaus daugiau kaip 1 px, kitaip – interpoliuotas. 14.90–14.91 tikslus pleištas su stulpelio
+    pataisa kai kur virsdavo „pjūklu“ (kiekvienas stulpelis – atskiras dantukas)."""
+    ip = kruvos_interp(v, vk, vd, S)
+    t = kruvos_tiksliai(valytuvai, h, q, S) if valytuvai else None
+    if t is None or any(abs(a_ - b_) > 1.0 for a_, b_ in zip(t, ip)):
+        return ip
+    return t
+
+
+def kruvos_tiksliai(valytuvai, h, q, S):
+    """14.90: stumiamos krūvos stulpelio q aukščiai kiekvienam px [S] iš tikslaus pleišto (stumti_kauburi
+    kruvos_pleistas), arba None (ne šio valytuvo krūva / stulpelis jau kitoks – snigo daug, nugriuvo, apkirpta krašte).
+    Interpoliuojant tarp stulpelių vidurių paviršius prie verstuvo sienelės drebėdavo 1 px: kertamo stulpelio vidurkis
+    kinta su verstuvo padėtimi stulpelyje (pjūklu ~0,7 px)."""
+    dabar = time.perf_counter()
+    for e in valytuvai:
+        pl = e.get("kruvos_pleistas")
+        if pl is None or e.get("kruvos_h") is not h:
+            continue
+        # 14.91: tik ką tik (šį kadrą) stumiama krūva – valytuvui pakėlus verstuvą, apsisukus ar dingus krūva slenka ir
+        # tirpsta, o senas pleištas ją piešdavo lygią, kol stulpeliai nenukrypdavo per 1 px – tada „tarkuodavo“
+        if e["busena"] != "vaziuoja" or e.get("verstuvas", 0.0) > 0 or e.get("atgal", 0) > 0 \
+                or e.get("pauze", 0.0) > 0 or dabar - pl[4] > 0.1:
+            continue  # 14.93: kitas valytuvas gali stumti (14.91 grąžindavo None – išjungdavo ir jį)
+        pagr = e.get("kruvos_pagrindai") or {}
+        if q not in pagr:
+            continue
+        p, H, siena, d = pl[:4]
+        b0 = pagr[q]
+        xa = q * S  # stulpelio pradžia paviršiaus koordinatėmis
+        u0, u1 = d * (xa - siena), d * (xa + S - siena)
+        u0, u1 = max(0.0, min(u0, u1)), max(0.0, max(u0, u1))
+        if u1 <= u0:
+            return None
+        v = sum(kruvos_pleistas(p, H, u0 + (u1 - u0) * (i + 0.5) / 4) for i in range(4)) / 4
+        delta = h[q] - max(b0, v)
+        if abs(delta) > 0.5:
+            return None
+        return [max(b0, kruvos_pleistas(p, H, max(0.0, d * (xa + i + 0.5 - siena)))) + delta for i in range(S)]
+    return None
 
 
 def kruvos_volo_taskai(kel, S, siena, d, x_val, ilgis_st, q):
@@ -2663,14 +2810,14 @@ class Patarimas:
 
 
 class PaveikslelioJungiklis:
-    """Pixel art paveikslėlis kaip varnelė (bumbuliukų raštai ir spalvos). Pažymėtas – ryškus, tamsiu rėmeliu;
-    nepažymėtas – išblukęs į skilties foną; papilkėjęs (išjungus bumbuliukus) – dar labiau išblukęs.
+    """Pixel art paveikslėlis kaip varnelė (žaisliukų raštai ir spalvos). Pažymėtas – ryškus, tamsiu rėmeliu;
+    nepažymėtas – išblukęs į skilties foną; papilkėjęs (išjungus žaisliukus) – dar labiau išblukęs.
     state() – kaip ttk valdiklio, kad jį papilkintų tos pačios taisyklės (valdiklio_busena)."""
 
     def __init__(self, drobe, v, tinklas, fonas, remelis, langelis=2):
         self.drobe = self.master = drobe
-        L = self.L = langelis  # 13.70: langelio dydis, px (bumbuliukų paveikslėliai – 1 px, kaip ekrane)
-        # tinklelis apkerpamas iki paties piešinio ir centruojamas drobėje (bumbuliuko tinklelyje jis ne per vidurį:
+        L = self.L = langelis  # 13.70: langelio dydis, px (žaisliukų paveikslėliai – 1 px, kaip ekrane)
+        # tinklelis apkerpamas iki paties piešinio ir centruojamas drobėje (žaisliuko tinklelyje jis ne per vidurį:
         # viršuje kepurėlė ir kilputė, apačioje ir dešinėje – tuščios paraštės)
         eil = [y for y, e in enumerate(tinklas) if any(e)]
         stulp = [x for e in tinklas for x, c in enumerate(e) if c]
@@ -3118,12 +3265,10 @@ SKILTIES_IKONOS = {
     # nuvalyti: šluota
     "nuvalyti": lambda x, y: (_atkarpa(x, y, 14, 1.5, 8.2, 8.2, 1.7)
                               or _ivaizdis(x, y, [(5.4, 6.6), (10.8, 10.2), (8.6, 14.6), (1.8, 11.4)])),
-    "paleisti": lambda x, y: _ivaizdis(x, y, [(4.5, 2.5), (4.5, 13.5), (13.5, 8)]),  # ▶
     # žiburėlis dabar: keturspindė žvaigždelė (kaip ekrane) – du siauri rombai ir platesnė šerdis
     "ziburelis": lambda x, y: (_ivaizdis(x, y, [(8, 0.5), (10, 8), (8, 15.5), (6, 8)])
                                or _ivaizdis(x, y, [(0.5, 8), (8, 6), (15.5, 8), (8, 10)])
                                or _ivaizdis(x, y, [(8, 4.5), (11.5, 8), (8, 11.5), (4.5, 8)])),
-    "sustabdyti": lambda x, y: 4 <= x <= 12 and 4 <= y <= 12,  # ■
 }
 
 
@@ -3171,12 +3316,6 @@ def suvokiamas_sviesumas(spalva):
     """13.58: kaip šviesi atrodo spalva 0…1 (Rec. 709 svoriai; buvo paprastas R, G, B vidurkis – sodrioms spalvoms
     klystų). Dabartiniams skilčių fonams tamsaus / šviesaus teksto riba nepasikeitė."""
     return (0.2126 * int(spalva[1:3], 16) + 0.7152 * int(spalva[3:5], 16) + 0.0722 * int(spalva[5:7], 16)) / 255
-
-
-def minutes_valandomis(m):
-    """13.80: 90 → „= 1 val. 30 min“ (fejerverkų intervalui)."""
-    h, m = divmod(int(m), 60)
-    return ("= " + T("{h} val.").format(h=h) + (" " + T("{m} min").format(m=m) if m else ""))
 
 
 def _maisyti(a, b, dalis):
@@ -3355,7 +3494,9 @@ def girliandos_lemputes_tinklelis(spalva, lygis, kryptis, blyksnis=0):
     sviesi = GIRL_SPALVOS[spalva]
     tamsi = _maisyti(sviesi, NAKTIES_SESELIS, 0.7)
     d = lygis / (GIRL_LYGIAI - 1)
-    silt = 0.35 * d * (1 - d) * 4 * 0.5 if GIRL_SILTAS else 0.0  # 13.52: ledinės – blėsta be kaitrinio atspalvio
+    # 14.76: vėstantis siūlelis (Planko dėsnis) šiltėja iki pat užgesimo – didžiausias oranžinis atspalvis prie d ≈ 0,13
+    # (buvo simetriškas apie 0,5 ir silpniausiai šviečiant vėl dingdavo); didžiausia vertė ta pati (0,175)
+    silt = 0.4263 * (1 - d) ** 2 * d ** 0.3 if GIRL_SILTAS else 0.0  # 13.52: ledinės – blėsta be kaitrinio atspalvio
     stiklas = _maisyti_sviesa(_maisyti(tamsi, "#ff7a1a", silt), sviesi, d) if d < 1 else sviesi  # 13.58: šviesoje
     sp = {"k": GIRL_LAIDAS, "C": stiklas,
           "l": _maisyti(stiklas, "#ffffff", 0.12 + 0.1 * d),
@@ -3893,29 +4034,29 @@ def sukurti_piks_egle(x, y, aukstis, rnd, sab=2):
             "ribos": (x0 - 1, y0 - 1, x0 + round(plotis * s) + 1, int(y) + 1), "mirk": naujas_mirksejimas(rnd, lemp)}
 
 
-# ---------------------------------------------------------------- pixel art riedantys bumbuliukai
-BUMBULU_SPALVOS = (("#e63946", "#9e1b24", "#ff9aa0"), ("#2fa84f", "#196b2f", "#9ae6ad"),
+# ---------------------------------------------------------------- pixel art riedantys žaisliukai
+ZAISLIUKU_SPALVOS = (("#e63946", "#9e1b24", "#ff9aa0"), ("#2fa84f", "#196b2f", "#9ae6ad"),
                    ("#f4b400", "#a87400", "#ffe08a"), ("#3a86ff", "#1d4fb0", "#a3c6ff"),
                    ("#9b5de5", "#5c2e9e", "#d3b3f7"), ("#c9d1db", "#7d8896", "#ffffff"),
                    ("#ff6fa8", "#b0306a", "#ffc0da"), ("#2a9d8f", "#16645b", "#86e3d8"),
                    ("#f77f00", "#a34f00", "#ffc078"), ("#8d1b3d", "#55102a", "#d77a97"),
                    ("#7cc6f0", "#3f86b5", "#d9f1ff"), ("#f3e04a", "#a8960f", "#fff8b8"),
                    ("#ece6dc", "#a9a093", "#ffffff"), ("#24477a", "#12243f", "#7c9fd1"))  # pagrindinė, šešėlis, blizgesys
-# šviesūs bumbuliukai (auksinis, sidabrinis, žydras, citrininis, perlinis) – su raudona juosta, kiti – su kreminė
-BUMBULU_RAUDONA_JUOSTA = frozenset((2, 5, 10, 11, 12))
-BUMBULU_SIDABRINE_KEPURE = frozenset((2, 8, 11))  # auksinis, oranžinis, citrininis – auksinė kepurėlė susilietų
+# šviesūs žaisliukai (auksinis, sidabrinis, žydras, citrininis, perlinis) – su raudona juosta, kiti – su kreminė
+ZAISLIUKU_RAUDONA_JUOSTA = frozenset((2, 5, 10, 11, 12))
+ZAISLIUKU_SIDABRINE_KEPURE = frozenset((2, 8, 11))  # auksinis, oranžinis, citrininis – auksinė kepurėlė susilietų
 # Nustatymuose spalvos – dviem eilėmis: šiltos (raudonos–geltonos, perlinė), šaltos (žalios–mėlynos, violetinė,
-# sidabrinė). Indeksai nustatymuose – BUMBULU_SPALVOS tvarka (ji nekeičiama, kad seni nustatymai liktų teisingi)
-BUMBULU_SPALVU_TVARKA = (0, 9, 6, 8, 2, 11, 12, 1, 7, 10, 3, 13, 4, 5)
-BUMBULU_SNIEGAS = PUSNU_SPALVOS[0]  # sniego spalva bumbuliuko atšvaite
-BUMBULU_SPALVU_PAVADINIMAI = ("Raudona", "Žalia", "Auksinė", "Mėlyna", "Violetinė", "Sidabrinė", "Rožinė", "Turkio",
+# sidabrinė). Indeksai nustatymuose – ZAISLIUKU_SPALVOS tvarka (ji nekeičiama, kad seni nustatymai liktų teisingi)
+ZAISLIUKU_SPALVU_TVARKA = (0, 9, 6, 8, 2, 11, 12, 1, 7, 10, 3, 13, 4, 5)
+ZAISLIUKU_SNIEGAS = PUSNU_SPALVOS[0]  # sniego spalva žaisliuko atšvaite
+ZAISLIUKU_SPALVU_PAVADINIMAI = ("Raudona", "Žalia", "Auksinė", "Mėlyna", "Violetinė", "Sidabrinė", "Rožinė", "Turkio",
                               "Oranžinė", "Bordo", "Žydra", "Citrininė", "Perlinė", "Tamsiai mėlyna")
 # Raštai – stambūs, sukantis pikseliuose beveik nekintantys: taškai, žvaigždės, zigzagas ir kiti smulkūs raštai
 # vis keitė formą (12.28 jų atsisakyta; 21 raštas peržiūrėtas riedantis – palikti šie keturi)
-BUMBULU_RASTAI = ("vienspalvis", "juosta", "dvispalvis", "apsnigtas")
-BUMBULU_RASTU_PAVADINIMAI = ("Lygus", "Juosta", "Dvispalvis", "Apsnigtas viršus")
-BUMBULU_KADRAI = 8  # sukimosi kadrai
-BUMBULU_BLYKSNIAI = 3  # pradingimo / atsiradimo žiežirbų kadrai
+ZAISLIUKU_RASTAI = ("vienspalvis", "juosta", "dvispalvis", "apsnigtas")
+ZAISLIUKU_RASTU_PAVADINIMAI = ("Lygus", "Juosta", "Dvispalvis", "Apsnigtas viršus")
+ZAISLIUKU_KADRAI = 8  # sukimosi kadrai
+ZAISLIUKU_BLYKSNIAI = 3  # pradingimo / atsiradimo žiežirbų kadrai
 
 
 def _rasto_taskas(rastas, xr, yr, R):
@@ -3946,36 +4087,36 @@ def atkarpa_kerta(x0, y0, x1, y1, l, t, r, b):
     return True
 
 
-# 13.68: bumbuliukų dydis – 8 padėtys (buvo % 40–150). Dydžiai % – tik norimam skersmeniui; piešiama sveiku
-# langeliu (bumbulo_matmenys), todėl kiekviena padėtis – graži (tarpiniai % duodavo grubų tinklelį)
-BUMBULU_DYDZIAI = (74, 87, 100, 112, 125, 150, 175, 200)
-BUMBULU_R_MAKS = 40  # 13.72: 1080p 8-oje padėtyje R iki 30, 4K – iki 37
+# 13.68: žaisliukų dydis – 8 padėtys (buvo % 40–150). Dydžiai % – tik norimam skersmeniui; piešiama sveiku
+# langeliu (zaisliuko_matmenys), todėl kiekviena padėtis – graži (tarpiniai % duodavo grubų tinklelį)
+ZAISLIUKU_DYDZIAI = (74, 87, 100, 112, 125, 150, 175, 200)
+ZAISLIUKU_R_MAKS = 40  # 13.72: 1080p 8-oje padėtyje R iki 30, 4K – iki 37
 
 
-def bumb_dydzio_proc(lygis):
-    """Bumbuliukų padėtis 1–8 → % (BUMBULU_DYDZIAI)."""
-    return BUMBULU_DYDZIAI[max(1, min(len(BUMBULU_DYDZIAI), int(lygis))) - 1]
+def zaisl_dydzio_proc(lygis):
+    """Žaisliukų padėtis 1–8 → % (ZAISLIUKU_DYDZIAI)."""
+    return ZAISLIUKU_DYDZIAI[max(1, min(len(ZAISLIUKU_DYDZIAI), int(lygis))) - 1]
 
 
-def bumb_lygis_is_proc(proc):
+def zaisl_lygis_is_proc(proc):
     """Senas nustatymas % (10–200) → artimiausia padėtis 1–8."""
-    return min(range(len(BUMBULU_DYDZIAI)), key=lambda i: abs(BUMBULU_DYDZIAI[i] - proc)) + 1
+    return min(range(len(ZAISLIUKU_DYDZIAI)), key=lambda i: abs(ZAISLIUKU_DYDZIAI[i] - proc)) + 1
 
 
-def bumbulo_matmenys(R0, P, dydis):
-    """(sveikas pikselis Pb, spindulys R langeliais, langelis Pf) bumbuliukui, kurio „įprastas“ spindulys R0
+def zaisliuko_matmenys(R0, P, dydis):
+    """(sveikas pikselis Pb, spindulys R langeliais, langelis Pf) žaisliukui, kurio „įprastas“ spindulys R0
     (5–7), esant ekrano pikseliui P ir dydžiui dydis %. 13.72: langelis Pb – vienas visoms padėtims tame ekrane
     (round(P / 2): 1080p – 1 px, 1440p, 4K – 2 px), R – pagal norimą rutulio skersmenį. Tada visų padėčių
     piešinys vienodai smulkus, keičiasi tik dydis (13.69–13.71 langelis peršokdavo 1 → 2 px tarp padėčių)."""
     D = (2 * R0 + 1) * P * dydis / 100  # norimas paties rutulio skersmuo (be kepurėlės ir kilputės), px
     Pb = max(1, int(round(P / 2)))
-    R = max(3, min(BUMBULU_R_MAKS, int(round((D / Pb - 1) / 2))))
+    R = max(3, min(ZAISLIUKU_R_MAKS, int(round((D / Pb - 1) / 2))))
     return Pb, R, float(Pb)
 
 
 @functools.lru_cache(maxsize=64)
-def _bumbulo_geometrija(R, n, riba):
-    """13.76: bumbulo_tinklelio dalis, nepriklausanti nuo kadro ir spalvos: kiekvienam rutulio langeliui –
+def _zaisliuko_geometrija(R, n, riba):
+    """13.76: zaisliuko_tinklelio dalis, nepriklausanti nuo kadro ir spalvos: kiekvienam rutulio langeliui –
     (x, y, dx, dy, tonas 0–3, viršutinis sluoksnis: 0 – nėra, 1 – sniego atšvaitas, 2 – lango atspindys,
     3 – baltas blizgesys, 4 – kontūras). Vėlesnis sluoksnis uždengia ankstesnį – kaip anksčiau eilės tvarka."""
     c = n / 2
@@ -4008,17 +4149,17 @@ def _bumbulo_geometrija(R, n, riba):
     return tuple(rez)
 
 
-@functools.lru_cache(maxsize=512)  # perkuriant sąsają (kalba) ir bumbuliukus – tie patys tinkleliai (~2 KB vienas)
-def bumbulo_tinklelis(R, spalva, rastas, kadras, langelis=None, kilpute=False):
+@functools.lru_cache(maxsize=512)  # perkuriant sąsają (kalba) ir žaisliukus – tie patys tinkleliai (~2 KB vienas)
+def zaisliuko_tinklelis(R, spalva, rastas, kadras, langelis=None, kilpute=False):
     """Pixel art žaisliukas-burbulas: raštas ir kepurėlė sukasi kartu su juo, blizgesys lieka vietoje.
     langelis – tinklelio kraštinė (kad mažesni pradingimo kadrai būtų tame pačiame dydyje); kilpute – su vieline
-    kilpute už kepurėlės (tinklelis 1 langeliu platesnis iš visų pusių – bumbulo_krastine)."""
-    pagr, tamsi, sviesi = BUMBULU_SPALVOS[spalva]
-    puosimas = "#d62828" if spalva in BUMBULU_RAUDONA_JUOSTA else "#fff4d6"
-    k = kadras * 2 * math.pi / BUMBULU_KADRAI
+    kilpute už kepurėlės (tinklelis 1 langeliu platesnis iš visų pusių – zaisliuko_krastine)."""
+    pagr, tamsi, sviesi = ZAISLIUKU_SPALVOS[spalva]
+    puosimas = "#d62828" if spalva in ZAISLIUKU_RAUDONA_JUOSTA else "#fff4d6"
+    k = kadras * 2 * math.pi / ZAISLIUKU_KADRAI
     cs, sn = math.cos(k), math.sin(k)
     # 13.91: be kilputės – irgi vietos didelei kepurėlei (R ≥ 11: 4 × 4; buvo 2 * R + 5 – virš rutulio tik 2 eilutės)
-    n = langelis or (bumbulo_krastine(R) if kilpute else 2 * R + 5 + 2 * (bumbulo_kepures_dydis(R) - 2))
+    n = langelis or (zaisliuko_krastine(R) if kilpute else 2 * R + 5 + 2 * (zaisliuko_kepures_dydis(R) - 2))
     c = n / 2
     t = [[None] * n for _ in range(n)]
     # Stiklas: keturi tonai pagal rutulio normalę (šviesa iš viršaus kairės), lango atspindžio lankas ir
@@ -4026,20 +4167,20 @@ def bumbulo_tinklelis(R, spalva, rastas, kadras, langelis=None, kilpute=False):
     # rutulio apačią; kaustika – šviesos „blynas“ – tiktų tik skaidriam burbului, o šitie nepermatomi).
     tonai = (tamsi, _maisyti(pagr, tamsi, 0.45), pagr, _maisyti(pagr, sviesi, 0.45))
     # 13.58: sniego atšvaitas stikle – šviesų suma (tiesinėje šviesoje), ne baitų vidurkis
-    atsvaitas, puos_seselis = _maisyti_sviesa(pagr, BUMBULU_SNIEGAS, 0.45), _maisyti(puosimas, tamsi, 0.45)
+    atsvaitas, puos_seselis = _maisyti_sviesa(pagr, ZAISLIUKU_SNIEGAS, 0.45), _maisyti(puosimas, tamsi, 0.45)
     riba = R if R <= 4 else R - 0.2  # mažiems – klasikinis pixel art apskritimas (8 px: 4-6-8-8-8-8-6-4)
-    # auksiniam bumbuliukui – sidabrinė kepurėlė (auksinė su juo susiliedavo)
-    kepure = bumbulo_kepure(spalva)
+    # auksiniam žaisliukui – sidabrinė kepurėlė (auksinė su juo susiliedavo)
+    kepure = zaisliuko_kepure(spalva)
     # Kepurėlė – 2 × 2 langeliai (centras langelių sandūroje, todėl plotis tik lyginis): 4 × 3, kaip 12.23–12.27,
     # atrodė per didelė (seniau, kai centras buvo langelio viduryje, – 3 × 2)
 
     # 13.76: viskas, kas nuo sukimosi nepriklauso (tonas, kontūras, atšvaitas, atspindys, blizgesys), – iš
-    # _bumbulo_geometrija (kartą R ir n deriniui); kiekvienam kadrui skaičiuojamas tik raštas (buvo ~5 ms kadrui)
+    # _zaisliuko_geometrija (kartą R ir n deriniui); kiekvienam kadrui skaičiuojamas tik raštas (buvo ~5 ms kadrui)
     virsus = {1: atsvaitas, 2: sviesi, 3: "#ffffff", 4: tamsi}
     su_rastu = R >= 3
     apsnigtas = rastas == "apsnigtas"
-    sviesus = spalva in BUMBULU_RAUDONA_JUOSTA
-    for x, y, dx, dy, tonas, ant in _bumbulo_geometrija(R, n, riba):
+    sviesus = spalva in ZAISLIUKU_RAUDONA_JUOSTA
+    for x, y, dx, dy, tonas, ant in _zaisliuko_geometrija(R, n, riba):
         if ant:
             t[y][x] = virsus[ant]
             continue
@@ -4049,7 +4190,7 @@ def bumbulo_tinklelis(R, spalva, rastas, kadras, langelis=None, kilpute=False):
             if _rasto_taskas(rastas, xr, yr, R):
                 if apsnigtas:  # 13.50: sniegas – tikro sniego spalvos (buvo raudonas / kreminis)
                     spalva_px = SNIEGAS if tonas >= 2 else SNIEGO_SESELIS
-                    # šviesiems bumbuliukams – plonas sniego kontūras apačioje, kad sniegas nesusilietų su stiklu
+                    # šviesiems žaisliukams – plonas sniego kontūras apačioje, kad sniegas nesusilietų su stiklu
                     if sviesus and not _rasto_taskas(rastas, xr, yr + 1, R):  # 13.53: „apačia“ sukasi kartu
                         spalva_px = SNIEGO_KONTURAS
                 else:
@@ -4062,7 +4203,7 @@ def bumbulo_tinklelis(R, spalva, rastas, kadras, langelis=None, kilpute=False):
         # iš visų 2 × 2 vietų prie rutulio krypties ašies – ta, kuri įsistato į kontūro laiptelį (daugiausia bendrų
         # kraštinių su rutuliu), o ne remiasi vien kampu; po to – arčiausia ašies. Rutulio (ir jo kontūro) neuždengia
         ux, uy, vieta, geriausia = sn, -cs, (), None
-        kd = bumbulo_kepures_dydis(R)
+        kd = zaisliuko_kepures_dydis(R)
         for by in range(n - kd + 1):
             for bx in range(n - kd + 1):
                 mx, my = bx + (kd + 1) / 2 - c, by + (kd + 1) / 2 - c  # kvadratėlio vidurys (dx, dy sistemoje)
@@ -4081,7 +4222,7 @@ def bumbulo_tinklelis(R, spalva, rastas, kadras, langelis=None, kilpute=False):
             t[y][x] = kepure[(i % kd) >= kd // 2]  # kairė pusė šviesesnė
         if kilpute and vieta:
             # vielinė kilputė – 1 tamsesnis langelis už kepurėlės rutulio ašies kryptimi (arčiausiai ašies);
-            # taip bumbuliukas iš karto atpažįstamas kaip eglutės žaisliukas
+            # taip žaisliukas iš karto atpažįstamas kaip kalėdinė eglutės puošmena
             mx = sum(x for x, _ in vieta) / len(vieta) + 0.5
             my = sum(y for _, y in vieta) / len(vieta) + 0.5
             pus = kd / 2
@@ -4131,32 +4272,32 @@ class TingusSarasas:
         return v
 
 
-BUMBULU_KEPURES = (("#e8edf2", "#8a96a5"), ("#f2c94c", "#c99a00"))  # sidabrinė, auksinė: šviesi, tamsi
+ZAISLIUKU_KEPURES = (("#e8edf2", "#8a96a5"), ("#f2c94c", "#c99a00"))  # sidabrinė, auksinė: šviesi, tamsi
 
 
-def bumbulo_kepure(spalva):
+def zaisliuko_kepure(spalva):
     """13.58: kepurėlės spalvos (vienoje vietoje – piešinys ir šukės): auksiniam ir pan. – sidabrinė."""
-    return BUMBULU_KEPURES[spalva not in BUMBULU_SIDABRINE_KEPURE]
+    return ZAISLIUKU_KEPURES[spalva not in ZAISLIUKU_SIDABRINE_KEPURE]
 
 
-def bumbulo_kepures_dydis(R):
+def zaisliuko_kepures_dydis(R):
     """13.72: kepurėlės kraštinė langeliais – didesniems rutuliams 4 × 4 (2 × 2 prie R 14–30 buvo vos taškelis)."""
-    return 2 if R < BUMBULU_DIDELE_KEPURE else 4
+    return 2 if R < ZAISLIUKU_DIDELE_KEPURE else 4
 
 
-BUMBULU_DIDELE_KEPURE = 11
+ZAISLIUKU_DIDELE_KEPURE = 11
 
 
-def bumbulo_krastine(R):
-    """Ekrano bumbuliuko tinklelio kraštinė: rutulys, kepurėlė ir kilputė (12.46: +2 langeliai kilputei;
+def zaisliuko_krastine(R):
+    """Ekrano žaisliuko tinklelio kraštinė: rutulys, kepurėlė ir kilputė (12.46: +2 langeliai kilputei;
     13.72–13.73: didelei kepurėlei ir jos kilputei – dar +6)."""
-    return 2 * R + 7 + 3 * (bumbulo_kepures_dydis(R) - 2)  # 13.73: + 6 – „Π“ kilputė 2 langelių aukščio
+    return 2 * R + 7 + 3 * (zaisliuko_kepures_dydis(R) - 2)  # 13.73: + 6 – „Π“ kilputė 2 langelių aukščio
 
 
 @functools.lru_cache(maxsize=None)
 def blyksnio_tinklelis(n, kadras, var=0):
-    """Žiežirbos, kai bumbuliukas pradingsta ar atsiranda: blyksnis centre, paskui tolstantys taškeliai.
-    13.55: var (0…BUMBULU_VARIANTAI-1) – blyksnis „+“ ar „×“, spinduliai pasukti 22,5°, spalvos sukeistos
+    """Žiežirbos, kai žaisliukas pradingsta ar atsiranda: blyksnis centre, paskui tolstantys taškeliai.
+    13.55: var (0…ZAISLIUKU_VARIANTAI-1) – blyksnis „+“ ar „×“, spinduliai pasukti 22,5°, spalvos sukeistos
     (anksčiau visada vienodai)."""
     t = [[None] * n for _ in range(n)]
     c = n // 2
@@ -4187,34 +4328,34 @@ def blyksnio_tinklelis(n, kadras, var=0):
     return tuple(tuple(e) for e in t)
 
 
-BUMBULU_DINGIMAI = ("susitraukia", "suduzta", "istirpsta", "isminga")
-BUMBULU_DINGIMU_PAVADINIMAI = ("Susitraukia", "Sudūžta", "Ištirpsta", "Įsminga")  # „Įsminga“ – į sniegą
-BUMBULU_DINGIMU_TEKSTAI = (  # patarimai – kaip pradingsta ir kaip tada atsiranda kitur
+ZAISLIUKU_DINGIMAI = ("susitraukia", "suduzta", "istirpsta", "isminga")
+ZAISLIUKU_DINGIMU_PAVADINIMAI = ("Susitraukia", "Sudūžta", "Ištirpsta", "Įsminga")  # „Įsminga“ – į sniegą
+ZAISLIUKU_DINGIMU_TEKSTAI = (  # patarimai – kaip pradingsta ir kaip tada atsiranda kitur
     "Susitraukia ir dingsta su žiežirbomis; kitur blyksteli ir išauga.",
     "Sudūžta į šukes (jos pagulėjusios pamirksi ir dingsta); kitur naujas nukrenta iš dangaus ir atšoka.",
     "Ištirpsta – taškai išnyksta po vieną; kitur taip pat po vieną susidaro.",
     "Įsminga į sniegą; kitur išnyra iš sniego.")
 # kaip atsiranda, jei įjungtas atitinkamas dingimas (sudužęs – nukrenta iš dangaus)
-BUMBULU_ATSIRADIMAI = frozendict({"susitraukia": "isauga", "suduzta": "nukrenta", "istirpsta": "susidaro",
+ZAISLIUKU_ATSIRADIMAI = frozendict({"susitraukia": "isauga", "suduzta": "nukrenta", "istirpsta": "susidaro",
                        "isminga": "isnyra"})
 TIRPIMO_KADRAI = 6
 
 
-def bumbulo_animacijos_trukme(anim, R):
-    """Kiek trunka dingimas ar atsiradimas (ekrane ir peržiūroje – tas pats). R – bumbuliuko spindulys langeliais."""
-    return {"susitraukia": 0.06 * (R - 1) + 0.08 * BUMBULU_BLYKSNIAI, "suduzta": 0.16, "istirpsta": 0.5,
+def zaisliuko_animacijos_trukme(anim, R):
+    """Kiek trunka dingimas ar atsiradimas (ekrane ir peržiūroje – tas pats). R – žaisliuko spindulys langeliais."""
+    return {"susitraukia": 0.06 * (R - 1) + 0.08 * ZAISLIUKU_BLYKSNIAI, "suduzta": 0.16, "istirpsta": 0.5,
             "isminga": 0.6, "isauga": 0.08 + 0.06 * (R - 1), "susidaro": 0.5, "isnyra": 0.6}[anim]
 
 
-BUMBULU_VARIANTAI = 8  # 13.55: tiek žiežirbų ir tirpimo tvarkos variantų (kaskart atsiradus – kitas)
-BUMBULU_SU_KADRAIS = frozenset(("susitraukia", "suduzta", "istirpsta", "isauga", "susidaro"))  # 13.66: + sudūžta  # naudoja žiežirbas / tirpimą
+ZAISLIUKU_VARIANTAI = 8  # 13.55: tiek žiežirbų ir tirpimo tvarkos variantų (kaskart atsiradus – kitas)
+ZAISLIUKU_SU_KADRAIS = frozenset(("susitraukia", "suduzta", "istirpsta", "isauga", "susidaro"))  # 13.66: + sudūžta  # naudoja žiežirbas / tirpimą
 
 
-@functools.lru_cache(maxsize=4096)  # 13.57: × BUMBULU_VARIANTAI (buvo 512)
+@functools.lru_cache(maxsize=4096)  # 13.57: × ZAISLIUKU_VARIANTAI (buvo 512)
 def tirpimo_tinklelis(R, spalva, rastas, lygis, var=0):
     """Burbulas, iš kurio atsitiktine (bet pastovia) tvarka dingsta pikseliai – „ištirpimas“. 13.55: var – kita
-    tvarka (kitaip kiekvienas to paties dydžio bumbuliukas tirpdavo lygiai taip pat)."""
-    t = [list(e) for e in bumbulo_tinklelis(R, spalva, rastas, 0, kilpute=True)]
+    tvarka (kitaip kiekvienas to paties dydžio žaisliukas tirpdavo lygiai taip pat)."""
+    t = [list(e) for e in zaisliuko_tinklelis(R, spalva, rastas, 0, kilpute=True)]
     riba = (lygis + 1) / (TIRPIMO_KADRAI + 1)
     for y, eil in enumerate(t):
         for x in range(len(eil)):
@@ -4349,13 +4490,24 @@ KAUBURIO_SLUGIMAS = 0.25  # px/s (× mastelis) – tiek per sekundę nuslūgsta 
 
 KOPU_PERNESIMAS = 0.7       # 13.37: kokia dalis kopai pasislinkus nukirpto sniego nunešama pavėjui (sniego_vejas)
 KOPU_NESIMO_ATSTUMAS = 80   # stulpelių – toliau nenunešta išpustoma
+# 14.73: kopos slenka kas 0,5 s (buvo kas 2 s – pernešamas sniegas iškart užpildavo pavėjinę keteros pusę ~3 px, o šlaitų
+# slūgimas per 2 s ją vėl nuleisdavo: keteros „alsavo“), pernešamas sniegas nusėda ne statesniu nei SNIEGO_NUOLYDIS šlaitu
+KOPU_SLINKIMO_TARPAS = 0.5  # s
+# 14.74: kopos pavėjui nebeslenka (buvo 0,05 – vėjo px/s dalis). Slinkdamos jos nematomai nukirsdavo priešvėjinį šlaitą
+# ir supildavo pavėjinį: modelyje (vėjas 4) taip per sekundę perkelta ~1,3× daugiau sniego nei atnešė snygis, todėl
+# pusnys judėjo ten, kur snaigės nekrito. Dabar sniegas keičiasi tik nuo snaigių, matomų pustomų dalelių ir šlaitų slūgimo
+KOPU_SLINKIMO_GREITIS = 0.0
+SNIEGO_NUOLYDIS = 1.3       # px tarp gretimų stulpelių (~23°) – statesni šlaitai pamažu nuslūgsta (sniego_vejas)
 
 
-def nusodinti(h, c, kiekis, maks, krastai=False, profilis=None, sust=None):
+def nusodinti(h, c, kiekis, maks, krastai=False, profilis=None, sust=None, remia=None):
     """Snaigė nusėda; profilis – kiekvieno stulpelio didžiausio aukščio dalis (kopos), kad sniegas
     niekada nevirstų lygia juosta. sust – sniego valytuvų sustumti kauburiai: jiems kopų riba netaikoma
-    (kitaip pirmoji šalia nukritusi snaigė nukirptų visą kauburį)."""
+    (kitaip pirmoji šalia nukritusi snaigė nukirptų visą kauburį). remia – 14.93: dabar stumiamos krūvos ir
+    valytuvo korpuso stulpeliai (valyt_saugomi): iš jų ir į juos sniegas nenuslenka (šalia nukritusi snaigė
+    nuleisdavo 5–9 px krūvos priekio po verstuvu, kitą kadrą krūva vėl atsistatydavo – „tarkavo“)."""
     n = len(h)
+    liko = 0.0
     for dc, w in SVORIAI:
         j = c + dc
         if 0 <= j < n:
@@ -4364,12 +4516,23 @@ def nusodinti(h, c, kiekis, maks, krastai=False, profilis=None, sust=None):
             riba = (max(h[j], maks * profilis[j]) if sust and sust[j] else maks * profilis[j]) if profilis else maks
             v = h[j] + kiekis * w
             if v > riba:
+                liko += v - max(h[j], riba)
                 v = max(h[j], riba)
             h[j] = v
+    if liko > 0:  # 14.82: netilpęs sniegas nuslysta į artimiausius stulpelius, kur dar yra vietos (ne dingsta)
+        for j in (c - 3, c + 3, c - 4, c + 4):
+            if 0 <= j < n and liko > 0 and not (remia and j in remia):
+                riba = maks * profilis[j] if profilis else maks
+                if not (sust and sust[j]) and h[j] < riba:
+                    m = min(liko, riba - h[j])
+                    h[j] += m
+                    liko -= m
     # Sniegas nesilaiko stačiais stulpais – perteklius nuslenka į šonus.
     a, b = max(1, c - 6), min(n, c + 7)
     for _ in range(2):
         for j in range(a, b):
+            if remia and (j in remia or j - 1 in remia):
+                continue
             d = h[j] - h[j - 1]
             if d > 2.5:
                 m = (d - 2.5) / 2
@@ -4444,7 +4607,7 @@ def egle_dengia(e, x, y):
 
 
 def ant_lango(o):
-    """Ar senis / bumbuliukas / sniego valytuvas (pav) ar gulinti dalelė (ant) – ant lango. Tokie piešiami pirmi:
+    """Ar senis / žaisliukas / sniego valytuvas (pav) ar gulinti dalelė (ant) – ant lango. Tokie piešiami pirmi:
     visa ekrano apačios scena (ir joje esantys daiktai) – priešais langus. Skriejanti dalelė, kurią paleido senis
     ant lango (konfeti, gniūžtė, gabalai – „is_lango“), irgi lango gylyje, kol nenukrito ant žemės."""
     pav = o.get("pav")
@@ -4526,856 +4689,6 @@ def sluoksnio_atkarpos(h, a, b, slenkstis):
         while j < b and h[j] >= slenkstis:
             j += 1
         yield c1, j
-
-
-# ---------------------------------------------------------------- pixel art fejerverkai
-# Kiekviena spalva – 5 atspalviai: įkaitęs, ryškus, pagrindinis, tamsus, gęstantis.
-FJ_PALETES = frozendict({
-    "raudona": ("#fff0f0", "#ff5a5a", "#e8202c", "#9c1020", "#501018"),
-    "oranžinė": ("#fff4dc", "#ffb048", "#ff7a14", "#b04c0a", "#5a2806"),
-    "auksinė": ("#fffce4", "#ffe274", "#f8b800", "#a87000", "#5c3c04"),
-    "geltona": ("#ffffec", "#fffa80", "#f0e428", "#a09c14", "#50500c"),
-    "žalia": ("#ecffec", "#78ff78", "#24d444", "#10842c", "#084416"),
-    "žydra": ("#ecffff", "#88f4ff", "#20ccf4", "#107c9c", "#08404e"),
-    "mėlyna": ("#eef4ff", "#7898ff", "#2c58ec", "#1c3496", "#0e1a4c"),
-    "violetinė": ("#f8ecff", "#d488ff", "#a844dc", "#6a2a8c", "#361648"),
-    "rožinė": ("#ffecf6", "#ff98cc", "#ff44a4", "#ac2a6c", "#561636"),
-    "sidabrinė": ("#ffffff", "#f2f4ff", "#c8d0e4", "#8a92a6", "#464a56"),
-})
-FJ_SPALVOS = tuple(k for k in FJ_PALETES if k not in ("auksinė", "sidabrinė"))
-FJ_SIGNALAS = ("#ffffff", "#ff7050", "#ff2a10", "#b01808", "#580c04")
-FJ_DUMAI = ("#a4acbc", "#8c94a4", "#727a8a", "#5a606e", "#444852")
-
-
-class Kibirkstis:
-    __slots__ = ("x", "y", "vx", "vy", "t", "gyv", "pal", "pal2", "oras", "trauka", "uodega", "dydis",
-                 "mirks", "spragsi", "skyla", "zuvis", "blizga", "mirg", "faze")
-
-    def __init__(self, x, y, vx, vy, gyv, pal, oras=1.6, trauka=40.0, uodega=0, dydis=1, pal2=None,
-                 mirks=False, spragsi=False, skyla=0.0, zuvis=False, blizga=False, mirg=0.0, faze=0.0):
-        self.x, self.y, self.vx, self.vy = x, y, vx, vy
-        self.t, self.gyv, self.pal, self.pal2 = 0.0, gyv, pal, pal2
-        self.oras, self.trauka, self.uodega, self.dydis = oras, trauka, uodega, dydis
-        self.mirks, self.spragsi, self.skyla, self.zuvis, self.blizga = mirks, spragsi, skyla, zuvis, blizga
-        # savas ryškumo „pulsas“ (rad/s, 0 – nėra): kibirkštys žėri kiekviena savo ritmu, ne visos kartu
-        self.mirg, self.faze = mirg, faze
-
-
-class FjGrupe:
-    """Viena raketa su savo sprogimu (ar fontanas, žvakė, signalinė raketa) – piešiama vienu stačiakampiu."""
-    __slots__ = ("dalys", "eiga", "sena")
-
-    def __init__(self):
-        self.dalys, self.eiga, self.sena = [], None, None
-
-
-def fj_sfera(n, rnd):
-    """Rutulio paviršius, žiūrint iš šono (Fibonačio taškai) – pakraščiuose tankiau, kaip tikro sprogimo."""
-    pasuk = rnd.uniform(0, 2 * math.pi)
-    rez = []
-    for i in range(n):
-        z = 1 - 2 * (i + 0.5) / n
-        r = math.sqrt(max(0.0, 1 - z * z))
-        a = i * 2.399963 + pasuk
-        rez.append((r * math.cos(a), r * math.sin(a)))
-    return rez
-
-
-def fj_ziedas(n, rnd, posvyris=None, kampas=None):
-    posvyris = rnd.uniform(0.2, 1.2) if posvyris is None else posvyris
-    kampas = rnd.uniform(-0.6, 0.6) if kampas is None else kampas
-    ca, sa, cp = math.cos(kampas), math.sin(kampas), math.cos(posvyris)
-    rez = []
-    for i in range(n):
-        a = 2 * math.pi * i / n
-        x, y = math.cos(a), math.sin(a) * cp
-        rez.append((x * ca - y * sa, x * sa + y * ca))
-    return rez
-
-
-def fj_linija(a, b, n):
-    return [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(n)]
-
-
-def fj_lauzte(taskai, n):
-    """n taškų tolygiai išdėstytų uždaroje laužtėje."""
-    ilgiai = [math.dist(taskai[i], taskai[(i + 1) % len(taskai)]) for i in range(len(taskai))]
-    viso = sum(ilgiai)
-    if viso <= 0:  # visi taškai sutampa – dabartiniuose šablonuose taip nebūna, tik apsauga
-        return [tuple(taskai[0])] * n if taskai else []
-    rez = []
-    for i, ilgis in enumerate(ilgiai):
-        k = max(1, round(n * ilgis / viso))
-        rez += fj_linija(taskai[i], taskai[(i + 1) % len(taskai)], k)
-    return rez
-
-
-def fj_sirdele(n):
-    rez = []
-    for i in range(n):
-        t = 2 * math.pi * i / n
-        rez.append((16 * math.sin(t) ** 3 / 17,
-                    -(13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)) / 17 - 0.1))
-    return rez
-
-
-def fj_zvaigzde(n):
-    # 13.55: šešiakampė (penkiakampių Snieguje nėra); vidiniai kampai 0,5 – kad spinduliai neplonėtų
-    v = [((1.0 if i % 2 == 0 else 0.5) * math.cos(-math.pi / 2 + i * math.pi / 6),
-          (1.0 if i % 2 == 0 else 0.5) * math.sin(-math.pi / 2 + i * math.pi / 6)) for i in range(12)]
-    return fj_lauzte(v, n)
-
-
-def fj_sypsenele():
-    rez = [(math.cos(2 * math.pi * i / 28), math.sin(2 * math.pi * i / 28)) for i in range(28)]
-    for ax in (-0.36, 0.36):
-        rez += [(ax, -0.32), (ax, -0.22), (ax + 0.07, -0.27), (ax - 0.07, -0.27)]
-    rez += [(0.58 * math.cos(a), 0.58 * math.sin(a))
-            for a in (math.radians(25 + 130 * i / 13) for i in range(14))]
-    return rez
-
-
-def fj_snaige():
-    rez = [(0.0, 0.0)]
-    for k in range(6):
-        a = k * math.pi / 3 - math.pi / 2
-        ca, sa = math.cos(a), math.sin(a)
-        for i in range(1, 7):
-            rez.append((ca * i / 6, sa * i / 6))
-        for vieta, ilgis in ((0.5, 0.32), (0.78, 0.2)):
-            for s in (-1, 1):
-                b = a + s * math.radians(42)
-                for j in (1, 2):
-                    rez.append((ca * vieta + math.cos(b) * ilgis * j / 2, sa * vieta + math.sin(b) * ilgis * j / 2))
-    return rez
-
-
-def fj_eglute():
-    rez = fj_lauzte([(0.0, -1.0), (0.72, 0.55), (-0.72, 0.55)], 40)
-    rez += fj_linija((0.0, 0.55), (0.0, 0.9), 3)
-    return rez
-
-
-def fj_spirale(n, rankos=3):
-    rez = []
-    for k in range(rankos):
-        for i in range(1, n // rankos + 1):
-            r = i / (n // rankos)
-            a = k * 2 * math.pi / rankos + r * 4.2
-            rez.append((r * math.cos(a), r * math.sin(a)))
-    return rez
-
-
-def raketos_greitis(aukstis, G, C):
-    """Pradinis greitis ir laikas iki viršūnės, kad raketa su oro pasipriešinimu C pakiltų į aukštį.
-    Viršūnės aukštis: h(v) = v/C − G/C²·ln(1 + C·v/G); v randamas dalijant intervalą pusiau."""
-    def h(v):
-        return v / C - G / C ** 2 * math.log(1 + C * v / G)
-    lo, hi = 0.0, math.sqrt(2 * G * aukstis) * 3
-    for _ in range(40):
-        vid = (lo + hi) / 2
-        if h(vid) < aukstis:
-            lo = vid
-        else:
-            hi = vid
-    v = (lo + hi) / 2
-    return v, math.log(1 + C * v / G) / C
-
-
-class Fejerverkai:
-    """Pixel art fejerverkų „variklis“: šou planas, raketos, sprogimai ir kibirkštys.
-    Su GDI nesusijęs – piešimui kiekvienam kvadratėliui kviečia perduotą funkciją."""
-
-    MAKS_DALIU = 2600
-
-    def __init__(self, k, P, zeme=None, vejas=None, rnd=None):
-        self.k, self.P = k, P
-        self.zeme = zeme or (lambda x: None)   # sniego paviršiaus y ties x (arba None)
-        self.vejas = vejas or (lambda: 0.0)    # vėjo greitis, px/s
-        self.rnd = rnd or random.Random()
-        self.grupes = []
-        self.planas = []
-        self.laikas = 0.0
-        self.sritys = []
-        self.daliu = 0
-        self.didinimas = 1.0   # didžiajame šou sprogimai stambesni
-        self.kalibras = 1.0    # šiuo metu sprogstančio sviedinio dydis (raketa) – didesnio ir raketa didesnė
-        self.detales = False   # didžiajame šou – dūmų debesėliai po sprogimų
-        self.pabaiga = 0.0     # kada baigsis dabartinis šou (šou laiku)
-
-    @property
-    def aktyvus(self):
-        return bool(self.grupes or self.planas)
-
-    def sustabdyti(self):
-        senos = [g.sena for g in self.grupes if g.sena]
-        self.grupes, self.planas = [], []
-        self.didinimas, self.detales = 1.0, False
-        self.daliu = 0  # kitaip nutraukus šou per finalą kitame trūktų dalelių (riba – daliu)
-        return senos
-
-    # ------------------------------------------------ kibirkštys
-
-    def nauja(self, g, x, y, vx, vy, gyv, pal, **kw):
-        if self.daliu >= self.MAKS_DALIU:
-            return None
-        p = Kibirkstis(x, y, vx, vy, gyv, pal, **kw)
-        g.dalys.append(p)
-        self.daliu += 1
-        return p
-
-    def spalva(self):
-        return FJ_PALETES[self.rnd.choice(FJ_SPALVOS)]
-
-    def viena_is(self, *vardai):
-        """13.55: „šiltų“ ar „šaltų“ sprogimų spalva – dažniausiai pirmoji (įprasta), kartais kita."""
-        return FJ_PALETES[self.rnd.choice((vardai[0],) * 2 + vardai[1:])]
-
-    def pasvirimas(self):
-        """13.55: figūriniai sprogimai šiek tiek pasvirę (iki ±15°) – ne kaskart lygiai vienodi."""
-        return self.rnd.uniform(-0.26, 0.26)
-
-    def is_formos(self, g, x, y, taskai, R, pal, oras, trauka, gyv, uodega=0, pasv=0.0, **kw):
-        """Greitis – vos išbarstytas (forma – žiedas, širdelė – lieka aiški); gyvavimas – plačiau (0,78–1,18), kad
-        sprogimas gęstų ne visas vienu metu; kiekviena kibirkštis žėri savo ritmu (mirg, faze)."""
-        rnd = self.rnd
-        if pasv:
-            c_, s_ = math.cos(pasv), math.sin(pasv)
-            taskai = [(dx * c_ - dy * s_, dx * s_ + dy * c_) for dx, dy in taskai]
-        for dx, dy in taskai:
-            j = rnd.uniform(0.94, 1.06)
-            self.nauja(g, x, y, dx * R * oras * j, dy * R * oras * j, gyv * rnd.uniform(0.78, 1.18), pal,
-                       oras=oras, trauka=trauka, uodega=uodega, mirg=rnd.uniform(7.0, 19.0),
-                       faze=rnd.uniform(0.0, 2 * math.pi), **kw)
-
-    # ------------------------------------------------ sprogimai (23 rūšys)
-
-    def s_bijunas(self, g, x, y):
-        self.is_formos(g, x, y, fj_sfera(100, self.rnd), self.R(150), self.spalva(), 1.7, 40 * self.k, 1.6, 1)
-
-    def s_chrizantema(self, g, x, y):
-        self.is_formos(g, x, y, fj_sfera(80, self.rnd), self.R(165), self.spalva(), 1.5, 45 * self.k, 1.7, 4)
-
-    def s_gluosnis(self, g, x, y):
-        self.is_formos(g, x, y, fj_sfera(90, self.rnd), self.R(140), self.viena_is("auksinė", "sidabrinė", "oranžinė"),
-                       2.3, 75 * self.k, 3.4, 5)
-
-    def s_palme(self, g, x, y):
-        rnd = self.rnd
-        n = rnd.randint(7, 10)
-        for i in range(n):
-            a = -math.pi / 2 + (i - (n - 1) / 2) * (2.4 / n) + rnd.uniform(-0.1, 0.1)
-            R = self.R(150) * rnd.uniform(0.85, 1.1)
-            self.nauja(g, x, y, math.cos(a) * R * 1.4, math.sin(a) * R * 1.4, 2.4, FJ_PALETES["auksinė"],
-                       oras=1.4, trauka=95 * self.k, uodega=7, dydis=2)
-        self.is_formos(g, x, y, fj_sfera(20, rnd), self.R(60), FJ_PALETES["žalia"], 2.0, 30 * self.k, 1.0)
-
-    def s_ziedas(self, g, x, y):
-        self.is_formos(g, x, y, fj_ziedas(50, self.rnd), self.R(150), self.spalva(), 1.9, 25 * self.k, 1.7, 1)
-
-    def s_dvigubas_ziedas(self, g, x, y):
-        rnd = self.rnd
-        p, k = rnd.uniform(0.3, 1.0), rnd.uniform(-0.5, 0.5)
-        a, b = rnd.sample(FJ_SPALVOS, 2)
-        self.is_formos(g, x, y, fj_ziedas(46, rnd, p, k), self.R(165), FJ_PALETES[a], 1.9, 25 * self.k, 1.8, 1)
-        self.is_formos(g, x, y, fj_ziedas(32, rnd, p, k + 1.57), self.R(100), FJ_PALETES[b], 1.9, 25 * self.k,
-                       1.8, 1)
-
-    def s_sirdele(self, g, x, y):
-        pal = FJ_PALETES[self.rnd.choice(("raudona", "rožinė"))]
-        self.is_formos(g, x, y, fj_sirdele(56), self.R(130), pal, 2.6, 18 * self.k, 2.0, pasv=self.pasvirimas())
-
-    def s_zvaigzde(self, g, x, y):
-        pal = FJ_PALETES[self.rnd.choice(("auksinė", "auksinė", "sidabrinė", "geltona"))]
-        self.is_formos(g, x, y, fj_zvaigzde(60), self.R(145), pal, 2.6, 18 * self.k,
-                       2.0, pasv=self.pasvirimas())
-
-    def s_kryzmine(self, g, x, y):
-        rnd = self.rnd
-        pal = self.spalva()
-        for dx, dy in fj_ziedas(6, rnd, 0.0, rnd.uniform(0, 1)):
-            self.nauja(g, x, y, dx * self.R(110) * 1.6, dy * self.R(110) * 1.6, 0.75, pal, oras=1.6,
-                       trauka=40 * self.k, uodega=3, skyla=0.7)
-
-    def s_spragsiukai(self, g, x, y):
-        self.is_formos(g, x, y, fj_sfera(55, self.rnd), self.R(130), self.viena_is("auksinė", "sidabrinė", "geltona"),
-                       1.8, 50 * self.k, 1.3, 2, spragsi=True)
-
-    def s_mirksintis(self, g, x, y):
-        self.is_formos(g, x, y, fj_sfera(84, self.rnd), self.R(140), self.viena_is("sidabrinė", "auksinė", "žydra"),
-                       1.8, 45 * self.k, 2.6, 0, mirks=True)
-
-    def s_ivairiaspalvis(self, g, x, y):
-        rnd = self.rnd
-        R = self.R(155)
-        for dx, dy in fj_sfera(100, rnd):
-            self.nauja(g, x, y, dx * R * 1.7, dy * R * 1.7, rnd.uniform(1.4, 1.9), self.spalva(), oras=1.7,
-                       trauka=40 * self.k, uodega=1)
-
-    def s_spalva_keicia(self, g, x, y):
-        a, b = self.rnd.sample(FJ_SPALVOS, 2)
-        self.is_formos(g, x, y, fj_sfera(90, self.rnd), self.R(150), FJ_PALETES[a], 1.7, 40 * self.k, 2.0, 2,
-                       pal2=FJ_PALETES[b])
-
-    def s_sypsenele(self, g, x, y):
-        self.is_formos(g, x, y, fj_sypsenele(), self.R(130), self.viena_is("geltona", "auksinė", "oranžinė"), 2.6, 15 * self.k,
-                       2.0, pasv=self.pasvirimas())
-
-    def s_snaige(self, g, x, y):
-        pal = FJ_PALETES[self.rnd.choice(("žydra", "sidabrinė"))]
-        self.is_formos(g, x, y, fj_snaige(), self.R(140), pal, 2.6, 15 * self.k, 2.1,
-                       pasv=self.rnd.uniform(0, math.pi / 3))  # snaigė – pasukta bet kaip
-
-    def s_eglute(self, g, x, y):
-        rnd = self.rnd
-        pv = self.pasvirimas() * 0.6  # eglutė – vos vos
-        self.is_formos(g, x, y, fj_eglute(), self.R(140), FJ_PALETES["žalia"], 2.6, 15 * self.k, 2.1, pasv=pv)
-        self.is_formos(g, x, y, [(0.0, -1.12)], self.R(140), FJ_PALETES["auksinė"], 2.6, 15 * self.k, 2.1,
-                       dydis=2, pasv=pv)
-        for _ in range(9):  # lemputės eglutės viduje
-            v = rnd.uniform(-0.75, 0.45)
-            plotis = (v + 1.0) / 1.55 * 0.6
-            self.is_formos(g, x, y, [(rnd.uniform(-plotis, plotis), v)], self.R(140),
-                           FJ_PALETES[rnd.choice(("raudona", "auksinė", "mėlyna", "rožinė"))], 2.6, 15 * self.k,
-                           2.1, mirks=rnd.random() < 0.5, pasv=pv)
-
-    def s_spirale(self, g, x, y):
-        taskai = fj_spirale(60, self.rnd.choice((2, 3, 3, 4)))  # 13.55: 2–4 rankos
-        if self.rnd.random() < 0.5:  # 13.55: sukasi ir į kitą pusę, pasukta bet kaip
-            taskai = [(-dx, dy) for dx, dy in taskai]
-        self.is_formos(g, x, y, taskai, self.R(150), self.spalva(), 2.4, 20 * self.k, 1.9, 1,
-                       pasv=self.rnd.uniform(0, 2 * math.pi))
-
-    def s_saturnas(self, g, x, y):
-        a, b = self.rnd.sample(FJ_SPALVOS, 2)
-        self.is_formos(g, x, y, fj_sfera(40, self.rnd), self.R(70), FJ_PALETES[a], 2.0, 25 * self.k, 1.9)
-        self.is_formos(g, x, y, fj_ziedas(44, self.rnd, 1.25, self.rnd.uniform(-0.4, 0.4)), self.R(160),
-                       FJ_PALETES[b], 2.0, 25 * self.k, 1.9, 1)
-
-    def s_krioklys(self, g, x, y):
-        rnd = self.rnd
-        pal = self.viena_is("sidabrinė", "auksinė", "žydra")
-        for dx, dy in fj_sfera(60, rnd):
-            R = self.R(100)
-            self.nauja(g, x, y, dx * R * 1.3, (dy * 0.6 + 0.3) * R * 1.3, rnd.uniform(2.2, 2.8),
-                       pal, oras=1.0, trauka=160 * self.k, uodega=5)
-
-    def s_zuvytes(self, g, x, y):
-        self.is_formos(g, x, y, fj_sfera(36, self.rnd), self.R(110), self.spalva(), 1.6, 30 * self.k, 2.2, 3,
-                       zuvis=True)
-
-    def s_jurginas(self, g, x, y):
-        rnd = self.rnd
-        spalvos = rnd.sample(FJ_SPALVOS, 3)
-        for dx, dy in fj_sfera(30, rnd):
-            a = math.atan2(dy, dx)
-            pal = FJ_PALETES[spalvos[int((a + math.pi) / (2 * math.pi) * 3) % 3]]
-            self.nauja(g, x, y, dx * self.R(150) * 1.7, dy * self.R(150) * 1.7, rnd.uniform(1.6, 2.0), pal,
-                       oras=1.7, trauka=40 * self.k, uodega=2, dydis=2)
-
-    def s_su_serdimi(self, g, x, y):
-        a, b = self.rnd.sample(FJ_SPALVOS, 2)
-        self.is_formos(g, x, y, fj_sfera(30, self.rnd), self.R(65), FJ_PALETES[a], 1.8, 40 * self.k, 1.5)
-        self.is_formos(g, x, y, fj_sfera(80, self.rnd), self.R(160), FJ_PALETES[b], 1.7, 40 * self.k, 1.7, 1)
-
-    def s_kamuras(self, g, x, y):
-        pal = FJ_PALETES[self.rnd.choice(("auksinė", "sidabrinė"))]
-        self.is_formos(g, x, y, fj_sfera(80, self.rnd), self.R(150), pal, 2.0, 55 * self.k, 3.2, 3, blizga=True)
-
-    def R(self, r):
-        return r * self.k * self.didinimas * self.kalibras * self.rnd.uniform(0.93, 1.07)
-
-    # Kiek didelis kiekvienos rūšies sprogimas (didžiausias jo R) – pagal jį ir sviedinio kalibrą – raketos dydis
-    SPROGIMO_DYDIS = {"s_chrizantema": 165, "s_dvigubas_ziedas": 165, "s_saturnas": 160, "s_su_serdimi": 160,
-                      "s_ivairiaspalvis": 155, "s_zvaigzde": 145, "s_gluosnis": 140, "s_mirksintis": 140,
-                      "s_snaige": 140, "s_eglute": 140, "s_sirdele": 130, "s_spragsiukai": 130,
-                      "s_sypsenele": 130, "s_kryzmine": 110, "s_zuvytes": 110, "s_krioklys": 100}
-
-    # ------------------------------------------------ kibirkščių fizika
-
-    def zingsnis(self, dt):
-        """Grąžina stačiakampius, kuriuos reikia atstatyti (pasibaigusių grupių vietos)."""
-        self.laikas += dt
-        while self.planas and self.planas[0][0] <= self.laikas:
-            _, veiksmas = self.planas.pop(0)
-            self.vykdyti(veiksmas)
-        rnd = self.rnd
-        exp, cos, sin, random_ = math.exp, math.cos, math.sin, rnd.random
-        vejas = self.vejas() * 0.6  # aukštai vėjas kiek stipresnis nei prie žemės
-        senos = []
-        likusios = []
-        daliu = 0
-        for g in self.grupes:
-            n0 = len(g.dalys)
-            if g.eiga is not None:
-                try:
-                    g.eiga.send(dt)
-                except StopIteration:
-                    g.eiga = None
-            for p in g.dalys[n0:]:  # ką tik atsiradusios (sprogimo blyksnis gyvena 0,06 s) – dar nesensta, kitaip
-                p.t -= dt  # didesniu žingsniu dingtų nenupieštos
-            # antrinėms kibirkštims irgi taikoma bendra riba (perskaičiuojama – eiga.send galėjo pridėti dalelių)
-            maks = self.MAKS_DALIU - self.daliu
-            naujos = []
-            gyvos = []
-            for p in g.dalys:
-                p.t += dt
-                # skilimas tikrinamas pirma: skyla – vos 0,05 s prieš gyv, ir trūktelėjus kadrui kryžminė žūdavo nesuskilusi
-                if p.skyla and p.t >= p.skyla:
-                    if len(naujos) + 4 > maks:
-                        continue
-                    a0 = rnd.uniform(0, math.pi / 2)
-                    v = 120 * self.k
-                    for j in range(4):
-                        a = a0 + j * math.pi / 2
-                        naujos.append(Kibirkstis(p.x, p.y, cos(a) * v + p.vx * 0.3, sin(a) * v + p.vy * 0.3,
-                                                 rnd.uniform(1.1, 1.4), p.pal, oras=1.8, trauka=45 * self.k,
-                                                 uodega=2))
-                    continue
-                if p.t >= p.gyv:
-                    if p.spragsi and len(naujos) + 3 <= maks:
-                        for _ in range(3):
-                            a = rnd.uniform(0, 2 * math.pi)
-                            v = rnd.uniform(40, 90) * self.k
-                            naujos.append(Kibirkstis(p.x, p.y, cos(a) * v, sin(a) * v, rnd.uniform(0.12, 0.3),
-                                                     FJ_PALETES["sidabrinė"], oras=3.0, trauka=0.0, mirks=True))
-                    continue
-                # oro pasipriešinimas veikia greitį oro atžvilgiu – kibirkštys palaipsniui „pagauna“ vėją
-                f = exp(-p.oras * dt)
-                p.vx = vejas + (p.vx - vejas) * f
-                p.vy = p.vy * f + p.trauka * dt
-                if p.zuvis:
-                    # atsitiktinis sukimasis: kampo sklaida auga kaip √dt (13.21 – žuvytės vienodai vingiuoja bet kokiu
-                    # kadrų dažniu; 30 kadrų/s – kaip anksčiau)
-                    a = rnd.uniform(-7, 7) * math.sqrt(dt / 30)
-                    ca, sa = cos(a), sin(a)
-                    p.vx, p.vy = p.vx * ca - p.vy * sa, p.vx * sa + p.vy * ca
-                p.x += p.vx * dt
-                p.y += p.vy * dt
-                if p.blizga and len(naujos) < maks and random_() < 5 * dt:
-                    naujos.append(Kibirkstis(p.x, p.y, 0.0, 0.0, rnd.uniform(0.25, 0.45), FJ_PALETES["sidabrinė"],
-                                             oras=2.0, trauka=30 * self.k, mirks=True))
-                gyvos.append(p)
-            self.daliu += len(naujos)  # kad ir nauja() (kitų grupių eiga) matytų antrines
-            gyvos += naujos
-            g.dalys = gyvos
-            daliu += len(gyvos)
-            if gyvos or g.eiga is not None:
-                likusios.append(g)
-            elif g.sena:
-                senos.append(g.sena)
-        self.grupes = likusios
-        self.daliu = daliu
-        return senos
-
-    # ------------------------------------------------ piešimas
-
-    def piesti_grupe(self, g, kvadratas, rnd=None):
-        """Kiekvieną kibirkštį piešia kvadratėliu (pixel art). Grąžina (l, t, r, b) arba None."""
-        P = self.P
-        random_ = (rnd or self.rnd).random
-        l = t = 10 ** 9
-        r = b = -10 ** 9
-        for p in g.dalys:
-            u = p.t / p.gyv
-            if p.mirks and int(p.t * 22) & 1:
-                continue
-            if u > 0.72 and random_() < (u - 0.72) * 1.8:  # gęsdamos kibirkštys mirga
-                continue
-            pal = p.pal2 if p.pal2 is not None and u > 0.5 else p.pal
-            i = 0 if u < 0.07 else 1 if u < 0.45 else 2 if u < 0.78 else 3 if u < 0.93 else 4
-            if p.mirg and 0.1 < u < 0.85:  # žėri: savo ritmu trumpam pašviesėja ar patamsėja
-                v = math.sin(p.t * p.mirg + p.faze)
-                if v > 0.8:
-                    i -= 1
-                elif v < -0.85 and i < 4:
-                    i += 1
-            d = P * p.dydis
-            x = int(p.x) - d // 2
-            y = int(p.y) - d // 2
-            kvadratas(x, y, d, pal[i])
-            if x < l:
-                l = x
-            if y < t:
-                t = y
-            if x + d > r:
-                r = x + d
-            if y + d > b:
-                b = y + d
-            if p.uodega:
-                # uodegos kvadratėliai ne tankiau nei kas P taškų – lėtėjančios kibirkšties uodega trumpėja,
-                # o ne piešiama daug kartų toje pačioje vietoje
-                greitis = abs(p.vx) + abs(p.vy)
-                if greitis * 0.022 >= P:
-                    kiek, tarpas = p.uodega, 0.022
-                else:
-                    kiek = int(greitis * 0.022 * p.uodega / P)
-                    tarpas = P / greitis if kiek else 0.0
-                h = P // 2
-                for j in range(1, kiek + 1):
-                    s = tarpas * j
-                    tx = int(p.x - p.vx * s) - h
-                    ty = int(p.y - p.vy * s) - h
-                    kvadratas(tx, ty, P, pal[min(4, i + 1 + j // 3)])
-                    if tx < l:
-                        l = tx
-                    if ty < t:
-                        t = ty
-                    if tx + P > r:
-                        r = tx + P
-                    if ty + P > b:
-                        b = ty + P
-        return (l, t, r, b) if r > l else None
-
-    # ------------------------------------------------ šou planas ir paleidimai
-
-    SPROGIMAI = (
-        ("Bijūnas", "s_bijunas"), ("Chrizantema", "s_chrizantema"), ("Gluosnis", "s_gluosnis"),
-        ("Palmė", "s_palme"), ("Žiedas", "s_ziedas"), ("Dvigubas žiedas", "s_dvigubas_ziedas"),
-        ("Širdelė", "s_sirdele"), ("Žvaigždė", "s_zvaigzde"), ("Kryžminė", "s_kryzmine"),
-        ("Spragsiukai", "s_spragsiukai"), ("Mirksintis", "s_mirksintis"), ("Įvairiaspalvis", "s_ivairiaspalvis"),
-        ("Spalvą keičiantis", "s_spalva_keicia"), ("Šypsenėlė", "s_sypsenele"), ("Snaigė", "s_snaige"),
-        ("Eglutė", "s_eglute"), ("Spiralė", "s_spirale"), ("Saturnas", "s_saturnas"),
-        ("Krioklys", "s_krioklys"), ("Žuvytės", "s_zuvytes"), ("Jurginas", "s_jurginas"),
-        ("Su šerdimi", "s_su_serdimi"), ("Kamuras", "s_kamuras"),
-    )
-    YPATINGI = (("Signalinė raketa", "signalas"), ("Romėniška žvakė", "zvake"), ("Fontanas", "fontanas"))
-    VISI = SPROGIMAI + YPATINGI
-
-    def pradeti(self, trukme, sritys):
-        """Šou: raketos kas 0,8–2 s, kartais salvės, viena signalinė raketa, pabaigoje – finalas."""
-        rnd = self.rnd
-        self.sritys = [s for s in sritys if s[2] - s[0] > 200 and s[3] - s[1] > 200] or sritys
-        self.laikas = 0.0
-        self.didinimas, self.detales = 1.0, False
-        planas = []
-        kalade = []
-
-        def kitas():
-            if not kalade:
-                kalade.extend(rnd.sample(range(len(self.SPROGIMAI)), len(self.SPROGIMAI)))
-                kalade.insert(rnd.randint(0, 6), "zvake")
-                kalade.insert(rnd.randint(4, 14), "fontanas")
-            return kalade.pop(0)
-
-        t = 0.0
-        signalas = rnd.uniform(0, max(0.0, trukme - 14)) if rnd.random() < 0.5 else 0.0
-        planas.append((signalas, ("signalas",)))
-        if signalas == 0.0:
-            t = 1.5
-        while t < trukme - 4:
-            tipas = kitas()
-            if isinstance(tipas, str):
-                planas.append((t, (tipas,)))
-            elif rnd.random() < 0.2:  # salvė – tas pats sprogimas 2–3 vietose
-                for j in range(rnd.randint(2, 3)):
-                    planas.append((t + j * 0.12, ("raketa", tipas)))
-            else:
-                planas.append((t, ("raketa", tipas)))
-            t += rnd.uniform(0.8, 2.0)
-        pradzia = max(t, trukme - 4)
-        for j in range(rnd.randint(7, 10)):
-            planas.append((pradzia + j * rnd.uniform(0.25, 0.45), ("raketa", rnd.randrange(len(self.SPROGIMAI)))))
-        planas.sort(key=lambda v: v[0])
-        self.planas = planas
-        self.pabaiga = planas[-1][0] + 4 if planas else 0.0
-
-    def nr(self, vardas):
-        return next(i for i, (v, _) in enumerate(self.SPROGIMAI) if v == vardas)
-
-    def pradeti_didiji(self, sritys):
-        """Slaptas didysis šou (~2 min): veiksmai su bangomis, formų paradu, aukso lietumi ir finalu."""
-        rnd = self.rnd
-        self.sritys = [s for s in sritys if s[2] - s[0] > 200 and s[3] - s[1] > 200] or sritys
-        self.laikas = 0.0
-        self.didinimas, self.detales = 1.2, True
-        p = []
-        nr = self.nr
-        kalade = []
-
-        def atsitiktinis():
-            if not kalade:
-                kalade.extend(rnd.sample(range(len(self.SPROGIMAI)), len(self.SPROGIMAI)))
-            return kalade.pop(0)
-
-        def tankiai(nuo, iki, tarpas, salves=0.3):
-            t = nuo
-            while t < iki:
-                tipas = atsitiktinis()
-                if rnd.random() < salves:
-                    for j in range(rnd.randint(2, 4)):
-                        p.append((t + j * 0.1, ("raketa", tipas, None, None)))
-                else:
-                    p.append((t, ("raketa", tipas, None, None)))
-                t += rnd.uniform(*tarpas)
-
-        def banga(nuo, vardas, kiek, tarpas, atgal=False, aukstis=0.3):
-            for j in range(kiek):
-                frac = 0.08 + 0.84 * j / (kiek - 1)
-                p.append((nuo + j * tarpas, ("raketa", nr(vardas), 1 - frac if atgal else frac, aukstis)))
-
-        # 1. Atidarymas: trys signalinės raketos ir fontanų eilė
-        for j, frac in enumerate((0.2, 0.5, 0.8)):
-            p.append((j * 0.7, ("signalas", frac)))
-        for j, frac in enumerate((0.08, 0.3, 0.7, 0.92)):
-            p.append((1.5 + j * 0.4, ("fontanas", frac)))
-        banga(7.0, "Bijūnas", 3, 0.25, aukstis=0.25)
-        # 2. Tankus mišinys
-        tankiai(9, 29, (0.35, 0.8))
-        # 3. Formų paradas iš kairės į dešinę
-        for j, vardas in enumerate(("Širdelė", "Žvaigždė", "Snaigė", "Šypsenėlė", "Eglutė", "Širdelė", "Žvaigždė",
-                                    "Snaigė", "Eglutė")):
-            p.append((30 + j * 1.4, ("raketa", nr(vardas), 0.1 + 0.8 * j / 8, rnd.uniform(0.22, 0.32))))
-        # 4. Aukso kaskada ir romėniškos žvakės kraštuose
-        for j in range(15):
-            vardas = ("Palmė", "Gluosnis", "Kamuras")[j % 3]
-            p.append((43 + j * 0.9, ("raketa", nr(vardas), None, None)))
-        for t in (43, 50):
-            p.append((t, ("zvake", 0.04)))
-            p.append((t + 0.3, ("zvake", 0.96)))
-        # 5. Bangos
-        banga(58, "Žiedas", 9, 0.18)
-        banga(62.5, "Dvigubas žiedas", 7, 0.22, atgal=True, aukstis=0.22)
-        banga(66.5, "Kryžminė", 7, 0.2, aukstis=0.35)
-        # 6. Dar tankesnis mišinys su signaline raketa ir fontanais
-        tankiai(70, 91, (0.3, 0.7), 0.35)
-        p.append((72, ("signalas", 0.85)))
-        for j, frac in enumerate((0.1, 0.3, 0.5, 0.7, 0.9)):
-            p.append((82 + j * 0.3, ("fontanas", frac)))
-        # 7. Spalvų lietus ir kriokliai
-        lietus = ("Įvairiaspalvis", "Spalvą keičiantis", "Mirksintis", "Spragsiukai", "Žuvytės", "Jurginas")
-        for j in range(22):
-            p.append((92 + j * 0.5, ("raketa", nr(lietus[j % len(lietus)]), None, None)))
-        banga(98, "Krioklys", 6, 0.3, aukstis=0.2)
-        banga(101, "Su šerdimi", 6, 0.25, atgal=True)
-        # 8. Finalas
-        t = 104.0
-        while t < 112:
-            tipas = atsitiktinis()
-            for j in range(rnd.choice((1, 2, 2, 4))):
-                p.append((t + j * 0.08, ("raketa", tipas, None, None)))
-            t += rnd.uniform(0.15, 0.3)
-        p.append((112.5, ("raketa", nr("Kamuras"), 0.5, 0.22)))
-        p.append((114.0, ("raketa", nr("Kamuras"), 0.22, 0.25)))
-        p.append((114.0, ("raketa", nr("Kamuras"), 0.78, 0.25)))
-        for j, frac in enumerate((0.3, 0.5, 0.7)):
-            p.append((116.5 + j * 0.15, ("raketa", nr("Mirksintis"), frac, 0.3)))
-        p.sort(key=lambda v: v[0])
-        self.planas = p
-        self.pabaiga = p[-1][0] + 5
-
-    def vieta(self, frac=None):
-        """Paleidimo vieta: atsitiktinė, arba frac (0–1) – vieta per visų ekranų plotį iš kairės į dešinę."""
-        rnd = self.rnd
-        if frac is None:
-            l, t, r, b = rnd.choices(self.sritys, weights=[s[2] - s[0] for s in self.sritys])[0]
-            x = rnd.uniform(l + (r - l) * 0.1, r - (r - l) * 0.1)
-        else:
-            sritys = sorted(self.sritys)
-            liko = frac * sum(s[2] - s[0] for s in sritys)
-            for l, t, r, b in sritys:
-                if liko <= r - l:
-                    break
-                liko -= r - l
-            x = min(r - (r - l) * 0.04, max(l + (r - l) * 0.04, l + liko))
-        zeme = self.zeme(x)
-        y0 = zeme if zeme is not None and t < zeme <= b else b
-        return x, y0, (l, t, r, b)
-
-    def vykdyti(self, veiksmas):
-        g = FjGrupe()
-        rusis = veiksmas[0]
-        rnd = self.rnd
-        if rusis == "raketa":
-            tipas = veiksmas[1]
-            frac = veiksmas[2] if len(veiksmas) > 2 else None
-            aukstis = veiksmas[3] if len(veiksmas) > 3 else None
-            x, y0, (l, t, r, b) = self.vieta(frac)
-            xt = x + (rnd.uniform(-0.06, 0.06) if frac is None else rnd.uniform(-0.01, 0.01)) * (r - l)
-            yt = t + (b - t) * (rnd.uniform(0.12, 0.42) if aukstis is None else aukstis + rnd.uniform(-0.02, 0.02))
-            # retkarčiais (tik atsitiktinėse vietose, ne didžiojo šou rikiuotėse) raketa sprogsta vos pakilusi
-            g.eiga = self.raketa(g, x, y0, xt, yt, self.SPROGIMAI[tipas][1],
-                                 ankstyva=frac is None and rnd.random() < 0.12)
-        else:
-            x, y0, (l, t, r, b) = self.vieta(veiksmas[1] if len(veiksmas) > 1 else None)
-            if rusis == "signalas":
-                g.eiga = self.signalas(g, x, y0, t + (b - t) * rnd.uniform(0.3, 0.45))
-            elif rusis == "zvake":
-                g.eiga = self.zvake(g, x, y0)
-            else:
-                g.eiga = self.fontanas(g, x, y0)
-        next(g.eiga)
-        self.grupes.append(g)
-
-    def paleisti_viena(self, indeksas, x, y0, xt, yt):
-        """Peržiūrai: vienas konkretus fejerverkas."""
-        g = FjGrupe()
-        vardas = self.VISI[indeksas][1]
-        if vardas == "signalas":
-            g.eiga = self.signalas(g, x, y0, yt)
-        elif vardas == "zvake":
-            g.eiga = self.zvake(g, x, y0)
-        elif vardas == "fontanas":
-            g.eiga = self.fontanas(g, x, y0)
-        else:
-            g.eiga = self.raketa(g, x, y0, xt, yt, vardas)
-        next(g.eiga)
-        self.grupes.append(g)
-
-    # ------------------------------------------------ eigos (generatoriai; kiekvieną kadrą gauna dt)
-
-    def raketa(self, g, x0, y0, xt, yt, sprogimas, ankstyva=False):
-        """Raketa skrenda balistiškai: paleidžiama tokiu greičiu, kad viršūnė būtų norimame aukštyje, ją lėtina
-        sunkis ir oras, neša vėjas, ji šiek tiek blaškosi. Sprogsta, kai sudega degiklis – paprastai prie viršūnės,
-        o „ankstyva“ – vos pakilusi. Sprogimas paveldi dalį raketos greičio.
-        Kalibras: sviediniai būna mažesni ir didesni – didesnio ir sprogimas didesnis, ir kylanti raketa
-        stambesnė (didesnė galvutė, tankesnis ir ilgesnis šleifas); mažo – plona, trumpu šleifu."""
-        rnd = self.rnd
-        kalibras = rnd.uniform(0.75, 1.3)
-        dyd = kalibras * self.didinimas * self.SPROGIMO_DYDIS.get(sprogimas, 150) / 150  # raketos dydis
-        G, C = 480 * self.k, 0.2  # sunkis ir oro pasipriešinimas
-        # Į šonus raketa pasiduoda vėjui stipriau (CX) – kitaip per 1–2 s skrydį nunešdavo vos 5–10 taškų
-        # ir gūsio nesimatydavo. Ramiu oru vis tiek pataiko į tikslą: vx skaičiuojamas su tuo pačiu CX.
-        CX, VEJO_DALIS = 0.9, 0.8
-        v0, T = raketos_greitis(max(40 * self.k, y0 - yt), G, C)  # su oru – kad tikrai pakiltų iki tikslo
-        vy = -v0
-        vx = (xt - x0) * CX / (1 - math.exp(-CX * T))
-        degiklis = T * (rnd.uniform(0.25, 0.5) if ankstyva else rnd.uniform(0.96, 1.0))
-        blaskymas, faze = rnd.uniform(6, 16) * self.k, rnd.uniform(0, 2 * math.pi)
-        galva = self.nauja(g, x0, y0, 0.0, 0.0, degiklis + 1, FJ_PALETES["auksinė"], oras=0.0, trauka=0.0,
-                           dydis=2 if dyd >= 1.12 else 1)
-        t = 0.0
-        x, y = x0, y0
-        dt = yield
-        while t < degiklis:
-            t += dt
-            px, py = x, y
-            w = self.vejas() * VEJO_DALIS
-            vx = w + (vx - w) * math.exp(-CX * dt)
-            vy = vy * math.exp(-C * dt) + G * dt
-            x += (vx + math.sin(t * 11 + faze) * blaskymas) * dt
-            y += vy * dt
-            if galva is not None:
-                galva.x, galva.y, galva.t = x, y, 0.3 if int(t * 30) & 1 else 0.0
-            # šleifas tolygiai per visą kadro nuskridtą atkarpą – kitaip greita raketa palieka tik taškus
-            kiek = max(2, int(math.hypot(x - px, y - py) / max(1, self.P) * min(1.6, dyd)))
-            for _ in range(kiek):
-                v = rnd.random()
-                self.nauja(g, px + (x - px) * v + rnd.uniform(-1, 1) * dyd, py + (y - py) * v,
-                           vx * 0.15 + rnd.uniform(-15, 15) * self.k * dyd, rnd.uniform(10, 40) * self.k,
-                           rnd.uniform(0.15, 0.4) * dyd, FJ_PALETES["auksinė"], oras=2.0, trauka=60 * self.k)
-            dt = yield
-        if galva is not None:
-            galva.gyv = 0.0
-        xt, yt = x, y
-        # blyksnis sprogimo vietoje: ryškus baltas centras (kryžiukas, įstrižai – mažesni taškai), akimirkai;
-        # kuriamas prieš sprogimą – finale, pasiekus dalelių ribą, šerdis nedingsta
-        P2, balta = self.P * 2, FJ_PALETES["sidabrinė"]
-        for dx, dy in ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1)):
-            self.nauja(g, xt + dx * P2, yt + dy * P2, 0.0, 0.0, 0.11 if dx == dy == 0 else 0.08, balta,
-                       oras=0.0, trauka=0.0, dydis=2)
-        for dx, dy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
-            self.nauja(g, xt + dx * P2 * 0.75, yt + dy * P2 * 0.75, 0.0, 0.0, 0.06, balta, oras=0.0, trauka=0.0)
-        pries = len(g.dalys)
-        self.kalibras = kalibras
-        try:
-            getattr(self, sprogimas)(g, xt, yt)
-        finally:
-            self.kalibras = 1.0
-        for p in g.dalys[pries:]:  # sprogimas skrenda toliau ta pačia kryptimi kaip raketa
-            p.vx += vx * 0.6
-            p.vy += vy * 0.6
-        if self.detales:  # dūmų debesėlis, kurį lėtai nuneša vėjas
-            for _ in range(8):
-                self.nauja(g, xt + rnd.uniform(-20, 20) * self.k, yt + rnd.uniform(-20, 20) * self.k,
-                           rnd.uniform(-6, 6) * self.k, rnd.uniform(-4, 4) * self.k, rnd.uniform(2.5, 4.0),
-                           FJ_DUMAI[1:] + FJ_DUMAI[-1:], oras=1.0, trauka=-2 * self.k)
-
-    def signalas(self, g, x0, y0, yt):
-        """Lėtai kylanti signalinė raketa: ryški raudona liepsna, dūmų šleifas, viršuje lėtai leidžiasi."""
-        rnd = self.rnd
-        galva = self.nauja(g, x0, y0, 0.0, 0.0, 1e9, FJ_SIGNALAS, oras=0.0, trauka=0.0, dydis=3)
-        x, y, t = x0, y0, 0.0
-        greitis = rnd.uniform(55, 70) * self.k
-        dt = yield
-        leidziasi = 0.0
-        while True:
-            t += dt
-            if y > yt and not leidziasi:
-                y -= greitis * dt
-                x += math.sin(t * 2.3) * 6 * self.k * dt
-            else:
-                leidziasi += dt
-                if leidziasi > 5.0:
-                    break
-                y += 16 * self.k * dt
-                x += (math.sin(t * 1.4) * 10 * self.k + self.vejas() * 0.15) * dt
-            if galva is not None:
-                gesta = leidziasi > 4.0
-                galva.x, galva.y = x, y
-                # 14.15: gyv su atsarga (t/gyv – tas pats atspalvis): ilgu kadru (dt ≥ 0,15) t + dt pasiekdavo gyv ir
-                # liepsna užgesdavo, nors raketa dar leidžiasi
-                galva.gyv = max(1.0, 10.0 * dt)
-                galva.t = (rnd.choice((0.0, 0.2, 0.5)) if not gesta else rnd.choice((0.5, 0.75, 0.85))) * galva.gyv
-            if rnd.random() < 20 * dt:
-                self.nauja(g, x + rnd.uniform(-2, 2) * self.k, y + 3 * self.k, rnd.uniform(-8, 8) * self.k,
-                           rnd.uniform(-6, 4) * self.k, rnd.uniform(1.6, 2.6), FJ_DUMAI, oras=1.5,
-                           trauka=-4 * self.k)
-            if rnd.random() < 22 * dt:
-                self.nauja(g, x, y, rnd.uniform(-25, 25) * self.k, rnd.uniform(0, 30) * self.k,
-                           rnd.uniform(0.4, 0.8), FJ_SIGNALAS, oras=1.2, trauka=140 * self.k)
-            dt = yield
-        if galva is not None:
-            galva.gyv = 0.0
-
-    def zvake(self, g, x, y0):
-        """Romėniška žvakė: iš vienos vietos vienas po kito iššauna 5–7 spalvoti kamuoliukai."""
-        rnd = self.rnd
-        dt = yield
-        for _ in range(rnd.randint(5, 7)):
-            pal = self.spalva()
-            self.nauja(g, x, y0, rnd.uniform(-30, 30) * self.k, -rnd.uniform(380, 480) * self.k, rnd.uniform(1.2, 1.5),
-                       pal, oras=0.5, trauka=230 * self.k, uodega=4, dydis=2)
-            for _ in range(6):
-                self.nauja(g, x, y0, rnd.uniform(-40, 40) * self.k, -rnd.uniform(20, 70) * self.k,
-                           rnd.uniform(0.2, 0.4), FJ_PALETES["auksinė"], oras=2.0, trauka=80 * self.k)
-            laukti = rnd.uniform(0.4, 0.6)
-            while laukti > 0:
-                laukti -= dt
-                dt = yield
-
-    def fontanas(self, g, x, y0):
-        """Fontanas ant sniego: ~4 s purškia auksines ir sidabrines kibirkštis."""
-        rnd = self.rnd
-        t = 0.0
-        pal = FJ_PALETES[rnd.choice(("auksinė", "sidabrinė"))]
-        dt = yield
-        while t < 4.5:
-            t += dt
-            for _ in range(int(70 * dt) + (rnd.random() < (70 * dt) % 1)):
-                self.nauja(g, x, y0, rnd.uniform(-55, 55) * self.k, -rnd.uniform(240, 360) * self.k,
-                           rnd.uniform(0.8, 1.2), pal, oras=0.8, trauka=380 * self.k, uodega=1)
-            dt = yield
-
-
-def sujungti_staciakampius(sar):
-    """Persidengiančius stačiakampius sujungia, jei bendras plotas ne didesnis už jų plotų sumą –
-    kad ta pati sritis nebūtų kopijuojama kelis kartus."""
-    rez = []
-    for l, t, r, b in sar:
-        i = 0
-        while i < len(rez):
-            ql, qt, qr, qb = rez[i]
-            if l < qr and ql < r and t < qb and qt < b:
-                nl, nt, nr, nb = min(l, ql), min(t, qt), max(r, qr), max(b, qb)
-                if (nr - nl) * (nb - nt) <= (r - l) * (b - t) + (qr - ql) * (qb - qt):
-                    l, t, r, b = nl, nt, nr, nb
-                    rez.pop(i)
-                    i = 0
-                    continue
-            i += 1
-        rez.append((l, t, r, b))
-    return rez
 
 
 class PROCESS_MEMORY_COUNTERS(ctypes.Structure):
@@ -5705,7 +5018,7 @@ SENIO_SAGOS = (("#1e1e22", "#1e1e22", "#1e1e22"), ("#fdb913", "#006a44", "#c1272
                ("#ffd21a", "#ff2d92", "#1e90ff"))
 # Kiekvieno senio (tas pats numeris kaip SENIO_SAGOS) šalikas: (dryžis, kitas dryžis, galo ilgis langeliais,
 # plazdėjimo fazė, plazdėjimo stiprumas) ir šluotos raištis – kad keli seniai nebūtų vienodi. Galas visada ant kūno (ne permatomoje vietoje): kitų
-# senių spalvos užpiešiamos ant 1-o senio juostos (senio_bumbulo_langeliai), permatomo langelio ten neištrinsi.
+# senių spalvos užpiešiamos ant 1-o senio juostos (senio_spalvu_langeliai), permatomo langelio ten neištrinsi.
 # Paskutiniai du – plazdėjimo fazė ir stiprumas (kiekvieno šalikas plazda kitaip). Parinkta perrinkus: kiekvienas
 # galo langelis per žingsnį pajuda bent du kartus ir galas niekada nekabo stačiai per 3 langelius.
 # Stiprumas 0 – galas neplazda (trumpas, 3 langelių, tik trūkčiojo kairėn dešinėn): einant nusviręs atgal ir nejuda.
@@ -6028,7 +5341,7 @@ SENIO_SALIKAS_STORAS = [True]
 
 
 @functools.lru_cache(maxsize=256)  # be ribos per ilgą darbą (visos pozos × puošmenos × tūtos) – iki ~16 MB
-def senio_tinklelis(poza, kadras, i_kaire, bumbulas=0, tuta=0, puosmena="plika", mirksi=False, sluota_t=0,
+def senio_tinklelis(poza, kadras, i_kaire, rinkinys=0, tuta=0, puosmena="plika", mirksi=False, sluota_t=0,
                     pirstines=False, knarkia=False):
     """poza: „eina“ (kadras 0…5), „stovi“, „kabo“ (atsilenkimas × rankų padėtis, žr. senio_kabo_kadras), „nukrenta“, „meta“, „sauna“, „semia“, „mojuoja“
     (2, 3 – mojuoja atsigręžęs galva atgal), „rankos“, „dairosi“ (galva atsukta į kitą pusę). Žiūri į dešinę (i_kaire – veidrodiškai).
@@ -6097,7 +5410,7 @@ def senio_tinklelis(poza, kadras, i_kaire, bumbulas=0, tuta=0, puosmena="plika",
             t[(x, sy + 1)] = "c" if x % 2 else "C"
         mz = gx - 3 if sx > 0 else gx + 2  # 14.14: atšvaitas – šviesioje (po apvertimo kairėje) pusėje
         t[(mz, sy)] = t[(mz + 1, sy)] = "E"  # mazgas – šviesesnis
-    _, _, ilgis, faze, plazda = SENIO_SALIKAI[bumbulas % len(SENIO_SALIKAI)]
+    _, _, ilgis, faze, plazda = SENIO_SALIKAI[rinkinys % len(SENIO_SALIKAI)]
     atgal = x_ = 0
     for i in range(ilgis):
         # Einant šaliko galas – kaip vėliava ant judančio kūno: oro pasipriešinimas jį laiko pakrypusį atgal (~35°),
@@ -6189,13 +5502,13 @@ def senio_tinklelis(poza, kadras, i_kaire, bumbulas=0, tuta=0, puosmena="plika",
     for (x, y), ch in t.items():
         if 0 <= x < SENIO_W and 0 <= y < SENIO_H:
             if ch in "123":
-                spalva = SENIO_SAGOS[bumbulas % len(SENIO_SAGOS)][int(ch) - 1]
+                spalva = SENIO_SAGOS[rinkinys % len(SENIO_SAGOS)][int(ch) - 1]
             elif ch in "Cc":
-                spalva = SENIO_SALIKAI[bumbulas % len(SENIO_SALIKAI)][ch == "c"]
+                spalva = SENIO_SALIKAI[rinkinys % len(SENIO_SALIKAI)][ch == "c"]
             elif ch == "E":  # šaliko atšvaitas – šviesesnis už pagrindinį dryžį
-                spalva = _maisyti(SENIO_SALIKAI[bumbulas % len(SENIO_SALIKAI)][0], "#ffffff", 0.4)
+                spalva = _maisyti(SENIO_SALIKAI[rinkinys % len(SENIO_SALIKAI)][0], "#ffffff", 0.4)
             elif ch == "R":
-                spalva = SENIO_RAISCIAI[bumbulas % len(SENIO_RAISCIAI)]
+                spalva = SENIO_RAISCIAI[rinkinys % len(SENIO_RAISCIAI)]
             elif ch in "4567":
                 spalva = SENIO_TUTOS[tuta % len(SENIO_TUTOS)][int(ch) - 4]
             else:
@@ -6279,6 +5592,11 @@ SENIO_ZZZ_RAIDES = ((0.0, ((0, 0, 4), (2, 1, 1), (1, 2, 1), (0, 3, 4)), 4),
                     (0.7, ((0, 0, 7), (5, 1, 1), (4, 2, 1), (3, 3, 1), (2, 4, 1), (1, 5, 1), (0, 6, 7)), 7))
 # spalva ir šešėlis pagal amžiaus dalį: pabaigoje blanksta (šešėlio nebelieka) – ne dingsta staiga
 SENIO_ZZZ_SPALVOS = ((0.0, "#7fb2ee", "#3b6291"), (0.8, "#6893c6", "#3b6291"), (0.9, "#52779f", None))
+# 14.86: „z“ – lyg dūmelis: išpučiama atgal ir aukštyn (vx0, vy0), kylant greitis artėja prie vėjo (horizontaliai, per
+# SENIO_ZZZ_INERCIJA[0] 1/s) ir prie lėto kilimo vy_galas (per SENIO_ZZZ_INERCIJA[1] 1/s); siūbavimas išsiskleidžia per
+# pirmąjį 1/3 gyvenimo. Bendras pakilimas (~63 px ×k) – kaip anksčiau (pastovus 20 px/s × 3,2 s)
+SENIO_ZZZ_VX0, SENIO_ZZZ_VY0, SENIO_ZZZ_VY_GALAS = 18, 28, 18  # px/s (×k)
+SENIO_ZZZ_INERCIJA = (1.5, 1.8)
 SENIO_ZZZ_VEJAS = 35  # px/s (×k) – daugiausiai tiek „z“ nuneša vėjas (pūgoje neplaukia prieš vėją, bet ir nenulekia)
 SENIO_KNARKIA = 0.5  # s – išpūsdamas „z“ senis praveria burną („o“)
 # 13.36: pajudinus rankas ar pamojavus nubyra dalis sniego (nuo šluotos, rankų, šakelių – lygis vienas visam seniui)
@@ -6332,6 +5650,7 @@ SLUOTU_POSLINKIS = [random.randrange(4)]  # nuo kurios šluotos pradedama (kitai
 
 
 SENIO_ERDVE = 2.0  # kiek senio pločių paviršiaus reikia, kad jame vaikščiotų (siauresniame – stovi)
+SENIO_TARPO_PAIESKA = 15.0  # 14.46: s – tiek ilgiausiai einama ieškant tarpo tarp eglių sustoti
 SENIO_ANKSTA = 5.0  # siauresniame (pločiais) paviršiuje priėjęs kraštą visada stabteli – ne „mėtosi“ pirmyn atgal
 
 
@@ -6371,7 +5690,7 @@ def senio_sluotos_langeliai(poza, kadras, i_kaire, sluota_t):
 
 
 @functools.lru_cache(maxsize=None)
-def senio_bumbulo_langeliai(poza, kadras, i_kaire, sluota_t=0):
+def senio_spalvu_langeliai(poza, kadras, i_kaire, sluota_t=0):
     """Kiekvieno senio savų spalvų langeliai (sagos, šalikas, šluotos raištis): [(x, y, plotis, (spalva kiekvienam seniui))] – tik tie,
     kurie tarp senių skiriasi (juostoje – 1-o senio spalvos, kitiems jie užpiešiami)."""
     # sluota_t – su savo šluota (raištis – kitame aukštyje, jei kotas ilgesnis)
@@ -6405,7 +5724,7 @@ def senio_pirstiniu_langeliai(poza, kadras, i_kaire, sluota_t=0):
 
 @functools.lru_cache(maxsize=None)
 def senio_tutos_langeliai(poza, kadras, i_kaire):
-    """Konfeti tūtos langeliai, kurių spalva priklauso nuo tūtos (kaip senio_bumbulo_langeliai – bumbulo)."""
+    """Konfeti tūtos langeliai, kurių spalva priklauso nuo tūtos (kaip senio_spalvu_langeliai – senio spalvų rinkinio)."""
     g = [senio_tinklelis(poza, kadras, i_kaire, 0, j) for j in range(len(SENIO_TUTOS))]
     return [(x, y, tuple(gj[y][x] for gj in g)) for y in range(SENIO_H) for x in range(SENIO_W)
             if any(gj[y][x] != g[0][y][x] for gj in g[1:])]
@@ -6432,9 +5751,11 @@ SENIO_CIAUDI_PERTRAUKA = 90.0  # s – ne dažniau (kitaip, greitai prisnigus v�
 SENIO_GUMULO_SNIEGAS = 0.08  # tiek sniego lygio prideda ant galvos nukritęs gumulas (už kiekvieną jo dydžio tašką)
 SENIO_GUMULO_PERTRAUKA = 4.0  # s – tam pačiam seniui gumulas ant galvos ne dažniau
 SENIO_GUMULO_APCI = (0.4, 20.0)  # gumulas ant galvos „Tik stovi vietoje“ seniui: tikimybė nusičiaudėti, ne dažniau kaip kas s
+PUSTYMO_GREITIS = 0.75     # 14.78: pustomų dalelių greitis – vėjo dalis (buvo 1,3)
+PUSTYMO_SLENKSTIS = 0.25   # 14.78: nuo kokio vėjo (dalimis, 0–1) pustoma nuo pusnių (buvo 0,06)
 LANGU_PUSTYMO_VEJAS = 4.5  # nuo tokio vėjo (0–10) pustoma ir nuo langų viršaus keterų
 LANGU_PUSTYMO_DAZNIS = 0.6  # kiek dalelių pakeliama per sekundę 100 px lango pločio, vėjui pučiant visu stiprumu (10)
-SENIO_BUMBULU_SOKIS = (200.0, 500.0)  # px/s (× mastelis): nuo kokio senio kritimo greičio šalia esantys bumbuliukai
+SENIO_ZAISLIUKU_SOKIS = (200.0, 500.0)  # px/s (× mastelis): nuo kokio senio kritimo greičio šalia esantys žaisliukai
 # šokteli ir kada – stipriausiai
 SENIO_CIAUDI_TRUKME = (0.6, 0.95)  # s – susigūžęs įkvepia iki pirmo laiko, tada „apči!“ (sniegas pažyra) iki antro
 SENIO_CIAUDI_LIEKA = 0.1  # tokia dalis sniego lieka
@@ -6497,7 +5818,7 @@ def senio_saliko_storis(storas):
     SENIO_SALIKAS_STORAS[0] = bool(storas)
     # (senio_aukstis_langeliais – ne: šalikas aukščio nekeičia, o išvalius nebeveiktų išankstinis skaičiavimas)
     for fn in (senio_tinklelis, senio_mirksnio_langeliai, senio_knarkimo_langeliai, senio_puosmenos_langeliai,
-               senio_sluotos_langeliai, senio_bumbulo_langeliai, senio_pirstiniu_langeliai, senio_tutos_langeliai,
+               senio_sluotos_langeliai, senio_spalvu_langeliai, senio_pirstiniu_langeliai, senio_tutos_langeliai,
                senio_sniego_langeliai, senio_sluotos_lemputes):
         fn.cache_clear()
     return True
@@ -6557,6 +5878,11 @@ def senio_ps_priedai(Ps):
 SENIO_GNIUZTE, SENIO_GNIUZTES_PUS = 12.0, 8  # apatinės gniūžtės vidurys ir pusplotis langeliais (žiūrint į dešinę)
 SENIO_MINA = 1.5  # px (×k): tiek einantis senis suslegia pusnį po savimi (senis_mina)
 SENIO_NUSESDA = 40  # px/s (×k): kaip greitai stovintis senis nusileidžia, kai sniegas po juo suslūgsta
+# 14.85: senis ant šlaito krašto. Po gniūžte sniegas žemiau pėdų daugiau nei SENIO_PAKIBIMO_TARPAS langelių – ten oras;
+# atrama turi siekti bent SENIO_PAKIBIMO_ATRAMA gniūžtės puspločio už jos vidurio abiem kryptimis (svorio centras virš
+# atramos). Kitaip pakibęs – einantis ten nesustoja, o tiek s pastovėjęs (SENIO_PAKIBIMO_LAIKAS) nuvirsta ir subyra.
+SENIO_PAKIBIMO_TARPAS, SENIO_PAKIBIMO_ATRAMA, SENIO_PAKIBIMO_LAIKAS = 3, 0.3, 0.5
+SENIO_KRASTO_VENGIMAS = 4.0  # s: tiek ilgiausiai einantis senis atideda pauzę, kol randa tvirtą vietą
 SENIO_STOVINT = ("stovi", "dairosi", "rankos", "mojuoja", "meta", "sauna", "nukrenta", "ciaudi", "dreba")
 # būsenos, kai senis stovi ant paviršiaus (gali būti taikinys, pagaunamas spragtelėjimu ir pan.)
 SENIO_ANT_PAVIRSIAUS = ("eina", "stovi", "meta", "sauna", "mojuoja", "rankos", "dairosi", "ciaudi", "dreba")
@@ -6599,7 +5925,7 @@ def senio_nuolauzos(tinklelis, x0, y0, Ps, kryptis, k, riba_x, riba_y):
     return out
 
 
-# Sudužusio bumbuliuko šukės (plotis × aukštis langeliais): ne tik kvadratėliai – ir pailgos, gulinčios ar
+# Sudužusio žaisliuko šukės (plotis × aukštis langeliais): ne tik kvadratėliai – ir pailgos, gulinčios ar
 # stačios; ore vartosi (pailga kas kelis kadrus pasisuka 90°), nusileidusi lieka, kaip tuo metu buvo
 SUKIU_FORMOS = ((1, 1), (1, 1), (2, 1), (1, 2), (2, 2), (3, 1), (1, 3))
 
@@ -6641,7 +5967,7 @@ def mindyti_gulincias(daleles, einantys, W, H):
 
 
 KONFETI_MIRKSI = 1.1  # s – tiek prieš pradingdami gulintys konfeti mirksi (laipsniškai išnyksta)
-GNIUZTES_VEJAS = 0.25  # 1/s – kokia vėjo greičio dalis per sekundę pridedama gniūžtei
+GNIUZTES_ORAS = 0.35  # 14.82: 1/s – gniūžtės oro pasipriešinimas (greitis artėja prie vėjo; tanki – silpnai)
 
 
 def senio_daleliu_zingsnis(daleles, dt, k, zeme, vejas_px=0.0):
@@ -6651,12 +5977,16 @@ def senio_daleliu_zingsnis(daleles, dt, k, zeme, vejas_px=0.0):
     for d in daleles:
         if d["tipas"] == "gniuzte":
             y0 = d["y"]
-            # tanki gniūžtė – vėjas ją neša nedaug: prieš vėją skrieja kiek trumpiau, pavėjui – toliau.
-            # Tik vėjo stūmimas, be oro pasipriešinimo – ramiu oru skrenda kaip anksčiau (taikymas lieka tikslus)
-            d["vx"] += vejas_px * GNIUZTES_VEJAS * dt
-            d["vy"] += TRAUKA * k * dt
-            d["x"] += d["vx"] * dt
-            d["y"] += d["vy"] * dt
+            # 14.82: tiesinis oro pasipriešinimas santykinio (su vėju) greičio – tikslus sprendinys (nuo kadrų dažnio
+            # nepriklauso); pavėjui skrieja toliau, prieš vėją – trumpiau, bet niekada ne greičiau už vėją. Taikymas
+            # (senio_veiksmo_eiga) skaičiuojamas su tuo pačiu pasipriešinimu – ramiu oru pataiko
+            c_ = GNIUZTES_ORAS
+            e_ = math.exp(-c_ * dt)
+            vg = TRAUKA * k / c_  # ribinis kritimo greitis
+            d["x"] += vejas_px * dt + (d["vx"] - vejas_px) * (1.0 - e_) / c_
+            d["y"] += vg * dt + (d["vy"] - vg) * (1.0 - e_) / c_
+            d["vx"] = vejas_px + (d["vx"] - vejas_px) * e_
+            d["vy"] = vg + (d["vy"] - vg) * e_
             pav = zeme(d["x"], y0)
             if d["vy"] > 0 and pav is not None and y0 <= pav <= d["y"] + 1:
                 suduzo.append((d["x"], pav, d.get("is_lango")))
@@ -6675,7 +6005,8 @@ def senio_daleliu_zingsnis(daleles, dt, k, zeme, vejas_px=0.0):
                 d["y"] += d["vy"] * dt
                 pav = zeme(d["x"], y0)
                 if pav is not None and d["y"] >= pav and d["vy"] > 0:
-                    if d["vy"] > 160 * k:
+                    if d["vy"] > 160 * k and not d.get("sniegas"):  # 14.75: sniego grumstelis į purų sniegą
+                        # neatšoka (įsminga), atšoka tik kietos detalės
                         d.update(y=pav, vy=-d["vy"] * 0.3, vx=d["vx"] * 0.5)
                     else:  # sniego grumstelis netrukus susilieja su sniegu, spalvoti gabalėliai guli ilgiau
                         d.update(y=pav, vy=0.0, guli=True,
@@ -6692,7 +6023,7 @@ def senio_daleliu_zingsnis(daleles, dt, k, zeme, vejas_px=0.0):
                 # krenta kaip lapelis: plokščias – lėtai ir slysta į šoną, briauna žemyn – trumpam paspartėja
                 # (1,076 – išmatuota: kad vidutinis kritimo greitis liktų toks pat kaip anksčiau, ~38 px/s)
                 plok = abs(math.cos(d["faze"]))
-                d["vx"] += (vejas_px * 0.5 - d["vx"]) * min(1.0, dt * 2.5)
+                d["vx"] += (vejas_px * 0.5 - d["vx"]) * (1.0 - math.exp(-2.5 * dt))  # 14.75: nuo kadrų dažnio nepriklauso
                 riba = 38 * k * (0.55 + 0.9 * (1 - plok)) / 1.076
                 vy = d["vy"]
                 if vy <= 0:
@@ -6700,10 +6031,12 @@ def senio_daleliu_zingsnis(daleles, dt, k, zeme, vejas_px=0.0):
                 elif vy < riba:
                     vy = min(riba, vy + 350 * k * dt)
                 else:
-                    vy += (riba - vy) * min(1.0, dt * 8)
+                    vy += (riba - vy) * (1.0 - math.exp(-dt * 8))
                 d["vy"] = vy
                 y0 = d["y"]
-                d["x"] += (d["vx"] + math.sin(d["faze"]) * 18 * k * (0.5 + 0.8 * plok)) * dt
+                # 14.82: besivartantys (tumbling) slysta į šoną sukimosi kryptimi (Magnus), kiti – plasnoja vietoje
+                slyd = math.copysign(16 * k, d.get("suk", 9.0)) if d.get("vart") else 0.0
+                d["x"] += (d["vx"] + slyd + math.sin(d["faze"]) * 18 * k * (0.5 + 0.8 * plok)) * dt
                 d["y"] += vy * dt
                 pav = zeme(d["x"], y0)
                 if pav is not None and d["y"] >= pav and d["vy"] > 0:
@@ -6827,7 +6160,8 @@ def nauji_konfeti(x, y, kryptis, k, riba_x, riba_y, kiek=40, spalvos=KONFETI_SPA
         out.append({"tipas": "konfeti", "x": x, "y": y, "vx": kryptis * math.cos(a) * v, "vy": -math.sin(a) * v,
                     "spalva": KONFETI_METALAI[met][0] if met else random.choice(spalvos),
                     "faze": random.uniform(0, 6.3), "suk": random.choice((-1, 1)) * random.uniform(6.0, 13.0),
-                    "metalas": met, "guli": False, "gyv": 12.0, "sena": None, "riba_x": riba_x, "riba_y": riba_y})
+                    "metalas": met, "guli": False, "gyv": 12.0, "sena": None, "riba_x": riba_x, "riba_y": riba_y,
+                    "vart": random.random() < 0.4})  # 14.82: dalis vartosi (tumbling) – slysta sukimosi kryptimi
     return out
 
 
@@ -6867,8 +6201,12 @@ def senio_veiksmo_eiga(s_, ranka, k, riba_x, riba_y, daleles, maks_nauju=40, tai
             if tk_ is not None:  # balistinis lankas į taikinį: skrydžio laikas pagal atstumą
                 dx, dy = tk_[0] - x, tk_[1] - y
                 T = max(0.35, min(1.3, abs(dx) / (420 * k)))
-                vx = dx / T * random.uniform(0.95, 1.05)  # nedidelė paklaida – kartais nepataiko
-                vy = (dy - 0.5 * TRAUKA * k * T * T) / T
+                # 14.82: su oro pasipriešinimu (GNIUZTES_ORAS) – tikslus sprendinys: ramiu oru pataiko, vėjas nuneša
+                c_ = GNIUZTES_ORAS
+                den = 1.0 - math.exp(-c_ * T)
+                vg = TRAUKA * k / c_
+                vx = c_ * dx / den * random.uniform(0.95, 1.05)  # nedidelė paklaida – kartais nepataiko
+                vy = c_ * (dy - vg * T) / den + vg
             else:
                 vx, vy = s_["kryptis"] * random.uniform(*vx_) * k, -random.uniform(*vy_) * k
             daleles.append({"tipas": "gniuzte", "x": x, "y": y, "sena": None, "savininkas": s_, "vx": vx, "vy": vy,
@@ -6902,23 +6240,38 @@ def senio_svyruoti(s_, dt, Ps, k):
     if dt <= 0:
         return
     x = s_["x"]
+    y = s_.get("y", 0.0)
     px = s_.get("sv_x")
     # Naujas kabėjimas / kritimas (sv_x=None) ar peršokimas – iš naujo ir švytuoklė, ir rankos: kitaip rankos
     # mostaguotų pagal seną (pvz., prieš kelias minutes buvusio kritimo) greitį ir vietą
-    if px is None or abs(x - px) > 3000 * k * dt:
-        s_.update(sv_x=x, sv_v=0.0, sv_kampas=0.0, sv_omega=0.0, rk_xy=(x, s_.get("y", 0.0)), rk_gr=0.0,
+    if px is None or abs(x - px) > 3000 * k * dt or abs(y - s_.get("sv_y", y)) > 3000 * k * dt:  # 14.84: ir vertikalus
+        s_.update(sv_x=x, sv_v=0.0, sv_kampas=0.0, sv_omega=0.0, sv_y=s_.get("y", 0.0), sv_vy=0.0,
+                  rk_xy=(x, s_.get("y", 0.0)), rk_gr=0.0,
                   rk_mostas=min(s_.get("rk_mostas", 0.7), 0.7))
         return
     senio_mostaguoti(s_, dt, k)
     v_pries = s_["sv_v"]
-    v = v_pries + ((x - px) / dt - v_pries) * min(1.0, dt * 15)  # pelės įvykiai netolygūs – išlyginama
+    v = v_pries + ((x - px) / dt - v_pries) * (1.0 - math.exp(-dt * 15))  # pelės įvykiai netolygūs – išlyginama
+    # (14.77: eksponentiškai – ir 15 kadrų/s filtras veikia)
     a = max(-20000.0 * k, min(20000.0 * k, (v - v_pries) / dt))
+    # 14.82: ir vertikalus pakabos pagreitis – staigiai keliant „sunkėja“, nuleidžiant trumpam „pakimba“ (g − a_y)
+    py_ = s_.get("sv_y", y)
+    vy_pries = s_.get("sv_vy", 0.0)
+    vy = vy_pries + ((y - py_) / dt - vy_pries) * (1.0 - math.exp(-dt * 15))
+    ay = max(-20000.0 * k, min(20000.0 * k, (vy - vy_pries) / dt))
+    g_ef = max(0.0, TRAUKA * k - 0.6 * ay)
     L = SENIO_SVYRUOKLE * Ps
     th, om = s_["sv_kampas"], s_["sv_omega"]
     # SENIO_INERCIJA < 1: sunkus, standokas senis – ramiai tempiant atsilenkia 1 langeliu, staigiai – 2
-    om += (-(TRAUKA * k / L) * math.sin(th) - 7.0 * om - SENIO_INERCIJA * a / L * math.cos(th)) * dt  # slopinimas ~0,7
-    th = max(-0.5, min(0.5, th + om * dt))
-    s_.update(sv_x=x, sv_v=v, sv_kampas=th, sv_omega=om)
+    # 14.77: slopinimas – pagal savąjį dažnį (ζ = 0,7 bet kokio dydžio seniui; buvo pastovus 7,0: didelis senis
+    # „klampus“ ζ ≈ 1, mažas ζ ≈ 0,57) ir eksponentiškai (stabilu ir ilgesniu dt)
+    om += (-(g_ef / L) * math.sin(th) - SENIO_INERCIJA * a / L * math.cos(th)) * dt
+    om *= math.exp(-2.0 * 0.7 * math.sqrt(TRAUKA * k / L) * dt)
+    th += om * dt
+    if not -0.5 <= th <= 0.5:  # 14.77: atsimušus į ribą kampinis greitis nebelieka (senis „neprilimpa“ prie jos)
+        th = max(-0.5, min(0.5, th))
+        om = 0.0
+    s_.update(sv_x=x, sv_v=v, sv_kampas=th, sv_omega=om, sv_y=y, sv_vy=vy)
 
 
 def senio_mostaguoti(s_, dt, k):
@@ -6933,7 +6286,7 @@ def senio_mostaguoti(s_, dt, k):
     if gr > 3000:  # peršoko (pagautas kitoje vietoje, iškrito iš dangaus) – ne judesys: ir sena vertė numetama
         s_["rk_gr"] = gr = 0.0
     g = s_.get("rk_gr", 0.0)
-    g += (gr - g) * min(1.0, dt * 5)  # pelės įvykiai netolygūs – išlyginama
+    g += (gr - g) * (1.0 - math.exp(-dt * 5))  # pelės įvykiai netolygūs – išlyginama
     s_["rk_gr"] = g
     if s_.get("busena") == "krenta":
         daznis, mostas = 1.7, 2.0
@@ -7101,11 +6454,815 @@ def dib_sekcija(W, H):
 NULIAI = [0] * 256  # kaukės eilutei išvalyti (ALFA_KAUKE ≤ 256)
 
 
+# 14.79: tiesinės šviesos lentelės nakties fonams – emisijos (žvaigždės, pašvaistė, Paukščių Takas, aureolės, langų
+# švytėjimas) sudedamos tiesinėje šviesoje (adityviai), o į sRGB su BAYER4 slenksčiu paverčiamos tik pabaigoje.
+_SRGB_I_LIN = tuple(_i_sviesa(i) for i in range(256))
+_LIN_I_SRGB = tuple(
+    255.0 * (12.92 * v if v <= 0.0031308 else 1.055 * v ** (1.0 / 2.4) - 0.055)
+    for v in (i / 16384.0 for i in range(16385))
+)
+# Žvaigždžių spalvos (tiesinėje šviesoje) pagal plika akimi matomų žvaigždžių spektrines klases (B/A, A/F, F/G, G/K, K/M)
+_ZVAIGZDZIU_PALETE = tuple(
+    (_SRGB_I_LIN[r], _SRGB_I_LIN[g], _SRGB_I_LIN[b])
+    for (r, g, b), sv in (
+        ((180, 210, 255), 3),
+        ((235, 242, 255), 6),
+        ((255, 246, 224), 5),
+        ((255, 224, 170), 4),
+        ((255, 186, 128), 2),
+    )
+    for _ in range(sv)
+)
+
+# 14.37–14.39: nakties fonas – variantai: dangaus spalvos (viršus, vidurys, apačia), žvaigždžių kiekio daugiklis,
+# 14.79: ryškių žvaigždžių aukščio riba (kitos blėsta pagal oro masę; mažesnė – prieblandai)
+NAKTIES_FONAI = frozendict({
+    "zvaigzdes": (("#060b1c", "#0b1530", "#1b2a4a"), 1.0, 0.85),
+    "menulis": (("#081128", "#0f1c3c", "#22355c"), 0.65, 0.85),
+    "pasvaiste": (("#030913", "#071426", "#0f2337"), 0.9, 0.85),
+    "sutemos": (("#091130", "#222552", "#473b63"), 0.45, 0.50),
+    # 14.42
+    "pauksciu_takas": (("#02050e", "#060c1f", "#0c1730"), 1.0, 0.95),
+    "kaimelis": (("#050b1e", "#0c1733", "#1d2c4c"), 0.9, 0.85),
+    "ausra": (("#071024", "#182c52", "#484560", "#6e5352"), 0.5, 0.45),  # 4 spalvos: 0 / 0,5 / 0,82 / 1
+})
+NAKTIES_ZVAIGZDES_PLOTAS = 2600  # viena žvaigždė kas tiek px² (1920×1080 ekrane; didesniame – proporcingai)
+MENULIO_SPINDULYS = 30  # px (× mastelis)
+MENULIO_SAULE = (-0.55, -0.6, 0.58)  # 14.79: Saulės kryptis mėnuliui (u, v, z): kaip visoje programoje – iš viršaus kairės
+
+# 14.50: 4×4 Bayerio slenksčiai – tolygus dangaus perėjimas be „laiptelių“ (8 bitų spalvos tamsiame perėjime
+# keičiasi tik kas ~50–70 eilučių; slenkstis išbarsto apvalinimą taškais, kurių akis neišskiria)
+BAYER4 = tuple(tuple((v + 0.5) / 16 for v in eil) for eil in ((0, 8, 2, 10), (12, 4, 14, 6), (3, 11, 1, 9), (15, 7, 13, 5)))
+
+
+def _lin_srgb(v):
+    return _LIN_I_SRGB[0 if v <= 0.0 else 16384 if v >= 1.0 else int(v * 16384.0 + 0.5)]
+
+
+def _bgra_lin_dither(lr, lg, lb, x, y):
+    """14.79: spalva tiesinėje šviesoje → BGRA baitai su Bayerio slenksčiu."""
+    t = BAYER4[y & 3][x & 3]
+    return bytes((min(255, int(_lin_srgb(lb) + t)), min(255, int(_lin_srgb(lg) + t)),
+                  min(255, int(_lin_srgb(lr) + t)), 255))
+
+
+NAKTIES_PIESIMO_MS = 4.0  # 14.56: tiek daugiausia ms vienu kartu piešiamas naujas fonas (tarp kadrų)
+
+
+def _hex3(c):
+    return int(c[1:3], 16), int(c[3:5], 16), int(c[5:7], 16)
+
+
+def _hex3_lin(c):
+    r, g, b = _hex3(c)
+    return _SRGB_I_LIN[r], _SRGB_I_LIN[g], _SRGB_I_LIN[b]
+
+
+def _oro_mase(y, H):
+    """14.79: Kasten ir Young (1989) optinė oro masė: y = 0 (~65° virš horizonto) → ~1,1; y = H (horizontas) → ~38."""
+    aukstis_deg = max(0.0, (1.0 - y / max(1, H)) * 65.0)
+    return 1.0 / (math.sin(math.radians(aukstis_deg)) + 0.50572 * (aukstis_deg + 6.07995) ** -1.6364)
+
+
+def _iki_galo(gen):
+    """14.56: generatorių įvykdo iki galo ir grąžina jo rezultatą (return reikšmę)."""
+    try:
+        while True:
+            next(gen)
+    except StopIteration as e:
+        return e.value
+
+
+def nakties_fono_taskai(W, H, k, tipas="zvaigzdes", sekla=37, ekranai=None):
+    """Žr. nakties_fono_taskai_g – visas paveikslas iš karto."""
+    return _iki_galo(nakties_fono_taskai_g(W, H, k, tipas, sekla, ekranai))
+
+
+def nakties_fono_taskai_g(W, H, k, tipas="zvaigzdes", sekla=37, ekranai=None):
+    """Nakties dangaus paveikslėlis BGRA (nepermatomas) bytearray: vertikalus perėjimas, žvaigždės – taškai (1–2
+    „pikseliai“) ir retos ryškios kibirkštėlės su 8 spinduliais (ne penkiakampės); pagal variantą – mėnulis su švytėjimu,
+    šiaurės pašvaistė, Paukščių Takas ar kaimelis (stambiais „pikseliais“, kaip visa programa).
+    14.79: šviesa sudedama tiesinėje skalėje; žvaigždės – spektrinių klasių spalvų, prie horizonto blėsta ir šiltėja
+    pagal oro masę; mėnulis – Lommelio–Zėligerio atspindys; pašvaistė – violetinis kraštas, žalia, raudona viršūnė.
+    14.41: ekranai – [(x, y, w, h, k, pagrindinis)] W×H paveikslo koordinatėmis: dangus piešiamas kiekvienam monitoriui
+    atskirai (savo aukščiu ir masteliu), mėnulis – tik pagrindiniame; tarpai tarp monitorių lieka permatomi (alfa 0).
+    14.56: generatorius – piešiama dalimis (yield kas keliasdešimt eilučių) pagrindinėje gijoje tarp kadrų; return –
+    paveikslas. Gijoje piešiant sniegas strigdavo: kiekvienas GDI kvietimas atiduoda GIL, o atgauti jį „Windows“
+    užtrukdavo – kadras su daug GDI kvietimų pailgėdavo iki 60–100 ms."""
+    W, H = max(1, int(W)), max(1, int(H))
+    if not ekranai or len(ekranai) == 1 and tuple(ekranai[0][:4]) == (0, 0, W, H):
+        return (yield from _nakties_dangus_g(W, H, k, tipas, sekla, True))
+    buf = bytearray(W * H * 4)
+    yield
+    for i, (ex, ey, ew, eh, ek, pagr) in enumerate(ekranai):
+        x0, y0, x1, y1 = max(0, int(ex)), max(0, int(ey)), min(W, int(ex + ew)), min(H, int(ey + eh))
+        if x1 <= x0 or y1 <= y0:
+            continue
+        ew, eh = int(ex + ew) - int(ex), int(ey + eh) - int(ey)
+        d = yield from _nakties_dangus_g(ew, eh, ek, tipas, sekla + 101 * i, pagr)
+        dx, dy = x0 - int(ex), y0 - int(ey)
+        for y in range(y0, y1):
+            if y & 63 == 0:
+                yield
+            j = ((y - int(ey)) * ew + dx) * 4
+            buf[(y * W + x0) * 4:(y * W + x1) * 4] = d[j:j + (x1 - x0) * 4]
+    return buf
+
+
+def _nakties_dangus_g(W, H, k, tipas, sekla, su_menuliu):
+    """Vieno monitoriaus nakties dangus (žr. nakties_fono_taskai)."""
+    W, H = max(1, int(W)), max(1, int(H))
+    spalvos, zv_daug, zv_iki = NAKTIES_FONAI.get(tipas, NAKTIES_FONAI["zvaigzdes"])
+    c0, c1, c2 = (_hex3_lin(c) for c in spalvos[:3])
+    c3 = _hex3_lin(spalvos[3]) if len(spalvos) > 3 else None
+
+    def dangus_lin(y):
+        f = y / max(1, H - 1)
+        if c3 is not None:  # 14.42: priešaušris – keturios spalvos (14.79: tiesinėje šviesoje, be pilko vidurio)
+            a, b, t = ((c0, c1, f / 0.5) if f < 0.5 else (c1, c2, (f - 0.5) / 0.32) if f < 0.82
+                       else (c2, c3, (f - 0.82) / 0.18))
+        else:
+            a, b, t = (c0, c1, f / 0.55) if f < 0.55 else (c1, c2, (f - 0.55) / 0.45)
+            t = t * t if a is c0 else t
+        return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t)
+
+    eil_lin = [dangus_lin(y) for y in range(H)]
+    ext_k = max(1.0, 0.85 / max(0.35, zv_iki))  # prieblandoje žemos žvaigždės greičiau paskęsta fone
+    ext_eil = [(math.exp(-0.14 * ext_k * dx), math.exp(-0.21 * ext_k * dx), math.exp(-0.34 * ext_k * dx))
+               for dx in (max(0.0, _oro_mase(y, H) - 1.0) for y in range(H))]
+    q = max(1, int(round(k)))
+    yield
+    buf = bytearray(4 * W * H)  # 14.56: eilutės įrašomos iškart (be 14 MB sujungimo vienu ypu)
+    # 14.79: sutemos ir priešaušris – šiltas Saulės lankas viename horizonto šone (adityviai)
+    prieblanda = tipas in ("sutemos", "ausra")
+    if prieblanda:
+        step = 32 * q  # lankas platus (0,46·W) – tarp 32 px langelių ≤ ~1,4 lygio, Bayerio raštas išlygina
+        xs_s = W * (0.24 if tipas == "ausra" else 0.74)
+        lanko_sp = (0.28, 0.095, 0.032) if tipas == "ausra" else (0.15, 0.048, 0.072)
+        az_e = [0.22 + 0.78 * math.exp(-((lx + step * 0.5 - xs_s) / (0.46 * W)) ** 2) for lx in range(0, W, step)]
+    for y, (lr, lg, lb) in enumerate(eil_lin):
+        if y & (7 if prieblanda else 31) == 0:  # 14.56: piešiama dalimis (žr. nakties_fono_taskai_g)
+            yield
+        f = y / max(1, H - 1)
+        if prieblanda and f > 0.35:
+            hp = ((f - 0.35) / 0.65) ** 2.2
+            i_eil = 4 * W * y
+            for ix, lx in enumerate(range(0, W, step)):
+                s_ = hp * az_e[ix]
+                r_, g_, b_ = lr + lanko_sp[0] * s_, lg + lanko_sp[1] * s_, lb + lanko_sp[2] * s_
+                w_ = min(step, W - lx)
+                rastas = b"".join(_bgra_lin_dither(r_, g_, b_, lx + ox, y) for ox in range(4))
+                buf[i_eil + lx * 4:i_eil + (lx + w_) * 4] = (rastas * (w_ // 4 + 1))[:4 * w_]
+        else:
+            # 14.50: kiekviena eilutė – 4 px Bayerio raštas (be laiptelių); raštas kartojamas per visą plotį
+            rastas = b"".join(_bgra_lin_dither(lr, lg, lb, x, y) for x in range(4))
+            buf[4 * W * y:4 * W * (y + 1)] = (rastas * (W // 4 + 1))[:4 * W]
+
+    rnd = random.Random(sekla)
+
+    def prideti(x, y, lin_rgb, sv, d=1):
+        """14.79: adityvi šviesos sudėtis tiesinėje skalėje (žvaigždės, langų švytėjimas)."""
+        dr, dg, db = lin_rgb[0] * sv, lin_rgb[1] * sv, lin_rgb[2] * sv
+        if dr <= 1e-5 and dg <= 1e-5 and db <= 1e-5:
+            return
+        for yy in range(max(0, y), min(H, y + d)):
+            b_eil = BAYER4[yy & 3]
+            x0, x1 = max(0, x), min(W, x + d)
+            for xx in range(x0, x1):
+                i = (yy * W + xx) * 4
+                t = b_eil[xx & 3]
+                buf[i] = min(255, int(_lin_srgb(_SRGB_I_LIN[buf[i]] + db) + t))
+                buf[i + 1] = min(255, int(_lin_srgb(_SRGB_I_LIN[buf[i + 1]] + dg) + t))
+                buf[i + 2] = min(255, int(_lin_srgb(_SRGB_I_LIN[buf[i + 2]] + dr) + t))
+
+    def maisyti_lin(x, y, lin_rgb, sv):
+        """14.79: nepermatomo objekto (mėnulio disko) tiesinis maišymas su fonu ties kraštu."""
+        if not (0 <= x < W and 0 <= y < H):
+            return
+        i = (y * W + x) * 4
+        t = BAYER4[y & 3][x & 3]
+        if sv >= 1.0:
+            buf[i] = min(255, int(_lin_srgb(lin_rgb[2]) + t))
+            buf[i + 1] = min(255, int(_lin_srgb(lin_rgb[1]) + t))
+            buf[i + 2] = min(255, int(_lin_srgb(lin_rgb[0]) + t))
+        else:
+            b0, g0, r0 = _SRGB_I_LIN[buf[i]], _SRGB_I_LIN[buf[i + 1]], _SRGB_I_LIN[buf[i + 2]]
+            buf[i] = min(255, int(_lin_srgb(b0 + (lin_rgb[2] - b0) * sv) + t))
+            buf[i + 1] = min(255, int(_lin_srgb(g0 + (lin_rgb[1] - g0) * sv) + t))
+            buf[i + 2] = min(255, int(_lin_srgb(r0 + (lin_rgb[0] - r0) * sv) + t))
+
+    if tipas == "pasvaiste":
+        # 14.79: spinduliai magnetinio lauko linijomis (~70° inklinacija) sueina link magnetinio zenito; spalva pagal
+        # aukštį: N₂⁺ violetinis apatinis kraštas (< 100 km), [O I] 557,7 nm žalia, 630,0 nm raudona viršuje.
+        # Spinduliai pasvirę, todėl švytėjimas skaičiuojamas retame tinklelyje (blk) ir tolygiai (bilinijiškai)
+        # išlyginamas į smulkius 2q langelius – be laiptuotų kraštų.
+        f_ = max(2, round(2 * k))  # 14.82: smulkus langelis pagal mastelį (1440p – 3 px), tinklelis – 3 langeliai
+        blk = 3 * f_
+        xz, yz, y_ref = 0.5 * W, -0.55 * H, 0.38 * H
+        c_viol, c_zal, c_raud = (0.22, 0.04, 0.55), (0.04, 0.78, 0.22), (0.30, 0.012, 0.03)
+        ly_maks = int(0.62 * H)
+
+        def emisija(x, y):
+            proj = (y_ref - yz) / max(1.0, y - yz)
+            # 14.41: bangos – 1080p pikseliais (4K ekrane tiek pat bangų); kitame monitoriuje – kita vieta (sekla)
+            xr = (xz + (x - xz) * proj) / k + (sekla - 37) * 7.3
+            yb = H * (0.38 + 0.06 * math.sin(xr * 0.0032 + 1.3) + 0.03 * math.sin(xr * 0.0105 + 0.4))
+            h_v = (yb - y) / H
+            if h_v < -0.08:
+                return 0.0, 0.0, 0.0
+            bangos = max(0.0, 0.52 + 0.48 * math.sin(xr * 0.0054 + 0.7))
+            spind = max(0.0, 0.55 + 0.28 * math.sin(xr * 0.024 + 2.0) + 0.17 * math.sin(xr * 0.063 + 0.9))
+            stipr = bangos * spind
+            if stipr <= 0.0:
+                return 0.0, 0.0, 0.0
+            a_viol = stipr * math.exp(-((h_v - 0.005) / 0.022) ** 2) * 0.18
+            a_zal = stipr * (math.exp(-h_v / 0.13) if h_v >= 0.0 else math.exp(h_v / 0.016)) * 0.34
+            a_raud = (stipr * min(1.0, (h_v - 0.07) / 0.10) * math.exp(-max(0.0, h_v - 0.14) / 0.16) * 0.16
+                      if h_v > 0.07 else 0.0)
+            return (c_viol[0] * a_viol + c_zal[0] * a_zal + c_raud[0] * a_raud,
+                    c_viol[1] * a_viol + c_zal[1] * a_zal + c_raud[1] * a_raud,
+                    c_viol[2] * a_viol + c_zal[2] * a_zal + c_raud[2] * a_raud)
+
+        nx_ = W // blk + 2
+        tinklas = []
+        for iy in range(ly_maks // blk + 2):
+            yield
+            tinklas.append([emisija(ix * blk, iy * blk) for ix in range(nx_)])
+        for ly in range(0, ly_maks, f_):
+            yield
+            yc = (ly + f_ * 0.5) / blk
+            iy = int(yc)
+            ty = yc - iy
+            e0, e1 = tinklas[iy], tinklas[iy + 1]
+            sr, sg, sb = eil_lin[min(H - 1, ly + f_ // 2)]
+            hh = min(H, ly + f_)
+            for lx in range(0, W, f_):
+                xc = (lx + f_ * 0.5) / blk
+                ix = int(xc)
+                tx = xc - ix
+                a, b, c, d = e0[ix], e0[ix + 1], e1[ix], e1[ix + 1]
+                if not (a[1] or b[1] or c[1] or d[1]):  # 14.82: tuščias dangus (žalia yra visur, kur yra švytėjimas)
+                    continue
+                w00, w10, w01, w11 = (1 - tx) * (1 - ty), tx * (1 - ty), (1 - tx) * ty, tx * ty
+                er = a[0] * w00 + b[0] * w10 + c[0] * w01 + d[0] * w11
+                eg = a[1] * w00 + b[1] * w10 + c[1] * w01 + d[1] * w11
+                eb = a[2] * w00 + b[2] * w10 + c[2] * w01 + d[2] * w11
+                if er + eg + eb < 0.0005:
+                    continue
+                w_ = min(f_, W - lx)
+                eil = _bgra_lin_dither(sr + er, sg + eg, sb + eb, lx // f_, ly // f_) * w_
+                for yy in range(ly, hh):
+                    i = (yy * W + lx) * 4
+                    buf[i:i + 4 * w_] = eil
+
+    if tipas == "pauksciu_takas":
+        yield from _pauksciu_takas(buf, W, H, k, q, rnd, prideti, eil_lin, ext_eil)
+
+    menulis = tipas == "menulis" and su_menuliu
+    halo_sp = (0.42, 0.56, 0.85)  # 14.79: mėnulio aureolės tiesinė spalva (atmosferos sklaida)
+    if menulis:
+        R = MENULIO_SPINDULYS * k
+        mx, my = int(W * 0.8), int(min(H * 0.2, 0.2 * 1080 * k))  # 14.41: W, H – pagrindinio monitoriaus
+        sv_r = 4.8 * R
+        # 14.41: švytėjimas – q×q langeliais; 14.44: prieš žvaigždes (žvaigždžių nekarpo)
+        for by in range(max(0, int(my - sv_r)) // q * q, min(H, int(my + sv_r) + 1), q):
+            yield
+            sr, sg, sb = eil_lin[by]
+            for bx in range(max(0, int(mx - sv_r)) // q * q, min(W, int(mx + sv_r) + 1), q):
+                d = math.hypot(bx + q * 0.5 - mx, by + q * 0.5 - my)
+                if d <= R - 1 or d >= sv_r:
+                    continue
+                dn = max(0.0, d - R) / R
+                # siaura vidinė korona + platesnė atmosferos sklaida, tolygiai užgęsta ties sv_r
+                galas = max(0.0, 1.0 - (d - R) / (sv_r - R))
+                a = (0.055 * math.exp(-dn / 1.1) + 0.015 * math.exp(-dn / 3.2)) * galas
+                if a < 0.0004:
+                    continue
+                w_ = min(W, bx + q) - bx
+                eil = _bgra_lin_dither(sr + halo_sp[0] * a, sg + halo_sp[1] * a, sb + halo_sp[2] * a,
+                                       bx // q, by // q) * w_
+                for y in range(by, min(H, by + q)):
+                    i = (y * W + bx) * 4
+                    buf[i:i + 4 * w_] = eil
+
+    # 14.79: žvaigždės – spektrinių klasių spalvos, prie horizonto tolygiai blėsta ir šiltėja pagal oro masę (be ribos)
+    n = int(W * H * zv_daug / (NAKTIES_ZVAIGZDES_PLOTAS * k * k))
+    y_riba = max(1, int(H * 0.97))
+    for zi in range(n):
+        if zi & 255 == 0:
+            yield
+        x = rnd.randrange(W) // q * q
+        y = int(rnd.random() ** 1.15 * y_riba) // q * q  # 14.44: q tinklelyje
+        tr_r, tr_g, tr_b = ext_eil[y]
+        sp = rnd.choice(_ZVAIGZDZIU_PALETE)
+        sv = rnd.random() ** 2.4 * 0.9 + 0.02
+        prideti(x, y, (sp[0] * tr_r, sp[1] * tr_g, sp[2] * tr_b), sv, q * (2 if rnd.random() < 0.06 else 1))
+    for _ in range(n // 90 if n else 0):  # ryškios: centras ir 8 spinduliai (4 tiesūs ilgesni, 4 įstrižiniai trumpi)
+        x = rnd.randrange(3 * q, max(3 * q + 1, W - 3 * q)) // q * q
+        y = int(rnd.random() ** 1.25 * max(3 * q + 1, int(H * zv_iki))) // q * q
+        tr_r, tr_g, tr_b = ext_eil[y]
+        sp = rnd.choice(_ZVAIGZDZIU_PALETE)
+        sp_e = (sp[0] * tr_r, sp[1] * tr_g, sp[2] * tr_b)
+        prideti(x, y, sp_e, 1.0, q)
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            prideti(x + dx * q, y + dy * q, sp_e, 0.32, q)
+            prideti(x + 2 * dx * q, y + 2 * dy * q, sp_e, 0.08, q)
+        for dx, dy in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
+            prideti(x + dx * q, y + dy * q, sp_e, 0.11, q)
+
+    if menulis:
+        # 14.79: Lommelio–Zėligerio regolito atspindys μ₀/(μ₀+μ) (apšviestas kraštas beveik toks pat šviesus kaip
+        # centras, be „plastikinio kamuolio“), silpnas Žemės atšvaitas + priekinis atmosferos šydas (tamsioji pusė
+        # niekada ne tamsesnė už dangų), kraterių daubos ir pylimo šešėliai – priešingi
+        juros = ((-0.32, -0.18, 0.30), (0.18, -0.30, 0.22), (0.22, 0.12, 0.27), (-0.08, 0.36, 0.20), (-0.45, 0.22, 0.14))
+        krateriai = ((0.42, 0.45, 0.09), (-0.55, -0.45, 0.08), (0.05, -0.05, 0.07), (0.55, -0.1, 0.06), (-0.2, 0.62, 0.07))
+        lx, ly, lz = MENULIO_SAULE
+        halo_kra = 0.068  # aureolės šydas prieš pat mėnulio diską
+        for y in range(max(0, int(my - R - 1)), min(H, int(my + R) + 2)):
+            yield
+            sr, sg, sb = eil_lin[y]
+            fg_r, fg_g, fg_b = sr + halo_sp[0] * halo_kra, sg + halo_sp[1] * halo_kra, sb + halo_sp[2] * halo_kra
+            for x in range(max(0, int(mx - R - 1)), min(W, int(mx + R) + 2)):
+                u, v = (x + 0.5 - mx) / R, (y + 0.5 - my) / R
+                d2 = u * u + v * v
+                if d2 <= 1.0:
+                    z = math.sqrt(1.0 - d2)
+                    mu0 = max(0.0, u * lx + v * ly + z * lz)
+                    ls = min(1.0, 1.55 * mu0 / (mu0 + z + 0.08)) if mu0 > 0.0 else 0.0
+                    jura = 0.0
+                    for jx, jy, jr in juros:
+                        dd = math.hypot(u - jx, v - jy) / jr
+                        if dd < 1.0:
+                            jura = max(jura, (1.0 - dd * dd) * 0.85)
+                    alb = 1.0 - 0.28 * jura
+                    lit = min(1.0, mu0 * 3.5)
+                    if lit > 0.0:
+                        for cx, cy, cr in krateriai:
+                            du, dv = u - cx, v - cy
+                            dd = math.hypot(du, dv)
+                            if dd < cr * 1.45:
+                                dot = (du * lx + dv * ly) / max(dd, 1e-6)
+                                if dd < cr:  # dauba: Saulės pusės sienelė šešėlyje, priešinga – apšviesta
+                                    alb *= 0.90 - 0.14 * dot * lit
+                                else:  # išorinis pylimo šlaitas: Saulės pusė šviesi, priešinga – šešėlyje
+                                    alb *= 1.0 + 0.12 * dot * lit
+                    alb = max(0.2, min(1.25, alb))
+                    mr = fg_r + (0.90 * ls + 0.0045) * alb
+                    mg = fg_g + (0.87 * ls + 0.0065) * alb
+                    mb = fg_b + (0.76 * ls + 0.0130) * alb
+                    edge = min(1.0, (1.0 - math.sqrt(d2)) * R / 1.2)
+                    maisyti_lin(x, y, (mr, mg, mb), edge)
+
+    if tipas == "kaimelis":
+        yield from _kaimelis(buf, W, H, k, q, rnd, prideti, eil_lin)
+    return buf
+
+
+# 14.42: nakties fonų dalys. Siluetai – „virsus“: kiekvieno q pločio stulpelio viršaus y (px), užpildoma iki apačios
+# q × q langeliais (pixel art). Šviesa – iš viršaus kairės (kaip visoje programoje).
+
+def _nakties_siluetas(buf, W, H, q, virsus, spalva):
+    px = bytes((spalva[2], spalva[1], spalva[0], 255))
+    n = len(virsus)
+    if not n:
+        return
+    y0 = max(0, int(min(virsus)) // q * q)
+    for y in range(y0, H, q):
+        yield
+        atkarpos = []
+        c = 0
+        while c < n:
+            if virsus[c] <= y:
+                pr = c
+                while c < n and virsus[c] <= y:
+                    c += 1
+                atkarpos.append((pr * q, min(W, c * q)))
+            else:
+                c += 1
+        for yy in range(y, min(H, y + q)):
+            i0 = yy * W * 4
+            for x0, x1 in atkarpos:
+                buf[i0 + x0 * 4:i0 + x1 * 4] = px * (x1 - x0)
+
+
+def _langeliu_spalva(buf, W, H, x, y, w, h, spalva, a):
+    """Stačiakampis (x, y, w, h) sumaišomas su spalva (a – stiprumas) – viena spalva iš kairio viršutinio taško."""
+    x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + w), min(H, y + h)
+    if x1 <= x0 or y1 <= y0:
+        return
+    i = (y0 * W + x0) * 4
+    eil = bytes((round(buf[i] + (spalva[2] - buf[i]) * a), round(buf[i + 1] + (spalva[1] - buf[i + 1]) * a),
+                 round(buf[i + 2] + (spalva[0] - buf[i + 2]) * a), 255)) * (x1 - x0)
+    for yy in range(y0, y1):
+        i = (yy * W + x0) * 4
+        buf[i:i + len(eil)] = eil
+
+
+def _kaimelis(buf, W, H, k, q, rnd, prideti, eil_lin):
+    """Tolimas kaimelis: kalvelės, namukai su apsnigtais stogais, bažnytėlės bokštas ir šilti langeliai.
+    14.79: du planai – tolimoji kalva su pavieniais namukais (oro perspektyva: spalvos artėja prie horizonto dangaus)
+    ir artimesnė gyvenvietė; langų švytėjimas sudedamas tiesinėje šviesoje."""
+    n = (W + q - 1) // q
+    kalnas_t = [H * 0.865 - H * 0.022 * (math.sin(c * q / (k * 310.0) + 2.1) + 0.5 * math.sin(c * q / (k * 113.0)))
+                for c in range(n)]
+    # 14.44: kalvos aukščiau (žemiausia ~0,92·H) – langai virš užduočių juostos ir pusnių
+    kalnas = [H * 0.892 - H * 0.019 * (math.sin(c * q / (k * 260.0) + 0.8) + 0.6 * math.sin(c * q / (k * 97.0)))
+              for c in range(n)]
+    vir_t, sniegas_t, langai_t = list(kalnas_t), [0.0] * n, []
+    vir, sniegas, langai = list(kalnas), [0.0] * n, []
+
+    def namas(kalnas_, vir_, sniegas_, langai_, xc, plotis, siena, stogas, bokstas=False):
+        c0 = min(n - 1, max(0, int(xc / q)))
+        zeme = min(kalnas_[max(0, int((xc - plotis / 2) / q)):min(n, int((xc + plotis / 2) / q) + 1)] or [kalnas_[c0]])
+        virs_sienos = zeme - siena
+        pus = plotis / 2  # 14.44: be atlaidos – siluetas pildomas iki apačios, atlaida tik platintų sieną
+        for c in range(int((xc - pus) / q), int((xc + pus) / q) + 1):
+            if 0 <= c < n:
+                dx = abs(c * q + q / 2 - xc)
+                y = virs_sienos - stogas * max(0.0, 1 - dx / pus)
+                if y < vir_[c]:
+                    vir_[c] = y
+                    sniegas_[c] = 3 * q if not bokstas else q
+        if not bokstas:
+            yl = virs_sienos + siena * rnd.uniform(0.35, 0.5)
+            for v in rnd.sample((-0.27, 0.0, 0.27), rnd.choice((1, 2, 2))):  # langai – vienoje eilėje, nesusiliečia
+                langai_.append((xc + v * plotis, yl, rnd.random() < 0.8))
+        else:
+            langai_.append((xc, virs_sienos + siena * 0.25, True))
+
+    # 14.44: namukai dedami iš eilės (su tarpais), ne atsitiktinai – nesulimpa jokiame ekrane; kiek telpa
+    def eile(nuo, iki, kiek, mast, baznycia_po=None):
+        x, rez = nuo, []
+        while len(rez) < kiek:
+            if baznycia_po is not None and len(rez) == baznycia_po:
+                if x + 40 * k > iki:
+                    break
+                rez.append(("baznycia", x + 20 * k))
+                x += 40 * k + rnd.uniform(10, 30) * k
+                baznycia_po = None
+                continue
+            plotis = rnd.uniform(*mast[0]) * k
+            if x + plotis > iki:
+                break
+            rez.append(((plotis, rnd.uniform(*mast[1]) * k, rnd.uniform(*mast[2]) * k), x + plotis / 2))
+            x += plotis + rnd.uniform(8, 40) * k
+        # 14.45: eilė – intervalo viduryje (plačiame ekrane dešinėje nebelieka tuščių kalvų)
+        galas = max((xc + (20 * k if kas == "baznycia" else kas[0] / 2) for kas, xc in rez), default=nuo)
+        poslinkis = (iki - galas) / 2
+        return [(kas, xc + poslinkis) for kas, xc in rez]
+
+    maziejie = ((36, 52), (20, 28), (14, 20))
+    for kas, x in eile(0.03 * W, 0.20 * W, 2, maziejie) + eile(0.88 * W, 0.99 * W, 1, maziejie):  # pavieniai toliau
+        namas(kalnas_t, vir_t, sniegas_t, langai_t, x, *kas)
+
+    didieji = ((48, 76), (26, 40), (18, 30))
+    namu = 7 + rnd.randrange(5) + max(0, int((W / k - 1920) / 260))  # 14.45: platesniame ekrane – daugiau
+    for kas, x in eile(0.22 * W, 0.86 * W, namu, didieji, baznycia_po=1 + rnd.randrange(2)):  # anksti – telpa ir siaurame ekrane
+        if kas == "baznycia":
+            namas(kalnas, vir, sniegas, langai, x, 38 * k, 74 * k, 24 * k)  # bažnytėlė
+            namas(kalnas, vir, sniegas, langai, x, 15 * k, 126 * k, 56 * k, bokstas=True)  # bokštas su smailia viršūne
+        else:
+            namas(kalnas, vir, sniegas, langai, x, *kas)
+
+    hor_l = eil_lin[min(H - 1, int(H * 0.88))]  # horizonto dangus (tiesinė šviesa)
+
+    def migla(sp, dalis):
+        return tuple(round(_lin_srgb(_SRGB_I_LIN[sp[j]] * (1.0 - dalis) + hor_l[j] * dalis)) for j in range(3))
+
+    def piesti_langus(langai_, dyd, sv_r, stipr, migl):
+        sv_lin = (1.0, 0.42, 0.08)
+        for x, y, sviecia in langai_:
+            yield
+            if not sviecia:
+                continue
+            x, y = int(x) // q * q, int(y) // q * q
+            for by in range(int(y - sv_r) // q * q, int(y + sv_r), q):  # šiltas švytėjimas
+                for bx in range(int(x - sv_r) // q * q, int(x + sv_r), q):
+                    d = math.hypot(bx - x, by - y) / sv_r
+                    if d < 1.0:
+                        prideti(bx, by, sv_lin, stipr * (1.0 - d) ** 2, q)
+        for x, y, sviecia in langai_:
+            x, y = int(x) // q * q, int(y) // q * q
+            sp = rnd.choice(((255, 210, 125), (255, 174, 66))) if sviecia else (22, 30, 52)
+            _langeliu_spalva(buf, W, H, x - dyd // 2, y - dyd // 2, dyd, dyd, migla(sp, migl) if migl else sp, 1.0)
+
+    # tolimasis planas (sniegas ant stogų ir kalvų, sienos, langai)
+    yield from _nakties_siluetas(buf, W, H, q, vir_t, migla((110, 124, 156), 0.35))
+    yield from _nakties_siluetas(buf, W, H, q, [v + (s or q) for v, s in zip(vir_t, sniegas_t)], migla((10, 18, 38), 0.35))
+    yield from piesti_langus(langai_t, max(2, round(4 * k)), 12 * k, 0.055, 0.25)
+    # artimasis planas (uždengia tolimojo langų švytėjimą)
+    yield from _nakties_siluetas(buf, W, H, q, vir, (110, 124, 156))
+    yield from _nakties_siluetas(buf, W, H, q, [v + (s or q) for v, s in zip(vir, sniegas)], (10, 18, 38))
+    yield from piesti_langus(langai, max(3, round(5 * k)), 16 * k, 0.095, 0.0)
+
+
+def _pauksciu_takas(buf, W, H, k, q, rnd, prideti, eil_lin, ext_eil):
+    """Įstriža Paukščių Tako juosta (stambiais langeliais) su tamsia „plyšio“ juosta ir tankiu žvaigždžių telkiniu.
+    14.44: langelis pagal mastelį (≥ 6 px, 1440p – 7). 14.79: neutrali šiltai sidabrinė žvaigždžių šviesa (ne
+    violetinė), sudedama tiesinėje šviesoje; dulkių plyšys užstoja ir juostos žvaigždes; prie horizonto juosta blėsta."""
+    blk = max(6, round(5 * k))
+    ax, ay, bx_, by_ = -0.1 * W, 0.98 * H, 1.1 * W, 0.02 * H
+    dx, dy = bx_ - ax, by_ - ay
+    ilg = math.hypot(dx, dy)
+    nx, ny = -dy / ilg, dx / ilg  # statmuo
+    plotis = 0.13 * H
+    halo_l, core_l = (0.14, 0.15, 0.19), (0.40, 0.39, 0.36)  # vėsus sidabriškas šydas ir kreminė šerdis (~4800 K)
+
+    def plysys_t(x, d):
+        return 1.0 - 0.78 * math.exp(-((d - 0.12 * plotis) / (0.15 * plotis)) ** 2) * (
+            0.6 + 0.4 * math.sin((x / k) * 0.02 + 0.5))
+
+    for ly in range(0, H, blk):
+        yield
+        y = ly + blk * 0.5
+        ym = min(H - 1, ly + blk // 2)
+        sr, sg, sb = eil_lin[ym]
+        tr_r, tr_g, tr_b = ext_eil[ym]
+        xl = ax + dx * (y - ay) / dy  # juostos vidurio x šioje eilutėje
+        pl = 2.6 * plotis * ilg / abs(dy)
+        for lx in range(max(0, int(xl - pl) // blk * blk), min(W, int(xl + pl) + blk), blk):
+            x = lx + blk * 0.5
+            d = (x - ax) * nx + (y - ay) * ny
+            a = math.exp(-(d / plotis) ** 2)
+            if a < 0.03:
+                continue
+            xs, ys = x / k, y / k
+            trin = (0.68 + 0.13 * math.sin(xs * 0.0131 + ys * 0.0071) + 0.1 * math.sin(xs * 0.0313 - ys * 0.0197 + 1.7)
+                    + 0.09 * math.sin(xs * 0.0057 - ys * 0.0119 + 4.1))
+            a *= trin * plysys_t(x, d) * 0.11
+            if a < 0.001:
+                continue
+            v = math.exp(-(d / (0.5 * plotis)) ** 2)
+            er = (halo_l[0] + (core_l[0] - halo_l[0]) * v) * a * tr_r
+            eg = (halo_l[1] + (core_l[1] - halo_l[1]) * v) * a * tr_g
+            eb = (halo_l[2] + (core_l[2] - halo_l[2]) * v) * a * tr_b
+            w_ = min(blk, W - lx)
+            eil = _bgra_lin_dither(sr + er, sg + eg, sb + eb, lx // blk, ly // blk) * w_
+            for yy in range(ly, min(H, ly + blk)):
+                i = (yy * W + lx) * 4
+                buf[i:i + 4 * w_] = eil
+
+    zvaigzdziu = int(W * H / (1100 * k * k))
+    for zi in range(zvaigzdziu):
+        if zi & 255 == 0:
+            yield
+        t = rnd.random()
+        o = rnd.gauss(0.0, 0.55) * plotis
+        x, y = int(ax + dx * t + nx * o), int(ay + dy * t + ny * o)
+        if 0 <= x < W and 0 <= y < H:
+            if rnd.random() > max(0.1, plysys_t(x, o)):  # dulkių plyšys užstoja tolimas juostos žvaigždes
+                continue
+            tr_r, tr_g, tr_b = ext_eil[y]
+            sp = rnd.choice(_ZVAIGZDZIU_PALETE)
+            sv = rnd.random() ** 2.4 * 0.65 + 0.02
+            prideti(x // q * q, y // q * q, (sp[0] * tr_r, sp[1] * tr_g, sp[2] * tr_b), sv, q)
+
+
+class NaktiesFonas:
+    """14.37: nakties dangus po visais langais (kaip darbalaukio paveikslėlis) – kad sniegas matytųsi ir ant šviesaus
+    darbalaukio. Atskiras sluoksniuotas langas: pelę sugeria (14.41 – kad nespaudytų uždengtų piktogramų),
+    neaktyvuojamas, be užduočių juostos mygtuko (WS_EX_TOOLWINDOW – todėl ir ne „langas“ sniegui), z tvarkoje – iškart virš darbalaukio."""
+
+    def __init__(self, planuoti=None, atsaukti=None):
+        self.hwnd = None
+        self.dydis = None
+        self.rodomas = False
+        self._proc = self._senoji_proc = None
+        # 14.49: fonų kaita – naujas langas virš seno per NAKTIES_PEREJIMAS s išryškėja (planuoti – root.after)
+        self.planuoti = planuoti
+        # 14.53: root.after gali būti apvyniotas (matuoti_darbus) – be __self__, todėl atšaukimas paduodamas atskirai
+        self.atsaukti = atsaukti or getattr(getattr(planuoti, "__self__", None), "after_cancel", None)
+        self._perejimo_karta = 0  # kiekvienas perėjimas – nauja karta; senas laikmatis savo žingsnio nebedaro
+        self.senas = None  # senasis langas perėjimo metu (po naujuoju)
+        self._perejimas = None  # (laikmatis, pradžia)
+        # 14.50: iš anksto (14.56: dalimis tarp kadrų) paruoštas paveikslas – (raktas, duomenys); kaitos metu kadras
+        # nestabteli
+        self.paruosta = None
+        self.zidinys = None  # 14.61: nematomas (už ekrano) langelis – spustelėjus foną aktyvus tampa jis
+        self._keiciu_z = 0  # 14.64: >0 – z tvarką keičia pats fonas (kitaip WM_WINDOWPOSCHANGING ją užrakina)
+
+    def _kurti_langa(self, vx, vy, vw, vh):
+        # 14.41: be WS_EX_TRANSPARENT – pelė į uždengtas darbalaukio piktogramas nebepatenka (dukart spustelėjus
+        # „tuščią“ dangų niekas neatsidaro, tempiant – piktogramos nesistumdo); SS_NOTIFY – STATIC langas
+        # spustelėjimų nepraleidžia (be jo WM_NCHITTEST = HTTRANSPARENT); NOACTIVATE – neaktyvuojamas
+        ex = WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE
+        h = user32.CreateWindowExW(ex, "STATIC", "Sniegas – naktis", WS_POPUP | SS_NOTIFY, vx, vy, vw, vh,
+                                   None, None, None, None)
+        if not h:
+            raise OSError(f"CreateWindowExW: {ctypes.get_last_error()}")
+        nepaslepti_per_peek(h)  # 14.41: kaip perdanga – „Peek“ metu fonas nedingsta
+        # 14.48: STATIC į WM_MOUSEACTIVATE grąžina MA_ACTIVATE (net su WS_EX_NOACTIVATE) – spustelėtas fonas
+        # tapdavo aktyviu langu ir trumpam iškildavo virš kitų; savo procedūra – MA_NOACTIVATEANDEAT
+        # (visų STATIC langų pradinė procedūra ta pati – viena _senoji_proc abiem perėjimo langams)
+        try:
+            if self._proc is None:
+                self._proc = WNDPROC(self._procedura)
+            senoji = SetWindowLong(h, GWLP_WNDPROC, ctypes.cast(self._proc, ctypes.c_void_p).value)
+            if senoji:
+                self._senoji_proc = senoji
+        except Exception:
+            pass
+        return h
+
+    def savas(self, h):
+        """Ar langas – šio fono (ir perėjimo metu – senasis)."""
+        return bool(h) and h in (self.hwnd, self.senas, self.zidinys)
+
+    def rodyti(self, vx, vy, vw, vh, k, tipas="zvaigzdes", ekranai=None):
+        ekranai = tuple(tuple(e) for e in ekranai) if ekranai else None
+        naujas = (vx, vy, vw, vh, k, tipas, ekranai)
+        if self.hwnd and self.rodomas and self.dydis == naujas:  # 14.53: nieko naujo – vykstantis perėjimas tęsiasi
+            self.paruosta = None  # 14.54: pasenęs gijos paveikslas (15–33 MB) neužsilaiko
+            self.apacioje()
+            return
+        self.baigti_perejima()
+        # 14.49: tik kitas fonas (tie patys ekranai, rodomas) – švelnus perėjimas; kitaip – iškart
+        pereiti = bool(self.planuoti is not None and self.hwnd and self.rodomas and self.dydis is not None
+                       and self.dydis[:5] == naujas[:5] and self.dydis[6] == ekranai and self.dydis[5] != tipas)
+        if pereiti:
+            self.senas, self.hwnd = self.hwnd, self._kurti_langa(vx, vy, vw, vh)
+            self.dydis = None
+        elif not self.hwnd:
+            self.hwnd = self._kurti_langa(vx, vy, vw, vh)
+            self.dydis = None
+        if self.dydis != naujas:
+            dc, bmp, bits = dib_sekcija(vw, vh)
+            try:
+                pr, self.paruosta = self.paruosta, None
+                duom = pr[1] if pr and pr[0] == naujas else nakties_fono_taskai(vw, vh, k, tipas, ekranai=ekranai)
+                ctypes.memmove(bits, (ctypes.c_char * len(duom)).from_buffer(duom), len(duom))  # be kopijos
+                bl = BLENDFUNCTION(0, 0, 0 if pereiti else 255, 1)
+                if not user32.UpdateLayeredWindow(self.hwnd, None, ctypes.byref(wintypes.POINT(vx, vy)),
+                                                  ctypes.byref(wintypes.SIZE(vw, vh)), dc,
+                                                  ctypes.byref(wintypes.POINT(0, 0)), 0, ctypes.byref(bl), 2):
+                    raise OSError(f"UpdateLayeredWindow: {ctypes.get_last_error()}")
+            finally:  # langas pasilieka savo kopiją – buferio nebereikia (14.41: pirma DC, tada jame buvęs bitmap)
+                gdi32.DeleteDC(dc)
+                gdi32.DeleteObject(bmp)
+            self.dydis = naujas
+        if pereiti:  # naujas (permatomas) – iškart virš seno, tada ryškėja
+            # 14.50: naujas langas sukuriamas visų įprastų langų viršuje – anksčiau taip ir būdavo parodomas, o senasis
+            # pakeliamas po juo: visą perėjimą dangus dengė atvertus langus ir baigus nušokdavo žemyn (mirgėjo).
+            # Dabar – iškart virš senojo (jo vietoje z tvarkoje) ir tik tada parodomas
+            # 14.53: ne pagal svetimą langą virš senojo (tuščiame darbalaukyje tai būdavo pats naujasis – SetWindowPos(h, h)
+            # SWP_SHOWWINDOW ignoruodavo, langas likdavo nematomas, o baigus perėjimą fonas dingdavo): naujasis – tiesiai po
+            # senuoju ir parodomas, tada senasis pakišamas po juo (naujasis atsiduria tiksliai senojo vietoje)
+            self._swp(self.hwnd, self.senas, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW)
+            if not user32.IsWindowVisible(self.hwnd):
+                user32.ShowWindow(self.hwnd, 4)  # SW_SHOWNOACTIVATE
+            self._po_senuoju()
+            self._perejimo_karta += 1
+            karta = self._perejimo_karta
+            self._perejimas = (self.planuoti(NAKTIES_PEREJIMO_ZINGSNIS, lambda: self._perejimo_zingsnis(karta)),
+                               time.monotonic())
+            return
+        if not self.rodomas:
+            self.rodomas = True
+            self.apacioje()  # 14.63: pirma į vietą (po langais), tik tada parodomas – ne akimirkai virš visko
+            user32.ShowWindow(self.hwnd, 4)  # SW_SHOWNOACTIVATE
+        self.apacioje()
+
+    def _po_senuoju(self):
+        """Senasis – iškart po naujuoju (perėjimo metu)."""
+        if self.senas and self.hwnd:
+            self._swp(self.senas, self.hwnd, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE)
+
+    def _perejimo_zingsnis(self, karta):
+        if self._perejimas is None or not self.hwnd or karta != self._perejimo_karta:
+            return
+        f = (time.monotonic() - self._perejimas[1]) / NAKTIES_PEREJIMAS
+        if f >= 1.0:
+            self._perejimas = None
+            self.baigti_perejima()
+            return
+        f = f * f * (3 - 2 * f)  # švelniai pradeda ir baigia
+        bl = BLENDFUNCTION(0, 0, max(1, min(254, round(255 * f))), 1)
+        # be DC – keičiamas tik permatomumas (paveikslas lieka tas pats)
+        user32.UpdateLayeredWindow(self.hwnd, None, None, None, None, None, 0, ctypes.byref(bl), 2)
+        self._perejimas = (self.planuoti(NAKTIES_PEREJIMO_ZINGSNIS, lambda: self._perejimo_zingsnis(karta)),
+                           self._perejimas[1])
+
+    def baigti_perejima(self):
+        """Perėjimas baigiamas iškart: naujas – visiškai matomas, senas – sunaikinamas."""
+        if self._perejimas is not None:
+            lm, self._perejimas = self._perejimas[0], None
+            self._perejimo_karta += 1  # 14.53: net jei atšaukti nepavyktų – senas žingsnis nieko nebedaro
+            try:
+                if self.atsaukti:
+                    self.atsaukti(lm)
+            except Exception:
+                pass
+        if self.senas:
+            if self.hwnd:
+                bl = BLENDFUNCTION(0, 0, 255, 1)
+                user32.UpdateLayeredWindow(self.hwnd, None, None, None, None, None, 0, ctypes.byref(bl), 2)
+            user32.DestroyWindow(self.senas)
+            self.senas = None
+            self.apacioje()
+
+    def _swp(self, h, po, veliavos):
+        """14.64: savas z tvarkos keitimas (praleidžiamas pro WM_WINDOWPOSCHANGING užraktą)."""
+        self._keiciu_z += 1
+        try:
+            return user32.SetWindowPos(h, po, 0, 0, 0, 0, veliavos)
+        finally:
+            self._keiciu_z -= 1
+
+    def _procedura(self, hwnd, zinute, wparam, lparam):
+        if zinute == WM_WINDOWPOSCHANGING and not self._keiciu_z and lparam:
+            # 14.64: fono z tvarką keičia tik jis pats (apacioje, perėjimas). Aktyvinus to paties proceso langą (židinį,
+            # nustatymus) Windows pakeldavo ir foną – virš ne „visada viršuje“ užduočių juostos (ji virsdavo dangumi)
+            try:
+                ctypes.cast(lparam, ctypes.POINTER(WINDOWPOS)).contents.flags |= SWP_NOZORDER
+            except Exception:
+                pass
+        if zinute == WM_MOUSEACTIVATE:
+            # 14.57: spustelėjus foną aktyvi nebelieka užduočių juosta (ar kitas langas) – kitaip automatiškai slepiama
+            # juosta nebenusileisdavo. 14.61: aktyvinamas ne darbalaukis (GetShellWindow – tada užduočių juosta
+            # pagelsdavo), o savas nematomas langelis už ekrano
+            try:
+                z = self.zidinys
+                if not z or not user32.IsWindow(z):
+                    z = self.zidinys = user32.CreateWindowExW(WS_EX_TOOLWINDOW, "STATIC", "Sniegas – fonas", WS_POPUP,
+                                                              -32000, -32000, 1, 1, None, None, None, None)
+                    if z:
+                        user32.ShowWindow(z, 4)  # SW_SHOWNOACTIVATE
+                if z:
+                    user32.SetForegroundWindow(z)  # fono z tvarka užrakinta (WM_WINDOWPOSCHANGING)
+                    # 14.63: aktyvinus Windows pakelia ir fono langą (to paties proceso) virš ne „visada viršuje“
+                    # užduočių juostos – iškart atgal po langais
+                    self.apacioje()
+            except Exception:
+                pass
+            return MA_NOACTIVATEANDEAT
+        return user32.CallWindowProcW(self._senoji_proc, hwnd, zinute, wparam, lparam)
+
+    def apacioje(self):
+        """Iškart virš darbalaukio: po žemiausiu tikru (matomu, ne „cloaked“, ne 0×0) langu, esančiu VIRŠ aukščiausio
+        matomo Progman/WorkerW (14.41: „Win11“ po darbalaukiu būna matomų pagalbinių langų, o po Win+D darbalaukis
+        iškeliamas virš langų – anksčiau fonas tada nueidavo po darbalaukiu). Keičiama tik kai reikia."""
+        h = self.hwnd
+        if not (h and self.rodomas):
+            return
+        if self.senas:  # 14.49: perėjimo metu – tik senasis po naujuoju (vieta tikrinama baigus)
+            self._po_senuoju()
+            return
+        d_ = self.dydis  # 14.63: tik ekrane esantys langai (ne (-32000, -32000))
+        ribos = (d_[0], d_[1], d_[0] + d_[2], d_[1] + d_[3]) if d_ else None
+        w, n, virs, vietoje = user32.GetWindow(h, GW_HWNDLAST), 0, None, False
+        while w and n < 3000:  # nuo apačios į viršų; radus darbalaukį – ieškoma iš naujo virš jo
+            if w == h:
+                vietoje = virs is None  # 14.44: fonas jau virš darbalaukio ir po pirmu tikru langu
+            elif user32.IsWindowVisible(w) and not self.savas(w):  # 14.63: ne savas židinys (1×1 už ekrano)
+                klase = lango_klase(w)
+                if klase in DARBALAUKIO_KLASES and self.darbalaukis(w):
+                    virs, vietoje = None, False
+                elif klase in DARBALAUKIO_KLASES:  # 14.64: pagalbinis WorkerW – nei darbalaukis, nei „virš“ langas
+                    pass
+                elif virs is None and not paslepta_dwm(w):
+                    st = lango_staciakampis(w)
+                    if st and st[2] - st[0] > 0 and st[3] - st[1] > 0 and (ribos is None or (
+                            st[0] < ribos[2] and st[2] > ribos[0] and st[1] < ribos[3] and st[3] > ribos[1])):
+                        virs = w
+            w, n = user32.GetWindow(w, GW_HWNDPREV), n + 1
+        if not virs or vietoje:  # 14.44: jau vietoje (ir tarp nematomų „visada viršuje“ langų) – nekviečiama
+            return
+        # virš – tik „visada viršuje“ langai (užduočių juosta): įprastų langų viršus, t. y. iškart virš darbalaukio
+        po = HWND_NE_VIRSUJE if GetWindowLong(virs, GWL_EXSTYLE) & WS_EX_TOPMOST else virs
+        self._swp(h, po, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE)
+
+    @staticmethod
+    def darbalaukis(w):
+        """14.64: tikras darbalaukis – Progman/WorkerW, kuris yra GetShellWindow() arba turi piktogramų vaiką
+        (SHELLDLL_DefView), ir ne „cloaked“. Anksčiau – bet koks WorkerW: Win11 pagalbinis WorkerW virš ne „visada
+        viršuje“ užduočių juostos apacioje() dėdavo foną virš juostos."""
+        if lango_klase(w) not in DARBALAUKIO_KLASES or paslepta_dwm(w):
+            return False
+        return w == user32.GetShellWindow() or bool(user32.FindWindowExW(w, None, "SHELLDLL_DefView", None))
+
+    def paslepti(self):
+        self.baigti_perejima()
+        self.paruosta = None
+        if self.hwnd and self.rodomas:
+            user32.ShowWindow(self.hwnd, 0)
+            self.rodomas = False
+
+    def naikinti(self):
+        self.baigti_perejima()
+        if self.hwnd:
+            user32.DestroyWindow(self.hwnd)
+        if self.zidinys:
+            user32.DestroyWindow(self.zidinys)
+            self.zidinys = None
+        self.hwnd, self.dydis, self.rodomas, self.paruosta = None, None, False, None
+        self._proc = self._senoji_proc = None  # 14.48: procedūra – kol langas gyvas
+
+
 class AlfaSniegas:
     """Krentančios snaigės pusskaidriame lange (kiekvienas taškas – su savo permatomumu): glotnūs kraštai ir
     judėjimas tarp taškų (alfa_fazes() × alfa_fazes() padėčių). Langas priklauso perdangai, todėl Windows jį laiko
     virš jos, kartu iškelia ir nuleidžia; pelė eina kiaurai. Tolimos snaigės ten, kur perdangoje kas nors
-    nupiešta (eglės, pusnys, seniai, bumbuliukai…), išpjaunamos – todėl matosi už jų; artimos – tik ten, kur
+    nupiešta (eglės, pusnys, seniai, žaisliukai…), išpjaunamos – todėl matosi už jų; artimos – tik ten, kur
     girliandos ir kibirkštėlės (jos priekyje visko). Piešiniai (su šešėliu, 16 padėčių) kuriami GDI+ tik tada,
     kai prireikia, ir laikomi lapuose. Bet kokia klaida – glotnus judėjimas išjungiamas, sniegas piešiamas kaip
     anksčiau (žr. žurnalą)."""
@@ -7127,6 +7284,7 @@ class AlfaSniegas:
         # 13.25: pakeitus dydį – senojo dydžio piešiniai {(tipas, posūkis): [(spindulys, piešinys)]}, rodomi, kol
         # naujieji dar nesukurti (užuot snaigių visai nerodžius); be_pakaitalu – kadrai, kai jų neprireikė
         self.pakaitalai, self.be_pakaitalu = {}, 0
+        self.trukumas = 0  # 14.50: kiek snaigių praėjusį kadrą liko nenupieštų (nebuvo jokio jų piešinio)
         self.lentynos, self.lapas_l = {}, None  # vieta: dabartinė kiekvieno bloko dydžio eilė, paskutinis lapas
         self.zingsniai = [0.5] * len(TIPAI)
         self.astrumas, self.s_lentele = 0.0, bytes(range(256))
@@ -7568,6 +7726,12 @@ class AlfaSniegas:
         pc = time.perf_counter
         t0 = pc()
         sukurta0, kaukiu0 = self.d_sukurta, self.d_kaukiu
+        praleista0 = self.d_praleista
+        # 14.50: kol kai kurios snaigės dar visai neturi piešinio, kūrimo laikas atiduodamas joms: kitoms (jau turinčioms
+        # kitą posūkį) tikslus posūkis kol kas nekuriamas. Anksčiau sąrašo pradžios besisukančios snaigės kas kadrą
+        # suvartodavo visą laiką savo naujiems posūkiams, o galo – kelias sekundes nerodytos ir „atsirasdavo iš
+        # niekur“ ekrano viduryje (450 snaigių 1440p – ~6 s po įjungimo ar dydžio / kiekio keitimo)
+        tik_trukstamos = self.trukumas > 0
         vw, vh, adc, bl = self.vw, self.vh, self.dc, self.blend
         if self.visas:
             ctypes.memset(self.bits, 0, vw * vh * 4)
@@ -7634,7 +7798,7 @@ class AlfaSniegas:
                         v = self.perkelti((tipas, q, kk), sv)
                 if v is None:
                     t1 = pc()
-                    if t1 > kurti_iki:  # šiam kadrui laikas baigėsi – artimiausias jau sukurtas posūkis (±1–2
+                    if t1 > kurti_iki or tik_trukstamos and (tipas, q, var) in bet_kuris:  # šiam kadrui laikas baigėsi – artimiausias jau sukurtas posūkis (±1–2
                         # kadrai = ±3–6°, akimi nematyti), tik jei tokio nėra – bet kuris tos snaigės
                         for dk in (1, -1, 2, -2):
                             v = kesas.get((tipas, q, var * SUKIMO_KADRAI + (k_ + dk) % SUKIMO_KADRAI))
@@ -7670,13 +7834,13 @@ class AlfaSniegas:
                 naujos.append(r)
                 # išpjaunama tik ten, kur snaigė kertasi su daikto stačiakampiu (ne visas snaigės kvadratas):
                 # kitaip artima snaigė prie girliandos ar kibirkštėlės būdavo išpjaunama ir ten, kur už jos
-                # eglė ar pusnis, o tolima – ir ten, kur už jos tik fejerverkas
+                # eglė ar pusnis
                 for k in (kliutys if ky + w > kl_virsus else ()):
                     if kx < k[2] and kx + w > k[0] and ky < k[3] and ky + w > k[1]:
                         r_ = (max(kx, k[0]), max(ky, k[1]), min(kx + w, k[2]), min(ky + w, k[3]))
                         if len(k) > 4 and k[4] == 2:  # 14.16: ištisai užpildyta (blizgesio kryželis) – tiesiai
                             isp_pilni.add(r_)
-                        elif len(k) > 4:  # statinis plotas – pagal statinį sluoksnį (be fejerverkų)
+                        elif len(k) > 4:  # statinis plotas – pagal statinį sluoksnį
                             isp_girl.add((r_, stat_s))
                         else:
                             isp.add(r_)
@@ -7721,6 +7885,7 @@ class AlfaSniegas:
         self.d_kurimas += kurimo_s * 1000
         self.d_ekranas += (t3 - t2) * 1000
         # šio kadro dalys – lėto kadro įrašui žurnale (kuri glotnių snaigių dalis užtruko)
+        self.trukumas = max(0, self.d_praleista - praleista0)
         self.paskutinis_kadras = ((t2 - t0 - kaukes_s - kurimo_s) * 1000, kurimo_s * 1000, self.d_sukurta - sukurta0,
                                   kaukes_s * 1000, self.d_kaukiu - kaukiu0, (t3 - t2) * 1000, len(naujos))
 
@@ -7760,6 +7925,7 @@ ZIBURELIO_PEDSAKAS = 30  # pėdsako taškų (kas ~0,05 s)
 ZVAIGZDELE_DALIJASI = 0.3  # tikimybė, kad artėdama prie eglės pasidalys į 3–4 tokias pačias (jos nuskrenda ant kitų eglių)
 ZVAIGZDELE_DALIJASI_ATSTUMU = 70  # px × k iki eglės viršūnės
 ZVAIGZDUKES_BUDI = (18.0, 22.0)  # s – tiek pasidalijusi žvaigždelė tupi ant eglės (žiba), tada pakyla pro viršų
+ZIBURELIO_EGLES_AUKSTIS = 110  # 14.57: ant aukštesnės eglės (px) žiburėlis didėja proporcingai (kaip eglės langeliai)
 ZIBURELIO_ISSKRIDIMAS = 280  # px × k už ekrano krašto – kad išskrendant ir pėdsakas spėtų išnykti už krašto
 
 
@@ -7792,8 +7958,8 @@ def ziburelio_taskai(rusis, t, spalva=None, ramiai=False):
     return taskai
 
 
-def bumbulu_smugis(a, c, k):
-    """Susidūrę rutuliukai (vienodos masės) atšoka pagal smūgio kryptį ir atskiriami (bumbulu_susidurimai, peržiūra).
+def zaisliuku_smugis(a, c, k):
+    """Susidūrę rutuliukai (14.78: masė ∝ R²) atšoka pagal smūgio kryptį ir atskiriami (zaisliuku_susidurimai, peržiūra).
     13.21: kai vienas ore, o kitas guli – gulintis vertikaliai kaip nejudama atrama (krentantis ant gulinčio atšoka,
     ne „įsminga“), ore esantis atskiriamas ir pagal y, o beveik tiesiai ant viršaus nukritęs nuslysta į šoną (kitaip
     abu likdavo sulipę). 13.22: impulsas – išilgai normalės, atvirkštinė masių suma 1 + nx² (gulinčio vertikalioji
@@ -7813,13 +7979,26 @@ def bumbulu_smugis(a, c, k):
     vienas_ore = a["ore"] != c["ore"]
     sant = (c["v"] - a["v"]) * nx + (c["vy"] - a["vy"]) * ny
     if sant < 0:
-        j = -(1 + 0.8) * sant / (1 + nx * nx if vienas_ore else 2)
-        a["v"] -= j * nx
-        c["v"] += j * nx
+        # 14.78: tuščiaviduris stiklas – masė ∝ R² (skirtingo dydžio žaisliukai): atvirkštinės masės, vienodiems – 1
+        rv = (a["r"] + c["r"]) / 2
+        ia, ic = (rv / a["r"]) ** 2, (rv / c["r"]) ** 2
+        if not a["ore"] and not c["ore"]:
+            # 14.81: abu guli – vertikaliai laiko pagrindas, todėl atšoka tik horizontaliai (e = 0,8 bet kokiame šlaite
+            # ir skirtingo dydžio žaisliukams; buvo ia + ic be nx² – ant šlaito atšokimas mažėjo iki neigiamo)
+            jx = -(1 + 0.8) * (c["v"] - a["v"]) / (ia + ic)
+            a["v"] -= jx * ia
+            c["v"] += jx * ic
+            j = 0.0
+        else:
+            vard = (ia + ic * nx * nx) if a["ore"] and not c["ore"] else (ic + ia * nx * nx) if c["ore"] and not a["ore"] \
+                else ia + ic
+            j = -(1 + 0.8) * sant / vard
+            a["v"] -= j * ia * nx
+            c["v"] += j * ic * nx
         if a["ore"]:  # gulinčiam ant sniego – ne (kitaip „fantominis“ vy kituose susidūrimuose)
-            a["vy"] -= j * ny
+            a["vy"] -= j * ia * ny
         if c["ore"]:
-            c["vy"] += j * ny
+            c["vy"] += j * ic * ny
         for x_ in (a, c):
             if abs(x_["v"]) > 2 * k:
                 x_["kryptis"] = -1 if x_["v"] < 0 else 1
@@ -7833,11 +8012,15 @@ def bumbulu_smugis(a, c, k):
             o["v"] += puse * 20 * k
             o["kryptis"] = -1 if o["v"] < 0 else 1
     else:
-        a["x"] -= nx * persidengia / 2
-        c["x"] += nx * persidengia / 2
+        # 14.81: atskiriami pagal atvirkštines mases (lengvesnis pasislenka daugiau)
+        rv = (a["r"] + c["r"]) / 2
+        ia, ic = (rv / a["r"]) ** 2, (rv / c["r"]) ** 2
+        da, dc = ia / (ia + ic), ic / (ia + ic)
+        a["x"] -= nx * persidengia * da
+        c["x"] += nx * persidengia * dc
         if a["ore"] and c["ore"]:  # 13.90: abu ore – atskiriami ir pagal y (gulinčių y – paviršiaus)
-            a["y"] -= ny * persidengia / 2
-            c["y"] += ny * persidengia / 2
+            a["y"] -= ny * persidengia * da
+            c["y"] += ny * persidengia * dc
 
 
 class Sniegas:
@@ -7874,7 +8057,8 @@ class Sniegas:
                          self.naikinti_dekla,
                          self.naikinti_langu_kabliukus, self.atstatyti_lango_procedura,
                          self.atstatyti_nustatymu_procedura, self.atlaisvinti_buferius,
-                         self.naikinti_alfa):
+                         self.naikinti_alfa, lambda: (self.__dict__.get("nakties_fonas") or NaktiesFonas()).naikinti(),
+                         lambda: gdi32.DeleteObject(self.__dict__.pop("_permatomas_teptukas", None) or 0)):
             try:
                 zingsnis()
             except Exception:
@@ -7960,9 +8144,9 @@ class Sniegas:
         self.gusio_liko = 0.0  # > 0 – vyksta gūsis
         self.iki_gusio = random.uniform(5, 20)  # pirmas gūsis – netrukus po paleidimo
 
-        self.bumbulai = []
+        self.zaisliukai = []
         self.skeveldros = []
-        self.pustomos = []  # vėjo pakeltos sniego dalelės („pustymas“) ir bumbuliukų išmuštas sniegas
+        self.pustomos = []  # vėjo pakeltos sniego dalelės („pustymas“) ir žaisliukų išmuštas sniegas
         self.snaigiu_atlasas = None  # pixel art snaigės, nupieštos vieną kartą; kadre tik kopijuojamos
 
         self.rodoma = True
@@ -7997,7 +8181,7 @@ class Sniegas:
         self.kurti_zeme()
         self.kurti_egles()
         self.kurti_girliandas()
-        self.kurti_bumbulus()
+        self.kurti_zaisliukus()
         self.valytuvai, self.valyt_daleles, self.valyt_sprite = [], [], None
         self.seniai, self.senio_sprite, self.senio_hwnd, self.senio_daleles = [], None, set(), []
         self.ziburelai, self.ziburelu_vaikai = [], []
@@ -8005,9 +8189,6 @@ class Sniegas:
         self.kurti_senius()
         self.kurti_ziburelius()
         self.kurti_snaigiu_atlasa()
-        self.fj = Fejerverkai(self.k, self.fejerverku_P(), zeme=self.sniego_pavirsius,
-                              vejas=lambda: self.vejas * 12 * self.k)
-        self.kitas_fj = self.kitas_fejerverku_laikas(time.time())
         self.kurti_nustatymu_langa()
         self.pritaikyti_kieki(visame_ekrane=True)
         self.diag_antraste()
@@ -8033,6 +8214,7 @@ class Sniegas:
         # (didžiausias vėlavimas ~140 ms, mažiau kadrų per sekundę) – matuojama tik nuo 3-osios sekundės.
         self.root.after(3000, self.diag_po_paleidimo)
         self.root.after(100, self.atnaujinti_langus)
+        self.taikyti_nakties_fona()  # 14.37: paleidžiant su įjungtu „Nakties fonas“ (anksčiau – tik pakeitus varnelę)
         self.root.after(60000, self.diagnostikos_suvestine)
         self.root.after(1000, self.atnaujinti_busena)
 
@@ -8056,6 +8238,9 @@ class Sniegas:
             for senas, naujas in SENI_RAKTAI.items():  # iki 12.32 – kiti pavadinimai (nustatymai neprarandami)
                 if senas in duom and naujas not in duom:
                     duom[naujas] = duom.pop(senas)
+            for (raktas, sena), nauja in SENOS_REIKSMES.items():  # 14.41: išimtos reikšmės – be įspėjimo
+                if duom.get(raktas) == sena:
+                    duom[raktas] = nauja
             for raktas in ("senio_dydis", "valytuvu_dydis"):  # iki 13.51 – %, dabar padėtis 1–5 (% buvo ≥ 20)
                 v = duom.get(raktas)
                 if isinstance(v, (int, float)) and not isinstance(v, bool) and v > DYDZIO_LYGIAI:
@@ -8063,9 +8248,9 @@ class Sniegas:
             v = duom.get("girliandu_dydis")  # iki 13.65 – % (≥ 20), dabar padėtis 1–8
             if isinstance(v, (int, float)) and not isinstance(v, bool) and v > len(GIRL_DYDZIAI):
                 duom["girliandu_dydis"] = girl_lygis_is_proc(v)
-            v = duom.get("bumbulu_dydis")  # iki 13.68 – % (≥ 10), dabar padėtis 1–8
-            if isinstance(v, (int, float)) and not isinstance(v, bool) and v > len(BUMBULU_DYDZIAI):
-                duom["bumbulu_dydis"] = bumb_lygis_is_proc(v)
+            v = duom.get("zaisliuku_dydis")  # iki 13.68 – % (≥ 10), dabar padėtis 1–8
+            if isinstance(v, (int, float)) and not isinstance(v, bool) and v > len(ZAISLIUKU_DYDZIAI):
+                duom["zaisliuku_dydis"] = zaisl_lygis_is_proc(v)
         except Exception as e:
             if importuojama is not None:
                 messagebox.showerror(PAVADINIMAS, T("Nepavyko perskaityti nustatymų rinkmenos:") + f"\n\n{byla}\n\n{e!r}", parent=self.dialogo_tevas())
@@ -8095,15 +8280,15 @@ class Sniegas:
                         raise ValueError
                     virsus = maks_tipo if raktas == "tipai" else 1
                     v = [min(virsus, max(0, int(x))) for x in v]
-                    if raktas in ("bumbulu_rastai", "bumbulu_spalvos") and len(v) < len(numatyta):
+                    if raktas in ("zaisliuku_rastai", "zaisliuku_spalvos") and len(v) < len(numatyta):
                         v += [1] * (len(numatyta) - len(v))  # senesnė byla – naujos spalvos (raštai) įjungtos
-                    if raktas == "bumbulu_rastai" and len(v) > len(numatyta):  # iki 12.28 – 12 raštų: lygus ir
+                    if raktas == "zaisliuku_rastai" and len(v) > len(numatyta):  # iki 12.28 – 12 raštų: lygus ir
                         v = v[:2] + [1] * (len(numatyta) - 2)  # juosta lieka kaip buvo, nauji – įjungti
                     if raktas == "tipai" and len(v) < len(numatyta):  # senose bylose rūšių mažiau – trūkstamos numatytais
                         v += numatyta[len(v):]
                     if len(v) != len(numatyta):
                         raise ValueError
-                    if raktas.startswith("bumbulu_") and not any(v):  # sąsaja visų nuimti neleidžia
+                    if raktas.startswith("zaisliuku_") and not any(v):  # sąsaja visų nuimti neleidžia
                         raise ValueError
                     if raktas == "tipai" and sum(v) > maks_viso:  # proporcingai sumažinama iki ribos
                         v = [x * maks_viso // sum(v) for x in v]
@@ -8288,7 +8473,7 @@ class Sniegas:
                 self.kelias = [v if b is not None else 0.0 for v, b in zip(senas_kelias, self.pagrindas)]
         self.kurti_egles()
         self.kurti_girliandas()
-        self.kurti_bumbulus()
+        self.kurti_zaisliukus()
         self.kurti_valytuvus()
         self.kurti_senius()
         if not tie_patys:
@@ -8300,14 +8485,16 @@ class Sniegas:
         a = self.__dict__.get("alfa")
         if a is not None and a.veikia:
             a.pradeti(self.perdangos_hwnd, self.vx, self.vy, self.vw, self.vh)
-        self.fj.sustabdyti()
-        self.fj.k, self.fj.P = self.k, self.fejerverku_P()
         self.pritaikyti_kieki(perkurti=True)
         self.papildomos = []
         self.pilnas_perpiesimas = True
+        self.taikyti_nakties_fona()  # 14.37: nauji ekranų matmenys
         # 13.14: nustatymų langas – pagal naują darbo sritį (atjungus didesnį monitorių ar pakeitus užduočių juostą
         # jis likdavo seno dydžio, be slinkties juostų ir galėjo išlįsti už ekrano)
         self.pritaikyti_lango_dydi()
+        # 14.67: ir dar kartą po 1,5 s – keičiant ekranus (dubliavimas) Windows langą perkelia ir darbo sritį
+        # nustato ne iš karto, o tarpinė būsena dažnai sutampa su sena (tikrinti_ekranus jos nebepastebi)
+        self.root.after(1500, self.pritaikyti_lango_dydi)
 
     def kurti_perdanga(self):
         o = tk.Toplevel(self.root)
@@ -8418,6 +8605,7 @@ class Sniegas:
             self.pilnas_blitas = True
             return
         try:
+            self.juostos_kirpimas_dc(wdc, valyti=True)  # 14.69: paviršius galėjo būti išvalytas (juodas)
             gdi32.BitBlt(wdc, 0, 0, self.vw, self.vh, self.fdc, 0, 0, SRCCOPY)
         finally:
             user32.ReleaseDC(self.piesimo_hwnd, wdc)
@@ -8518,6 +8706,11 @@ class Sniegas:
             r.attributes("-alpha", 0.0)
             r.deiconify()
             r.update()  # 13.90: čia gali būti apdoroti ir kiti įvykiai (pvz. „Išjungti“) – langas jau sunaikintas
+            # 14.67: kol langas buvo dėkle, ekranai galėjo pasikeisti (dubliuojant – mažesnė raiška): tada pritaikytas tik
+            # dydis, o vieta – ne (langas nematomas), ir parodytas jis likdavo nukirptas. Dabar – dar nematomas
+            if not getattr(self, "baigiama", False) and r.winfo_exists():
+                self.pritaikyti_lango_dydi()
+                r.update_idletasks()  # 14.69: perkėlimas įvyksta dar nematomam
         except tk.TclError:
             pass
         finally:
@@ -8574,8 +8767,10 @@ class Sniegas:
                     self.nuvalyti()
                 elif komanda == 6:
                     self.gusis_dabar()
-                elif komanda == 7:
-                    self.fejerverku_mygtukas()
+                elif komanda == 8:  # 14.68: nakties fono submeniu „Išjungtas“
+                    self.nakties_fonas_is_meniu(None)
+                elif MENIU_FONAI <= komanda < MENIU_FONAI + len(NAKTIES_FONU_RAKTAI):  # 14.68: fono tipas – ir įjungia
+                    self.nakties_fonas_is_meniu(NAKTIES_FONU_RAKTAI[komanda - MENIU_FONAI])
                 elif MENIU_PARUOSTUKAI <= komanda < MENIU_PARUOSTUKAI + len(PARUOSTUKU_PLYTOS):
                     i = PARUOSTUKU_PLYTOS[komanda - MENIU_PARUOSTUKAI][0]
                     # iš meniu – be klausimo (pasirinkta sąmoningai; nustatymų langas gali būti paslėptas)
@@ -8594,6 +8789,31 @@ class Sniegas:
             if not getattr(self, "baigiama", False):
                 self.root.after(100, self.tikrinti_deklo_ivykius)
 
+    def nakties_fonas_is_meniu(self, tipas):
+        """14.68: dėklo meniu „Nakties fonas“: tipas – įjungia tą foną, None – išjungia. Su nustatymų langu – per jo
+        kintamuosius (varnelė ir sąrašas atsinaujina, kaip pasirinkus ten), be jo – tiesiai į nustatymus."""
+        pakeisti = [("nakties_fono_tipas", tipas)] if tipas is not None else []
+        pakeisti.append(("nakties_fonas", tipas is not None))  # tipas pirmas – fonas piešiamas vieną kartą
+        if all(self.n[r] == v for r, v in pakeisti):
+            if tipas is not None and self.__dict__.get("fono_kaita"):  # tas pats vėl – kaita grąžinama prie jo
+                self.fono_kaita_is_naujo()
+                self.taikyti_nakties_fona_fone()
+            return
+        kint = self.__dict__.get("kint", {})
+        try:
+            if not all(kint.get(r) is not None for r, _ in pakeisti):
+                raise tk.TclError
+            for r, v in pakeisti:
+                kint[r].set(v)
+                self.pakeista(r)
+            self.sinchronizuoti_sarasus()
+        except tk.TclError:  # 14.44: be nustatymų lango – tiesiai
+            for r, v in pakeisti:
+                self.n[r] = v
+            self.fono_kaita_is_naujo()
+            self.taikyti_nakties_fona_fone()
+            self.atideti("saugoti", 1000, self.issaugoti)
+
     def deklo_meniu(self):
         if self.meniu_atidarytas:
             return
@@ -8606,20 +8826,23 @@ class Sniegas:
                    T("Rodyti viską" if self.vartotojas_paslepe else "Paslėpti viską"), T("Išjungti"),
                    (T("Nuvalyti sniegą"), self.n["snaiges"] and (kaupia(self.n, "kaupti_apacioje")
                                                                  or kaupia(self.n, "kaupti_languose"))))  # nesikaupiant – nėra ką valyti
-        # paruoštukai (galiojantis – su varnele), gūsis ir fejerverkai – be nustatymų lango (tekstai paruošiami čia:
+        # paruoštukai (galiojantis – su varnele) ir gūsis – be nustatymų lango (tekstai paruošiami čia:
         # meniu gija tkinter ir nustatymų neliečia)
         aktyvus = self.aktyvus_paruostukas()
         paruostukai = (T("Paruoštukai"), [(T(NUMATYTUJU_PAV if i == NUMATYTIEJI else PARUOSTUKAI[i][0]), i == aktyvus)
                                          for i, *_ in PARUOSTUKU_PLYTOS])
         gusis = (T("Gūsis dabar"), self.n["vejas_ijungtas"] and self.n["gusio_stiprumas"] > 0 and self.rodoma)
-        fj = (T("Sustabdyti fejerverkus" if self.fj.aktyvus else "Fejerverkai dabar"), self.rodoma)
-        threading.Thread(target=self._meniu_gija, args=(tekstai, paruostukai, gusis, fj), daemon=True).start()
+        ijungtas = bool(self.n["nakties_fonas"])  # 14.68: submeniu – „Išjungtas“ ir fonai, varnelė prie esamo
+        fonas = (T("Nakties fonas"), [(T("Išjungtas"), not ijungtas)]
+                 + [(T(t), ijungtas and r == self.n["nakties_fono_tipas"])
+                    for r, t in zip(NAKTIES_FONU_RAKTAI, NAKTIES_FONU_TEKSTAI)])
+        threading.Thread(target=self._meniu_gija, args=(tekstai, paruostukai, gusis, fonas), daemon=True).start()
 
-    def _meniu_gija(self, tekstai, paruostukai=None, gusis=None, fj=None, testas=False):
+    def _meniu_gija(self, tekstai, paruostukai=None, gusis=None, fonas=None, testas=False):
         """Windows meniu prie piktogramos – atskiroje gijoje su savo nematomu langu.
         Meniu yra modalinis: tkinter gijoje jis sustabdytų sniegą, kol atidarytas. Pasirinkimą perduodame
         per meniu_komandos sąrašą; tkinter iš šios gijos nekviečiame."""
-        komanda, langas, meniu, sub = 0, None, None, None
+        komanda, langas, meniu, sub, fsub = 0, None, None, None, None
         try:
             langas = user32.CreateWindowExW(0, "STATIC", "", WS_POPUP, 0, 0, 0, 0, None, None, None, None)
             meniu = user32.CreatePopupMenu()
@@ -8630,6 +8853,15 @@ class Sniegas:
                 user32.AppendMenuW(meniu, MF_STRING, 2, tekstai[1])
                 user32.AppendMenuW(meniu, MF_STRING, 4, tekstai[2])
                 user32.AppendMenuW(meniu, MF_STRING | (0 if tekstai[4][1] else MF_GRAYED), 5, tekstai[4][0])
+                fsub = user32.CreatePopupMenu() if fonas is not None else None
+                if fsub:  # 14.68: nakties fonas – submeniu kaip paruoštukų: „Išjungtas“ (8), toliau fonai (200 + nr.)
+                    for j, (pav, galioja) in enumerate(fonas[1]):
+                        user32.AppendMenuW(fsub, MF_STRING | (MF_CHECKED if galioja else 0),
+                                           8 if j == 0 else MENIU_FONAI + j - 1, pav)
+                        if j == 0:
+                            user32.AppendMenuW(fsub, MF_SEPARATOR, 0, None)
+                    if meniu and user32.AppendMenuW(meniu, MF_STRING | MF_POPUP, fsub, fonas[0]):
+                        fsub = None  # jau meniu dalis
             sub = user32.CreatePopupMenu() if paruostukai else None
             if sub:  # 13.92: nepavykus sukurti submeniu – „Paruoštukų“ punkto nėra (ne tuščias, su nuliniu submeniu)
                 user32.AppendMenuW(meniu, MF_SEPARATOR, 0, None)
@@ -8637,9 +8869,8 @@ class Sniegas:
                     user32.AppendMenuW(sub, MF_STRING | (MF_CHECKED if galioja else 0), MENIU_PARUOSTUKAI + j, pav)
                 if meniu and user32.AppendMenuW(meniu, MF_STRING | MF_POPUP, sub, paruostukai[0]):
                     sub = None  # 13.91: jau meniu dalis – sunaikins DestroyMenu(meniu); kitaip – atskirai (finally)
-            for nr, elem in ((6, gusis), (7, fj)):
-                if elem is not None:
-                    user32.AppendMenuW(meniu, MF_STRING | (0 if elem[1] else MF_GRAYED), nr, elem[0])
+            if gusis is not None:
+                user32.AppendMenuW(meniu, MF_STRING | (0 if gusis[1] else MF_GRAYED), 6, gusis[0])
             user32.AppendMenuW(meniu, MF_SEPARATOR, 0, None)
             user32.AppendMenuW(meniu, MF_STRING, 3, tekstai[1] if testas else tekstai[3])
             taskas = wintypes.POINT()
@@ -8654,6 +8885,8 @@ class Sniegas:
         finally:
             if sub:
                 user32.DestroyMenu(sub)
+            if fsub:
+                user32.DestroyMenu(fsub)
             if meniu:
                 user32.DestroyMenu(meniu)
             if langas:
@@ -8741,7 +8974,7 @@ class Sniegas:
         self.naikinti_girliandu_paveikslelius()
         # DC naikinami pirma – tada į juos parinkti pieštukai/teptukai atlaisvinami ir juos galima ištrinti.
         # 13.91: kiekvienas atskirai (ir nepavykus paleisti anksti – ko dar nėra, praleidžiama)
-        for vardas in ("naikinti_kadro_buferius", "naikinti_bumbulus", "naikinti_snaigiu_atlasa"):
+        for vardas in ("naikinti_kadro_buferius", "naikinti_zaisliukus", "naikinti_snaigiu_atlasa"):
             try:
                 getattr(self, vardas)()
             except Exception:
@@ -8964,6 +9197,134 @@ class Sniegas:
         except Exception:
             pass
 
+    def nakties_fono_ekranai(self):
+        """14.41: monitoriai fono paveikslo koordinatėmis: (x, y, w, h, mastelis, pagrindinis).
+        14.63: tik darbo sritis – už jos (nepaslėptos užduočių juostos vietoje) fonas visiškai permatomas: „Windows 11“
+        juosta būna ne „visada viršuje“, ir trumpam iškilęs fonas ją uždengdavo (juosta ~0,3 s virsdavo dangumi)."""
+        rez = []
+        for (m0, n0, m1, n1), (x0, y0, x1, y1) in self.monitoriai:
+            rez.append((x0 - self.vx, y0 - self.vy, x1 - x0, y1 - y0, max(1.0, (n1 - n0) / 1080),
+                        m0 <= 0 < m1 and n0 <= 0 < n1))
+        if rez and not any(e[5] for e in rez):
+            rez[0] = rez[0][:5] + (True,)
+        return rez
+
+    def dabartinis_nakties_fonas(self):
+        """14.40: pasirinktas fonas, o įjungus keitimą – kas kelinta pagal eilę nuo jo (fono_kaita)."""
+        tipas = self.n.get("nakties_fono_tipas", "zvaigzdes")
+        i = NAKTIES_FONU_RAKTAI.index(tipas) if tipas in NAKTIES_FONU_RAKTAI else 0
+        if self.n.get("nakties_fono_keitimas", 0) > 0:
+            i += self.__dict__.get("fono_kaita", 0)
+        return NAKTIES_FONU_RAKTAI[i % len(NAKTIES_FONU_RAKTAI)]
+
+    def keisti_nakties_fona(self):
+        """14.40: laikmatis – kas „nakties_fono_keitimas“ min. kitas fonas (tik kai fonas įjungtas).
+        14.56: kitas paveikslas piešiamas dalimis tarp kadrų (taikyti_nakties_fona_fone), tada parodomas."""
+        self.__dict__.pop("_fono_laikmatis", None)
+        self.__dict__.pop("_fono_likutis", None)
+        if not (self.n.get("nakties_fonas") and self.n.get("nakties_fono_keitimas", 0) > 0):
+            return
+        if not self.__dict__.get("rodoma", True) or self.__dict__.get("baigiama"):
+            return  # 14.53: paslėptai programai fonas nepraleidžiamas (laikmatis vėl paleidžiamas parodžius)
+        self.fono_kaita = self.__dict__.get("fono_kaita", 0) + 1
+        self.taikyti_nakties_fona_fone()
+
+    def taikyti_nakties_fona_fone(self):
+        """14.55: kaip taikyti_nakties_fona, bet naujas paveikslas piešiamas ne vienu ypu (laikmačio kaita ir rankinis
+        fono pasirinkimas – anksčiau kiekvienas pasirinkimas stabdydavo sniegą 65–100 ms). 14.56: dalimis tarp kadrų."""
+        self._fono_karta = karta = self.__dict__.get("_fono_karta", 0) + 1
+        f = self.__dict__.get("nakties_fonas")
+        if (not self.n.get("nakties_fonas") or not self.__dict__.get("monitoriai") or self.__dict__.get("baigiama")
+                or not self.__dict__.get("rodoma", True)):
+            self.taikyti_nakties_fona()  # išjungtas / paslėptas – nieko piešti nereikia
+            return
+        if f is None:
+            f = self.nakties_fonas = NaktiesFonas(self.root.after, self.root.after_cancel)
+        ekranai = self.nakties_fono_ekranai()
+        ekr = tuple(tuple(e) for e in ekranai) if ekranai else None
+        raktas = (self.vx, self.vy, self.vw, self.vh, self.k, self.dabartinis_nakties_fonas(), ekr)
+        if f.hwnd and f.rodomas and f.dydis == raktas:  # 14.69: tas pats fonas (pvz., keistas tik kaitos laikas)
+            self.taikyti_nakties_fona()
+            return
+        # 14.56: ne gijoje (GIL – žr. nakties_fono_taskai_g), o dalimis tarp kadrų: ≤ NAKTIES_PIESIMO_MS kas 8 ms
+        gen = nakties_fono_taskai_g(raktas[2], raktas[3], raktas[4], raktas[5], ekranai=ekranai)
+
+        def zingsnis():
+            # kol piešė, programa baigiama ar fonas pakeistas kitaip (rankiniu pasirinkimu ir pan.) – nieko
+            if (self.__dict__.get("baigiama") or self.__dict__.get("_fono_karta") != karta
+                    or not self.__dict__.get("rodoma", True)):  # 14.69: paslėpta – rezultatas vis tiek būtų išmestas
+                gen.close()
+                return
+            iki = time.perf_counter() + NAKTIES_PIESIMO_MS / 1000
+            try:
+                while time.perf_counter() < iki:
+                    next(gen)
+            except StopIteration as e:
+                if self.__dict__.get("nakties_fonas") is f:
+                    f.paruosta = (raktas, e.value)
+                self.taikyti_nakties_fona()  # ekranai pasikeitė / fonas išjungtas – raktas nesutaps, piešiama įprastai
+                return
+            except Exception as e:
+                ZURNALAS.rasyti(f"KLAIDA nakties fonas: {e!r}", visada=True)
+                self.taikyti_nakties_fona()
+                return
+            self.root.after(8, zingsnis)
+
+        self.root.after(1, zingsnis)
+
+    def fono_kaita_is_naujo(self):
+        """14.41: fonų kaita – vėl nuo pasirinkto ir pilnas intervalas (pakeitus fono nustatymus ar visus nustatymus)."""
+        self.fono_kaita = 0
+        self._fono_karta = self.__dict__.get("_fono_karta", 0) + 1  # 14.53: piešiamas fonas – pasenęs
+        self.planuoti_fono_kaita(is_naujo=True)
+
+    def planuoti_fono_kaita(self, is_naujo=False):
+        """14.41: keitimo laikmatis sukasi tik kai fonas rodomas. Paslėpus (ar per visą ekraną) – sustabdomas, likęs
+        laikas įsimenamas ir vėl parodžius tęsiamas; ekranų / užduočių juostos pokyčiai jo iš naujo nepaleidžia."""
+        lm = self.__dict__.pop("_fono_laikmatis", None)
+        minutes = self.n.get("nakties_fono_keitimas", 0) if self.n.get("nakties_fonas") else 0
+        if is_naujo or not minutes or self.__dict__.get("_fono_min") != minutes:
+            self.__dict__.pop("_fono_likutis", None)
+        veikia = minutes > 0 and self.__dict__.get("rodoma", True) and not self.__dict__.get("baigiama")
+        if lm is not None:
+            if veikia and not is_naujo and self.__dict__.get("_fono_min") == minutes:
+                self._fono_laikmatis = lm  # jau sukasi – paliekamas
+                return
+            try:
+                self.root.after_cancel(lm)
+            except Exception:
+                pass
+            if minutes and not is_naujo and self.__dict__.get("_fono_min") == minutes:
+                self._fono_likutis = max(0.0, self.__dict__.get("_fono_terminas", 0.0) - time.monotonic())
+        if not veikia:
+            return
+        s = self.__dict__.pop("_fono_likutis", None)
+        s = minutes * 60.0 if s is None else max(1.0, s)
+        self._fono_min = minutes
+        self._fono_terminas = time.monotonic() + s
+        self._fono_laikmatis = self.root.after(int(s * 1000), self.keisti_nakties_fona)
+
+    def taikyti_nakties_fona(self):
+        """14.37: nakties fonas – pagal nustatymą ir matomumą (paslėpus programą ar per visą ekraną – paslepiamas)."""
+        f = self.__dict__.get("nakties_fonas")
+        self.planuoti_fono_kaita()
+        if not (self.n.get("nakties_fonas") and self.__dict__.get("monitoriai")):
+            if f is not None:
+                f.naikinti()
+                self.nakties_fonas = None
+            return
+        if f is None:
+            f = self.nakties_fonas = NaktiesFonas(self.root.after, self.root.after_cancel)
+        try:
+            if self.__dict__.get("rodoma", True):
+                f.rodyti(self.vx, self.vy, self.vw, self.vh, self.k, self.dabartinis_nakties_fonas(),
+                         self.nakties_fono_ekranai())
+            else:
+                f.paslepti()
+        except Exception as e:
+            ZURNALAS.rasyti(f"KLAIDA nakties fonas: {e!r}", visada=True)
+            f.naikinti()
+
     def taikyti_matomuma(self):
         rodyti = not (self.vartotojas_paslepe or self.pilnas_ekranas)
         if rodyti == self.rodoma:
@@ -8982,11 +9343,10 @@ class Sniegas:
             self.perdanga.withdraw()
             if self.__dict__.get("alfa"):
                 self.alfa.paslepti()
-            self.fj.sustabdyti()  # paslėpus šou nutraukiamas, kad nepasirodytų pavėluotai
+        self.taikyti_nakties_fona()
         if self.__dict__.get("valdikliai"):  # „Gūsis dabar“, „Žiburėliai dabar“ – aktyvūs tik rodant
             try:
-                self.atnaujinti_bumbulu_valdiklius()
-                self.atnaujinti_fejerverku_valdiklius()  # 13.20: sustabdytas šou – „▶ Paleisti“, be užrašų peržiūrose
+                self.atnaujinti_zaisliuku_valdiklius()
             except tk.TclError:
                 pass
         for s_ in self.seniai:  # sniego senių pagavimo langeliai – kartu su perdanga
@@ -9027,7 +9387,7 @@ class Sniegas:
         self.zemes_kauke = bytearray(ncol)  # kurie žemės stulpeliai pasikeitė nuo paskutinio perpiešimo
         self.zemes_nesvaru = False
         self.sustumta = bytearray(ncol)  # valytuvų sustumti kauburiai – jų kopų riba nenukerpa
-        self.suspausta = [0.0] * ncol  # kada bumbuliukas paskutinį kartą suspaudė stulpelį (vėžė)
+        self.suspausta = [0.0] * ncol  # kada žaisliukas paskutinį kartą suspaudė stulpelį (vėžė)
         # daugiau ir trumpesnių kalnelių – pusnų sniego valytuvai nebevalo
         self.kopu_bangos = kopu_bangos(random, ((140 * self.k, 0.16), (55 * self.k, 0.22), (28 * self.k, 0.06)))
         self.kopu_poslinkis = 0.0
@@ -9066,11 +9426,10 @@ class Sniegas:
         des = max(monitoriai, key=lambda m: m[0][2])
         return min(girl_telpa(m[1][1], m[1][3], Pg) for m in (kair, des))
 
-    ISPEJIMU_RAKTAI = ("gusio_stiprumas", "girliandu_kiekis", "fejerverku_intervalas", "fejerverku_trukme",
-                       "dydis", "girliandu_dydis", "senio_dydis", "valytuvu_dydis", "bumbulu_dydis")
+    ISPEJIMU_RAKTAI = ("gusio_stiprumas", "girliandu_kiekis", "dydis", "girliandu_dydis", "senio_dydis", "valytuvu_dydis", "zaisliuku_dydis")
 
     DYDZIO_SKILTIS = {"dydis": "snaiges", "girliandu_dydis": "girliandos", "senio_dydis": "sniego_senis",
-                      "valytuvu_dydis": "valytuvai", "bumbulu_dydis": "bumbulai"}
+                      "valytuvu_dydis": "valytuvai", "zaisliuku_dydis": "zaisliukai"}
 
     def mazinimo_riba(self, raktas):
         """13.25: mažiausias dydis %, nuo kurio pixel art piešinys šiame ekrane dar mažėja (žemiau langelis – jau 1 px,
@@ -9101,10 +9460,6 @@ class Sniegas:
         if riba is not None and n[raktas] < riba - 1e-9:
             return T("⚠ Šiame ekrane mažiau nei {m} % piešinys nebemažėja: jo langelis jau 1 taško.").format(
                 m=math.ceil(riba - 1e-9))
-        if raktas in ("fejerverku_intervalas", "fejerverku_trukme") and n["fejerverkai"] \
-                and n["fejerverku_trukme"] >= n["fejerverku_intervalas"] * 60:
-            return T("⚠ Šou ({t} s) ne trumpesnis už tarpą tarp šou ({m} min): kol vyksta vienas, kitas praleidžiamas – "
-                     "šou vyks rečiau, nei nustatyta.").format(t=n["fejerverku_trukme"], m=n["fejerverku_intervalas"])
         return None
 
     def atnaujinti_ispejimus(self):
@@ -9249,7 +9604,57 @@ class Sniegas:
         priekyje, todėl prie jų sniego nekeičiame – jos nebeužpustomos."""
         self.zemes_profilis = kopu_profilis(len(self.aukstis), self.kopu_bangos, self.kopu_poslinkis, kalneliai=True)
 
-    def piesti_sluoksni(self, h, a, b, x0, pagrindas, slenkstis, konturas, spalvos=None, apacia=0, kampai=None):
+    def valyt_saugomi(self):
+        """14.93: {id(st) arba "kelias": stulpelių aibė} – stumiančių valytuvų korpusas ir visa krūva (nusodinti ten
+        sniego nestumdo)."""
+        rez = {}
+        if not self.__dict__.get("valytuvai"):  # 14.97: išjungus valytuvus valyt_Pe nėra (AttributeError)
+            return rez
+        S, pus = STULPELIS, self.valyt_pus()
+        for e in self.valytuvai:
+            if e["busena"] != "vaziuoja" or e.get("pav") is None or e.get("verstuvas", 0.0) > 0:
+                continue
+            if e["pav"][0] == "zeme":
+                raktas, x0 = "kelias", 0
+            elif e.get("st") is not None:
+                raktas, x0 = id(e["st"]), e["st"]["l"]
+            else:
+                continue
+            d = e["kryptis"]
+            p1, p2 = e["x"] - d * pus, e["x"] + d * (pus + (e.get("kruvos_ilgis", 0) + 2) * S)
+            rez.setdefault(raktas, set()).update(range(int((min(p1, p2) - x0) // S) - 1, int((max(p1, p2) - x0) // S) + 2))
+        return rez
+
+    def lango_kruvos(self, st):
+        """14.89: ant lango st stumiamos krūvos – kaip kelyje (kruvu_stulpeliai): (krūvų stulpeliai – piešiami kas
+        1 px be klodų, stulpeliai po valytuvais, stumiantys valytuvai). 14.92: be kirpimo ruožų (nebenaudojami)."""
+        kr, po_v, vl = set(), set(), []
+        if not self.__dict__.get("valytuvai"):
+            return kr, po_v, vl
+        S, pus, nh, x0 = STULPELIS, self.valyt_pus(), len(st["h"]), st["l"]
+        for e in self.valytuvai:
+            if not self.valyt_stumia_lange(e, st):
+                continue
+            d = e["kryptis"]
+            # 14.90: tik iki krūvos galo (+1 stulpelis nosiai); 14.89 +6 stulpeliai priešais krūvą staiga netekdavo klodų
+            p1, p2 = e["x"] - d * pus, e["x"] + d * (pus + (e.get("kruvos_ilgis", 0) + 1) * S)
+            ca = max(0, math.ceil((min(p1, p2) - x0) / S - 0.5))
+            cb = min(nh, math.floor((max(p1, p2) - x0) / S - 0.5) + 1)
+            kr.update(range(ca, cb))
+            po_v.update(range(int((e["x"] - pus - x0) // S), int((e["x"] + pus - x0) // S) + 1))
+            vl.append(e)
+        return kr, po_v, vl
+
+    def valyt_stumia_lange(self, e, st):
+        """14.90: valytuvas dabar stumia krūvą ant lango st (važiuoja pirmyn nuleistu verstuvu ir krūva yra) – tik tada
+        jos stulpeliai piešiami kas 1 px (14.89 ir pakėlus verstuvą, atbulomis ar apsisukant – per nepaliestą sniegą
+        išpjaudavo griovį)."""
+        return e["busena"] == "vaziuoja" and e.get("pav") is not None and e["pav"][0] == "langas" \
+            and self.langai.get(e["pav"][1]) is st and e.get("verstuvas", 0.0) <= 0 and e.get("atgal", 0) <= 0 \
+            and e.get("kruvos_ilgis", 0) > 0 and e.get("kruvos_V", 0.0) > 0.05 and e.get("pauze", 0.0) <= 0
+
+    def piesti_sluoksni(self, h, a, b, x0, pagrindas, slenkstis, konturas, spalvos=None, apacia=0, kampai=None,
+                        kruvos=None):
         """Sniego sluoksnis su faktūra, kad nebūtų vientisas baltas blynas:
         – giliau sniegas melsvesnis (du klodai, jų ribos seka paviršių – matosi, kaip snigo sluoksniais);
         – šviesa iš viršaus kairės, todėl į dešinę besileidžiantys šlaitai – melsvame šešėlyje;
@@ -9257,15 +9662,36 @@ class Sniegas:
         apacia – kiek eilučių sniegas tęsiasi žemiau pagrindo (paviršius nekinta). Languose nereikia: jų pagrindas
         (st["t"]) jau yra po rėmeliu (lango_remelio_storis), tad sniegas rėmelį uždengia.
         kampai – (spindulys, lango dešinys kraštas): Windows 11 lango kampai apvalūs, todėl sniegas ties lango
-        kraštais guli ant kampo lanko (sniegas_ant_kampu), o ne stačiai nukirptas ir ne kybo ore."""
+        kraštais guli ant kampo lanko (sniegas_ant_kampu), o ne stačiai nukirptas ir ne kybo ore.
+        kruvos – 14.89: ant lango stumiamos krūvos (lango_kruvos): kas 1 px (14.90: iš tikslaus pleišto, nenukerpamos),
+        be klodų, plonas šešėlis, „volas“."""
         S = STULPELIS
         p = self.statinis
         baltas, klodai, seselis = spalvos or (SNIEGAS, SNIEGO_SLUOKSNIAI, SNIEGO_SESELIS)
         k = self.k
         nh = len(h)
+        kr, po_v, vl_ = kruvos or (set(), set(), ())
+        if kampai and kampai[0] > 0 and kr:  # 14.90: prie apvalių kampų – įprastai (sniegas_ant_kampu, kampe())
+            zona = int(2 * kampai[0] // S) + 3
+            kr = {q for q in kr if zona <= q < nh - zona}
+
+        def hh(j):  # 14.89: kaip piesti_kelia kel_: nuvalytas stulpelis po valytuvu – ne šlaitas
+            j = min(nh - 1, max(0, j))
+            return None if j in po_v and h[j] < 1.0 else h[j]
+
+        def kruvos_px(q):  # [(x, aukštis)] stumiamos krūvos stulpelio q taškai
+            v = h[q]
+            vk, vd = hh(q - 1), hh(q + 1)
+            vk, vd = v if vk is None else vk, v if vd is None else vd
+            return [(x0 + q * S + i, vv) for i, vv in enumerate(kruvos_px_aukstis(vl_, h, q, S, v, vk, vd))]
         for c1, c2 in sluoksnio_atkarpos(h, a, b, slenkstis):
             virsus = []
             for q in range(c1, c2):
+                if q in kr and h[q] >= 1.0:  # 14.89: stumiama krūva – kas 1 px, galas slenka su verstuvu
+                    for x, vv in kruvos_px(q):
+                        y = int(pagrindas - max(0.0, vv))
+                        virsus += (x, y, x + 1, y)
+                    continue
                 virsus.append(x0 + q * S)
                 virsus.append(int(pagrindas - h[q]))
             virsus += (x0 + c2 * S, virsus[-1])  # paskutinis stulpelis irgi S pločio
@@ -9302,7 +9728,7 @@ class Sniegas:
             for dalis, spalva in ((0.42, klodai[0]), (0.18, klodai[1])):
                 pradzia, y0 = None, None
                 for q in range(c1, c2 + 1):
-                    y = int(pagrindas - h[q] * dalis) if q < c2 and h[q] >= 5 * k else None
+                    y = int(pagrindas - h[q] * dalis) if q < c2 and h[q] >= 5 * k and q not in kr else None
                     if y is not None and kampe(q):
                         y = max(y, virsus_stulpelyje(q) + 1)
                         y = (y, q) if y < apac else None  # (y, q) – kad kampų stulpeliai nesijungtų
@@ -9315,6 +9741,16 @@ class Sniegas:
             # šešėlis: išlygintas nuolydis per ±3 stulpelius (pavieniai „laipteliai“ nešešėliuojami)
             # (kaimynai imami iš viso masyvo, ne iš perpiešiamos atkarpos – kitaip dalinis perpiešimas skirtųsi)
             for q in range(c1, c2):
+                if q in kr and h[q] >= 1.0:  # 14.89: stumiama krūva – plonas šešėlis (KRUVOS_SESELIS), kaip kelyje
+                    v3, vm3 = hh(q + 3), hh(q - 3)
+                    if (h[q] if v3 is None else v3) - (h[q] if vm3 is None else vm3) < -0.6:
+                        gylis = min(KRUVOS_SESELIS * k, h[q] * 0.55)
+                        if gylis >= 1:
+                            for x, vv in kruvos_px(q):
+                                if vv >= 1.0 and xmin <= x < xmax:
+                                    y = int(pagrindas - vv)
+                                    p.staciakampis(x, y, x + 1, y + int(gylis) + 1, seselis)
+                    continue
                 d = h[min(nh - 1, q + 3)] - h[max(0, q - 3)]
                 if d < -0.6:  # 14.1: be k – nuolydis nuo mastelio nepriklauso (4K dingdavo dalis šešėlių)
                     gylis = min(h[q] * 0.55, (1.5 + min(8.0, -d * 1.2)) * k)
@@ -9328,6 +9764,22 @@ class Sniegas:
                             p.staciakampis(xa, y, xb, y2, seselis)
             if konturas:
                 p.linija(virsus, konturas)
+        # 14.89: krūvos „volas“ ir ant langų (kaip kruvos_volas kelyje)
+        if vl_:
+            q_ = max(1, int(round(k)))
+            Pe = self.valyt_Pe
+            xa, xb = x0 + max(0, a) * S, x0 + min(nh, b) * S
+            for e in vl_:
+                if e["busena"] != "vaziuoja" or e.get("verstuvas", 0.0) > 0 or e.get("kruvos_V", 0.0) < 4 * k \
+                        or not e.get("kruvos_ilgis"):
+                    continue
+                d = e["kryptis"]
+                siena = e["x"] + d * (self.valyt_pus() - Pe)
+                for x, y_ in kruvos_volo_taskai(h, S, siena - x0, d, e["x"], e["kruvos_ilgis"], q_):
+                    x += x0
+                    if xa <= x and x + q_ <= xb:
+                        yy = int(pagrindas - y_)
+                        p.staciakampis(x, yy, x + q_, yy + q_, seselis)
 
     @staticmethod
     def sniegas_ant_kampu(virsus, kaire, desine, L, Rx_langas, pagrindas, R, apac):
@@ -9448,19 +9900,26 @@ class Sniegas:
             Pe_ = self.valyt_Pe
             W_ = round(VALYT_PLOTIS * Pe_)
             for e in self.valytuvai:
-                if e["busena"] != "nera" and e.get("pav") is not None and e["pav"][0] == "zeme":
+                # 14.91: tik stumiant (pakėlus verstuvą nukirptas ruožas likdavo matomas plyšiu po verstuvu)
+                if e["busena"] == "vaziuoja" and e.get("pav") is not None and e["pav"][0] == "zeme" \
+                        and e.get("verstuvas", 0.0) <= 0 and e.get("atgal", 0) <= 0 \
+                        and e.get("kruvos_ilgis", 0) > 0 and e.get("pauze", 0.0) <= 0:  # 14.93: ir ne pauzėje
                     x0_ = int(e["x"] - W_ / 2)
                     # 14.26: iki verstuvo sienelės (12 stulpelio) – tuščiame priekiniame langelyje krūva matoma, be tarpo
                     # 14.33: tik vienas stulpelis (S px) už sienelės – toliau po korpusu krūvos nėra, o kirpimas
-                    # ten atidengdavo už kelio esančius bumbuliukus pro permatomus valytuvo langelius
+                    # ten atidengdavo už kelio esančius žaisliukus pro permatomus valytuvo langelius
                     if e["kryptis"] > 0:
                         po_px.append((x0_ + round(13 * Pe_) - S, x0_ + round(13 * Pe_)))
                     else:
                         po_px.append((x0_ + W_ - round(13 * Pe_), x0_ + W_ - round(13 * Pe_) + S))
+        zemes_v = [e for e in (self.__dict__.get("valytuvai") or ()) if e.get("pav") is not None
+                   and e["pav"][0] == "zeme" and e["busena"] == "vaziuoja" and e.get("verstuvas", 0.0) <= 0
+                   and e.get("atgal", 0) <= 0 and e.get("kruvos_ilgis", 0) > 0 and e.get("pauze", 0.0) <= 0] if kr else []
         for c in range(max(0, a), min(nh, b)):
             v = kel[c]
             if c in kr and v >= 1.0:
                 vk, vd = kel_(c - 1), kel_(c + 1)
+                pxv = kruvos_px_aukstis(zemes_v, kel, c, S, v, vk, vd)  # 14.90–14.92
                 nuol = kel_(c + 3) - kel_(c - 3)
                 # 14.13: ant stumiamos krūvos šešėlis – tik siaura juostelė prie viršaus (status priekis į dešinę
                 # buvo pilkas iki 9 px, atrodė kaip purvas; važiuojant į kairę – baltas)
@@ -9470,8 +9929,7 @@ class Sniegas:
                     if po_px and any(l_ <= c * S + q < r_ for l_, r_ in po_px):
                         y_ankst = None
                         continue
-                    t_ = (q + 0.5) / S - 0.5
-                    vv = v + (vd - v) * t_ if t_ >= 0 else v + (v - vk) * t_
+                    vv = pxv[q]
                     if vv < 1.0:
                         y_ankst = None
                         continue
@@ -9596,7 +10054,7 @@ class Sniegas:
             maks = self.n["max_aukstis"] * self.k + 3
             # Langų sniegas – pirmas: visa ekrano apačios scena (pusnys, eglės, kelias) yra perdangoje, priešais
             # langus. Anksčiau jis buvo piešiamas po eglių – nutempus langą iki eglių jo sniegas būdavo priešais eglę,
-            # o seniai ir bumbuliukai ant to paties sniego (uzdengti_eglemis) – už jos: juda stačiakampis lopas
+            # o seniai ir žaisliukai ant to paties sniego (uzdengti_eglemis) – už jos: juda stačiakampis lopas
             for st in (self.langai.values() if kaupia(self.n, "kaupti_languose") else ()):  # nekaupiant – tušti
                 sl, stt, sr, sb = st["sritis"]
                 if sr <= l or sl >= r or sb <= t or stt >= b:
@@ -9615,7 +10073,7 @@ class Sniegas:
                             a, bb = max(c1, min(a, nh_l - kamp_st)), nh_l
                         # st["t"] – po rėmeliu, todėl sniegas (iki jo, neįskaitytinai) uždengia ir rėmelį
                         self.piesti_sluoksni(st["h"], a, bb, st["l"], st["t"], 1.0, SNIEGO_KONTURAS,
-                                             kampai=(R_l, st["r"]))
+                                             kampai=(R_l, st["r"]), kruvos=self.lango_kruvos(st))
                         if st.get("ledas"):
                             self.piesti_leda(st, a, bb)
             for c1, c2, pagrindas in self.zemes_ruozai:
@@ -9667,9 +10125,10 @@ class Sniegas:
         kel_ = self.__dict__.get("kelias")
         kr_dabar = self.kruvu_stulpeliai(0, len(kel_))[0] if kel_ else set()
         buvo = self.__dict__.get("_kruvu_buvo") or set()
-        if buvo - kr_dabar:
+        kr_kaita = buvo ^ kr_dabar  # 14.94: ir įėjimas į 1 px režimą (anksčiau tik išėjimas)
+        if kr_kaita:
             prs_ = self.__dict__.setdefault("_zemes_parasai", {})
-            for c in buvo - kr_dabar:
+            for c in kr_kaita:
                 if 0 <= c < len(self.zemes_kauke):
                     self.zemes_kauke[c] = 1
                 for q in range(c - 3, c + 4):
@@ -9707,9 +10166,38 @@ class Sniegas:
                     if not keitesi and i not in kr_:  # 14.11: stumiamos krūvos – kas 1 px, keičiasi ir dalimis
                         kauke[i] = 0
                     i = kauke.find(1, i + 1, c2)
+            # 14.94: stumiamų krūvų zonos (ir ką tik į jas įėję / išėję stulpeliai) – pirmiausia, visos ir be biudžeto.
+            # Anksčiau jos stojo į bendrą eilę nuo kairiojo krašto: kairėje esantys valytuvai ir snygis kas kadrą
+            # suvalgydavo biudžetą, dešinė juostos dalis sekundėmis nebūdavo perpiešiama, o retkarčiais (eglės
+            # mirksėjimas, langas) įspausta krūva likdavo „užšalusi“ ant užduočių juostos – trikampiai ir dantukai
+            zonos = sorted(kr_ | kr_kaita)
+            ruozai_kr, pr = [], None
+            for c in zonos:
+                if pr is not None and c <= pr[1] + 1:
+                    pr[1] = c
+                else:
+                    pr = [c, c]
+                    ruozai_kr.append(pr)
+            for a_, b_ in ruozai_kr:
+                for c1, c2, pagrindas in self.zemes_ruozai:
+                    i, j = max(a_, c1), min(b_ + 1, c2)
+                    if i < j and kauke.find(1, i, j) >= 0:
+                        r = self.perpiesti_statini((i * S - 4 * S, pagrindas - maks - 3, j * S + 4 * S, pagrindas + 1))
+                        if r:
+                            sritys.append(r)
+                        kauke[i:j] = bytes(j - i)
+            # likusi juosta – nuo vietos, kur biudžetas baigėsi praeitą kartą (ratu), kad jokia dalis nebadautų
+            kur = self.__dict__.get("_zemes_kursorius", 0)
+            dalys = []
             for c1, c2, pagrindas in self.zemes_ruozai:
+                if c1 < kur < c2:
+                    dalys += [(kur, c2, pagrindas), (c1, kur, pagrindas)]
+                else:
+                    dalys.append((c1, c2, pagrindas))
+            dalys.sort(key=lambda d_: (d_[0] < kur, d_[0]))
+            for c1, c2, pagrindas in dalys:
                 if biudzetas <= 0:
-                    self.zemes_nesvaru = self.zemes_likutis = True
+                    self.zemes_nesvaru = self.zemes_likutis = kauke.find(1) >= 0  # 14.95: tik jei dar yra ką piešti
                     break
                 i = kauke.find(1, c1, c2)
                 while i >= 0:
@@ -9732,6 +10220,7 @@ class Sniegas:
                     biudzetas -= (j - i + 8) * S
                     if biudzetas <= 0:
                         self.zemes_nesvaru = self.zemes_likutis = kauke.find(1) >= 0
+                        self._zemes_kursorius = j  # 14.94: kitą kartą – nuo čia
                         break
                     i = kauke.find(1, j, c2)
             if self.zemes_likutis:  # neperpiešti stulpeliai: parašai pamirštami, kad kitą kartą nebūtų praleisti
@@ -9742,6 +10231,12 @@ class Sniegas:
                     i = kauke.find(1, i + 1)
         if not visi:
             return sritys
+        # 14.89: langai su valytuvais (ir ką tik buvusiais) – krūva piešiama kas 1 px ir slenka dalimis: kiekvieną kadrą
+        for st in self.langai.values():
+            if not st["nesvarus"] and (st.get("_kruvu_buvo") or any(
+                    self.valyt_stumia_lange(e, st) for e in self.__dict__.get("valytuvai") or ())):
+                st["nesvarus"] = True
+                self.nesvarus_langai.append(st)
         for st in self.nesvarus_langai:
             st["nesvarus"] = False
             for sr_ in self.lango_pakitusios_sritys(st):
@@ -9766,6 +10261,12 @@ class Sniegas:
             return [st["sritis"]]
         S, sen = STULPELIS, buvo[1]
         pak = [c for c in range(len(h)) if pars[c] != sen[c]]
+        # 14.89: stumiamų krūvų stulpeliai (kas 1 px, „volas“) – kas kartą; ir ką tik buvę (vėl įprastai)
+        kr, po_v, _ = self.lango_kruvos(st)
+        kruvu = kr | po_v
+        if kruvu or st.get("_kruvu_buvo"):
+            pak = sorted(set(pak) | {c for c in kruvu | st.get("_kruvu_buvo", set()) if 0 <= c < len(h)})
+        st["_kruvu_buvo"] = kruvu
         if not pak:
             return []
         sl, stt, sr, sb = st["sritis"]
@@ -9790,13 +10291,14 @@ class Sniegas:
         self.pustomos = []
         self.aukstis = [0.0] * len(self.aukstis)
         self.kelias = [0.0] * len(self.aukstis)
+        self.__dict__.get("kelio_tankis", {}).clear()  # 14.84: ir suslėgto sniego įrašai
         self.sustumta[:] = bytes(len(self.sustumta))  # valytuvų kauburių nebeliko
         if not tik_zeme:
             for st in self.langai.values():
                 st["h"][:] = [0.0] * len(st["h"])
                 if st.get("sust"):  # ir langų valytuvų kauburių žymės – kitaip naujas sniegas ten nebūtų apvalinamas
                     st["sust"][:] = bytes(len(st["sust"]))
-                for raktas in ("ledas", "valyta", "pliko_laikas", "apsnigta"):  # ir ledas (po sniegu atsidengdavo)
+                for raktas in ("ledas", "valyta", "pliko_laikas", "apsnigta", "tankis"):  # ir ledas (po sniegu atsidengdavo); 14.84: + tankis
                     st.pop(raktas, None)
         for b in self.blizgesiai:  # gulinčio sniego kibirkštėlės užgęsta (krentančių snaigių – ne)
             if b.get("snaige") is None and b["sena"]:
@@ -9833,7 +10335,8 @@ class Sniegas:
             taskai = None
             dydis = max(1, int(round(r))) + 1
         z = TIPU_GYLIS[tipas] * random.uniform(0.9, 1.1)
-        vy = random.uniform(*TIPU_GREITIS[tipas])
+        vt = random.uniform(*TIPU_KRITIMAS[tipas])
+        vy = vt * z * KRITIMO_PX  # 14.76: gylis × tikrasis kritimo greitis
         skersmuo = max(1, int(round(2 * r)))  # taškai ir rutuliukai – tikro skersmens, kaip pixel art
         kristalas = taskai is not None
         # 13.93: gniužuliukas (Westbrook 2004, Garrett ir kt.) – ryškiau sklendžia į šonus ir plasnoja, lėčiau vartosi
@@ -9844,11 +10347,14 @@ class Sniegas:
                 random.uniform(1.0, 2.4) if kristalas else random.uniform(0.6, 1.4), taskai, dydis, None, tipas,
                 random.random(), random.choice((-1, 1)) * random.uniform(15, 60),  # sukimasis, laipsniai per s
                 self.vejo_dreifas(z),  # dabartinis horizontalus greitis
-                # snaigės beveik neturi inercijos (prisitaiko per ~0,2 s); kiek lėčiau – tik stambiausios
-                6.0 - min(r, 9.5) * 0.25,
+                # snaigės beveik neturi inercijos (prisitaiko per ~0,2 s). 14.77: pagal tikrąjį kritimo greitį, ne
+                # ekrano spindulį (τ⁻¹ ∝ g/vₜ; Nemes ir kt. 2017): lengvi dendritai vėją seka greičiau, kruopos – lėčiau.
+                # Buvo 6 − min(r, 9,5)·0,25: r su mastelio ir dydžio daugikliu – 4K ekrane visos snaigės atsimušdavo į ribą
+                max(SNAIGIU_REAKCIJA[0], min(SNAIGIU_REAKCIJA[1], SNAIGIU_REAKCIJA[2] / vt)),
                 0.22 if kristalas else 0.0,  # kristalai krisdami „plasnoja“ kaip lapas
                 skersmuo, z,
-                (0.0, 0.0, 1.0, 1.0)]  # lėtai kintančios dalys (sūkurių greitis, gūsio banga, mostas) – žr. zingsnis
+                (0.0, 0.0, 1.0, 1.0),  # lėtai kintančios dalys (sūkurių greitis, gūsio banga, mostas) – žr. zingsnis
+                0.0]  # 14.78: šoninis oro greitis snaigės atžvilgiu (posvyriui)
         if gn:
             var = gniuzuliuko_var(f)  # 13.94: pagal variaciją
             if var == 4:  # kompaktiškas, apšerkšnijęs – kiek greitesnis ir stabilesnis
@@ -9959,7 +10465,7 @@ class Sniegas:
                     "vx": random.uniform(-25, 25) * k + pvx,
                     # traukiant žemyn – nebešoka aukštyn, tiesiog atitrūksta
                     "vy": (random.uniform(0, 25) if jdy > 0 else random.uniform(-30, 15)) * k,
-                    "gyv": random.uniform(0.8, 1.5) if stambus else random.uniform(0.35, 1.1), "tirpsta": True,
+                    "gyv": random.uniform(1.2, 2.2) if stambus else random.uniform(0.55, 1.6), "tirpsta": True,  # 14.51: ~1,5×
                     "dyd": dyd, "dyd0": dyd, "trauka_k": 0.65 if stambus else 0.25,
                     "vy_maks": (220 if stambus else 110) * k,
                     # 14.33: lango gylis tikslus (st["t"]); ant langų nenusileidžia – ištirpsta ore (žr. „tirpsta“)
@@ -9986,7 +10492,7 @@ class Sniegas:
         if not n["vejas_ijungtas"]:  # vėjas išjungtas – esamas nurimsta (ne nutrūksta vienu kadru)
             self.gusio_liko = 0.0
             self.vejo_tikslas = 0.0
-            self.vejas -= self.vejas * min(1.0, dt * 0.8 * GUSIO_RIMIMAS / 100)
+            self.vejas -= self.vejas * (1.0 - math.exp(-dt * 0.8 * GUSIO_RIMIMAS / 100))
             return
         kintanti = n["vejo_kryptis"] == "kintanti"
         if not kintanti:
@@ -10012,7 +10518,7 @@ class Sniegas:
                 self.vejo_laikas = random.uniform(5, 12)
         stipreja = abs(self.vejo_tikslas) > abs(self.vejas)
         greitis = 0.8 * (GUSIO_KILIMAS if stipreja else GUSIO_RIMIMAS) / 100
-        self.vejas += (self.vejo_tikslas - self.vejas) * min(1.0, dt * greitis)
+        self.vejas += (self.vejo_tikslas - self.vejas) * (1.0 - math.exp(-dt * greitis))
 
     def vejo_juostos(self, t):
         """Vėjo greitis (px/s) VEJO_JUOSTOS ekrano juostose: kiekvienoje – toks, koks buvo prieš tiek laiko, kiek
@@ -10096,33 +10602,33 @@ class Sniegas:
             if pz and pz["kreive"] and pz["kreive"]["gusis"]:
                 pz["t"] = pz["kreive"]["gusis"][0]
 
-    # ------------------------------------------------------------ riedantys bumbuliukai
+    # ------------------------------------------------------------ riedantys žaisliukai
 
-    def naikinti_bumbulus(self):
-        for b in self.bumbulai:
+    def naikinti_zaisliukus(self):
+        for b in self.zaisliukai:
             if b["sprite"] is not None:
                 self.naikinti_dc(b["sprite"])
             if b["sena"]:
                 self.papildomos.append(b["sena"])
-        self.bumbulai = []
+        self.zaisliukai = []
 
     def pasirinkti(self, raktas, kiek, visi_jei_nieko=True):
         """Įjungtų tipų indeksai; jei nuimtos visos varnelės – visi (dingimo būdams) arba nė vieno (raštams ir
-        spalvoms: nuėmus visas, bumbuliukų nebelieka)."""
+        spalvoms: nuėmus visas, žaisliukų nebelieka)."""
         sar = [i for i, v in enumerate(self.n[raktas]) if v]
         return sar or (list(range(kiek)) if visi_jei_nieko else [])
 
-    def bumbulai_ant_langu(self):
-        """Bumbuliukai rieda ant langų tik ten, kur sniegas, ir tik kai sninga (13.20 – kaip valytuvai ir ledas)."""
-        return self.n["bumbulai_languose"] and kaupia(self.n, "kaupti_languose") and not self.sniegas_isjungtas
+    def zaisliukai_ant_langu(self):
+        """Žaisliukai rieda ant langų tik ten, kur sniegas, ir tik kai sninga (13.20 – kaip valytuvai ir ledas)."""
+        return self.n["zaisliukai_languose"] and kaupia(self.n, "kaupti_languose") and not self.sniegas_isjungtas
 
-    def bumbulu_pavirsiai(self, aukstis=None):
-        """Kur gali riedėti bumbuliukai: (raktas, langas, kairė x, dešinė x). aukstis – bumbuliuko aukštis su
+    def zaisliuku_pavirsiai(self, aukstis=None):
+        """Kur gali riedėti žaisliukai: (raktas, langas, kairė x, dešinė x). aukstis – žaisliuko aukštis su
         kepurėle (langas, virš kurio jis netelptų, praleidžiamas)."""
         S = STULPELIS
         sar = [(("zeme", i), None, c1 * S, c2 * S) for i, (c1, c2, _) in enumerate(self.zemes_ruozai)
                if (c2 - c1) * S >= 200]
-        if self.bumbulai_ant_langu():
+        if self.zaisliukai_ant_langu():
             for hwnd, st in self.langai.items():
                 if not self.lange_telpa(st, 30 * self.k if aukstis is None else aukstis):
                     continue
@@ -10131,23 +10637,23 @@ class Sniegas:
                         sar.append((("langas", hwnd), st, st["l"] + c1 * S, st["l"] + c2 * S))
         return sar
 
-    def bumbulo_vieta(self, b):
-        """Atsitiktinė vieta (ekranų apačioje arba ant langų), kiek įmanoma ne ant kito bumbuliuko."""
-        pav = self.bumbulu_pavirsiai(b["W"])
+    def zaisliuko_vieta(self, b):
+        """Atsitiktinė vieta (ekranų apačioje arba ant langų), kiek įmanoma ne ant kito žaisliuko."""
+        pav = self.zaisliuku_pavirsiai(b["W"])
         if not pav:
             b.update(y=None, pav=None, st=None)
             return
         for _ in range(20):
             raktas, st, l, r = random.choices(pav, weights=[d - a for _, _, a, d in pav])[0]
             x = random.uniform(l + b["r"], r - b["r"])
-            if all(o is b or o.get("pav") != raktas or abs(o["x"] - x) > o["r"] + b["r"] + 4 for o in self.bumbulai):
+            if all(o is b or o.get("pav") != raktas or abs(o["x"] - x) > o["r"] + b["r"] + 4 for o in self.zaisliukai):
                 break
         b.update(pav=raktas, st=st, x=x, ore=False, v=0.0, vy=0.0)
-        a = self.bumbulo_pavirsius(b, x)
+        a = self.zaisliuko_pavirsius(b, x)
         b["y"] = a[0] if a else None
-        self.bumbulo_ribos(b)
+        self.zaisliuko_ribos(b)
 
-    def bumbulo_ribos(self, b):
+    def zaisliuko_ribos(self, b):
         """Iki kur piešti (ant žemės – ruožo ribos, kitur – visas ekranas)."""
         S = STULPELIS
         if b.get("pav") and b["pav"][0] == "zeme" and b["pav"][1] < len(self.zemes_ruozai) and not b["ore"]:
@@ -10156,26 +10662,26 @@ class Sniegas:
         else:
             b["l"], b["rr"] = 0, self.vw
 
-    def kurti_bumbulus(self):
-        """Bumbuliukai išbarstomi po ekranų apačią; kiekvienas – savos spalvos, rašto ir dydžio."""
-        self.naikinti_bumbulus()
-        if not self.n["bumbulai"]:
+    def kurti_zaisliukus(self):
+        """Žaisliukai išbarstomi po ekranų apačią; kiekvienas – savos spalvos, rašto ir dydžio."""
+        self.naikinti_zaisliukus()
+        if not self.n["zaisliukai"]:
             return
         S = STULPELIS
         if not any((c2 - c1) * S >= 200 for c1, c2, _ in self.zemes_ruozai):
             return
-        rastai = self.pasirinkti("bumbulu_rastai", len(BUMBULU_RASTAI), visi_jei_nieko=False)
-        spalvos = self.pasirinkti("bumbulu_spalvos", len(BUMBULU_SPALVOS), visi_jei_nieko=False)
+        rastai = self.pasirinkti("zaisliuku_rastai", len(ZAISLIUKU_RASTAI), visi_jei_nieko=False)
+        spalvos = self.pasirinkti("zaisliuku_spalvos", len(ZAISLIUKU_SPALVOS), visi_jei_nieko=False)
         if not rastai or not spalvos:
             return
         random.shuffle(spalvos)
-        for i in range(self.n["bumbulu_kiekis"]):
-            Pb, R, Pf = bumbulo_matmenys(random.choice((6, 6, 7)), self.P,
-                                         bumb_dydzio_proc(self.n["bumbulu_dydis"]))
-            spalva, rastas = spalvos[i % len(spalvos)], BUMBULU_RASTAI[random.choice(rastai)]
-            W = round(bumbulo_krastine(R) * Pf)
-            # paveikslėlis (sprite) piešiamas ne čia, o atsirandant (bumbulo_sprite) – po vieną per kadrą: visi iš
-            # karto (24 bumbuliukai) užtrukdavo ~100 ms, „Išbarstyti iš naujo“ stabdydavo kadrą
+        for i in range(self.n["zaisliuku_kiekis"]):
+            Pb, R, Pf = zaisliuko_matmenys(random.choice((6, 6, 7)), self.P,
+                                         zaisl_dydzio_proc(self.n["zaisliuku_dydis"]))
+            spalva, rastas = spalvos[i % len(spalvos)], ZAISLIUKU_RASTAI[random.choice(rastai)]
+            W = round(zaisliuko_krastine(R) * Pf)
+            # paveikslėlis (sprite) piešiamas ne čia, o atsirandant (zaisliuko_sprite) – po vieną per kadrą: visi iš
+            # karto (24 žaisliukai) užtrukdavo ~100 ms, „Išbarstyti iš naujo“ stabdydavo kadrą
             b = {"sprite": None, "piesti": (R, spalva, rastas, Pf), "W": W, "R": R, "Pb": Pb, "spalva": spalva,
                  "r": R * Pf, "c": W / 2,
                  "v": 0.0, "v0": random.uniform(40, 90) * self.k, "kryptis": random.choice((-1, 1)),
@@ -10183,20 +10689,17 @@ class Sniegas:
                  "busena": "rieda", "laikas": random.uniform(10, 60), "anim": None, "t": 0.0, "trukme": 0.0,
                  "ore": False, "w": 0.0, "pav": None, "st": None, "stumt": random.uniform(0.5, 3.0), "x": 0.0, "y": None}
             b.update(busena="nera", laikas=0.05 + 0.06 * i)  # atsiranda vienas po kito (pradeti_atsiradima)
-            self.bumbulai.append(b)
-            fj = getattr(self, "fj", None)  # paleidžiant bumbuliukai sukuriami anksčiau nei fejerverkai
-            if fj is not None and fj.aktyvus:  # per fejerverkų šou bumbuliukai slepiasi – sukurti dabar atsiras po šou
-                b["laikas"] = random.uniform(0.5, 2.5)
+            self.zaisliukai.append(b)
 
-    def bumbulo_sprite(self, b):
-        """Bumbuliuko kadrų juosta: 8 sukimosi, mažėjantys, žiežirbos, tirpstantys. False – nepavyko sukurti."""
+    def zaisliuko_sprite(self, b):
+        """Žaisliuko kadrų juosta: 8 sukimosi, mažėjantys, žiežirbos, tirpstantys. False – nepavyko sukurti."""
         R, spalva, rastas, Pf = b["piesti"]
-        n, W = bumbulo_krastine(R), b["W"]
-        v = random.randrange(BUMBULU_VARIANTAI)  # 13.55: žiežirbos ir tirpimas kaskart kitaip
+        n, W = zaisliuko_krastine(R), b["W"]
+        v = random.randrange(ZAISLIUKU_VARIANTAI)  # 13.55: žiežirbos ir tirpimas kaskart kitaip
         b.pop("perpiesti", None)
-        kadrai = ([bumbulo_tinklelis(R, spalva, rastas, k, kilpute=True) for k in range(BUMBULU_KADRAI)]
-                  + [bumbulo_tinklelis(r, spalva, rastas, 0, n, True) for r in range(R - 1, 0, -1)]
-                  + [blyksnio_tinklelis(n, k, v) for k in range(BUMBULU_BLYKSNIAI)]
+        kadrai = ([zaisliuko_tinklelis(R, spalva, rastas, k, kilpute=True) for k in range(ZAISLIUKU_KADRAI)]
+                  + [zaisliuko_tinklelis(r, spalva, rastas, 0, n, True) for r in range(R - 1, 0, -1)]
+                  + [blyksnio_tinklelis(n, k, v) for k in range(ZAISLIUKU_BLYKSNIAI)]
                   + [tirpimo_tinklelis(R, spalva, rastas, k, v) for k in range(TIRPIMO_KADRAI)])
         sp = self.naujas_dc(W * len(kadrai), W)
         if not sp["bmp"]:
@@ -10209,10 +10712,10 @@ class Sniegas:
         return True
 
     def sudauzyti(self, b):
-        """Bumbuliukas sudūžta: šukės išlekia, nukrenta ant sniego, pagulėjusios pamirksi ir dingsta."""
-        pagr, tamsi, sviesi = BUMBULU_SPALVOS[b["spalva"]]
+        """Žaisliukas sudūžta: šukės išlekia, nukrenta ant sniego, pagulėjusios pamirksi ir dingsta."""
+        pagr, tamsi, sviesi = ZAISLIUKU_SPALVOS[b["spalva"]]
         # 13.50: kepurėlės šukė – tos pačios spalvos kaip kepurėlė (sidabrinė auksiniam, oranžiniam, citrininiam)
-        spalvos = (pagr, pagr, tamsi, sviesi, bumbulo_kepure(b["spalva"])[0],
+        spalvos = (pagr, pagr, tamsi, sviesi, zaisliuko_kepure(b["spalva"])[0],
                    "#ffffff")
         cx, cy = b["x"], b["y"] - b["r"]
         for _ in range(random.randint(12, 18)):
@@ -10225,39 +10728,41 @@ class Sniegas:
                 "laikas": random.uniform(1.5, 2.5), "guli": False, "sena": None,
                 # ant lango sudužusio – lango gylyje, kol nenukrito (ant_lango, daleles_grupe)
                 **({"is_lango": b["st"]["t"]} if ant_lango(b) and b.get("st") else {}),
-                # šukės skrieja per visą ekraną (ne tik bumbuliuko monitoriaus ruožą – kitaip ties skirtingo
+                # šukės skrieja per visą ekraną (ne tik žaisliuko monitoriaus ruožą – kitaip ties skirtingo
                 # aukščio monitorių sandūra dingdavo ore)
                 "l": 0, "rr": self.vw})
 
     def virsus_be_kruvu(self, c):
-        """Kur stovi ir rieda tai, kas pusnyse už eglių ir kelio (seniai, bumbuliukai, jų gabalai, konfeti), stulpelyje c.
+        """Kur stovi ir rieda tai, kas pusnyse už eglių ir kelio (seniai, žaisliukai, jų gabalai, konfeti), stulpelyje c.
         14.1: tik pusnis (kaip seniams nuo 13.37) – kelio sniegas ir sniego valytuvų krūvos priešais egles yra kitame
-        plane: anksčiau bumbuliukai ir dalelės kybodavo ant kelio sniego, o valytuvui jį nuvalius – nukrisdavo."""
+        plane: anksčiau žaisliukai ir dalelės kybodavo ant kelio sniego, o valytuvui jį nuvalius – nukrisdavo."""
         return self.aukstis[c]
-
-    def sniego_pavirsius(self, x):
-        c = int(x // STULPELIS)
-        if 0 <= c < len(self.aukstis) and self.pagrindas[c] is not None:
-            return self.pagrindas[c] - self.virsus_be_kruvu(c)  # pusnis ekrano apačioje (už kelio; fejerverkams)
-        return None
 
     def skeveldru_zingsnis(self, dt):
         """Šukės krenta ir nusileidžia ant pusnies ar lango (kaip senio gabalai): ant lango gulinčios važiuoja kartu
         su juo, langui užsidarius ar sniegui po jomis suslūgus – vėl krenta."""
         trauka = TRAUKA * self.k
+        vejas_px = self.vejas * 7 * self.k
+        e_or = math.exp(-1.2 * dt)
         likusios = []
         self.gulincios_su_langais(self.skeveldros)
         for sk in self.skeveldros:
             sk["laikas"] -= dt
             if not sk["guli"]:
                 y0 = sk["y"]
-                sk["vy"] += trauka * dt
+                # 14.82: oro pasipriešinimas ir vėjas (plona šukė – kaip lapelis, kiek sklendžia)
+                sk["vx"] = vejas_px + (sk["vx"] - vejas_px) * e_or
+                sk["vy"] = sk["vy"] * e_or + trauka * dt
                 sk["x"] += sk["vx"] * dt
                 sk["y"] += sk["vy"] * dt
                 suke_vartosi(sk, dt)
                 pav = self.daleles_pavirsius(sk["x"], y0)
                 if pav is not None and sk["y"] >= pav and sk["vy"] > 0:
-                    sk["y"], sk["guli"] = pav, True
+                    if sk["vy"] > 140 * self.k and not sk.get("atsoko") and \
+                            self.daleles_gylis(sk["x"], pav) < 2 * self.k:  # 14.82: į kietą (be sniego) – kartą atšoka
+                        sk.update(y=pav, vy=-sk["vy"] * 0.25, vx=sk["vx"] * 0.55, atsoko=True)
+                    else:
+                        sk["y"], sk["guli"] = pav, True
             else:
                 _gulinti_ant_sniego(sk, self.daleles_pavirsius)
             if sk["laikas"] <= 0 or not sk["l"] <= sk["x"] < sk["rr"] or sk["y"] > self.vh:
@@ -10268,77 +10773,74 @@ class Sniegas:
         self.skeveldros = likusios
         self.gulincios_su_langais(likusios, tik_naujos=True)
 
-    def bumbulo_sniego_gylis(self, b):
-        """14.2: kiek sniego po bumbuliuku (px; None – nežinoma)."""
-        a = self.bumbulo_atrama(b, b["x"]) if b.get("y") is not None else None
+    def zaisliuko_sniego_gylis(self, b):
+        """14.2: kiek sniego po žaisliuku (px; None – nežinoma)."""
+        a = self.zaisliuko_atrama(b, b["x"]) if b.get("y") is not None else None
         return None if a is None else a[3]
 
     def be_ismingimo(self, b, anim, kitas):
-        """14.2: „Įsminga“ / „Išnyra“ – tik kai po bumbuliuku yra sniego (bent ⅓ spindulio); kitaip – kitas būdas
+        """14.2: „Įsminga“ / „Išnyra“ – tik kai po žaisliuku yra sniego (bent ⅓ spindulio); kitaip – kitas būdas
         (anksčiau įsmigdavo ir į pliką užduočių juostą ar lango rėmelį)."""
         if anim not in ("isminga", "isnyra"):
             return anim
-        g = self.bumbulo_sniego_gylis(b)
+        g = self.zaisliuko_sniego_gylis(b)
         if g is None or g >= b["r"] / 3:
             return anim
-        kiti = [BUMBULU_DINGIMAI[i] for i in self.pasirinkti("bumbulu_dingimai", 4)]
+        kiti = [ZAISLIUKU_DINGIMAI[i] for i in self.pasirinkti("zaisliuku_dingimai", 4)]
         kiti = [x for x in kiti if x != "isminga"]
         if not kiti:
             return kitas
         x = random.choice(kiti)
-        return x if anim == "isminga" else BUMBULU_ATSIRADIMAI[x]
+        return x if anim == "isminga" else ZAISLIUKU_ATSIRADIMAI[x]
 
     def pradeti_dingima(self, b):
-        b["anim"] = random.choice([BUMBULU_DINGIMAI[i] for i in self.pasirinkti("bumbulu_dingimai", 4)])
+        b["anim"] = random.choice([ZAISLIUKU_DINGIMAI[i] for i in self.pasirinkti("zaisliuku_dingimai", 4)])
         b["anim"] = self.be_ismingimo(b, b["anim"], "susitraukia")
-        if b["anim"] in BUMBULU_SU_KADRAIS:  # 13.55: atsirasdamas kitur – su kitu žiežirbų / tirpimo variantu
+        if b["anim"] in ZAISLIUKU_SU_KADRAIS:  # 13.55: atsirasdamas kitur – su kitu žiežirbų / tirpimo variantu
             b["perpiesti"] = True
         b["busena"], b["t"] = "nyksta", 0.0
-        b["trukme"] = bumbulo_animacijos_trukme(b["anim"], b["R"])
+        b["trukme"] = zaisliuko_animacijos_trukme(b["anim"], b["R"])
         if b["anim"] == "suduzta":
             self.sudauzyti(b)
 
     def pradeti_atsiradima(self, b):
-        if self.fj.aktyvus:  # per fejerverkų šou (pvz., nukrito už ekrano) – atsiras po jo (bumbulu_zingsnis)
-            b.update(busena="nera", ore=False, laikas=random.uniform(0.5, 2.5))
-            return
-        anim = BUMBULU_ATSIRADIMAI[random.choice([BUMBULU_DINGIMAI[i]
-                                                  for i in self.pasirinkti("bumbulu_dingimai", 4)])]
-        # 13.55: nauja juosta – kitas variantas (bumbulo_sprite); 13.57: tik kai šis atsiradimas žiežirbų ar tirpimo
+        anim = ZAISLIUKU_ATSIRADIMAI[random.choice([ZAISLIUKU_DINGIMAI[i]
+                                                  for i in self.pasirinkti("zaisliuku_dingimai", 4)])]
+        # 13.55: nauja juosta – kitas variantas (zaisliuko_sprite); 13.57: tik kai šis atsiradimas žiežirbų ar tirpimo
         # kadrus naudos (išnyra, nukrenta – ne; tada žymė lieka kitam kartui)
-        if b.get("perpiesti") and anim in BUMBULU_SU_KADRAIS and b["sprite"] is not None and \
-                self.__dict__.get("_bumbulas_kadre") != self.bumbulu_laikas:
+        if b.get("perpiesti") and anim in ZAISLIUKU_SU_KADRAIS and b["sprite"] is not None and \
+                self.__dict__.get("_zaisliukas_kadre") != self.zaisliuku_laikas:
             self.naikinti_dc(b["sprite"])
             b["sprite"] = None
-        if b["sprite"] is None:  # dar nenupieštas – po vieną per kadrą (kurti_bumbulus)
+        if b["sprite"] is None:  # dar nenupieštas – po vieną per kadrą (kurti_zaisliukus)
             # 13.91: abiem atvejais – „nera“ (nukritęs už ekrano liko „rieda“ ore ir kas kadrą vėl čia, nepaisant pauzės)
-            if self.__dict__.get("_bumbulas_kadre") == self.bumbulu_laikas:
+            if self.__dict__.get("_zaisliukas_kadre") == self.zaisliuku_laikas:
                 b.update(busena="nera", ore=False, laikas=0.0)
                 return
-            self._bumbulas_kadre = self.bumbulu_laikas
-            if not self.bumbulo_sprite(b):
+            self._zaisliukas_kadre = self.zaisliuku_laikas
+            if not self.zaisliuko_sprite(b):
                 b.update(busena="nera", ore=False, laikas=5.0)
                 return
-        self.bumbulo_vieta(b)
+        self.zaisliuko_vieta(b)
         if b["y"] is None:
             b.update(busena="nera", ore=False, laikas=2.0)
             return
         anim = self.be_ismingimo(b, anim, "isauga")
         b["anim"] = anim
-        if anim in BUMBULU_SU_KADRAIS:
+        if anim in ZAISLIUKU_SU_KADRAIS:
             b["perpiesti"] = True
         b["t"] = 0.0
         if b["anim"] == "nukrenta":  # iškrenta iš dangaus ir atšoka – tai jau įprastas riedėjimas
             b["busena"], b["laikas"] = "rieda", random.uniform(15, 60)
             b["y"] -= random.uniform(180, 320) * self.k
             b.update(ore=True, vy=0.0, w=random.uniform(-3, 3))
-            self.bumbulo_ribos(b)
+            self.zaisliuko_ribos(b)
             return
         b["busena"] = "atsiranda"
-        b["trukme"] = bumbulo_animacijos_trukme(b["anim"], b["R"])
+        b["trukme"] = zaisliuko_animacijos_trukme(b["anim"], b["R"])
 
-    def bumbulo_atrama(self, b, x):
-        """Paviršius tiesiai po tašku x tame paviršiuje, ant kurio bumbuliukas: (y, kairė, dešinė, sniego gylis)."""
+    def zaisliuko_atrama(self, b, x):
+        """Paviršius tiesiai po tašku x tame paviršiuje, ant kurio žaisliukas: (y, kairė, dešinė, sniego gylis)."""
         pav, S = b.get("pav"), STULPELIS
         if pav is None:
             return None
@@ -10352,7 +10854,7 @@ class Sniegas:
             v = self.virsus_be_kruvu(c)  # ant matomo paviršiaus – ir ant kelio sniego, bet ne ant krūvų
             return self.pagrindas[c] - v, c1 * S, c2 * S, v
         st = self.langai.get(pav[1])
-        if st is None or not self.bumbulai_ant_langu() or not self.lange_telpa(st, b["W"]):
+        if st is None or not self.zaisliukai_ant_langu() or not self.lange_telpa(st, b["W"]):
             return None
         j = int((x - st["l"]) // S)
         for c1, c2 in st["matomi"]:
@@ -10360,36 +10862,36 @@ class Sniegas:
                 return st["t"] - st["h"][j], st["l"] + c1 * S, st["l"] + c2 * S, st["h"][j]
         return None
 
-    def bumbulo_pavirsius(self, b, x):
+    def zaisliuko_pavirsius(self, b, x):
         """Kur rutuliukas liečia paviršių: aukščiausias taškas po juo (jis remiasi į iškilimus, o ne įsminga)."""
-        centras = self.bumbulo_atrama(b, x)
+        centras = self.zaisliuko_atrama(b, x)
         if centras is None:
             return None
         y = centras[0]
         for dx in (-0.5, 0.5):
-            a = self.bumbulo_atrama(b, x + dx * b["r"])
+            a = self.zaisliuko_atrama(b, x + dx * b["r"])
             if a is not None and a[0] < y:
                 y = a[0]
         return y, centras[1], centras[2], centras[3]
 
-    def bumbulo_nuolydis(self, b):
-        k_, d_ = self.bumbulo_atrama(b, b["x"] - 0.8 * b["r"]), self.bumbulo_atrama(b, b["x"] + 0.8 * b["r"])
+    def zaisliuko_nuolydis(self, b):
+        k_, d_ = self.zaisliuko_atrama(b, b["x"] - 0.8 * b["r"]), self.zaisliuko_atrama(b, b["x"] + 0.8 * b["r"])
         if k_ is None or d_ is None:
             return 0.0
         return max(-1.0, min(1.0, (d_[0] - k_[0]) / (1.6 * b["r"])))
 
-    def bumbulo_siena(self, x, y):
+    def zaisliuko_siena(self, x, y):
         """13.31: ar ekrano apačioje ties x žemė aukščiau už y (gretimo, žemesnio monitoriaus apačia) – tai siena.
-        Anksčiau bumbuliukas nuo tokio ruožo krašto „nuriedėdavo“ ir kitame kadre atsidurdavo ant aukštesnės žemės."""
+        Anksčiau žaisliukas nuo tokio ruožo krašto „nuriedėdavo“ ir kitame kadre atsidurdavo ant aukštesnės žemės."""
         c = int(x // STULPELIS)
         if 0 <= c < len(self.pagrindas) and self.pagrindas[c] is not None:
             return self.pagrindas[c] - self.virsus_be_kruvu(c) < y - 3 * self.k
         return False
 
-    def bumbulo_nusileidimas(self, b, y0):
-        """Krentantis bumbuliukas – ar kirto kokį nors paviršių (langą ar žemę). Grąžina (raktas, langas, y)."""
+    def zaisliuko_nusileidimas(self, b, y0):
+        """Krentantis žaisliukas – ar kirto kokį nors paviršių (langą ar žemę). Grąžina (raktas, langas, y)."""
         x, y1, S = b["x"], b["y"], STULPELIS
-        if self.bumbulai_ant_langu():
+        if self.zaisliukai_ant_langu():
             for hwnd, st in self.langai.items():
                 if st["l"] <= x < st["r"]:
                     j = int((x - st["l"]) // S)
@@ -10406,26 +10908,20 @@ class Sniegas:
                         return ("zeme", i), None, yp
         return None
 
-    def bumbulu_zingsnis(self, dt):
+    def zaisliuku_zingsnis(self, dt):
         self.skeveldru_zingsnis(dt)
-        if not self.bumbulai:
+        if not self.zaisliukai:
             return
-        juda = self.n["bumbulu_juda"]  # išjungus bumbuliukai tiesiog stovi vietoje
-        sou = self.fj.aktyvus  # per fejerverkus bumbuliukai pradingsta, po šou vėl atsiranda
+        juda = self.n["zaisliuku_juda"]  # išjungus žaisliukai tiesiog stovi vietoje
         # laikas skaičiuojamas iš kadrų (ne laikrodžio) – kad elgsena nepriklausytų nuo stabtelėjimų
-        self.bumbulu_laikas = dabar = getattr(self, "bumbulu_laikas", 0.0) + dt
-        for b in self.bumbulai:
+        self.zaisliuku_laikas = dabar = getattr(self, "zaisliuku_laikas", 0.0) + dt
+        for b in self.zaisliukai:
             if b.get("pav") is not None and "is_lango" in b:  # 14.2: nusileido – toliau pagal paviršių
                 del b["is_lango"]
             # pradingimas ir atsiradimas kitoje vietoje
             b["laikas"] -= dt
             b["t"] += dt
-            if sou:
-                if b["busena"] == "rieda" and not b["ore"] and b["y"] is not None:
-                    self.pradeti_dingima(b)
-                elif b["busena"] == "nera":
-                    b["laikas"] = random.uniform(0.5, 2.5)  # po šou atsiras ne visi vienu metu
-            if b["busena"] == "rieda" and b["laikas"] <= 0 and self.n["bumbulu_dingsta"] and not b["ore"] \
+            if b["busena"] == "rieda" and b["laikas"] <= 0 and self.n["zaisliuku_dingsta"] and not b["ore"] \
                     and b["y"] is not None:
                 self.pradeti_dingima(b)
             elif b["busena"] == "nyksta" and b["t"] >= b["trukme"]:
@@ -10435,16 +10931,16 @@ class Sniegas:
             elif b["busena"] == "atsiranda" and b["t"] >= b["trukme"]:
                 b["busena"], b["laikas"] = "rieda", random.uniform(15, 60)
             if b["busena"] != "nera" and b["y"] is not None:
-                self.bumbulo_fizika(b, dt, dabar, juda and b["busena"] == "rieda")
-        self.bumbulu_susidurimai()
+                self.zaisliuko_fizika(b, dt, dabar, juda and b["busena"] == "rieda")
+        self.zaisliuku_susidurimai()
 
-    def bumbulo_fizika(self, b, dt, dabar, juda):
+    def zaisliuko_fizika(self, b, dt, dabar, juda):
         """Rutuliuko riedėjimas: nuokalnėje įsibėgėja (g·sinα·0,6 – tuščiaviduris rutulys), riedėjimo pasipriešinimas
         didesnis giliame sniege, vėjas pučia, nuo lango krašto nurieda ir krenta, nukritęs atšoka.
         Kad visai nesustingtų – kartais jį stumteli vėjo gūsis (ar „nematoma ranka“), retkarčiais pašoka."""
         k, r = self.k, b["r"]
         g = TRAUKA * k
-        gk = self.n["bumbulu_greitis"] / 100
+        gk = self.n["zaisliuku_greitis"] / 100
         vejas = self.vejas * 12 * k * 0.5  # prie žemės vėjas silpnesnis
         pav = b.get("pav")
         if pav and pav[0] == "langas":  # langas pajudėjo – gulintis važiuoja kartu (ore esantis – ne)
@@ -10465,50 +10961,59 @@ class Sniegas:
             if b["x"] < r or b["x"] > self.vw - r:  # ekrano kraštas – atsimuša
                 b["x"] = max(r, min(self.vw - r, b["x"]))
                 b["v"] = -b["v"] * 0.5
-            elif b["v"] and self.bumbulo_siena(b["x"] + math.copysign(r, b["v"]), y0):  # aukštesnė žemė – atsimuša
+            elif b["v"] and self.zaisliuko_siena(b["x"] + math.copysign(r, b["v"]), y0):  # aukštesnė žemė – atsimuša
                 b["x"], b["v"] = x0, -b["v"] * 0.5
             if b["vy"] > 0:
-                kur = self.bumbulo_nusileidimas(b, y0)
+                kur = self.zaisliuko_nusileidimas(b, y0)
                 if kur is not None:
                     smugis = b["vy"]
                     b.update(pav=kur[0], st=kur[1], y=kur[2])
                     if kur[0][0] == "zeme" and smugis > 150 * k:
-                        self.bumbulas_aria(b, dabar, smugis=True)
+                        self.zaisliukas_aria(b, dabar, smugis=True)
                     if smugis > 90 * k:  # atšoka (stiklas į sniegą – nedaug)
                         b["vy"] = -smugis * 0.35
                     else:
                         b["ore"], b["vy"] = False, 0.0
-                    b["v"] *= 0.85
-                    self.bumbulo_ribos(b)
+                    # 14.78: sukibus su paviršiumi greitis ir sukimasis susisieja (Garwin 1969, tuščiaviduris rutulys):
+                    # v' = 3/5·v + 2/5·R·ω, ω' = v'/R (sniegas dar kiek stabdo – 0,9)
+                    b["v"] = (0.6 * b["v"] + 0.4 * r * b["w"]) * 0.9
+                    b["w"] = b["v"] / r
+                    self.zaisliuko_ribos(b)
                 elif b["y"] > self.vh + 4 * r:  # nukrito už ekrano – atsiras kitur
                     self.pradeti_atsiradima(b)
             return
-        a = self.bumbulo_pavirsius(b, b["x"])
+        a = self.zaisliuko_pavirsius(b, b["x"])
         if a is None or a[0] > b["y"] + 3 * k:  # nuriedėjo nuo krašto arba po juo nebeliko atramos – krenta
             # nebe ant to lango – kitaip krisdamas „šokinėtų“ kartu su tempiamu langu. 14.2: bet krenta to lango gylyje
             # (už eglių ir žemesnių langų), kol nusileis – anksčiau iškart peršokdavo į priekį
             if ant_lango(b) and b.get("st"):
                 b["is_lango"] = b["st"]["t"]
-            b.update(ore=True, vy=0.0, w=b["v"] / r, pav=None, st=None)
-            self.bumbulo_ribos(b)
+            b.update(ore=True, vy=0.0, pav=None, st=None)  # 14.81: sukimasis (w) išlieka – ir slydusio ant ledo
+            self.zaisliuko_ribos(b)
             return
         b["y"], lo, hi, gylis = a
         if not juda:  # (sniego valytuvas vis tiek pastumia – kitaip pravažiuodavo kiaurai)
             x0 = b["x"]
-            self.bumbulas_prie_valytuvo(b, pav, r, k, dt, juda=False)
+            self.zaisliukas_prie_valytuvo(b, pav, r, k, dt, juda=False)
             b["v"], b["kampas"] = 0.0, b["kampas"] + (b["x"] - x0) / r
             return
-        nuol = self.bumbulo_nuolydis(b)
-        sin_a = nuol / math.sqrt(1 + nuol * nuol)
+        nuol = self.zaisliuko_nuolydis(b)
+        ilgis = math.sqrt(1 + nuol * nuol)
+        sin_a, cos_a = nuol / ilgis, 1.0 / ilgis
         led = b.get("st") is not None and self.ant_ledo(b["st"], b["x"])  # ant ledo beveik nelėtėja
-        # 14.1: vėjas stumia vienodai ir ant ledo; ant ledo silpnesnis tik stabdymas (kai bumbuliukas greitesnis už vėją
-        # ar rieda prieš jį) – anksčiau ant ledo ir vėjo stūmimas buvo 5 kartus silpnesnis
+        # 14.78: v – horizontalus greitis, todėl šlaito pagreičio horizontalioji dalis ·cosα, trintis (normalinė jėga)
+        # ·cosα. Ant ledo rutulys slysta, ne rieda: pagreitis g·sinα (ne 0,6), sukimasis atsiskiria nuo v/r. Oro
+        # pasipriešinimas nuo dangos nepriklauso (14.1–14.77 ant ledo stabdymas buvo 5 kartus silpnesnis)
         dv = vejas - b["v"]
-        pagreitis = 0.6 * g * sin_a + (0.1 if led and dv * vejas <= 0 else 0.5) * dv
-        trintis = (0.012 + 0.05 * min(1.0, gylis / (2 * r))) * g * (0.15 if led else 1.0)  # giliame – kaip sniege
+        pagreitis = (1.0 if led else 0.6) * g * sin_a * cos_a + 0.5 * dv
+        # 14.81: ·cos²α – normalinė jėga ·cosα ir jos išilgai šlaito veikiančios trinties horizontalioji dalis ·cosα
+        ismig = min(1.0, gylis / (2 * r))
+        trintis = (0.012 + 0.055 * ismig ** 1.4) * g * (0.15 if led else 1.0) * cos_a * cos_a  # 14.82: įsmigęs – stipriau
         v = b["v"] + pagreitis * dt
         if v:
             v -= math.copysign(min(abs(v), trintis * dt), v)
+            if not led and ismig > 0.05:  # 14.82: giliame sniege – ir greičio kvadratu (stumiamas sniegas)
+                v /= 1.0 + 0.012 * ismig * abs(v) / max(1.0, k) * dt
         b["v"] = v
         N = b["v0"] * gk
         b["stumt"] -= dt
@@ -10522,25 +11027,32 @@ class Sniegas:
                 if abs(b["x"] - b.get("stovejo_ties", -1e9)) < 2 * r:
                     b["v"] = b["kryptis"] * max(abs(b["v"]), math.sqrt(2 * 0.6 * g * 1.2 * r) * 1.3)
                 b["stovejo_ties"] = b["x"]
-        self.bumbulas_prie_valytuvo(b, pav, r, k, dt)
+        self.zaisliukas_prie_valytuvo(b, pav, r, k, dt)
         dx = b["v"] * dt
         b["x"] += dx
-        b["kampas"] += dx / r  # rieda, o ne slysta: pasisukimas atitinka nuriedėtą kelią
+        if led:  # 14.78: slysta – sukimasis lėtai (trinties momentu, μ ≈ 0,02) artėja prie riedėjimo
+            w_r = b["v"] * ilgis / r
+            dw = 1.5 * 0.02 * g / r * dt
+            b["w"] = b.get("w", w_r) + max(-dw, min(dw, w_r - b.get("w", w_r)))
+            b["kampas"] += b["w"] * dt
+        else:  # rieda, o ne slysta: pasisukimas atitinka nuriedėtą kelią (14.78: šlaito ilgį, ne horizontalų)
+            b["kampas"] += dx * ilgis / r
+            b["w"] = b["v"] * ilgis / r
         if pav[0] == "zeme":  # ekrano kraštai ir aukštesnė gretimo ruožo žemė – sienos; kitur – nurieda
-            if b["x"] - r < 0 or (b["x"] - r < lo and (lo <= 0 or self.bumbulo_siena(lo - 1, b["y"]))):
+            if b["x"] - r < 0 or (b["x"] - r < lo and (lo <= 0 or self.zaisliuko_siena(lo - 1, b["y"]))):
                 b["x"], b["v"], b["kryptis"] = max(lo, 0) + r, abs(b["v"]) * 0.5, 1
-            elif b["x"] + r > self.vw or (b["x"] + r > hi and (hi >= self.vw or self.bumbulo_siena(hi, b["y"]))):
+            elif b["x"] + r > self.vw or (b["x"] + r > hi and (hi >= self.vw or self.zaisliuko_siena(hi, b["y"]))):
                 b["x"], b["v"], b["kryptis"] = min(hi, self.vw) - r, -abs(b["v"]) * 0.5, -1
             if abs(b["v"]) > 5 * k:
-                self.bumbulas_aria(b, dabar)
+                self.zaisliukas_aria(b, dabar)
         if random.random() < 0.06 * dt:  # kartais pašoka
-            b.update(ore=True, vy=-random.uniform(150, 250) * k, w=b["v"] / r)
-            self.bumbulo_ribos(b)
+            b.update(ore=True, vy=-random.uniform(150, 250) * k)  # 14.81: w išlieka (ledas, šlaito ilgis)
+            self.zaisliuko_ribos(b)
 
-    def bumbulas_prie_valytuvo(self, b, pav, r, k, dt=0.0, juda=True):
-        """Sniego valytuvas stumia bumbuliuką priešais save (tik ant langų: ekrano apačioje bumbuliukai rieda pusnimis
+    def zaisliukas_prie_valytuvo(self, b, pav, r, k, dt=0.0, juda=True):
+        """Sniego valytuvas stumia žaisliuką priešais save (tik ant langų: ekrano apačioje žaisliukai rieda pusnimis
         už eglių, o sniego valytuvai valo kelią priešais). Pakeltu verstuvu (pravažiuoja pro senį, 13.13) ar atbulas –
-        nestumia, bet kėbulas – kaip siena: atriedėjęs į jo galą ar šoną bumbuliukas atšoka (13.37: kiaurai riedėdavo
+        nestumia, bet kėbulas – kaip siena: atriedėjęs į jo galą ar šoną žaisliukas atšoka (13.37: kiaurai riedėdavo
         ir likdavo valytuvo viduryje)."""
         if pav[0] == "zeme":
             return
@@ -10566,8 +11078,8 @@ class Sniegas:
                         del b["stumiamas"]
                         b.update(ore=True, vy=-random.uniform(230, 280) * k, v=-d * random.uniform(80, 110) * k)
                         b["w"] = b["v"] / r
-                        self.bumbulo_ribos(b)
-                        self.ivykis("bumbuliukai: peršoko per valytuvą")
+                        self.zaisliuko_ribos(b)
+                        self.ivykis("žaisliukai: peršoko per valytuvą")
                 return
             elif abs(b["x"] - e["x"]) < pus + r:
                 puse = 1 if b["x"] >= e["x"] else -1
@@ -10575,26 +11087,26 @@ class Sniegas:
                 if b["v"] * puse < 0:
                     b["v"] = -b["v"] * 0.5
 
-    def bumbulu_susidurimai(self):
+    def zaisliuku_susidurimai(self):
         """Susidūrę rutuliukai (vienodos masės) atšoka pagal smūgio kryptį; nebelieka „suklijuotų“."""
-        bs = [b for b in self.bumbulai if b["busena"] == "rieda" and b["y"] is not None]
+        bs = [b for b in self.zaisliukai if b["busena"] == "rieda" and b["y"] is not None]
         for i in range(len(bs)):
             a = bs[i]
             for c in bs[i + 1:]:
                 if a.get("pav") != c.get("pav"):
                     # skirtinguose paviršiuose (langas ↔ ekrano apačia) – skirtingame gylyje (13.13). 14.2: ir pašokę
-                    # (anksčiau ore susidurdavo su bumbuliuku ant kito lango ar žemės); krentantys (pav None) – tik tarpusavy
+                    # (anksčiau ore susidurdavo su žaisliuku ant kito lango ar žemės); krentantys (pav None) – tik tarpusavy
                     continue
-                bumbulu_smugis(a, c, self.k)
+                zaisliuku_smugis(a, c, self.k)
 
     @staticmethod
-    def bumbulo_vaizdas(b):
+    def zaisliuko_vaizdas(b):
         """(kadras sprite juostoje, poslinkis žemyn px, ar apkirpti ties sniegu) pagal būseną ir animaciją."""
         mazejantys = b["R"] - 1
-        pr_maz = BUMBULU_KADRAI
+        pr_maz = ZAISLIUKU_KADRAI
         pr_blyk = pr_maz + mazejantys
-        pr_tirp = pr_blyk + BUMBULU_BLYKSNIAI
-        sukimasis = int(b["kampas"] / (2 * math.pi / BUMBULU_KADRAI)) % BUMBULU_KADRAI
+        pr_tirp = pr_blyk + ZAISLIUKU_BLYKSNIAI
+        sukimasis = int(b["kampas"] / (2 * math.pi / ZAISLIUKU_KADRAI)) % ZAISLIUKU_KADRAI
         if b["busena"] not in ("nyksta", "atsiranda"):
             return sukimasis, 0, False
         t, a = b["t"], b["anim"]
@@ -10604,7 +11116,7 @@ class Sniegas:
             if a == "susitraukia":
                 if t < 0.06 * mazejantys:
                     return pr_maz + int(t / 0.06), 0, False
-                return pr_blyk + min(BUMBULU_BLYKSNIAI - 1, int((t - 0.06 * mazejantys) / 0.08)), 0, False
+                return pr_blyk + min(ZAISLIUKU_BLYKSNIAI - 1, int((t - 0.06 * mazejantys) / 0.08)), 0, False
             if a == "suduzta":
                 return pr_blyk + (0 if p < 0.5 else 1), 0, False
             if a == "istirpsta":
@@ -10618,110 +11130,9 @@ class Sniegas:
             return pr_tirp + max(0, TIRPIMO_KADRAI - 1 - int(p * TIRPIMO_KADRAI)), 0, False
         return sukimasis, (1 - p) * gylis, True  # išnyra
 
-    def piesti_fejerverkus(self, i_langa, visas):
-        fj = self.fj
-        if not fj.grupes:
-            return
-        fdc = self.fdc
-        SelectObject, PatBlt, teptukas = gdi32.SelectObject, gdi32.PatBlt, self.g.teptukas
-        # Grupės kvadratėliai surenkami pagal spalvą ir piešiami spalva po spalvos: kibirkšties galvutė ir uodega –
-        # skirtingų spalvų, todėl piešiant iš eilės teptukas būdavo keičiamas 2–3 kartus kiekvienai kibirkščiai
-        # (finale – tūkstančiai SelectObject per kadrą). Tamsesnės – pirma: galvutės lieka ant uodegų.
-        pagal_spalva = {}
-        sviesumas = self.__dict__.setdefault("_fj_sviesumas", {})
-
-        def kvadratas(x, y, d, spalva):
-            sar = pagal_spalva.get(spalva)
-            if sar is None:
-                sar = pagal_spalva[spalva] = []
-            sar.append((x, y, d))
-
-        def isspausti():
-            for spalva in sorted(pagal_spalva, key=lambda c: sviesumas.get(c) or sviesumas.setdefault(
-                    c, 0.3 * int(c[1:3], 16) + 0.59 * int(c[3:5], 16) + 0.11 * int(c[5:7], 16) + 0.001)):
-                SelectObject(fdc, teptukas(spalva))
-                for x, y, d in pagal_spalva[spalva]:
-                    PatBlt(fdc, x, y, d, d, PATCOPY)
-            pagal_spalva.clear()
-
-        pakite = []
-        plotai = []
-        TB = msimg32.TransparentBlt
-
-        def uzdengti(nauja):
-            # toli danguje – už eglių, sniego, girliandų: kur jie kertasi, statinis sluoksnis vėl uždedamas ant
-            # viršaus (kitaip raketos pėdsakas eidavo per eglę)
-            if not plotai:
-                plotai.extend(self.statiniai_plotai(su_girliandomis=False) or [None])
-            l, t, r, b = nauja
-            for pl in plotai:
-                if pl is None:
-                    continue
-                pl, pt, pr, pb = pl
-                il, it, ir_, ib = max(l, pl), max(t, pt), min(r, pr), min(b, pb)
-                if il < ir_ and it < ib:
-                    TB(fdc, il, it, ir_ - il, ib - it, self.sdc, il, it, ir_ - il, ib - it, PERMATOMA_RGB)
-
-        def pakito(sena, nauja):
-            if visas:
-                return
-            if sena and nauja:
-                pakite.append((min(sena[0], nauja[0]), min(sena[1], nauja[1]),
-                               max(sena[2], nauja[2]), max(sena[3], nauja[3])))
-            elif sena or nauja:
-                pakite.append(sena or nauja)
-
-        # Niekas nepiešiama ant užduočių juostų (monitoriaus dalis už darbo srities): ten anksčiau matydavosi
-        # krentančios kylančių raketų kibirkštys ir fontanų purslai.
-        gdi32.SaveDC(fdc)
-        try:
-            for m, w in self.monitoriai:
-                ml, mt, mr, mb = m[0] - self.vx, m[1] - self.vy, m[2] - self.vx, m[3] - self.vy
-                wl, wt, wr, wb = w[0] - self.vx, w[1] - self.vy, w[2] - self.vx, w[3] - self.vy
-                for juosta in ((ml, mt, mr, wt), (ml, wb, mr, mb), (ml, wt, wl, wb), (wr, wt, mr, wb)):
-                    if juosta[2] > juosta[0] and juosta[3] > juosta[1]:
-                        gdi32.ExcludeClipRect(fdc, *juosta)
-            for g in fj.grupes:
-                nauja = fj.piesti_grupe(g, kvadratas)
-                isspausti()
-                if nauja:
-                    nauja = self.ribos(*nauja)
-                if nauja:
-                    uzdengti(nauja)
-                pakito(g.sena, nauja)
-                g.sena = nauja
-        finally:
-            gdi32.RestoreDC(fdc, -1)
-        i_langa += sujungti_staciakampius(pakite)
-
-    def fejerverku_P(self):
-        return int(self.P * 1.5 + 0.5)  # fejerverkų „pikselis“ stambesnis – kitaip danguje jie per smulkūs
-
-    def fejerverku_sritys(self):
+    def darbo_sritys(self):
         """Monitorių darbo sritys (be užduočių juostos) perdangos koordinatėmis."""
         return [(w[0] - self.vx, w[1] - self.vy, w[2] - self.vx, w[3] - self.vy) for _, w in self.monitoriai]
-
-    def paleisti_fejerverkus(self):
-        ZURNALAS.rasyti(f"ĮVYKIS: fejerverkų šou, {self.n['fejerverku_trukme']} s")
-        self.fj.pradeti(self.n["fejerverku_trukme"], self.fejerverku_sritys())
-
-    def kitas_fejerverku_laikas(self, dabar):
-        """Artimiausias laikas, kuris dalijasi iš intervalo, skaičiuojant nuo vietinio vidurnakčio pagal sieninį
-        laikrodį – ir tą dieną, kai laikrodis persukamas (vasaros / žiemos laikas), šou lieka „apvaliomis“ valandomis."""
-        zingsnis = max(1, self.n["fejerverku_intervalas"]) * 60
-        lt = time.localtime(dabar)
-        Y, M, D = lt.tm_year, lt.tm_mon, lt.tm_mday
-        kitas_vidurnaktis = time.mktime((Y, M, D + 1, 0, 0, 0, 0, 0, -1))
-        sekundes = lt.tm_hour * 3600 + lt.tm_min * 60 + lt.tm_sec
-        k = sekundes // zingsnis + 1
-        while k * zingsnis < 86400:  # valandos ir minutės nurodomos atskirai (ne sekundžių pertekliumi), kad
-            # mktime jas suprastų kaip sieninį laiką; dvigubą valandą rudenį praleidžiame (kada > dabar)
-            h, liek = divmod(k * zingsnis, 3600)
-            kada = time.mktime((Y, M, D, h, liek // 60, liek % 60, 0, 0, -1))
-            if kada > dabar:
-                return min(kada, kitas_vidurnaktis)
-            k += 1
-        return kitas_vidurnaktis
 
     # ------------------------------------------------------------ ribos („Išplėstos ribos“)
 
@@ -10773,12 +11184,11 @@ class Sniegas:
             self.pritaikyti_kieki(perkurti=True)
             self.kurti_egles()
             self.kurti_girliandas()
-            self.kurti_bumbulus()
+            self.kurti_zaisliukus()
             self.kurti_valytuvus()
             self.kurti_senius()
             self.kurti_ziburelius()
             self.apriboti_sniega()
-            self.kitas_fj = self.kitas_fejerverku_laikas(time.time())
         self.issaugoti()
         self.root.after_idle(self.kurti_sasaja)  # laukelių ribos pasikeitė – valdikliai sukuriami iš naujo
 
@@ -11086,6 +11496,35 @@ class Sniegas:
         ys.sort()
         return ys[len(ys) // 2]
 
+    def senio_pakimba(self, s_, Ps, y=None):
+        """14.85: ar senis (stovintis ant y) pakibęs virš šlaito krašto – po dalimi gniūžtės sniegas žemiau pėdų daugiau
+        nei SENIO_PAKIBIMO_TARPAS langelių (oras), o atrama nesiekia SENIO_PAKIBIMO_ATRAMA gniūžtės puspločio už jos
+        vidurio į abi puses: svorio centras be atramos, tikras senis nuvirstų. Grąžina pusę, kur oras (1 – dešinėje,
+        −1 – kairėje), arba 0. Už paviršiaus ribų (lango kraštas – senio_atrama None) laikoma atrama: ten tvarkoma kaip
+        anksčiau (siauras kraštelis – krenta, prie krašto – apsisuka)."""
+        y = s_.get("y") if y is None else y
+        if y is None or s_.get("pav") is None:
+            return 0
+        S = STULPELIS
+        lx = SENIO_GNIUZTE if s_.get("kryptis", 1) > 0 else SENIO_W - 1 - SENIO_GNIUZTE  # kaip senio_atramos_y
+        x = s_["x"] + (lx + 0.5 - SENIO_W / 2) * Ps
+        pus = SENIO_GNIUZTES_PUS * Ps
+        riba, m = y + SENIO_PAKIBIMO_TARPAS * Ps, SENIO_PAKIBIMO_ATRAMA * pus
+        kaire = desine = False
+        oro = 0
+        dx = -pus
+        while dx <= pus:
+            a = self.senio_atrama(s_, x + dx)
+            if a is None or a[0] <= riba:
+                kaire = kaire or dx <= -m
+                desine = desine or dx >= m
+            else:
+                oro += 1
+            dx += S
+        if not oro or kaire and desine:
+            return 0
+        return 1 if kaire else -1
+
     def lange_telpa(self, st, aukstis):
         """Ar ant lango st telpa aukstis px aukščio daiktas – iki to monitoriaus viršaus. Kai langas pakeltas prie pat
         ekrano viršaus, ant jo niekas neatsiranda, o esantys nukrenta (anksčiau matėsi tik jų apačios)."""
@@ -11127,8 +11566,8 @@ class Sniegas:
         return None
 
     def senio_atsirasti(self, s_):
-        """Iškrenta iš dangaus ant atsitiktinio paviršiaus (dažniau – ekrano apačios). Kai senis tik stovi
-        vietoje – ne už eglutės (kitaip taip ir liktų paslėptas): parenkama vieta, kurios eglės neužstoja."""
+        """Iškrenta iš dangaus ant atsitiktinio paviršiaus (dažniau – ekrano apačios) – ne už eglutės (kitaip liktų
+        paslėptas; 14.46: ir vaikštantis): parenkama vieta, kurios eglės neužstoja."""
         pav = self.senio_pavirsiai(s_)
         if not pav:
             s_.update(laukti=s_["t"] + 2.0)
@@ -11144,12 +11583,12 @@ class Sniegas:
         svoriai = [(r - l) * (3 if raktas[0] == "zeme" else 1) for raktas, _, l, r in pav]
         Ps = self.senio_Ps(s_)
         pus = SENIO_W * Ps * 0.35
-        egles = self.n["senio_stovi"] and self.egles
+        egles = self.egles  # 14.46: ir vaikštantys – iškrenta tarpe tarp eglių (ne už jų)
         # kiti – ir dar krentantys iš dangaus: jų vieta – kur nusileis (iskris_xy), ne ore (kitaip keli iškrintantys
         # vienu metu, pvz. po „Išdėlioti iš naujo“, kartais nukrisdavo vienas ant kito ir subyrėdavo)
         kiti = [(o["iskris_xy"] if o["busena"] == "krenta" and o.get("iskris") and o.get("iskris_xy") else (o["x"], o["y"]))
                 for o in self.seniai if o is not s_ and o["busena"] != "nera" and o["y"] is not None]
-        bandymu = 40 if egles or kiti else 1
+        bandymu = 40
         geriausia = None
         for _ in range(bandymu):
             raktas, st, l, r = random.choices(pav, weights=svoriai)[0]
@@ -11160,6 +11599,9 @@ class Sniegas:
             a = self.senio_atrama(s_, x)
             y = a[0] if a else (st["t"] if st else self.vh)
             uz = self.senio_uz_egles(x, y, Ps) if egles else 0.0
+            if a:  # 14.85: ne ant šlaito krašto (ten nuvirstų)
+                s2 = dict(s_, x=x)
+                uz += 500 * bool(self.senio_pakimba(s2, Ps, self.senio_atramos_y(s2, Ps, y)))
             uz += 1000 * sum(1 for ox, oy in kiti if abs(ox - x) < SENIO_W * Ps * 1.2
                              and abs(oy - y) < SENIO_H * Ps)  # ne ant kito senio – kitaip abu subyrėtų
             if geriausia is None or uz < geriausia[0]:
@@ -11205,6 +11647,27 @@ class Sniegas:
                             for o in self.seniai):
                         return x
         return None
+
+    def senio_maziausiai_uzstota(self, s_, lo, hi, pus, Ps):
+        """14.46: vieta tame pačiame paviršiuje, kurią eglės užstoja mažiausiai (bent perpus mažiau nei dabar);
+        None – geresnės nėra."""
+        x0, S = s_["x"], STULPELIS * 2
+        dabar = self.senio_uz_egles(x0, s_["y"], Ps)
+        geriausia = None
+        x = lo + pus
+        while x <= hi - pus:
+            a = self.senio_atrama(s_, x)
+            if a is not None:
+                uz = self.senio_uz_egles(x, a[0], Ps)
+                # 14.48: ir ne už kito senio (eidamas per jį susidurtų – abu subyrėtų), kaip senio_laisva_vieta
+                if any(o is not s_ and o["pav"] == s_["pav"]
+                       and (abs(o["x"] - x) < SENIO_W * (Ps + self.senio_Ps(o)) * 0.4 or min(x0, x) < o["x"] < max(x0, x))
+                       for o in self.seniai):
+                    uz = dabar
+                if uz < dabar * 0.5 and (geriausia is None or (uz, abs(x - x0)) < geriausia[:2]):
+                    geriausia = (uz, abs(x - x0), x)
+            x += S
+        return geriausia[2] if geriausia else None
 
     def senio_toliau(self, s_):
         """Po veiksmo: eina toliau, o kai „tik stovi vietoje“ – stovi (jei už eglės – pirma išeina iš už jos)."""
@@ -11323,6 +11786,8 @@ class Sniegas:
                 self.senis_pabudo(s_)
             if b != "eina" and s_.get("griuva") is not None:  # pačiuptas, pataikė gniūžte, susidūrė ir pan.
                 s_["griuva"], s_["plumpt"] = None, False
+            if b != "eina" and s_.get("tarpo_ieskojo"):  # 14.48: tarpo paieška nutrūko – kitąkart ieškos iš naujo
+                s_["tarpo_ieskojo"], s_["tarpas_x"] = 0.0, None
             if b not in SENIO_ANT_PAVIRSIAUS + ("nukrenta",):
                 s_["slysta"], s_["iseina"] = None, False
             self.senio_sniegas(s_, b, dt, snaigiu_yra, Ps)
@@ -11405,6 +11870,16 @@ class Sniegas:
             else:
                 s_["y_fiks"] = None
             s_["y"] = y
+            if b in SENIO_STOVINT and b != "nukrenta" and not s_.get("iseina"):
+                pk = self.senio_pakimba(s_, Ps, y)
+                s_["pakibes"] = s_.get("pakibes", 0.0) + dt if pk else 0.0
+                if s_["pakibes"] >= SENIO_PAKIBIMO_LAIKAS:  # 14.85: pusė gniūžtės virš oro – nuvirsta į tą pusę ir subyra
+                    s_["pakibes"] = 0.0
+                    self.ivykis("seniai: nuvirto nuo šlaito krašto")
+                    self.senio_subyreti(s_, Ps, nuo_x=s_["x"] - pk)
+                    continue
+            elif s_.get("pakibes"):
+                s_["pakibes"] = 0.0
             if b != "eina" and s_.get("slysta"):
                 # sustojęs ant ledo (dairosi, mojuoja, pataikė gniūžte…) dar nuslysta, o ne sustoja vietoje – kitaip
                 # slydęs senis staiga „pasikirsdavo“
@@ -11491,6 +11966,11 @@ class Sniegas:
                 tikslas = s_.get("tikslas_x")
                 if tikslas is None and self.egles and self.senio_uz_egles(s_["x"], y, Ps) > 0:
                     tikslas = s_["tikslas_x"] = self.senio_laisva_vieta(s_, lo, hi, pus, Ps)
+                if tikslas is None and hi - lo >= 2 * pus:  # 14.85: ant šlaito krašto nesustoja – pasitraukia nuo jo
+                    pk = self.senio_pakimba(s_, Ps, y)
+                    if pk:
+                        tikslas = s_["tikslas_x"] = min(max(s_["x"] - pk * SENIO_GNIUZTES_PUS * Ps * 0.6, lo + pus),
+                                                        hi - pus)
                 if tikslas is not None and hi - lo >= 2 * pus:  # paviršius susiaurėjo – tikslas į jo ribas (kitaip
                     tikslas = s_["tikslas_x"] = min(max(tikslas, lo + pus), hi - pus)  # amžinai „mintų“ ties kraštu)
                 if tikslas is None or abs(tikslas - s_["x"]) < 1.5:
@@ -11612,24 +12092,45 @@ class Sniegas:
                     senio_dairytis(s_)
                     continue
             s_["iki_pauzes"] -= dt
-            if s_["iki_pauzes"] <= 0:  # („Tik stovi vietoje“ čia nepatenka – tas blokas aukščiau baigiasi continue)
+            if s_["iki_pauzes"] <= 0 and self.egles and s_.get("tarpo_ieskojo", 0.0) < SENIO_TARPO_PAIESKA \
+                    and self.senio_uz_egles(s_["x"], y, Ps) > 0:
+                # 14.46: už eglės nesustoja – eina į artimiausią tarpą (ilgiausiai SENIO_TARPO_PAIESKA s; tarpo nėra –
+                # sustoja ir už eglės)
+                if not s_.get("tarpo_ieskojo"):
+                    # laisvos vietos nėra (eglės tankios) – ten, kur eglės užstoja mažiausiai
+                    s_["tarpas_x"] = self.senio_laisva_vieta(s_, lo, hi, pus, Ps) \
+                        or self.senio_maziausiai_uzstota(s_, lo, hi, pus, Ps)
+                tarpas = s_.get("tarpas_x")
+                if tarpas is not None and hi - lo >= 2 * pus:  # 14.48: paviršius susiaurėjo – į jo ribas
+                    tarpas = s_["tarpas_x"] = min(max(tarpas, lo + pus), hi - pus)
+                if tarpas is None or abs(tarpas - s_["x"]) < STULPELIS * 2:
+                    s_["tarpo_ieskojo"] = SENIO_TARPO_PAIESKA  # nėra kur geriau / jau ten – sustoja
+                else:
+                    s_["kryptis"] = 1 if tarpas > s_["x"] else -1
+                    s_["tarpo_ieskojo"] = s_.get("tarpo_ieskojo", 0.0) + dt
+                s_["iki_pauzes"] = 0.0
+            elif s_["iki_pauzes"] <= 0 and s_.get("vengia_krasto", 0.0) < SENIO_KRASTO_VENGIMAS \
+                    and self.senio_pakimba(s_, Ps, y):
+                s_["vengia_krasto"] = s_.get("vengia_krasto", 0.0) + dt  # 14.85: ant šlaito krašto nesustoja – eina toliau
+            elif s_["iki_pauzes"] <= 0:  # („Tik stovi vietoje“ čia nepatenka – tas blokas aukščiau baigiasi continue)
+                s_["tarpo_ieskojo"], s_["tarpas_x"], s_["vengia_krasto"] = 0.0, None, 0.0
                 s_["ejimo_k"] = random.uniform(0.9, 1.1)
                 b = senio_pauze(self.vejas)
                 s_.update(busena=b, t=0.0, stoveti=random.uniform(1.0, 3.0), suviai=0)
                 if b == "dairosi":
                     senio_dairytis(s_)
-        if getattr(self, "bumbulai", None) or any(o.get("spiria", 0.0) > 0 for o in self.seniai):
-            self.seniai_spiria(dt)  # (ir išjungus bumbuliukus spyrio metu – kitaip liktų sustingęs mostelėjęs)
+        if getattr(self, "zaisliukai", None) or any(o.get("spiria", 0.0) > 0 for o in self.seniai):
+            self.seniai_spiria(dt)  # (ir išjungus žaisliukus spyrio metu – kitaip liktų sustingęs mostelėjęs)
         if len(self.seniai) > 1:
             self.seniu_susidurimai()
         self.senio_daleliu_zingsnis(dt)
 
     def seniai_spiria(self, dt):
-        """Einantis senis, priėjęs prie ant to paties paviršiaus gulinčio bumbuliuko, jį paspiria (mosteli – senio_kadras):
-        bumbuliukas nurieda ta pačia kryptimi (toliau – įprasta riedėjimo fizika, ant ledo – toli). Tas pats senis
+        """Einantis senis, priėjęs prie ant to paties paviršiaus gulinčio žaisliuko, jį paspiria (mosteli – senio_kadras):
+        žaisliukas nurieda ta pačia kryptimi (toliau – įprasta riedėjimo fizika, ant ledo – toli). Tas pats senis
         vėl spirti gali tik po SENIO_SPYRIO_PERTRAUKA s."""
         k = self.k
-        juda = self.n["bumbulu_juda"]  # išjungus „Rieda ir šokinėja“ – nespiria (bumbuliukas vis tiek nepajudėtų)
+        juda = self.n["zaisliuku_juda"]  # išjungus „Rieda ir šokinėja“ – nespiria (žaisliukas vis tiek nepajudėtų)
         for s_ in self.seniai:
             if s_.get("spiria", 0.0) > 0:
                 s_["spiria"] -= dt
@@ -11638,7 +12139,7 @@ class Sniegas:
                     or s_.get("slysta") is not None or not s_.get("pav") or s_.get("y") is None:
                 continue
             kr = s_["kryptis"]
-            for b in self.bumbulai:
+            for b in self.zaisliukai:
                 if b["busena"] != "rieda" or b["ore"] or b.get("pav") != s_["pav"] or b["y"] is None:
                     continue
                 dx = (b["x"] - s_["x"]) * kr
@@ -11650,13 +12151,13 @@ class Sniegas:
                     break
 
     def smugis_pasokdina(self, s_, x, smugis, Ps):
-        """Iš aukštai ant pusnies ar lango tėškęsis senis pašokdina šalia (to paties paviršiaus) gulinčius bumbuliukus:
+        """Iš aukštai ant pusnies ar lango tėškęsis senis pašokdina šalia (to paties paviršiaus) gulinčius žaisliukus:
         kuo arčiau ir kuo stipresnis smūgis, tuo aukščiau, ir į šalis nuo senio."""
         k = self.k
-        if not self.n["bumbulu_juda"]:
+        if not self.n["zaisliuku_juda"]:
             return
-        jega = min(1.0, (smugis / k - SENIO_BUMBULU_SOKIS[0]) / (SENIO_BUMBULU_SOKIS[1] - SENIO_BUMBULU_SOKIS[0]))
-        for b in self.bumbulai:
+        jega = min(1.0, (smugis / k - SENIO_ZAISLIUKU_SOKIS[0]) / (SENIO_ZAISLIUKU_SOKIS[1] - SENIO_ZAISLIUKU_SOKIS[0]))
+        for b in self.zaisliukai:
             if b["busena"] != "rieda" or b["ore"] or b.get("pav") != s_["pav"] or b["y"] is None:
                 continue
             dx = b["x"] - x
@@ -11665,8 +12166,8 @@ class Sniegas:
             if j > 0.1:
                 b.update(ore=True, vy=-(60 + 160 * j) * k, v=b["v"] + math.copysign((20 + 60 * j) * k, dx or 1.0))
                 b["w"] = b["v"] / b["r"]
-                self.bumbulo_ribos(b)
-                self.ivykis("bumbuliukai: pašoko nuo smūgio")
+                self.zaisliuko_ribos(b)
+                self.ivykis("žaisliukai: pašoko nuo smūgio")
 
     def senis_gavo_gumula(self, o, d):
         """Nuo aukštesnio lango nustumtas (ar kitaip krentantis) sniego gumulas nukrito seniui ant galvos: senis
@@ -11748,7 +12249,7 @@ class Sniegas:
     def senis_mina(self, s_, dx, Ps):
         """Einantis senis suslegia sniegą po savimi (ekrano apačioje ir ant langų): kas nueitą stulpelį – stulpelį
         priešais apatinį gumulą SENIO_MINA px (×k), todėl kiekvienas stulpelis per vieną praėjimą suslegiamas kartą
-        ir lieka seklus takas (kaip bumbuliuko vėžė, tik seklesnė). Kelio sniego (jį tvarko sniego valytuvai) neliečia –
+        ir lieka seklus takas (kaip žaisliuko vėžė, tik seklesnė). Kelio sniego (jį tvarko sniego valytuvai) neliečia –
         13.37: senis eina pusnimi už kelio, todėl mina pusnį ir ten, kur kelio sniegas aukštesnis."""
         pav = s_["pav"]
         if not pav:
@@ -11903,6 +12404,8 @@ class Sniegas:
                 continue
             if s_.get("susitikimas") != id(o):
                 s_["susitikimas"] = id(o)
+                if s_.get("tarpo_ieskojo"):  # 14.48: ėjo į tarpą – paieška nutraukiama, kitaip vėl atsisuktų į senį
+                    s_.update(tarpo_ieskojo=0.0, tarpas_x=None, iki_pauzes=max(s_.get("iki_pauzes", 0.0), 2.0))
                 if s_.get("tikslas_x") is None and not s_.get("iseina") and random.random() < 0.5:
                     if s_["busena"] == "eina" and o["busena"] in ("eina", "stovi") and not o.get("iseina") \
                             and o.get("tikslas_x") is None and random.random() < SENIO_MOJAVIMAS \
@@ -12015,11 +12518,16 @@ class Sniegas:
             return
         if int((t0 - SENIO_ZZZ[0]) // SENIO_ZZZ[1]) == int((t - SENIO_ZZZ[0]) // SENIO_ZZZ[1]) and t0 >= SENIO_ZZZ[0]:
             return
-        if len(self.valyt_daleles) >= MAKS_VALYT_DALELIU:
+        # 14.86: valytuvų trupinių riba „z“ netaikoma (jų vienu metu – vos kelios; kitaip senis knarkdavo be „z“),
+        # tik apsauga nuo begalinio augimo
+        if len(self.valyt_daleles) >= MAKS_VALYT_DALELIU + 64:
             return
         x, y = self.senio_ranka(s_, Ps, SENIO_ZZZ_LANGELIS)
-        d = {"x": x, "y": y, "x0": x, "vx": -s_["kryptis"] * 10 * self.k, "vy": -20 * self.k, "gyv": SENIO_ZZZ_GYV,
-             "kiekis": 0.0, "sena": None, "z": 0, "d": max(1, round(Ps * SENIO_ZZZ_DYDIS)), "senis": id(s_),
+        dd = max(1, round(Ps * SENIO_ZZZ_DYDIS))
+        # 14.86: (x, y) – raidės vidurys (piešiama centruotai): pirmoji 4×4 raidė – ten pat, kur anksčiau kairysis apatinis kampas
+        x, y = x + SENIO_ZZZ_RAIDES[0][2] * dd / 2, y - SENIO_ZZZ_RAIDES[0][2] * dd / 2
+        d = {"x": x, "y": y, "x0": x, "vx": -s_["kryptis"] * SENIO_ZZZ_VX0 * self.k, "vy": -SENIO_ZZZ_VY0 * self.k,
+             "gyv": SENIO_ZZZ_GYV, "kiekis": 0.0, "sena": None, "z": 0, "d": dd, "senis": id(s_),
              "faze": random.uniform(0, 2 * math.pi)}
         lange = self.lango_gylis(s_)
         if lange:
@@ -12132,7 +12640,7 @@ class Sniegas:
         return paimta > 0.5
 
     def gniuzte_pataike_kitur(self, d, dt=1 / 30):
-        """Gniūžtė (13.08) pataiko ir į bumbuliuką – jis nurieda (pašoka) nuo smūgio, ir į sniego valytuvą – jis
+        """Gniūžtė (13.08) pataiko ir į žaisliuką – jis nurieda (pašoka) nuo smūgio, ir į sniego valytuvą – jis
         stabteli, švyturėlis dažnai sumirksi. Gniūžtė sudūžta purslais (kaip į senį: i_seni)."""
         k = self.k
         # 13.28: žiburėliams ir valytuvams – irgi visas kadro kelias (15–30 kadr./s greita gniūžtė nulekia 25–47 px, o
@@ -12153,24 +12661,24 @@ class Sniegas:
                 return
         # (gniūžtė per kadrą nulekia iki ~15 px – riba kiek platesnė, kad nepraskristų kiaurai ar nesudužtų prie pat jo)
         # Atsarga – kadro kelias savo kryptimi: horizontali – į šonus, vertikali – tik žemyn (13.11: horizontalioji
-        # buvo pridėta ir po bumbuliuku – greita gniūžtė numušdavo jį skrisdama 30–45 px žemiau lango viršaus).
+        # buvo pridėta ir po žaisliuku – greita gniūžtė numušdavo jį skrisdama 30–45 px žemiau lango viršaus).
         # 13.21: kelias – per tikrąjį kadro laiką dt (buvo visada 1/30 s – 120 kadrų/s sudužo per anksti). 13.22: x – visas
-        # šio kadro kelias (kaip seniui): nesudūžta nei per anksti, nei jau praskridusi bumbuliuką
+        # šio kadro kelias (kaip seniui): nesudūžta nei per anksti, nei jau praskridusi žaisliuką
         # 13.90: visas kadro kelias – atkarpa_kerta, kaip žiburėliams ir valytuvams (buvo „+ uy“ prie apatinės ribos,
-        # t. y. apversta atsarga: pataikydavo jau būdama po bumbuliuku, o krisdama iš viršaus galėdavo praskristi)
-        for b in self.bumbulai:
+        # t. y. apversta atsarga: pataikydavo jau būdama po žaisliuku, o krisdama iš viršaus galėdavo praskristi)
+        for b in self.zaisliukai:
             if b["busena"] != "rieda" or b["y"] is None or not atkarpa_kerta(
                     ax, ay, bx, by, b["x"] - b["r"] - 2 * k, b["y"] - 2 * b["r"] - 2 * k, b["x"] + b["r"] + 2 * k,
                     b["y"] + 2 * k):
                 continue
             d["i_seni"] = True
-            if self.n["bumbulu_juda"]:
+            if self.n["zaisliuku_juda"]:
                 # 13.09: aiškiai pašoka iškart (buvo 50–90 px/s – vos 1–4 px, atrodė, lyg sureaguotų tik vėliau)
                 b.update(ore=True, vy=-random.uniform(170, 230) * k,
                          v=b["v"] + math.copysign(random.uniform(80, 120) * k, d.get("vx") or 1.0))
                 b["w"] = b["v"] / b["r"]
-                self.bumbulo_ribos(b)
-            self.ivykis("bumbuliukai: pataikė gniūžte")
+                self.zaisliuko_ribos(b)
+            self.ivykis("žaisliukai: pataikė gniūžte")
             return
         Pe = getattr(self, "valyt_Pe", 1.0)
         for e in self.valytuvai:
@@ -12239,7 +12747,7 @@ class Sniegas:
             self.valyt_debesis(x, y - 1, 8, -140 * self.k, gyv=0.6, dydis=max(2, round(Ps)), lange=lango_t or False)
 
     def daleles_pavirsius(self, x, y):
-        """Artimiausias paviršius PO dalele (senio gabalai, konfeti, gniūžtės, bumbuliukų šukės): matoma lango sniego
+        """Artimiausias paviršius PO dalele (senio gabalai, konfeti, gniūžtės, žaisliukų šukės): matoma lango sniego
         dalis arba pusnis ekrano apačioje (už kelio – virsus_be_kruvu). Lango viršus, esantis aukščiau dalelės,
         netinka – kitaip šalia lango skriejančios dalelės „peršoka“ ant jo viršaus."""
         S = STULPELIS
@@ -12258,8 +12766,21 @@ class Sniegas:
             return self.pagrindas[c] - self.virsus_be_kruvu(c)
         return None
 
+    def daleles_gylis(self, x, pav):
+        """14.82: kiek sniego ties x paviršiuje pav (daleles_pavirsius): lango ar pusnies sniego aukštis, px."""
+        S = STULPELIS
+        for st in self.langai.values():
+            if st["l"] <= x < st["r"]:
+                j = int((x - st["l"]) // S)
+                if any(c1 <= j < c2 for c1, c2 in st["matomi"]) and abs(st["t"] - st["h"][j] - pav) < 1.0:  # 14.84: tik matoma dalis
+                    return st["h"][j]
+        c = int(x // S)
+        if 0 <= c < len(self.pagrindas) and self.pagrindas[c] is not None:
+            return self.virsus_be_kruvu(c)
+        return 0.0
+
     def gulincios_su_langais(self, daleles, tik_naujos=False):
-        """Ant lango gulintys senio gabalai ir konfeti važiuoja kartu su tempiamu langu (kaip bumbuliukai). Kitaip
+        """Ant lango gulintys senio gabalai ir konfeti važiuoja kartu su tempiamu langu (kaip žaisliukai). Kitaip
         jie likdavo ore toje vietoje – subyrėjusio senio gabalų juosta atsilikdavo nuo lango.
         tik_naujos – tik ką nusileidusioms surandama, ant kurio lango guli (ant: (hwnd, langas) arba None – ne lange)."""
         S = STULPELIS
@@ -12302,7 +12823,7 @@ class Sniegas:
                     poza, kadras = pk
                     break
                 gv -= trukme
-        elif poza == "eina" and s_.get("spiria", 0.0) > 0:  # paspyrė bumbuliuką – mosteli (seniai_spiria)
+        elif poza == "eina" and s_.get("spiria", 0.0) > 0:  # paspyrė žaisliuką – mosteli (seniai_spiria)
             poza, kadras = "mojuoja", 0 if s_["spiria"] > SENIO_SPYRIO_TRUKME / 2 else 1
         elif poza == "eina" and s_.get("slysta") is not None:  # slysta ledu – mosikuoja rankomis (išlaiko pusiausvyrą)
             poza, kadras = SENIO_MOSIKAVIMAS[int(s_.get("slysta_t", 0.0) / 0.15) % len(SENIO_MOSIKAVIMAS)]
@@ -12572,7 +13093,7 @@ class Sniegas:
         pločiui, o stulpelių – šimtai."""
         S, kel = STULPELIS, self.kelias
         stumia = [(e["x"] - e["kryptis"] * self.valyt_pus(),
-                   e["x"] + e["kryptis"] * (self.valyt_pus() + (e.get("kruvos_ilgis", 0) + 6) * S))
+                   e["x"] + e["kryptis"] * (self.valyt_pus() + (e.get("kruvos_ilgis", 0) + 2) * S))
                   for e in getattr(self, "valytuvai", ()) if e["busena"] != "nera"
                   and e.get("pav") is not None and e["pav"][0] == "zeme"]
         if not stumia:
@@ -12626,7 +13147,7 @@ class Sniegas:
         return self.min_pagrindas - max(kel) - 1 if kel else self.vh
 
     def uzdengti_keliu(self, sritis):
-        """Kelio sniegas (ir sniego valytuvų krūvos) – priešais senius ir bumbuliukus (jie – pusnyse, toliau už eglių):
+        """Kelio sniegas (ir sniego valytuvų krūvos) – priešais senius ir žaisliukus (jie – pusnyse, toliau už eglių):
         jų vietoje kelias kadro buferyje nupiešiamas dar kartą ant viršaus."""
         kel = getattr(self, "kelias", None)
         if not kel:
@@ -12681,7 +13202,7 @@ class Sniegas:
             for x, y, w, sp in senio_puosmenos_langeliai(poza, kadras, i_kaire, puosmena):
                 FillRect(dc, byref(RECT(ox + X(x, y), oy + L(y), ox + X(x + w, y), oy + L(y + 1))), tept(sp))
         if spalva:  # 2-o ir kitų senių sagos – savos spalvos
-            for x, y, w, spalvos in senio_bumbulo_langeliai(poza, kadras, i_kaire, sluota_t):
+            for x, y, w, spalvos in senio_spalvu_langeliai(poza, kadras, i_kaire, sluota_t):
                 FillRect(dc, byref(RECT(ox + X(x, y), oy + L(y), ox + X(x + w, y), oy + L(y + 1))),
                          tept(spalvos[spalva]))
         if pirstines:  # juostoje – pirštai-šakelės; pirštinės (šaliko spalvų) užpiešiamos
@@ -12894,6 +13415,10 @@ class Sniegas:
                     nl = self.nustatymu_lango_sritis()
                     if nl and x0 < nl[2] and x0 + lw > nl[0] and y0 < nl[3] and y0 + lh > nl[1]:
                         nera = True
+                    # 14.59: ir virš iškilusios užduočių juostos – kitaip langelis perimtų jos spustelėjimus
+                    for jl, jt, jr, jb in self.__dict__.get("juostos_iskirptos") or ():
+                        if x0 < jr and x0 + lw > jl and y0 < jb and y0 + lh > jt:
+                            nera = True
             if nera:
                 x0, y0 = self.vx - 10000, self.vy - 10000
             # langelis perkeliamas tik pasislinkus ≥ 2 langelius (jis per visą šaliką) – mažiau lango perkėlimų
@@ -12982,7 +13507,7 @@ class Sniegas:
         nuimamos: kitaip vėliau mesdavo senu taikiniu ar be sniego (jega, pasemta), apsisukdavo po kito pasisveikinimo
         (apsisukti), o pačiuptas iškrintantis – „nusileisdavo šalia“, užuot subyrėjęs, ir kiti vengė jo senos vietos."""
         s_.update(jega=None, konfeti=None, suviai=0, pasemta=False, taiko=False, taikinys_s=None, atsakyti=None,
-                  apsisukti=False, iskris=None, iskris_xy=None, apci=False, letai=None)
+                  apsisukti=False, iskris=None, iskris_xy=None, apci=False, letai=None, tarpo_ieskojo=0.0, tarpas_x=None)
 
     # ------------------------------------------------------------ žiburėliai (nuo 13.08)
 
@@ -12995,7 +13520,7 @@ class Sniegas:
     def ziburelio_vieta(self, y_nuo, y_iki, krastas=0):
         """Atsitiktinė vieta matomame ekrane (keli monitoriai – nepatenka į nematomą virtualaus ploto juostą).
         krastas: -1 – kairiausias monitorius, 1 – dešiniausias (atskrendant iš šono), 0 – bet kuris."""
-        sritys = [s_ for s_ in self.fejerverku_sritys() if s_[2] > s_[0] and s_[3] > s_[1]] \
+        sritys = [s_ for s_ in self.darbo_sritys() if s_[2] > s_[0] and s_[3] > s_[1]] \
             if self.__dict__.get("monitoriai") else []
         if not sritys:
             return (random.uniform(0.1, 0.9) * self.vw,
@@ -13033,8 +13558,9 @@ class Sniegas:
             planas.append(("vieta", *self.ziburelio_vieta(0.15, 0.65)))
         if self.seniai and random.random() < 0.6:
             planas.insert(random.randint(0, len(planas)), ("senis", random.choice(self.seniai)))
-        if self.egles and z["rusis"] == "zvaigzde" and random.random() < 0.6:  # ant eglės tupia tik žvaigždelė
-            planas.insert(random.randint(0, len(planas)), ("egle", random.choice(self.egles)))
+        laisvos = [q for q in self.egles if not self.tupi_ant(q)]  # 14.57: ant vienos eglės – vienas žiburėlis
+        if laisvos and z["rusis"] == "zvaigzde" and random.random() < 0.6:  # ant eglės tupia tik žvaigždelė
+            planas.insert(random.randint(0, len(planas)), ("egle", random.choice(laisvos)))
         z["planas"] = planas
 
     def ziburelio_tikslas(self, z):
@@ -13051,13 +13577,26 @@ class Sniegas:
                             max(12 * self.k, s_["y"] - SENIO_H * self.senio_Ps(s_) * 1.1), 1.6)
             elif tk_[0] == "egle":
                 e = tk_[1]
-                if any(e is q for q in self.egles):
-                    return e["x0"] + len(egles_sablonas(e)[0]) * e["s"] / 2, e["y0"] - self.P * 2, 5.0
+                if any(e is q for q in self.egles) and (z.get("egle") is e or not self.tupi_ant(e)):  # 14.57: užimta – ne
+                    return e["x0"] + len(egles_sablonas(e)[0]) * e["s"] / 2, e["y0"] - self.ziburelio_P(e) * 2, 5.0
             z["planas"].pop(0)  # tikslo nebėra (išdėliota iš naujo, senis subyrėjo) – kitas
             if z["busena"] == "budi":
                 z["busena"], z["budeti"] = "skrenda", 0.0
                 self.ziburelis_nutupe(z, None)
         return None
+
+    def ziburelio_P(self, e=None):
+        """14.57: žiburėlio langelis (px). Ant eglės (ir artėjant prie jos) – pagal eglės aukštį: ant didelės eglės
+        įprasto dydžio žiburėlis atrodė labai mažas. Įprastos ir mažesnės eglės – kaip skrendant (self.P)."""
+        if e is None:
+            return self.P
+        return max(self.P, round(self.P * e.get("aukstis", 0) / ZIBURELIO_EGLES_AUKSTIS))
+
+    def ziburelio_dydis(self, z, e, d, dt):
+        """14.57: z["Pz"] – sklandžiai link eglės langelio (arti eglės / ant jos) arba įprasto (kitur)."""
+        tikslas = self.ziburelio_P(e if e is not None and d < 100 * self.k else None)
+        Pz = z.get("Pz") or float(self.P)
+        z["Pz"] = Pz + (tikslas - Pz) * (1.0 - math.exp(-3.0 * dt))
 
     def ziburelis_dabar(self):
         """Skilties ikona „Žiburėliai dabar“: visi laukiantys atskrenda iškart, kas ~0,8 s (jei visi jau ekrane – nieko)."""
@@ -13112,7 +13651,8 @@ class Sniegas:
                 "x": z["x"], "y": z["y"], "vx": math.cos(kampas) * 140 * k, "vy": math.sin(kampas) * 140 * k,
                 "t": tv, "egle": None, "tikslas": q, "busena": "skrenda", "budeti": 0.0,
                 "pedsakas": [(x_, y_, tv + t_ - z["t"]) for x_, y_, t_ in z["pedsakas"]] if i == vidurine else [],
-                "sena": None, "faze": random.uniform(0, 6.3)})
+                "sena": None, "faze": random.uniform(0, 6.3),
+                "Pz": z.get("Pz") or float(self.P)})  # 14.69: motinos dydžio – nesumažėja pasidalijimo kadrą
         self.ziburelis_nutupe(z, None)
         z.update(busena="nera", t=0.0, laukti=random.uniform(*ZIBURELIU_PERTRAUKA), planas=[], pedsakas=[])
         self.ivykis("žiburėliai: žvaigždelė pasidalijo")
@@ -13138,10 +13678,12 @@ class Sniegas:
         for v in sar:
             v["t"] += dt
             if v["busena"] == "tirpsta":  # tik žiežirbos (vaikas_istirpsta) – kaip ziburelu_zingsnis
+                f_zz = math.exp(-1.5 * dt)  # 14.82: oro pasipriešinimas
                 for zz in v["ziezirbos"]:
                     zz[0] += zz[2] * dt
                     zz[1] += zz[3] * dt
-                    zz[3] += 160 * k * dt
+                    zz[2] *= f_zz
+                    zz[3] = zz[3] * f_zz + 160 * k * dt
                     zz[4] -= dt
                 v["ziezirbos"] = [zz for zz in v["ziezirbos"] if zz[4] > 0]
                 if v["ziezirbos"]:
@@ -13153,25 +13695,34 @@ class Sniegas:
             if v["busena"] != "kyla" and not any(e is q for q in self.egles):
                 v["busena"] = "kyla"  # eglės nebėra
                 self.ziburelis_nutupe(v, None)
+            if v["busena"] == "skrenda" and self.tupi_ant(e):  # 14.57: kol skrido, eglę užėmė kitas – kita laisva
+                laisvos = [q for q in self.egles if not self.tupi_ant(q)]
+                if laisvos:
+                    v["tikslas"] = e = min(laisvos, key=lambda q: abs(q["x0"] - v["x"]))
+                else:
+                    v.update(busena="kyla", vx=random.uniform(-25, 25) * k, vy=-20 * k)
             if v["busena"] == "skrenda":
-                tx, ty = e["x0"] + len(egles_sablonas(e)[0]) * e["s"] / 2, e["y0"] - self.P
+                tx, ty = e["x0"] + len(egles_sablonas(e)[0]) * e["s"] / 2, e["y0"] - self.ziburelio_P(e)
                 dx, dy = tx - v["x"], ty - v["y"]
                 d = math.hypot(dx, dy)
+                self.ziburelio_dydis(v, e, d, dt)
                 if d < 6 * k:
                     v.update(busena="budi", budeti=random.uniform(*ZVAIGZDUKES_BUDI), x=tx, y=ty, vx=0.0, vy=0.0)
                     self.ziburelis_nutupe(v, e)
                 else:
                     greitis = ZIBURELIO_GREITIS * 1.6 * k * min(1.0, 0.35 + d / (60 * k))
-                    v["vx"] += (dx / d * greitis - v["vx"]) * min(1.0, 2.2 * dt)
-                    v["vy"] += (dy / d * greitis - v["vy"]) * min(1.0, 2.2 * dt)
+                    v["vx"] += (dx / d * greitis - v["vx"]) * (1.0 - math.exp(-2.2 * dt))
+                    v["vy"] += (dy / d * greitis - v["vy"]) * (1.0 - math.exp(-2.2 * dt))
                     v["x"] += v["vx"] * dt
                     v["y"] += v["vy"] * dt
             elif v["busena"] == "budi":
+                self.ziburelio_dydis(v, e, 0.0, dt)
                 v["budeti"] -= dt
                 if v["budeti"] <= 0:
                     v.update(busena="kyla", vx=random.uniform(-25, 25) * k, vy=-20 * k)
                     self.ziburelis_nutupe(v, None)
             else:  # kyla – vis greičiau, banguodama
+                self.ziburelio_dydis(v, None, 0.0, dt)
                 v["vy"] -= 90 * k * dt
                 v["x"] += (v["vx"] + math.sin(v["t"] * 3 + v["faze"]) * 20 * k) * dt
                 v["y"] += v["vy"] * dt
@@ -13208,10 +13759,12 @@ class Sniegas:
         k = self.k
         for z in sar:
             z["t"] += dt
+            f_zz = math.exp(-1.5 * dt)  # 14.82: oro pasipriešinimas
             for zz in z["ziezirbos"]:  # ištirpimo žiežirbos
                 zz[0] += zz[2] * dt
                 zz[1] += zz[3] * dt
-                zz[3] += 160 * k * dt
+                zz[2] *= f_zz
+                zz[3] = zz[3] * f_zz + 160 * k * dt
                 zz[4] -= dt
             z["ziezirbos"] = [zz for zz in z["ziezirbos"] if zz[4] > 0]
             if z["busena"] == "tirpsta":
@@ -13226,7 +13779,8 @@ class Sniegas:
                          rusis=random.choice(ZIBURELIU_RUSYS),  # kaskart – kamuoliukas arba žvaigždelė
                          spalva=None, dalysis=None,
                          y=self.ziburelio_vieta(0.1, 0.4, -1 if is_kaires else 1)[1], vx=0.0, vy=0.0, pedsakas=[], isskrenda=False,
-                         viesnage=random.uniform(*ZIBURELIO_VIESNAGE), budeti=0.0, faze=random.uniform(0, 6.3))
+                         viesnage=random.uniform(*ZIBURELIO_VIESNAGE), budeti=0.0, faze=random.uniform(0, 6.3),
+                         Pz=float(self.P))  # 14.69: ne senas dydis nuo didelės eglės (ištirpus / pasidalijus)
                 if z["rusis"] == "kamuoliukas" and random.random() < KAMUOLIUKO_KITA_SPALVA:
                     z["spalva"] = random.choice(KAMUOLIUKO_KITOS_SPALVOS)
                 self.ziburelio_planas(z)
@@ -13244,6 +13798,7 @@ class Sniegas:
             tx, ty, budeti = tikslas
             dx, dy = tx - z["x"], ty - z["y"]
             d = math.hypot(dx, dy)
+            self.ziburelio_dydis(z, z["planas"][0][1] if z["planas"][0][0] == "egle" else None, d, dt)
             if z["busena"] == "skrenda" and z["planas"][0][0] == "egle" and d < ZVAIGZDELE_DALIJASI_ATSTUMU * k \
                     and z.get("dalysis") is None:
                 # sprendžiama kartą prie kiekvienos eglės; nepavykus (mažai laisvų eglių) – False (sargas lieka budrus)
@@ -13264,8 +13819,8 @@ class Sniegas:
                     z["dalysis"] = None
             if z["busena"] == "budi":
                 z["budeti"] -= dt
-                z["x"] += (tx - z["x"]) * min(1.0, 4 * dt)  # seka tikslą (senis gali paeiti)
-                z["y"] += (ty - z["y"]) * min(1.0, 4 * dt)
+                z["x"] += (tx - z["x"]) * (1.0 - math.exp(-4 * dt))  # seka tikslą (senis gali paeiti)
+                z["y"] += (ty - z["y"]) * (1.0 - math.exp(-4 * dt))
                 if z["budeti"] <= 0:
                     self.ziburelis_nutupe(z, None)
                     z["planas"].pop(0)
@@ -13274,8 +13829,8 @@ class Sniegas:
                 # prie senio / eglės sulėtėja (prie senio – ne lėčiau nei eina senis, kad pasivytų)
                 sulet = 1.0 if budeti <= 0 else min(1.0, (0.55 if z["planas"][0][0] == "senis" else 0.3) + d / (80 * k))
                 v = ZIBURELIO_GREITIS * k * (1.6 if z.get("isskrenda") else 1.0) * sulet
-                z["vx"] += (dx / max(d, 1e-6) * v - z["vx"]) * min(1.0, 1.5 * dt)
-                z["vy"] += (dy / max(d, 1e-6) * v - z["vy"]) * min(1.0, 1.5 * dt)
+                z["vx"] += (dx / max(d, 1e-6) * v - z["vx"]) * (1.0 - math.exp(-1.5 * dt))
+                z["vy"] += (dy / max(d, 1e-6) * v - z["vy"]) * (1.0 - math.exp(-1.5 * dt))
                 z["x"] += z["vx"] * dt
                 # banguoja (prie tikslo – vis mažiau, kitaip suktų ratus aplink jį)
                 z["y"] += z["vy"] * dt + math.sin(z["t"] * 2.2 + z["faze"]) * 14 * k * dt * min(1.0, d / (60 * k))
@@ -13298,14 +13853,16 @@ class Sniegas:
             if v["busena"] == "tirpsta":
                 taskai = [(zz[0], zz[1], pedsako[0 if zz[4] > 0.6 else 1 if zz[4] > 0.3 else 2]) for zz in v["ziezirbos"]]
             else:
-                taskai += [(v["x"] + dx * P, v["y"] + dy * P, sp) for dx, dy, sp in  # nutūpusi – lėtesnis pulsas (13.21)
+                Pz = max(P, round(v.get("Pz") or P))  # 14.57: ant didelės eglės – didesnė
+                taskai += [(v["x"] + dx * Pz, v["y"] + dy * Pz, sp, Pz) for dx, dy, sp in  # nutūpusi – lėtesnis pulsas
                            ziburelio_taskai("zvaigzde", v["t"], ramiai=v["busena"] == "budi")]
             l = t = 1 << 30
             r = b = -(1 << 30)
-            for x, y, sp in taskai:
-                x0, y0 = int(x - P / 2), int(y - P / 2)
-                FillRect(dc, ctypes.byref(RECT(x0, y0, x0 + P, y0 + P)), teptukas(sp))
-                l, t, r, b = min(l, x0), min(t, y0), max(r, x0 + P), max(b, y0 + P)
+            for x, y, sp, *pz in taskai:
+                q_ = pz[0] if pz else P
+                x0, y0 = int(x - q_ / 2), int(y - q_ / 2)
+                FillRect(dc, ctypes.byref(RECT(x0, y0, x0 + q_, y0 + q_)), teptukas(sp))
+                l, t, r, b = min(l, x0), min(t, y0), max(r, x0 + q_), max(b, y0 + q_)
             nauja = self.ribos(l, t, r, b)
             if not visas:
                 if v["sena"]:
@@ -13323,17 +13880,19 @@ class Sniegas:
                     amz = n - i
                     if amz % 3 == 0:  # retas, mirgantis (kiekvienas trečias taškas)
                         taskai.append((x, y, pedsako[min(len(pedsako) - 1, amz // 8)]))
-                taskai += [(z["x"] + dx * P, z["y"] + dy * P, sp) for dx, dy, sp in ziburelio_taskai(
+                Pz = max(P, round(z.get("Pz") or P))  # 14.57: ant didelės eglės – didesnis
+                taskai += [(z["x"] + dx * Pz, z["y"] + dy * Pz, sp, Pz) for dx, dy, sp in ziburelio_taskai(
                     z["rusis"], z["t"], z.get("spalva"), ramiai=z["busena"] == "budi" and z.get("egle") is not None)]
             pedsako = ZIBURELIO_SPALVOS[z.get("spalva") or z["rusis"]][1]
             taskai += [(zz[0], zz[1], pedsako[0 if zz[4] > 0.6 else 1 if zz[4] > 0.3 else 2]) for zz in z["ziezirbos"]]
             if taskai:
                 l = t = 1 << 30
                 r = b = -(1 << 30)
-                for x, y, sp in taskai:
-                    x0, y0 = int(x - P / 2), int(y - P / 2)
-                    FillRect(dc, ctypes.byref(RECT(x0, y0, x0 + P, y0 + P)), teptukas(sp))
-                    l, t, r, b = min(l, x0), min(t, y0), max(r, x0 + P), max(b, y0 + P)
+                for x, y, sp, *pz in taskai:
+                    q_ = pz[0] if pz else P
+                    x0, y0 = int(x - q_ / 2), int(y - q_ / 2)
+                    FillRect(dc, ctypes.byref(RECT(x0, y0, x0 + q_, y0 + q_)), teptukas(sp))
+                    l, t, r, b = min(l, x0), min(t, y0), max(r, x0 + q_), max(b, y0 + q_)
                 nauja = self.ribos(l, t, r, b)
             if not visas:
                 if z["sena"]:
@@ -13366,7 +13925,7 @@ class Sniegas:
             return
         dx, dy = s_["tempimas"]
         s_["x"], s_["y"] = max(0.0, min(float(self.vw), mx + dx)), my + dy
-        s_["istorija"] = (s_["istorija"] + [(time.perf_counter(), mx, my)])[-6:]
+        s_["istorija"] = (s_["istorija"] + [(time.perf_counter(), mx, my)])[-12:]  # 14.82: ir 240 Hz pelei – ~50 ms
         self.atnaujinti_senio_langa(s_)
 
     @staticmethod
@@ -13395,8 +13954,15 @@ class Sniegas:
         ist = s_.get("istorija") or []
         vx = vy = 0.0
         if len(ist) >= 2 and ist[-1][0] - ist[0][0] > 0.01 and time.perf_counter() - ist[-1][0] < 0.1:
-            d = ist[-1][0] - ist[0][0]
-            vx, vy = (ist[-1][1] - ist[0][1]) / d, (ist[-1][2] - ist[0][2]) / d
+            # 14.82: greitis – iš paskutinių ~50 ms (ne iš visos istorijos: lėtas pradžios judesys mažino metimą)
+            t1 = ist[-1][0]
+            p0 = ist[0]
+            for pt in reversed(ist[:-1]):
+                p0 = pt
+                if t1 - pt[0] >= 0.05:
+                    break
+            d = max(0.012, t1 - p0[0])
+            vx, vy = (ist[-1][1] - p0[1]) / d, (ist[-1][2] - p0[2]) / d
         riba = 1200 * self.k  # galima ir mesti
         s_.update(busena="krenta", vx=max(-riba, min(riba, vx)), vy=max(-riba, min(riba, vy)), tempimas=None, t=0.0)
 
@@ -13415,7 +13981,7 @@ class Sniegas:
         for i, (c1, c2, pagr) in enumerate(self.zemes_ruozai):
             if (c2 - c1) * S >= min_plotis:
                 sar.append((("zeme", i), None, c1 * S, c2 * S, pagr, self.kelias, 0))
-        # ant langų – tik kai ten kaupiasi sniegas (13.13, kaip bumbuliukams): nėra ko valyti, o išjungęs „Kaupti ant
+        # ant langų – tik kai ten kaupiasi sniegas (13.13, kaip žaisliukams): nėra ko valyti, o išjungęs „Kaupti ant
         # langų viršaus“ naudotojas nori, kad virš langų niekas nevažinėtų
         # (13.14) ir tik kai sninga: išjungus „Snaiges“ ant langų nėra ko valyti (kaip ledas – ledo_zingsnis)
         for hwnd, st in (self.langai.items() if self.valyt_languose() else ()):
@@ -13470,7 +14036,14 @@ class Sniegas:
         e["st"]["kruvos"] = True  # kelio_slinkimas: lange liko krūva – jos stati siena nuslinks
         sust = e["st"].get("sust")
         if sust is not None:  # stumiamas kauburys – nusodinti jo nenukirps (nei profiliu, nei prie kraštų)
-            sust[max(0, a):min(len(sust), b)] = b"\x01" * max(0, min(len(sust), b) - max(0, a))
+            # 14.89: tik tikri krūvos stulpeliai; nuvalyti – vėl įprasti (anksčiau žymėtas visas perpiešimo ruožas,
+            # pakėlus verstuvą pro senį – ir tarpas tarp senos ir naujos krūvos, lango krašte apvalinimas sustodavo)
+            kp, h_ = e.get("kruvos_pagrindai") or (), e["st"]["h"]
+            for c in range(max(0, a), min(len(sust), b, len(h_))):
+                if c in kp:
+                    sust[c] = 1
+                elif h_[c] <= 0.1:
+                    sust[c] = 0
         if not e["st"]["nesvarus"]:
             e["st"]["nesvarus"] = True
             self.nesvarus_langai.append(e["st"])
@@ -13488,7 +14061,15 @@ class Sniegas:
                     w_ = krasto_plotis(h)  # 14.5: kiek siekia apvalinti_krastus (anksčiau visada 8)
                     for j in (*range(min(w_, len(sust))), *range(max(0, len(sust) - w_), len(sust))):
                         sust[j] = 0
+                # 14.89: nukirptas sniegas nepradingsta – nubyra per atitinkamą lango kraštą
+                w_ = krasto_plotis(h)
+                kairej = sum(h[:w_]), sum(h[max(0, len(h) - w_):])
                 apvalinti_krastus(h, sust)
+                for kiek, x_, d_ in ((kairej[0] - sum(h[:w_]), st["l"], -1),
+                                     (kairej[1] - sum(h[max(0, len(h) - w_):]), st["r"], 1)):
+                    if kiek > 0.05 and any((c1 == 0) if d_ < 0 else (c2 == len(h)) for c1, c2 in st["matomi"]):
+                        krasto = h[:w_] if d_ < 0 else h[max(0, len(h) - w_):]  # 14.90: atitinkamo krašto
+                        self.valyt_pilti(x_, st["t"], kiek, d_, max(2.0, max(krasto or [0.0]) + 4 * k))
                 if not st["nesvarus"]:
                     st["nesvarus"] = True
                     self.nesvarus_langai.append(st)
@@ -13504,10 +14085,14 @@ class Sniegas:
         maks = (self.n["max_aukstis"] if e["pav"][0] == "zeme" else self.n["max_aukstis_languose"]) * k
         H_maks = max(2.0, min(maks, VALYT_VERSTUVO_AUKSTIS * self.valyt_Pe * 0.85))
         V_pries = e.get("kruvos_V", 0.0) if e.get("kruvos_P") is not None else None
+        # 14.82: paviršiaus sniego tankiai (suslėgtas krūvose) – ant lango – lango žodyne, apačioje – kelio
+        tankiai = e["st"].setdefault("tankis", {}) if e["pav"][0] == "langas" and e.get("st") is not None \
+            else self.__dict__.setdefault("kelio_tankis", {})
+        e["kruvos_talpa"] = H_maks * KRUVOS_VIRSAUS_ILGIS * H_maks / S * 0.75  # pilno verstuvo krūva (apkrovai)
         rez = stumti_kauburi(h, d, c_galas, c_priekis, c_lo, c_hi, e["kruvos_ilgis"], H_maks, S, krastas, atmintis=e,
                              griuti_iki=maks if e["pav"][0] != "zeme" else 0.0,
                              po=(self.__dict__.get("_po_seniais") or {}).get(id(e["st"])) if e["pav"][0] != "zeme" else None,
-                             f=f)
+                             f=f, tankis=tankiai)
         if rez is None:
             e["kruvos_ilgis"] = 0
             return
@@ -13516,6 +14101,9 @@ class Sniegas:
                              (e["pav"][1], e["st"]) if e["pav"][0] == "langas" else None)
         if V_pries is not None:
             self.valyt_dulksna(e, h, x0, pagr, priekis_sn, e.get("kruvos_V", 0.0) - V_pries + max(0.0, perteklius) + pilti)
+        # 14.92: pažymima prieš krašto bloką – artėjanti krūva saugoma nuo nusodinti iki pat krašto, o pasiekus kraštą
+        # jos kraštinių stulpelių žymė nuimama po to (14.90 krašto zona visada likdavo nesaugoma – krūva mirgėdavo)
+        self.valyt_pazymeti(e, nuo, iki)
         st = self.langai.get(e["pav"][1]) if krastas and e["pav"][0] == "langas" else None
         if st is not None and (hi >= st["r"] - 2 * S if d > 0 else lo <= st["l"] + 2 * S):  # tikras lango kraštas
             # prie lango krašto stumiamas kauburys nebestovi aukšta siena, užlinkusia per kampą: jo priekis nubyra per
@@ -13529,6 +14117,15 @@ class Sniegas:
                     sust[j] = 0
             apvalinti_krastus(h, sust)
             pilti += max(0.0, pries - sum(h[j] for j in sritis))
+            # 14.89: nukirpta krūvos dalis nubyrėjo – krūvos tūris ir nustatyti aukščiai mažinami (kitaip kitą kadrą
+            # krūva vėl išaugdavo – sniegas ir nubyrėdavo, ir likdavo)
+            nust, pagr_ = e.get("kruvos_nustatyta") or {}, e.get("kruvos_pagrindai") or {}
+            for j in sritis:
+                if j in nust and h[j] < nust[j]:
+                    e["kruvos_V"] = max(0.0, e.get("kruvos_V", 0.0) - (nust[j] - max(h[j], pagr_.get(j, 0.0))))
+                    nust[j] = h[j]
+                if j in pagr_ and h[j] < pagr_[j]:
+                    pagr_[j] = h[j]
         if perteklius > 0:  # tik purslai – sniegas dingsta
             # pagal kiekį, ne kas kadrą: giliame sniege perteklius būna kiekviename kadre, ir prie verstuvo
             # nuolat virpėdavo iki 3 gumulų per kadrą (~90 per sekundę)
@@ -13539,7 +14136,6 @@ class Sniegas:
                 self.valyt_purslai(priekis_sn, pagr - H_maks, n_, 0.5, kryptis=d)  # 14.28: nuo keteros
             e["purslu_kaupas"] = min(kaupas - n_ * vnt, 2 * vnt)
         e["kruvos_ilgis"] = n_telpa
-        self.valyt_pazymeti(e, nuo, iki)
         if pilti > 0.05:
             st_ = self.langai.get(e["pav"][1]) if e["pav"][0] == "langas" else None
             if st_ is not None and not (hi >= st_["r"] - 2 * S if d > 0 else lo <= st_["l"] + 2 * S):
@@ -13753,12 +14349,16 @@ class Sniegas:
                 return True
         return False
 
-    def valyt_ieskoti(self, e, privaloma=False, lange=None):
-        """Ieško paviršiaus su daugiausia sniego (kitų užimtų vengia). True – iškeliauja ten."""
+    def valyt_ieskoti(self, e, privaloma=False, lange=None, vengti=None):
+        """Ieško paviršiaus su daugiausia sniego (kitų užimtų vengia). True – iškeliauja ten. vengti – šio paviršiaus
+        nesirenka (14.35: per ilgai pakeltas verstuvas), nebent kito nėra."""
         S = STULPELIS
         uzimti = {o["pav"] for o in self.valytuvai if o is not e and o["pav"] is not None}
         kandidatai = []
-        for pv in self.valyt_pavirsiai():
+        visi_pv = self.valyt_pavirsiai()
+        if vengti is not None and any(pv[0] != vengti for pv in visi_pv):
+            visi_pv = [pv for pv in visi_pv if pv[0] != vengti]
+        for pv in visi_pv:
             kiek, c = self.valyt_sniego_kiekis(pv[5], pv[6], pv[2], pv[3])
             if kiek > 15 * self.k:
                 kandidatai.append((kiek * (0.2 if pv[0] in uzimti else 1.0), pv, pv[6] + c * S))
@@ -13768,7 +14368,7 @@ class Sniegas:
                 return False
             x = self.valyt_laisva_vieta(e, pv, x)
         elif privaloma:
-            visi = self.valyt_pavirsiai()
+            visi = visi_pv
             zeme = [pv for pv in visi if pv[0][0] == "zeme"] or visi
             if not zeme:
                 return False
@@ -13784,9 +14384,10 @@ class Sniegas:
                 self.papildomos.append(e["sena"])
         e.pop("kruva_pakeliant", None)  # 13.66: ir atbulinė eiga, pauzė, sveikinimasis – ne į naują vietą
         e.update(busena="nera", t=0.0, laukti=random.uniform(0.6, 1.4), pav=None, st=None, verstuvas=0.0, pakeltas=0,
-                 atgal=0.0, pauze=0.0, sveikinasi=None, pamojavo=False,
+                 atgal=0.0, pauze=0.0, sveikinasi=None, pamojavo=False, pakelta_s=0.0,
                  kruvos_ilgis=0, kruvos_kryptis=None, tikslas=(max(pv[2] + pus, min(pv[3] - pus, x)), pv[4], pv[0]),
-                 pilti_kaupas=0.0, purslu_kaupas=0.0, kruvos_pagrindai=None, kruvos_P=None)  # 14.5: ir kaupai – ne į naują vietą
+                 pilti_kaupas=0.0, purslu_kaupas=0.0, kruvos_pagrindai=None, kruvos_P=None,
+                 kruvos_priekis=None)  # 14.5: ir kaupai – ne į naują vietą
         return True
 
     def valyt_atsirasti(self, e):
@@ -14030,9 +14631,33 @@ class Sniegas:
                 st["nesvarus"] = True
                 self.nesvarus_langai.append(st)
 
+    def tankiu_tvarka(self, dt):
+        """14.83: suslėgto sniego tankių (sniego_tankis) priežiūra kas 0,5 s: sniegui ištirpus, nupustytus ar
+        nuvalius – įrašas nebegalioja (kitaip ant ten prisnigto puraus sniego būtų laikomas suslėgtu); suslūgus –
+        likęs vis dar suslėgtas, bet tik iki dabartinio aukščio."""
+        self._tankiu_t = self.__dict__.get("_tankiu_t", 0.0) + dt
+        if self._tankiu_t < 0.5:
+            return
+        self._tankiu_t = 0.0
+        poros = [(self.__dict__.get("kelias"), self.__dict__.get("kelio_tankis"))]
+        poros += [(st["h"], st.get("tankis")) for st in self.langai.values()]
+        for h, tk in poros:
+            if not tk:
+                continue
+            if not h:
+                tk.clear()
+                continue
+            n = len(h)
+            for c in list(tk):
+                if c >= n or h[c] <= 0.1:
+                    del tk[c]
+                elif h[c] < tk[c][1]:
+                    tk[c] = (tk[c][0], h[c])
+
     def valytuvu_zingsnis(self, dt):
         self.valyt_daleliu_zingsnis(dt)
         self.ledo_zingsnis(dt)
+        self.tankiu_tvarka(dt)
         if not self.valytuvai:
             return
         k = self.k
@@ -14160,8 +14785,13 @@ class Sniegas:
                 self.ant_ledo(e["st"], e["x"] - e["kryptis"] * pus * 0.4)
             lk = e.get("ledo_k", 1.0)
             lk = e["ledo_k"] = max(0.3, lk - 2.5 * dt) if led else min(1.0, lk + 2.5 * dt)
-            e["x"] += e["kryptis"] * v * lk * gk * dt
-            e["ratai"] += v * (1.6 if led else gk) * dt
+            # 14.82: stumiama krūva stabdo (verstuvo pasipriešinimas ∝ krūvos masei): su pilnu verstuvu ~30 % lėčiau,
+            # ant ledo – dar labiau (ratai buksuoja); lėtai kintantis, kad greitis netrūkčiotų
+            V_n = min(1.5, e.get("kruvos_V", 0.0) / max(1.0, e.get("kruvos_talpa", 1.0))) if e.get("kruvos_ilgis") else 0.0
+            ak = 1.0 / (1.0 + (0.85 if led else 0.45) * V_n)
+            apkrova = e["apkrova"] = ak + (e.get("apkrova", 1.0) - ak) * math.exp(-4.0 * dt)
+            e["x"] += e["kryptis"] * v * lk * gk * apkrova * dt
+            e["ratai"] += v * (1.6 if led else gk * apkrova) * dt
             if led:
                 self.valyt_buksuoja(e, pagr, pus, dt)
                 if random.random() < 1.5 * dt:  # buksuoja – variklis dirba sunkiai
@@ -14188,6 +14818,10 @@ class Sniegas:
                                               random.uniform(0.9, 2.0) if p < 0.3 else random.uniform(0.25, 0.6))
                 self.valyt_nauja_kelione(e, lo, hi, pus)
                 self.ivykis("valytuvai: apsisuko")
+            if e.get("pakelta_s", 0.0) > VALYT_PAKELTAS_MAKS:
+                e["pakelta_s"] = 0.0
+                if self.valyt_ieskoti(e, privaloma=True, vengti=e["pav"]):
+                    continue
             e["tikrinti"] -= dt
             if e["tikrinti"] <= 0:
                 e["tikrinti"] = random.uniform(3.0, 5.0)
@@ -14215,6 +14849,7 @@ class Sniegas:
         zings = dt / VALYT_VERSTUVO_LAIKAS
         v_ = e["verstuvas"] = min(1.0, v_ + zings) if reikia else max(0.0, v_ - zings)
         e["pakeltas"] = int(round(v_ * VALYT_PAKELIMAS))
+        e["pakelta_s"] = e.get("pakelta_s", 0.0) + dt if v_ > 0 else 0.0
         return v_
 
     def valyt_sveikinasi(self, e, d, pus):
@@ -14445,8 +15080,13 @@ class Sniegas:
                     continue
                 amz = 1 - d["gyv"] / SENIO_ZZZ_GYV
                 vv = SENIO_ZZZ_VEJAS * self.k
-                d["x0"] += (d["vx"] + max(-vv, min(vv, self.vejas * 6 * self.k))) * dt
-                d["x"] = d["x0"] + math.sin(d["faze"] + amz * 5.0) * 4 * self.k
+                # 14.86: inercija – išpūsta raidė pamažu perima (ribotą) vėją ir sulėtėja iki lėto kilimo
+                v_tiksl = max(-vv, min(vv, self.vejas * 6 * self.k))
+                d["vx"] += (v_tiksl - d["vx"]) * (1 - math.exp(-SENIO_ZZZ_INERCIJA[0] * dt))
+                d["vy"] += (-SENIO_ZZZ_VY_GALAS * self.k - d["vy"]) * (1 - math.exp(-SENIO_ZZZ_INERCIJA[1] * dt))
+                d["x0"] += d["vx"] * dt
+                # siūbavimas išsiskleidžia nuo 0 (anksčiau pirmame kadre šokteldavo iki ±4 px nuo galvos)
+                d["x"] = d["x0"] + math.sin(d["faze"] + amz * 5.0) * min(1.0, amz * 3.0) * 4 * self.k
                 d["y"] += d["vy"] * dt
                 d["z"] = sum(1 for nuo, _, _ in SENIO_ZZZ_RAIDES if amz >= nuo) - 1
                 d["amz"] = amz
@@ -14457,7 +15097,12 @@ class Sniegas:
                 d["gyv"] -= dt
                 if rl is not None and self.langai.get(rl[0]) is not rl[1]:  # 14.28: langas pajudėjo / užsidarė
                     d["gyv"] = 0.0
-                d["vx"] *= max(0.0, 1 - 1.6 * dt)
+                d["vx"] *= math.exp(-1.6 * dt)
+                u = (d["x"] - rx0) / S - 0.5
+                c0 = int(math.floor(u))
+                if 0 <= c0 < len(rh) - 1:  # 14.78: šlaitu žemyn įsibėgėja, įkalnėn lėtėja (0,6·g·sinα·cosα – rutuliukas)
+                    t_ = (rh[c0 + 1] - rh[c0]) / S
+                    d["vx"] -= 0.6 * TRAUKA * self.k * t_ / (1 + t_ * t_) * dt
                 d["x"] += d["vx"] * dt
                 u = (d["x"] - rx0) / S - 0.5
                 c0 = int(math.floor(u))
@@ -14477,21 +15122,28 @@ class Sniegas:
             if d.get("ledo") and random.random() < 6 * dt:  # 14.32: krentanti ledo šukelė sukasi – kartais blyksteli
                 d["spalva"] = random.choice((LEDO_SPALVA, LEDO_BLIZGESYS, "#ffffff"))
             if d.get("garas"):  # nesveria: kyla vis lėčiau ir išsisklaido (gyv)
-                d["vx"] *= max(0.0, 1 - 1.5 * dt)
-                d["vy"] *= max(0.0, 1 - 1.5 * dt)
+                d["vx"] *= math.exp(-1.5 * dt)
+                d["vy"] *= math.exp(-1.5 * dt)
             elif d.get("arti"):  # atsiradimo pūstelėjimas – lengvas: išsiskleidžia, sulėtėja, pamažu leidžiasi
-                d["vx"] *= max(0.0, 1 - 2.5 * dt)
-                d["vy"] = d["vy"] * max(0.0, 1 - 2.5 * dt) + 60 * self.k * dt
+                d["vx"] *= math.exp(-2.5 * dt)
+                d["vy"] = d["vy"] * math.exp(-2.5 * dt) + 60 * self.k * dt
             elif d.get("lengvas"):  # 14.25: perviršio trupiniai – purus sniegas: mažesnė trauka, oro pasipriešinimas
-                # 14.32: kritimo greičio riba (pudra sklendžia, ne lekia greičiau už gumulus) ir vėjas (pavėjui)
-                d["vy"] = min(d.get("vy_maks", 140 * self.k), d["vy"] + d.get("trauka_k", 0.4) * trauka * dt)
-                d["vx"] += (self.vejas * 7 * self.k - d["vx"]) * min(1.0, 2.0 * dt)
-                if d.get("tirpsta") and "dyd0" in d:  # 14.31–14.32: tirpdamas tolygiai mažėja per paskutines 0,35 s
-                    d["dyd"] = max(1, round(d["dyd0"] * min(1.0, d["gyv"] / 0.35)))
+                # 14.89: „tirpsta“, ne „l“ – „l“ turi ir ant lango dirbančio valytuvo purslai bei dulksna (krisdavo 2,5×
+                # sunkiau nei kelyje)
+                if d.get("tirpsta"):  # 14.82: byrantis lango sniegas – visa trauka ir kvadratinis oro pasipriešinimas iki
+                    # ribinio greičio (vy_maks): atitrūksta kaip visi, smulkūs greit ima sklęsti
+                    vt = d.get("vy_maks", 140 * self.k)
+                    vy = d["vy"]
+                    d["vy"] = (vy + trauka * dt) / (1.0 + trauka * max(0.0, vy) / (vt * vt) * dt)
+                else:  # 14.32: kritimo greičio riba (pudra sklendžia, ne lekia greičiau už gumulus) ir vėjas (pavėjui)
+                    d["vy"] = min(d.get("vy_maks", 140 * self.k), d["vy"] + d.get("trauka_k", 0.4) * trauka * dt)
+                d["vx"] += (self.vejas * 7 * self.k - d["vx"]) * (1.0 - math.exp(-2.0 * dt))
+                if d.get("tirpsta") and "dyd0" in d:  # 14.31–14.32: tirpdamas tolygiai mažėja (14.51: per 0,6 s)
+                    d["dyd"] = max(1, round(d["dyd0"] * min(1.0, d["gyv"] / 0.6)))
             else:
                 d["vy"] += trauka * dt
-            if d.get("oras"):
-                d["vx"] *= max(0.0, 1 - 1.5 * dt)
+            if d.get("oras"):  # 14.77: link vėjo (kaip lengvi trupiniai), ne link 0
+                d["vx"] += (self.vejas * 7 * self.k - d["vx"]) * (1.0 - math.exp(-1.5 * dt))
                 if d["vy"] > oro_riba:
                     d["vy"] = oro_riba
             d["x"] += d["vx"] * dt
@@ -14543,7 +15195,7 @@ class Sniegas:
                             pl = st["profilis"]
                             if d["kiekis"] > 0 and langams and hl[ci] < maks_l * pl[ci]:
                                 nusodinti(hl, ci, d["kiekis"] / SVORIU_SUMA, maks_l, krastai=True, profilis=pl,
-                                          sust=st.get("sust"))
+                                          sust=st.get("sust"), remia=self.valyt_saugomi().get(id(st)))
                                 if not st["nesvarus"]:
                                     st["nesvarus"] = True
                                     self.nesvarus_langai.append(st)
@@ -14565,7 +15217,8 @@ class Sniegas:
                         nusodinti(kel, c, d["kiekis"] / SVORIU_SUMA, maks, profilis=self.zemes_profilis,
                                   sust=self.sustumta)
                     else:
-                        nusodinti(kel, c, d["kiekis"] / SVORIU_SUMA, maks)  # nustumtas nuo lango
+                        nusodinti(kel, c, d["kiekis"] / SVORIU_SUMA, maks,  # nustumtas nuo lango
+                                  remia=self.valyt_saugomi().get("kelias"))
                     self.pazymeti_zeme(c - 8, c + 9)
                 if d["sena"]:
                     self.papildomos.append(d["sena"])
@@ -14596,6 +15249,8 @@ class Sniegas:
             elif "z" in d:  # užsnūdusio senio „z“: šešėlis (+1, +1), tada raidė
                 _, raide, zk = SENIO_ZZZ_RAIDES[d["z"]]
                 _, spalva, seselis = next(sp for sp in reversed(SENIO_ZZZ_SPALVOS) if d.get("amz", 0.0) >= sp[0])
+                # 14.86: centruotai apie (x, y) – didėdama raidė plečiasi į visas puses (buvo tik į dešinę ir aukštyn)
+                x, y = int(d["x"] - zk * dd / 2), int(d["y"] + zk * dd / 2)
                 nauja = self.ribos(x, y - zk * dd, x + zk * dd + 1, y + 1)
                 if nauja:
                     for sp, p in ((seselis, 1), (spalva, 0)) if seselis else ((spalva, 0),):
@@ -14637,10 +15292,10 @@ class Sniegas:
         self.uzdengti_daug(dengti, i_langa)
 
     def langu_grupes(self):
-        """Ant langų esantys seniai, bumbuliukai ir valytuvai, sugrupuoti pagal langą (jo viršų): nuo aukščiausio
+        """Ant langų esantys seniai, žaisliukai ir valytuvai, sugrupuoti pagal langą (jo viršų): nuo aukščiausio
         iki žemiausio. None – jei visi ant vieno lango (tada piešiama įprastai)."""
         pagal = {}
-        for o in (*self.seniai, *self.bumbulai, *self.valytuvai):
+        for o in (*self.seniai, *self.zaisliukai, *self.valytuvai):
             if ant_lango(o) and o.get("busena") not in ("kabo", "nera"):
                 st = o.get("st")
                 # 14.5: krentantis nuo lango – to lango gylyje (is_lango), ne pagal kintantį y (praskridęs žemesnio lango
@@ -14840,11 +15495,14 @@ class Sniegas:
     def supimo_kadrai(f, laikas, supimas, sin, vejo_k=0.0):
         """Kiek posūkio kadrų pasvirusi nesisukanti snaigė: svyrimas – pagal tą patį netolygų svyravimą kaip
         zingsnis() (šoninis greitis), t. y. pasvyra į tą pusę, į kurią tuo metu slenka."""
-        fz = laikas * f[SDAZN] + f[SFAZE]
+        # 14.76: posvyris ~π/4 pirmauja šoniniam greičiui (lapelis pirma pakrypsta, tada slysta) – ne ta pati fazė
+        fz = laikas * f[SDAZN] + f[SFAZE] + SUPIMO_PIRMAVIMAS
         sfz = ((sin(fz) + 0.45 * sin(fz * 2.37 + f[SFAZE] * 3.1))
                * (0.775 + 0.225 * sin(laikas * f[SDAZN] * 0.23 + f[SFAZE] * 1.7)) * 0.69)
         # 13.50: + posvyris pagal šoninį greitį (gūsis „paguldo“ snaigę vėjo kryptimi), ne daugiau kaip ±SUPIMOSI_VEJAS°
-        kampas = sfz * supimas + max(-SUPIMOSI_VEJAS, min(SUPIMOSI_VEJAS, f[SVX] * vejo_k))
+        # 14.78: posvyris – nuo oro greičio snaigės atžvilgiu (gūsio frontas, sūkuriai), ne nuo jos pačios greičio:
+        # kartu su tolygiu vėju skriejanti snaigė oro šonu nejaučia ir lieka gulsčia (Garrett ir kt. 2015)
+        kampas = sfz * supimas + max(-SUPIMOSI_VEJAS, min(SUPIMOSI_VEJAS, f[SSANT] * vejo_k * SUPIMO_SANT_K))
         return int(kampas / TIPU_PERIODAI[f[STIPAS]] * SUKIMO_KADRAI + 100.5) - 100
 
     def piesti_snaiges(self, i_langa, visas, toli):
@@ -14994,8 +15652,8 @@ class Sniegas:
             return
         d = max(1, int(round(self.P * 0.7)))
         teptukas = self.g.teptukas(SNIEGAS)
-        # Pustomas sniegas (nuo pusnių keterų, bumbuliukų išmuštas, nupūstas nuo senio) – pusnių gylyje, t. y. už
-        # eglučių, kaip bumbuliukai ir seniai. Uždengiamos tik eglę kertančios dalelės (kitur eglių nėra – kitaip
+        # Pustomas sniegas (nuo pusnių keterų, žaisliukų išmuštas, nupūstas nuo senio) – pusnių gylyje, t. y. už
+        # eglučių, kaip žaisliukai ir seniai. Uždengiamos tik eglę kertančios dalelės (kitur eglių nėra – kitaip
         # Pūgoje sujungta sritis apimtų visą ekrano plotį ir kas kadrą būtų perpiešiamas kelias)
         egles = [e["ribos"] for e in self.egles]
         egliu_virsus = min((et for _, et, _, _ in egles), default=None)
@@ -15024,20 +15682,20 @@ class Sniegas:
             p["sena"] = nauja
         self.uzdengti_daug(dengti, i_langa)
 
-    def piesti_bumbulus_kadre(self, i_langa, visas, lange=None, tik=None, gylis=None):
-        for b in self.bumbulai:
+    def piesti_zaisliukus_kadre(self, i_langa, visas, lange=None, tik=None, gylis=None):
+        for b in self.zaisliukai:
             if (tik is not None and id(b) not in tik) or (lange is not None and ant_lango(b) != lange):
                 continue
             nauja = None
             if b["y"] is not None and b["busena"] != "nera":
-                kadras, zemyn, apkirpti = self.bumbulo_vaizdas(b)
+                kadras, zemyn, apkirpti = self.zaisliuko_vaizdas(b)
                 pus = b["r"] / b["R"] / 2  # rutulio centras – puse langelio kairiau ir aukščiau sprite centro
                 x0 = int(b["x"] - b["c"] + pus)
                 y0 = int(b["y"] - b["r"] - b["c"] + pus + zemyn) + 1
                 # Niekas – žemiau paviršiaus pagrindo (užduočių juostos, lango viršaus): riedant pasisukęs žemyn
                 # snapelis išlįsdavo už ekrano apačios linijos.
                 # ore (pašokęs) – neapkerpamas: kol jis skrenda, langas gali pasislinkti aukštyn virš jo
-                atr = self.bumbulo_atrama(b, b["x"]) if b.get("pav") and not b["ore"] else None
+                atr = self.zaisliuko_atrama(b, b["x"]) if b.get("pav") and not b["ore"] else None
                 riba = int(atr[0] + atr[3]) if atr is not None else None
                 if apkirpti:
                     riba = int(b["y"]) + 1 if riba is None else min(riba, int(b["y"]) + 1)
@@ -15054,7 +15712,7 @@ class Sniegas:
         egles = [e["ribos"] for e in self.egles] if self.skeveldros else ()
         egliu_virsus = min((et for _, et, _, _ in egles), default=None)
         kelio_virsus = self.kelio_virsus() if self.skeveldros else None
-        dengti = []  # šukės – bumbuliuko gylyje, už eglių ir kelio (kaip jis pats)
+        dengti = []  # šukės – žaisliuko gylyje, už eglių ir kelio (kaip jis pats)
         for sk in self.skeveldros:
             if lange is not None and ant_lango(sk) != lange:
                 continue
@@ -15066,7 +15724,7 @@ class Sniegas:
                 nauja = self.ribos(x, y - sk["h"], x + sk["w"], y)
                 if nauja:
                     user32.FillRect(self.fdc, ctypes.byref(wintypes.RECT(*nauja)), self.g.teptukas(sk["spalva"]))
-                    # ant lango – visada (kaip bumbuliukas): žemai nuleistame lange šukė tarp eglių būtų priešais kelią
+                    # ant lango – visada (kaip žaisliukas): žemai nuleistame lange šukė tarp eglių būtų priešais kelią
                     if ant_lango(sk) or kerta_egles(nauja, egles, egliu_virsus) or nauja[3] > kelio_virsus:
                         dengti.append(nauja)
             if not visas:
@@ -15341,10 +15999,12 @@ class Sniegas:
         sniegas pamažu pernešamas pavėjui, kol šlaitas išsilygina. Dabar stumiamų krūvų neliečia."""
         v = self.vejas if self.n["vejas_ijungtas"] else 0.0
         kel = self.__dict__.get("kelias")
-        if abs(v) < 2 or not kel:
+        stipr = abs(v) / 10.0
+        if stipr <= PUSTYMO_SLENKSTIS or not kel:  # 14.82: kaip pusnys – tik virš slenkstinio vėjo
             return
         base, n, d = self.pagrindas, len(kel), 1 if v > 0 else -1
-        kiek = KELIO_PUSTYMAS * abs(v) * self.k * laikas
+        norm = (stipr - PUSTYMO_SLENKSTIS) / (1.0 - PUSTYMO_SLENKSTIS)
+        kiek = KELIO_PUSTYMAS * 10.0 * norm * norm * self.k * laikas  # ∝ (U − Uₜ)², vėjas 10 – kaip buvo
         ribos = self.kelio_ribos()  # 14.6: neperpilama virš kelio ribos (duobutės prie kamienų – kitaip pilama ir tirpdoma)
         kauke = self.zemes_kauke
         stum = set()
@@ -15369,7 +16029,8 @@ class Sniegas:
             self.zemes_nesvaru = True
 
     def sniego_vejas(self, dt, vejas_px):
-        """Kopos lėtai slenka pavėjui, o stipresnis vėjas nupučia sniegą nuo keterų į pavėjinę pusę."""
+        """Stipresnis vėjas nupučia sniegą nuo keterų į pavėjinę pusę. Kopų slinkimas pavėjui (KOPU_SLINKIMO_GREITIS)
+        nuo 14.74 išjungtas – kopos stovi."""
         if not kaupia(self.n, "kaupti_apacioje"):
             return
         po_seniais = (self.__dict__.get("_po_seniais") or {}).get("zeme", {})
@@ -15377,10 +16038,11 @@ class Sniegas:
         n = len(h)
         maks = self.n["max_aukstis"] * self.k
         self.kopu_laikas += dt
-        if self.kopu_laikas >= 2.0:
-            self.kopu_poslinkis -= vejas_px * 0.05 * self.kopu_laikas
+        if self.kopu_laikas >= KOPU_SLINKIMO_TARPAS:
+            self.kopu_poslinkis -= vejas_px * KOPU_SLINKIMO_GREITIS * self.kopu_laikas
             self.kopu_laikas_buvo, self.kopu_laikas = self.kopu_laikas, 0.0
-            self.skaiciuoti_kopas()
+            if KOPU_SLINKIMO_GREITIS and vejas_px:  # 14.81: kopos stovi – profilis nesikeičia, neperskaičiuojamas
+                self.skaiciuoti_kopas()
             prof = self.zemes_profilis
             kauke = self.zemes_kauke
             sust = self.sustumta
@@ -15416,6 +16078,9 @@ class Sniegas:
                         sust[c] = 0
                     if nesa > 0 and base[c] is not None:
                         m = min(nesa, riba - h[c])
+                        j = c + d  # 14.73: ne statesnis už pavėjinį kaimyną – kitaip iškart nuslūgtų (keteros „alsavo“)
+                        if 0 <= j < n and base[j] == base[c]:
+                            m = min(m, h[j] + SNIEGO_NUOLYDIS - h[c])
                         if m > 0:
                             h[c] += m
                             nesa -= m
@@ -15431,7 +16096,7 @@ class Sniegas:
         pakito = False
         # didžiausias aukščių skirtumas tarp gretimų stulpelių (~23°). 14.1: be self.k – stulpelis visada 3 px, o kopų
         # aukštis ir ilgis abu ∝ k, todėl nuolydis nuo mastelio nepriklauso (su k 4K ekrane leisdavo ~41°)
-        riba = 1.3
+        riba = SNIEGO_NUOLYDIS
         kryptis = self.slugimo_kryptis = -getattr(self, "slugimo_kryptis", 1)
         for c in (range(n - 1) if kryptis > 0 else range(n - 2, -1, -1)):
             j = c + 1
@@ -15462,24 +16127,8 @@ class Sniegas:
             pakito = True
         if pakito:
             self.zemes_nesvaru = True
-        stiprumas = abs(self.vejas) / 10
-        if stiprumas < 0.2:
-            return
-        d = 1 if self.vejas > 0 else -1
-        kiekis = 0.6 * stiprumas
-        # einama prieš vėją, kad tas pats sniegas per vieną kartą nenukeliautų per kelis stulpelius
-        for c in (range(n - 2, -1, -1) if d == 1 else range(1, n)):
-            j = c + d
-            if base[c] is None or base[j] != base[c] or h[c] < 1:
-                continue
-            m = min(kiekis * min(1.0, h[c] / 10), maks * prof[j] - h[j], h[c] - po_seniais.get(c, 0.0))
-            if m > 0.05:
-                h[c] -= m
-                h[j] += m
-                kauke[c] = kauke[j] = 1
-                pakito = True
-        if pakito:
-            self.zemes_nesvaru = True
+        # 14.77: nebėra nematomo sniego pernešimo tarp gretimų stulpelių (kas 0,5 s, kaip 14.74 kopų slinkimas):
+        # pusnys keičiasi tik nuo snaigių, matomų pustomų dalelių (pustymo_zingsnis) ir šlaitų slūgimo
 
     def pustymo_zingsnis(self, dt, vejas_px):
         """Pūstant vėjui nuo kopų keterų pakeliamos sniego dalelės: jos šokuoja pavėjui palei paviršių ir nusėda
@@ -15494,7 +16143,8 @@ class Sniegas:
         nd = len(dezes)
         gyvos = []
         for p in self.pustomos:
-            p["vx"] += (vejas_px * 1.3 - p["vx"]) * min(1.0, dt * 3)
+            # 14.78: saltacijos dalelės lekia lėčiau už vėją (Nishimura ir Hunt 2000: ~50–85 % vietinio vėjo)
+            p["vx"] += (vejas_px * PUSTYMO_GREITIS - p["vx"]) * (1.0 - math.exp(-dt * 3))
             p["vy"] += 220 * k * dt
             y0 = p["y"]
             p["x"] += p["vx"] * dt
@@ -15529,15 +16179,17 @@ class Sniegas:
                     continue
                 p["y"] = pav  # vietos nėra – atšoka ir skrenda toliau
                 p["vy"] = -p["vy"] * 0.5 - random.uniform(10, 30) * k
+                p["vx"] *= 0.65  # 14.78: smūgio energija pereina į atšokimą (Anderson ir Haff 1988)
             gyvos.append(p)
         self.pustomos = gyvos
         stiprumas = abs(self.vejas) / 10
         po_seniais = (self.__dict__.get("_po_seniais") or {}).get("zeme", {})
         if langams and stiprumas * 10 >= LANGU_PUSTYMO_VEJAS and len(gyvos) <= 220:
             self.pustyti_nuo_langu(dt, vejas_px, stiprumas)
-        if stiprumas < 0.06 or not kaupia(self.n, "kaupti_apacioje") or len(gyvos) > 220:
+        # 14.78: pustoma tik virš slenkstinio vėjo, intensyvumas ∝ (U − Uₜ)² (Pomeroy ir Gray 1990); vėjas 10 – kaip buvo
+        if stiprumas <= PUSTYMO_SLENKSTIS or not kaupia(self.n, "kaupti_apacioje") or len(gyvos) > 220:
             return
-        norma = (stiprumas - 0.04) * 50 * dt * n / 640
+        norma = 48 * ((stiprumas - PUSTYMO_SLENKSTIS) / (1 - PUSTYMO_SLENKSTIS)) ** 2 * dt * n / 640
         for _ in range(int(norma) + (random.random() < norma % 1)):
             # iš trijų atsitiktinių vietų pučiama aukščiausia – vėjas pirmiausia „nugraužia“ keteras
             c = max((random.randrange(n) for _ in range(3)), key=h.__getitem__)
@@ -15549,7 +16201,7 @@ class Sniegas:
             h[c] -= kiekis
             self.pazymeti_zeme(c - 1, c + 2)
             self.pustomos.append({"x": c * S + S / 2, "y": base[c] - h[c] - 1,
-                                  "vx": vejas_px * random.uniform(0.6, 1.2), "vy": -random.uniform(15, 45) * k,
+                                  "vx": vejas_px * random.uniform(0.2, 0.5), "vy": -random.uniform(15, 45) * k,
                                   "gyv": random.uniform(2, 5), "kiekis": kiekis, "sena": None})
 
     def pustoma_ant_lango(self, p, y0, lt, dezes, nd, maks_l, langams):
@@ -15565,7 +16217,7 @@ class Sniegas:
                     if hl[ci] < maks_l * pl[ci] or p["gyv"] < 0.4:
                         if langams and p["kiekis"] > 0:
                             nusodinti(hl, ci, p["kiekis"] / SVORIU_SUMA, maks_l, krastai=True, profilis=pl,
-                                      sust=st.get("sust"))
+                                      sust=st.get("sust"), remia=self.valyt_saugomi().get(id(st)))
                             if not st["nesvarus"]:
                                 st["nesvarus"] = True
                                 self.nesvarus_langai.append(st)
@@ -15574,6 +16226,7 @@ class Sniegas:
                         return True
                     p["y"] = sy - hl[ci]  # vietos nėra – atšoka ir skrenda toliau
                     p["vy"] = -p["vy"] * 0.5 - random.uniform(10, 30) * self.k
+                    p["vx"] *= 0.65  # 14.81: kaip atšokus nuo žemės (14.78)
                     p["is_lango"] = st["t"]
                     return False
         return False
@@ -15605,7 +16258,7 @@ class Sniegas:
                     st["nesvarus"] = True
                     self.nesvarus_langai.append(st)
                 self.pustomos.append({"x": st["l"] + c * S + S / 2, "y": st["t"] - h[c] - 1,
-                                      "vx": vejas_px * random.uniform(0.6, 1.2), "vy": -random.uniform(15, 45) * k,
+                                      "vx": vejas_px * random.uniform(0.2, 0.5), "vy": -random.uniform(15, 45) * k,
                                       "gyv": random.uniform(2, 5), "kiekis": kiekis, "sena": None, "is_lango": st["t"]})
                 self.ivykis("langai: pustoma nuo lango")
 
@@ -15615,8 +16268,8 @@ class Sniegas:
         daugiau, žiba dažniau, o kur jo nėra – nežiba visai."""
         gyvos = []
         gyvi_konfeti = {id(d) for d in self.senio_daleles} if any(b.get("konfeti") for b in self.blizgesiai) else ()
-        langu_id = {id(st) for st in self.langai.values()} if any(b.get("langas") is not None for b in self.blizgesiai) \
-            else None
+        langu_id = {id(st) for st in self.langai.values()} if any(
+            b.get("langas") is not None or b.get("ledas") is not None for b in self.blizgesiai) else None
         for b in self.blizgesiai:
             b["t"] += dt
             f = b.get("snaige")
@@ -15635,7 +16288,9 @@ class Sniegas:
                 # ledą ką tik užstūmė sniego valytuvo krūva ar užsnigo, langas pasislinko, užsidarė ar tą vietą
                 # uždengė kitas langas – užgęsta
                 c = int((b["x"] - led_st["l"]) // STULPELIS)
-                if not self.ant_ledo(led_st, b["x"]) or not any(c1 <= c < c2 for c1, c2 in led_st["matomi"]):
+                # 14.92: ir uždarytas / nutemptas langas (senas žodynas) – kaip sniego kibirkštėlės
+                if langu_id is None or id(led_st) not in langu_id or not self.ant_ledo(led_st, b["x"]) \
+                        or not any(c1 <= c < c2 for c1, c2 in led_st["matomi"]):
                     persikele = True
             kf = b.get("konfeti")
             if kf is not None and (id(kf) not in gyvi_konfeti or not kf["guli"]
@@ -15719,7 +16374,7 @@ class Sniegas:
 
     def blizgesio_spalva(self, x, y):
         """Kokios šviesos atspindį rodo kibirkštėlė (x, y): artimiausios šviečiančios eglės ar girliandos lemputės
-        (kuo arčiau, tuo tikriau), o per fejerverkus – kartais jų. None – įprasta (melsva)."""
+        (kuo arčiau, tuo tikriau). None – įprasta (melsva)."""
         n, R = self.n, BLIZG_SVIESOS_ATSTUMAS * self.k
         sp, d_min = None, R
         if n["egles"] and n["egliu_lemputes"]:
@@ -15744,10 +16399,6 @@ class Sniegas:
                             sp, d_min = GIRL_SPALVOS[spalva], d
         if sp is not None and random.random() < 1 - d_min / R:
             return _maisyti(sp, "#ffffff", 0.25)
-        if self.fj.aktyvus and random.random() < BLIZG_FEJERVERKAI:
-            pal = [g.dalys[0].pal for g in self.fj.grupes[-4:] if g.dalys and g.dalys[0].pal[1] not in FJ_DUMAI]  # ne dūmai
-            if pal:
-                return random.choice(pal)[1]
         return None
 
     def blizgesys_uzdengtas(self, x, y, pusnis=True):
@@ -15778,7 +16429,7 @@ class Sniegas:
 
     def daikto_gylis(self, o, valytuvas=False):
         """14.4: daikto gylis kaip blizgesio_gylis: ant lango (ir krentantis nuo jo) – lango viršus, ekrano apačioje –
-        seniai ir bumbuliukai pusnyse, sniego valytuvai – kelyje."""
+        seniai ir žaisliukai pusnyse, sniego valytuvai – kelyje."""
         t = self.lango_gylis(o)
         if t is False:
             return KELIO_GYLIS if valytuvas else PUSNIU_GYLIS
@@ -15795,11 +16446,11 @@ class Sniegas:
         serdis, spinduliai = self.g.teptukas(BLIZG_SERDIS), self.g.teptukas(BLIZG_SPINDULIAI)
         balti = self.g.teptukas(SNIEGAS)
         FillRect, RECT, byref, ribos = user32.FillRect, wintypes.RECT, ctypes.byref, self.ribos
-        # Sniegas po seniais, bumbuliukais ir sniego valytuvais jų uždengtas – ten blizgesys nepiešiamas (krentančių
+        # Sniegas po seniais, žaisliukais ir sniego valytuvais jų uždengtas – ten blizgesys nepiešiamas (krentančių
         # snaigių – piešiamas: jos arti, priekyje visko).
         # 14.4: dengia tik tas pačiame ar artimesniame plane (anksčiau ir pusnyje ar ant lango stovintis senis
         # užgesindavo priekinio kelio sniego blizgesį)
-        dengia = [(o["sena"], self.daikto_gylis(o, vardas == "valytuvai")) for vardas in ("seniai", "bumbulai", "valytuvai")
+        dengia = [(o["sena"], self.daikto_gylis(o, vardas == "valytuvai")) for vardas in ("seniai", "zaisliukai", "valytuvai")
                   for o in getattr(self, vardas, ()) if o.get("sena")] if snaigiu is not True else ()  # 14.6: snaigių – nereikia
         for b in self.blizgesiai:
             if snaigiu is not None and (b.get("snaige") is not None) != snaigiu:
@@ -15852,8 +16503,8 @@ class Sniegas:
                     i_langa.append(nauja)
             b["sena"] = nauja
 
-    def bumbulas_aria(self, b, dabar, smugis=False):
-        """Riedantis bumbuliukas suspaudžia sniegą (lieka vėžė), dalį jo stumia priešais save.
+    def zaisliukas_aria(self, b, dabar, smugis=False):
+        """Riedantis žaisliukas suspaudžia sniegą (lieka vėžė), dalį jo stumia priešais save.
         Nusileidęs po šuolio – išmuša duobutę ir pažeria sniego."""
         if not kaupia(self.n, "kaupti_apacioje"):
             return
@@ -15886,7 +16537,7 @@ class Sniegas:
                                       "vx": random.uniform(-70, 70) * self.k, "vy": -random.uniform(60, 130) * self.k,
                                       "gyv": 2.0, "kiekis": dalis, "sena": None})
             return
-        # sniegas stumiamas už bumbuliuko pėdsako (ne po juo) ir ne aukščiau kopų ribos
+        # sniegas stumiamas už žaisliuko pėdsako (ne po juo) ir ne aukščiau kopų ribos
         priekis = int((b["x"] + (r + 3 * S) * (1 if b["v"] >= 0 else -1)) // S)
         if 0 <= priekis < n and base[priekis] is not None:
             nusodinti(h, priekis, stumiama / SVORIU_SUMA, self.n["max_aukstis"] * self.k,
@@ -15937,6 +16588,7 @@ class Sniegas:
             elif e["busena"] == "vaziuoja" and e.get("st") is not None and ant_lango(e):
                 cp = int((e["x"] + e["kryptis"] * self.valyt_pus() - e["st"]["l"]) // STULPELIS)
                 prie_verst_l.setdefault(id(e["st"]), []).append((cp - 7, cp + 8))
+        saugomi = self.valyt_saugomi()  # 14.93
         # 14.2: eglės – artimos snaigės nenusileidžia ant langų už jų
         egl = self.egles
         egl_v = min((e_["ribos"][1] for e_ in egl), default=None)
@@ -15983,6 +16635,7 @@ class Sniegas:
         rib_z0 = RIBINIS_Z0 * self.k
         rib_k = (1 - RIBINIS_MIN) / math.log(rib_l / rib_z0)
         log = math.log
+        exp = math.exp
 
         for f in self.snaiges:
             x, y, r = f[SX], f[SY], f[SR]
@@ -16050,9 +16703,13 @@ class Sniegas:
             else:
                 tikslas = vj * z * banga + u
             vx = f[SVX]
-            k_ = dt * f[SREAKCIJA]
-            vx += (tikslas - vx) * (k_ if k_ < 1 else 1)
+            # 14.81: tikslus eksponentinis artėjimas (nuo kadrų dažnio nepriklauso); posvyriui (supimo_kadrai, 14.78 –
+            # tik santykinis oro judėjimas) – santykinis greitis žingsnio viduryje, ne jau sumažėjęs galinis
+            dv = tikslas - vx
+            f_ = 1.0 - exp(-dt * f[SREAKCIJA])
+            vx += dv * f_
             f[SVX] = vx
+            f[SSANT] = dv * (1.0 - 0.5 * f_)
             # Svyravimas – ne viena sinusoidė (tada snaigė juda kaip švytuoklė, „pririšta už siūlo“), o dvi
             # nekartotinio santykio bangos (2,37 karto dažnesnė, 0,45 amplitudės) ir lėtai kintantis mostų dydis
             # (0,55–1): kiekvienas mostas kitoks, judesys nesikartoja. Nauji laukai nereikalingi – antros bangos
@@ -16060,11 +16717,12 @@ class Sniegas:
             fz2 = fz * 2.37 + f[SFAZE] * 3.1
             sfz = (sin(fz) + 0.45 * sin(fz2)) * mostas * 0.69  # 0,69 ≈ 1 / 1,45 – didžiausia vertė ~1
             nx = x + (vx + sfz * f[SAMP] * svyr_plotis) * dt
-            # kristalai lėtėja, kai „pasvyra“ į šoną, ir greitėja grįždami – kaip krentantis lapas; 0,358 – kad
-            # vidutiniškai (per ilgą laiką) kritimo greitis nepasikeistų: vidutinis 2·sfz² ≈ 0,358. 13.23: ženklas –
-            # kaip šiame komentare (buvo atvirkščiai: pasvirę krisdavo greičiausiai); ≥ 0,15 – kad išplėstose ribose
-            # (iki 400 %) greitis netaptų neigiamas
-            ny = y + (f[SVY] * gk * max(0.15, 1 + f[SPLASNOJIMAS] * plasn * (0.358 - 2.0 * sfz * sfz))
+            # 0,358 – kad vidutiniškai (per ilgą laiką) kritimo greitis nepasikeistų: vidutinis 2·sfz² ≈ 0,358; ≥ 0,15 –
+            # kad išplėstose ribose (iki 400 %) greitis netaptų neigiamas.
+            # 14.76: kristalai – kaip krentantis lapelis (Field ir kt. 1997, Andersen ir kt. 2005): slysdamas į šoną
+            # krenta greičiau, apsisukimo taške (šoninis greitis → 0) trumpam beveik sustoja. Iki 14.76 buvo atvirkščiai
+            # – kelias lenkėsi kaip švytuoklės („snaigė ant siūlo“)
+            ny = y + (f[SVY] * gk * max(0.15, 1 + f[SPLASNOJIMAS] * plasn * (2.0 * sfz * sfz - 0.358))
                       + v * vk
                       - (kilimas[bi] * z if kilimas else 0.0)) * dt
             nusileido = False
@@ -16083,7 +16741,7 @@ class Sniegas:
                                     and not any(a0 <= ci < b0 for a0, b0 in prie_verst_l.get(id(st), ())):
                                 # ant slidaus ledo sniegas beveik nesilaiko – kitaip ledą užsnigdavo per kelias s
                                 nusodinti(hl, ci, (1.0 + min(r, 6) * 0.2) * kiekio_k, maks_l, krastai=True,
-                                          profilis=pl, sust=st.get("sust"))
+                                          profilis=pl, sust=st.get("sust"), remia=saugomi.get(id(st)))
                                 if not st["nesvarus"]:
                                     st["nesvarus"] = True
                                     self.nesvarus_langai.append(st)
@@ -16117,7 +16775,8 @@ class Sniegas:
                                 # riba – šio stulpelio (be profilio apkarpymo: jis nukirptų sniego valytuvų kruvas)
                                 a_, b_ = (ci - 7 if ci > 7 else 0), (ci + 8 if ci + 8 < ncol else ncol)
                                 pries = kel[a_:b_]
-                                nusodinti(kel, ci, (1.0 + min(r, 6) * 0.2) * kiekio_k, kel_rib[ci])
+                                nusodinti(kel, ci, (1.0 + min(r, 6) * 0.2) * kiekio_k, kel_rib[ci],
+                                          remia=saugomi.get("kelias"))
                                 for j in range(a_, b_):  # kaimynai – ne aukščiau savo ribos (duobutės prie kamienų)
                                     if kel[j] > kel_rib[j] and kel[j] > pries[j - a_]:
                                         kel[j] = max(pries[j - a_], kel_rib[j])
@@ -16150,9 +16809,9 @@ class Sniegas:
         t1_ = pc()
         dalys["pustymas"] = (t1_ - t_) * 1000
         self.blizgesiu_zingsnis(dt)
-        self.bumbulu_zingsnis(dt)
+        self.zaisliuku_zingsnis(dt)
         t_ = pc()
-        dalys["blizgesiai+bumbuliukai"] = (t_ - t1_) * 1000
+        dalys["blizgesiai+žaisliukai"] = (t_ - t1_) * 1000
         self.valytuvu_zingsnis(dt)
         self.kelio_slinkimas(dt)
         t1_ = pc()
@@ -16165,18 +16824,6 @@ class Sniegas:
         if ZURNALAS.ijungtas or self.sargai_visada:
             self.sargu_zingsnis(dt)
         self._fizikos_dalys = dalys
-
-        # Fejerverkai pagal laikrodį (kas N minučių nuo vidurnakčio)
-        if n["fejerverkai"]:
-            dabar = time.time()
-            if self.kitas_fj - dabar > n["fejerverku_intervalas"] * 60 + 5:  # laikrodis atsuktas atgal
-                self.kitas_fj = self.kitas_fejerverku_laikas(dabar)
-            if dabar >= self.kitas_fj:
-                if dabar - self.kitas_fj < 90 and not self.fj.aktyvus:  # po miego pavėluoto šou nerodome
-                    self.paleisti_fejerverkus()
-                self.kitas_fj = self.kitas_fejerverku_laikas(dabar)
-        if self.fj.aktyvus:
-            self.papildomos += self.fj.zingsnis(dt)
 
         # Mirksinčios lemputės: kiekviena eglė savo ritmu; perpiešiamos tik pasikeitusių eglių sritys.
         if n["egles"] and n["egliu_lemputes"] and n["egliu_mirksi"] and self.egles:
@@ -16309,24 +16956,24 @@ class Sniegas:
             girl.append((g["ribos"], (sp["dc"], g["ribos"][0], g["ribos"][1]) if sp else None))
         if toli:
             # 14.15: statiniai plotai (eglės, pusnys, langų sniegas) žymimi 5-u elementu – jų kaukė imama iš statinio
-            # sluoksnio (sdc), ne iš perdangos: perdangoje jau nupiešti fejerverkai, ir jų kibirkštys tuščiose
-            # stačiakampių vietose (dangus virš šakų, pusnių juosta) iškirsdavo skyles glotniose snaigėse
+            # sluoksnio (sdc), ne iš perdangos: perdangoje jau nupiešta, kas priešais (14.15 – tada fejerverkų
+            # kibirkštys), ir tuščiose stačiakampių vietose iškirsdavo skyles glotniose snaigėse
             sar = [(*r_, 1) for r_ in self.statiniai_plotai(su_girliandomis=False)]
-            for bu in itertools.chain(self.bumbulai, self.skeveldros, self.pustomos, self.valytuvai,
+            for bu in itertools.chain(self.zaisliukai, self.skeveldros, self.pustomos, self.valytuvai,
                                       self.valyt_daleles, self.blizgesiai, self.seniai, self.senio_daleles,
                                       self.ziburelai, self.ziburelu_vaikai):
                 if bu["sena"]:
                     sar.append(bu["sena"])
-            return girl, sar
+            return girl, sar + self.juostos_kliutys()
         # tik pats kryžiukas (dvi juostos), ne visas stačiakampis – jo kampuose matosi fonas (sniegas, eglė), ir ten
         # artima glotni snaigė būdavo be reikalo išpjaunama
         # 14.4: tik krentančių snaigių kibirkštėlės (paviršių – už artimų snaigių); „✳“ ir „x“ – tik nupieštos dalys
         # (anksčiau visas kvadratas – artimoje snaigėje iškirsdavo kvadratinę skylę)
         # 14.16: kryželio stačiakampiai ištisai užpildyti blizgesiu – žymimi 5-u elementu 2: snaigė ten išvaloma tiesiai
-        # (be perdangos skaitymo – greičiau, ir fejerverkai artimų snaigių nebekerta); tuščias kryželis (prie ekrano
+        # (be perdangos skaitymo – greičiau); tuščias kryželis (prie ekrano
         # krašto) – nieko (ne visas b["sena"])
         return girl, [(*r_, 2) for b in self.blizgesiai if b["sena"] and b.get("snaige") is not None
-                      for r_ in (b.get("kryzius") or ())]
+                      for r_ in (b.get("kryzius") or ())] + self.juostos_kliutys()
 
     def piesti_alfa(self):
         try:
@@ -16386,12 +17033,11 @@ class Sniegas:
                 s = f[SSENA]
                 if s:
                     atstatyti.append(s)
-            for bu in itertools.chain(self.bumbulai, self.skeveldros, self.pustomos, self.valytuvai,
+            for bu in itertools.chain(self.zaisliukai, self.skeveldros, self.pustomos, self.valytuvai,
                                       self.valyt_daleles, self.blizgesiai, self.seniai, self.senio_daleles,
                                       self.ziburelai, self.ziburelu_vaikai):
                 if bu["sena"]:
                     atstatyti.append(bu["sena"])
-            atstatyti += sujungti_staciakampius([g.sena for g in self.fj.grupes if g.sena])
             # Kaip ir kopijuojant į ekraną: daug mažų kopijavimų gali kainuoti daugiau nei vienas viso buferio.
             # Visas buferis atstatomas saugiai – visi judantys objektai vis tiek piešiami kiekvieną kadrą,
             # o už senų jų vietų buferis ir taip sutampa su statiniu.
@@ -16428,17 +17074,16 @@ class Sniegas:
                 self.pilni_atst_is_eiles = 0
             i_langa += statiniai
 
-        # 2) fejerverkai (toli danguje – už viso kito), tolimos snaigės (už eglučių, pusnių ir kt.), seniai ir
+        # 2) tolimos snaigės (už eglučių, pusnių ir kt.), seniai ir
         #    jų sniego purslai (už eglučių: eglė uždedama iš statinio sluoksnio – todėl jie turi būti nupiešti
-        #    PRIEŠ tai, kas priešais egles, kitaip eglės kopija uždengtų ir tai), tada bumbuliukai ir pustomas
+        #    PRIEŠ tai, kas priešais egles, kitaip eglės kopija uždengtų ir tai), tada žaisliukai ir pustomas
         #    sniegas (irgi už eglučių – kiekvienas uždengiamas eglėmis) ir sniego valytuvai – arčiausiai
-        self.piesti_fejerverkus(i_langa, visas)
         if not alfa:
             self.piesti_snaiges(i_langa, visas, toli=True)
         #    Pirma – visa tai ant langų, tada – ekrano apačioje ir ore: apačios scena yra priešais langus (kitaip
         #    sniego valytuvas ant nutempto lango važiuodavo per ekrano apačioje stovinčio senio galvą)
         #    Ant langų – pagal langą: nuo aukščiausiai esančio iki žemiausio (žemiau – arčiau žiūrinčiojo), visi to
-        #    lango daiktai kartu. Kitaip bumbuliukai ir valytuvai ant aukštesnio lango būdavo nupiešti ant
+        #    lango daiktai kartu. Kitaip žaisliukai ir valytuvai ant aukštesnio lango būdavo nupiešti ant
         #    žemiau esančio lango senio (seniai – pirmi visuose languose)
         for lange in (True, False):
             grupes = self.langu_grupes() if lange else None
@@ -16448,18 +17093,18 @@ class Sniegas:
                     gylis = (t, virsai)
                     self.piesti_senius(i_langa, visas, lange, tik=tik, gylis=gylis)
                     self.piesti_gumulus(i_langa, visas, senio=True, lange=lange, gylis=gylis)
-                    self.piesti_bumbulus_kadre(i_langa, visas, lange, tik=tik, gylis=gylis)
+                    self.piesti_zaisliukus_kadre(i_langa, visas, lange, tik=tik, gylis=gylis)
                     self.piesti_pustomas(i_langa, visas, lange, gylis=gylis)
                     self.piesti_valytuvus(i_langa, visas, lange, tik=tik, gylis=gylis)
                 continue
             self.piesti_senius(i_langa, visas, lange)
             self.piesti_gumulus(i_langa, visas, senio=True, lange=lange)
-            self.piesti_bumbulus_kadre(i_langa, visas, lange)
+            self.piesti_zaisliukus_kadre(i_langa, visas, lange)
             self.piesti_pustomas(i_langa, visas, lange)
             self.piesti_valytuvus(i_langa, visas, lange)
         self.piesti_blizgesius(i_langa, visas, snaigiu=False)  # 14.4: paviršių – už žiburėlių ir artimų snaigių
         self.piesti_ziburelius(i_langa, visas)  # skraido – priekyje (šviečia)
-        # pele pačiuptas senis – priekyje visų (kitaip jį uždengdavo sniego valytuvai, bumbuliukai ir šalia jų
+        # pele pačiuptas senis – priekyje visų (kitaip jį uždengdavo sniego valytuvai, žaisliukai ir šalia jų
         # uždedamos eglės)
         self.piesti_senius(i_langa, visas, pagauti=True)
 
@@ -16468,7 +17113,7 @@ class Sniegas:
             self.piesti_snaiges(i_langa, visas, toli=False)
         self.piesti_blizgesius(i_langa, visas, snaigiu=True)
         # 3a) girliandos kabo ant ekrano krašto – arčiausiai žiūrinčiojo, todėl ant viršaus visko (ir
-        #     bumbuliukų, senių, sniego valytuvų bei artimų snaigių)
+        #     žaisliukų, senių, sniego valytuvų bei artimų snaigių)
         self.uzdengti_girliandomis(i_langa, visas)
         # 3b) glotnios snaigės – atskirame pusskaidriame lange: 14.15 – piešiamos po perdangos kopijavimo į ekraną
         #     (žemiau, 4), kad abu langai keistųsi tame pačiame kadre (anksčiau glotnios kartais atsilikdavo 1 kadru)
@@ -16489,9 +17134,9 @@ class Sniegas:
                 s_ = ribos(*e["ribos"])
                 if s_:
                     i_langa.append(s_)
-            # žemės sniegas (su ant jo gulinčiais bumbuliukais) – siauros juostos, kopijuoti pigu
+            # žemės sniegas (su ant jo gulinčiais žaisliukais) – siauros juostos, kopijuoti pigu
             S = STULPELIS
-            virsus = int(self.n["max_aukstis"] * self.k * 1.05) + max((b["W"] for b in self.bumbulai), default=0) + 4
+            virsus = int(self.n["max_aukstis"] * self.k * 1.05) + max((b["W"] for b in self.zaisliukai), default=0) + 4
             for c1, c2, pagrindas in self.zemes_ruozai:
                 s_ = ribos(c1 * S - S, pagrindas - virsus, c2 * S + S, pagrindas + 2)
                 if s_:
@@ -16506,7 +17151,7 @@ class Sniegas:
         plotas = 0
         if not visas:
             # Smulkių stačiakampių kopijavimas pigesnis už viso ekrano (dešimtys MB per kadrą). Bet jei
-            # pasikeitė daugiau nei pusė ekrano (pvz. fejerverkų finalas), vienas kopijavimas – pigiau.
+            # pasikeitė daugiau nei pusė ekrano (pvz. pilnas perpiešimas), vienas kopijavimas – pigiau.
             for l, t, r, b in i_langa:
                 plotas += (r - l) * (b - t)
             visas = plotas > self.vw * self.vh // 2
@@ -16530,6 +17175,9 @@ class Sniegas:
                 visas = plotas > self.vw * self.vh // 2
             elif rezimas == "pilnas":
                 visas = True
+        if self.__dict__.get("juostos_iskirptos") or self.__dict__.get("_juostos_dabar"):
+            if self.juostos_uzuolaida() and not visas:  # 14.69: prieš apskaitą – d_pilni ir bandymas tikslūs
+                visas, self.bandymas = True, False  # juosta pajudėjo – atsidengusi vieta nupiešiama iš naujo
         if visas:
             self.d_pilni += 1
         else:
@@ -16541,6 +17189,7 @@ class Sniegas:
             return
         pavyko = True
         try:
+            self.juostos_kirpimas_dc(wdc)  # be užuolaidos – iškart grįžta
             if visas:
                 pavyko = bool(BitBlt(wdc, 0, 0, self.vw, self.vh, fdc, 0, 0, SRCCOPY))
             else:
@@ -16597,7 +17246,10 @@ class Sniegas:
         pilnas = False
         if self.n["slepti_pilname_ekrane"]:
             fg = user32.GetForegroundWindow()
-            if fg and fg != self.perdangos_hwnd and not user32.IsZoomed(fg) \
+            f_ = self.__dict__.get("nakties_fonas")
+            # 14.47: savas nakties fonas (per visą ekraną) – ne „pilno ekrano programa“: spustelėjus jį tapdavo
+            # aktyviu langu, programa pristabdydavo ir paslėpdavo foną, tada vėl rodydavo – fonas mirgėdavo
+            if fg and fg != self.perdangos_hwnd and not (f_ is not None and f_.savas(fg)) and not user32.IsZoomed(fg) \
                     and lango_klase(fg) not in ISIMTOS_KLASES:
                 r = wintypes.RECT()
                 mi = MONITORINFO()
@@ -16632,8 +17284,11 @@ class Sniegas:
         t0 = time.perf_counter()
         # tik patys pagrindiniai langai – ne žymeklis, ne mygtukai ar vaizdo grotuvai jų viduje (jie juda nuolat)
         # sniego senių pagavimo langeliai juda kone kas kadrą – tai ne kitų langų judėjimas
+        f_ = self.__dict__.get("nakties_fonas")
+        if f_ is not None and f_.savas(hwnd):  # 14.37: savas nakties fonas (14.49: ir senasis perėjimo metu)
+            return
         if objektas == 0 and vaikas == 0 and hwnd and not self.langai_judejo and hwnd not in self.senio_hwnd \
-                and hwnd not in Patarimas.hwnds:
+                and hwnd not in Patarimas.hwnds and not self._ar_juosta(hwnd):  # 14.66: juosta – be langų sniego
             try:
                 if user32.GetAncestor(hwnd, GA_ROOT) == hwnd:
                     self.langai_judejo = True
@@ -16660,7 +17315,10 @@ class Sniegas:
                 and (objektas == 0 or ivykis in (EVENT_SYSTEM_MENUPOPUPSTART, EVENT_SYSTEM_FOREGROUND)) \
                 and hwnd not in self.senio_hwnd and hwnd not in Patarimas.hwnds:
             try:
-                self.po_iskylancio(hwnd)
+                if objektas == 0 and self._ar_juosta(hwnd):  # 14.58: užduočių juosta pasirodė – iškerpama
+                    self.juostos_iskirpimas()
+                else:
+                    self.po_iskylancio(hwnd)
             except Exception as e_:
                 self.kabliuko_klaida("_lango_ivykis", e_)  # 13.28: ne tyliai
         elif ivykis == EVENT_OBJECT_LOCATIONCHANGE and objektas == 0 and hwnd and hwnd not in self.senio_hwnd \
@@ -16675,7 +17333,9 @@ class Sniegas:
                     if len(klases) > 2000:
                         klases.clear()
                     klase = klases[hwnd] = lango_klase(hwnd)
-                if klase in ISKYLANTYS_LANGAI:
+                if klase in UZDUOCIU_JUOSTOS:  # 14.58: automatiškai slepiama juosta iškyla – iškart iškerpama
+                    self.juostos_iskirpimas()
+                elif klase in ISKYLANTYS_LANGAI:
                     if hwnd == self.__dict__.get("nuleista_po"):
                         sh = lango_staciakampis(hwnd)
                         if not sh or sh[2] - sh[0] < 2 or sh[3] - sh[1] < 2:  # patarimas „paslėptas“ – sutrauktas
@@ -16684,6 +17344,18 @@ class Sniegas:
                         self.po_iskylancio(hwnd)
             except Exception as e_:
                 self.kabliuko_klaida("_lango_ivykis", e_)  # 13.28: ne tyliai
+        if f_ is not None and f_.rodomas and hwnd and objektas == 0 and (ivykis == EVENT_SYSTEM_FOREGROUND or (
+                ivykis in (EVENT_OBJECT_SHOW, EVENT_OBJECT_LOCATIONCHANGE) and self._ar_juosta(hwnd))):
+            try:  # 14.64: pasikeitus aktyviam langui ar juostai – fonas iškart į vietą (ne po ≤0,4 s)
+                f_.apacioje()
+            except Exception as e_:
+                self.kabliuko_klaida("_lango_ivykis", e_)
+        if ZURNALAS.ijungtas and hwnd and objektas == 0 and (ivykis == EVENT_SYSTEM_FOREGROUND or (
+                ivykis in (EVENT_OBJECT_SHOW, EVENT_OBJECT_HIDE, EVENT_OBJECT_LOCATIONCHANGE) and self._ar_juosta(hwnd))):
+            try:
+                self.juostos_diagnostika("aktyvus langas" if ivykis == EVENT_SYSTEM_FOREGROUND else "juostos įvykis")
+            except Exception as e_:
+                self.kabliuko_klaida("_lango_ivykis", e_)
         self._ivykiai_n += 1
         self._ivykiai_ms += (time.perf_counter() - t0) * 1000
 
@@ -16716,6 +17388,10 @@ class Sniegas:
             if self.rodoma and self.topmost_skaitliklis >= 5:
                 self.topmost_skaitliklis = 0
                 self.kelti_perdanga()
+            if self.rodoma:
+                self.juostos_iskirpimas()  # 14.59: kas 0,4 s (ir juostai judant – _lango_ivykis)
+            if ZURNALAS.ijungtas:
+                self.juostos_diagnostika("tikrinimas")
         except Exception as e:
             self.klaida(e)
         self.root.after(400, self.atnaujinti_langus)
@@ -16736,7 +17412,8 @@ class Sniegas:
         while h and n < 3000:  # Z tvarka gali keistis einant – be ribos GetWindow gali sukti ratu (MSDN)
             n += 1
             if user32.IsWindowVisible(h) and h not in self.senio_hwnd and nekelti.get(h, 0) < 3 \
-                    and not GetWindowLong(h, GWL_EXSTYLE) & WS_EX_TRANSPARENT and not paslepta_dwm(h):
+                    and not GetWindowLong(h, GWL_EXSTYLE) & WS_EX_TRANSPARENT and not paslepta_dwm(h) \
+                    and lango_klase(h) not in UZDUOCIU_JUOSTOS:  # 14.57: užduočių juosta lieka virš perdangos
                 user32.GetWindowThreadProcessId(h, ctypes.byref(pid))
                 st = lango_staciakampis(h) if pid.value != os.getpid() else None
                 if st and st[2] - st[0] > 2 and st[3] - st[1] > 2 and st[0] < self.vx + self.vw and \
@@ -16875,7 +17552,7 @@ class Sniegas:
                     if lango_klase(h) in PAKELIAMI_PATARIMAI:
                         # 13.84: užduočių juostos patarimas („DxO PhotoLab 10“) z tvarkoje – po atvertu „File
                         # Explorer“ langu (13.63: to paties explorer proceso langas skaitosi), nors ekrane rodomas virš
-                        # visko: perdanga jo nedengia tik jį pakėlus (anksčiau – nieko nedaryta, bumbuliukai ant jo)
+                        # visko: perdanga jo nedengia tik jį pakėlus (anksčiau – nieko nedaryta, žaisliukai ant jo)
                         self.pakelti_patarima(h, sh)
                         return
                     try:
@@ -16954,6 +17631,162 @@ class Sniegas:
                 ZURNALAS.rasyti("iškylantis langas užsidarė – perdanga vėl „visada viršuje“")
             except Exception:
                 pass
+
+    def uzduociu_juostos(self):
+        """Matomos užduočių juostos (UZDUOCIU_JUOSTOS) – ir automatiškai paslėptos (už ekrano krašto)."""
+        juostos = []
+        for klase in UZDUOCIU_JUOSTOS:
+            h, n = user32.FindWindowExW(None, None, klase, None), 0
+            while h and n < 16:
+                if user32.IsWindowVisible(h):
+                    juostos.append(h)
+                h, n = user32.FindWindowExW(None, h, klase, None), n + 1
+        return juostos
+
+    def juostos_iskirpimas(self):
+        """14.59: iškilusios automatiškai slepiamos užduočių juostos vieta iškerpama iš perdangos ir glotnių snaigių
+        lango (14.66: ne SetWindowRgn, o užuolaida – juostos_uzuolaida / juostos_kirpimas_dc / juostos_kliutys) –
+        eglės ir sniegas jos nebeuždengia, senių pagavimo langeliai nustumiami šalin.
+        Z tvarka nepadėjo: paslėpta juosta ne „visada viršuje“ (ex 0x80), o pakelti jos Windows neleidžia (14.58 kėlė
+        kas 0,4 s – be poveikio). Įprasta (neslepiama) juosta nekerpama: ji ne darbo srityje (sniegas – virš jos)."""
+        ph = self.__dict__.get("perdangos_hwnd")
+        if not ph or not self.rodoma:
+            return
+        vx, vy, vw, vh = self.vx, self.vy, self.vw, self.vh
+        monitoriai = self.__dict__.get("monitoriai") or ()
+        darbo = [m[1] for m in monitoriai]
+        kirpti, juostos_ = [], []
+        for j in self.uzduociu_juostos():
+            st = lango_staciakampis(j)
+            if not st or paslepta_dwm(j):
+                continue
+            l, t, r, b = max(st[0], vx), max(st[1], vy), min(st[2], vx + vw), min(st[3], vy + vh)
+            if r - l <= 4 or b - t <= 4:  # paslėpta – už ekrano krašto liko 1–2 px
+                continue
+            # 14.60: iš karto VISA juostos vieta (juosta pastumta į monitoriaus vidų), ne jos matoma dalis – kitaip
+            # kylant iškirpimas keisdavosi kas žingsnį (34 kartai per minutę): pusnis nyko gabalais, o permatoma
+            # juosta keitė spalvą (už jos tai sniegas, tai fonas)
+            for m in monitoriai:
+                ml, mt, mr, mb = m[0]
+                if min(r, mr) - max(l, ml) > 4 and min(b, mb) - max(t, mt) > 4:
+                    dx = (mr - st[2] if st[2] > mr else 0) + (ml - st[0] if st[0] < ml else 0)
+                    dy = (mb - st[3] if st[3] > mb else 0) + (mt - st[1] if st[1] < mt else 0)
+                    l, t = max(st[0] + dx, ml), max(st[1] + dy, mt)
+                    r, b = min(st[2] + dx, mr), min(st[3] + dy, mb)
+                    break
+            if not any(min(r, d[2]) - max(l, d[0]) > 4 and min(b, d[3]) - max(t, d[1]) > 4 for d in darbo):
+                continue  # įprasta juosta – ne darbo srityje
+            kirpti.append((l, t, r, b))
+            juostos_.append((j, (l, t, r, b)))
+        kirpti.sort()
+        juostos_.sort(key=lambda j_: j_[1])  # 14.72: pagal vietą, ne z tvarką (spustelėjus kitą juostą raktas nesikeičia)
+        # 14.64: nakties fonas nekerpamas (ULW langui SetWindowRgn nepatikimas) – jis laikomas po juosta (apacioje)
+        # 14.66: jokio SetWindowRgn (pakeitus sritį DWM perstatydavo langą: juostos animacija trūkčiojo, o juostai
+        # pasislepiant perdanga ~1 kadrą būdavo tuščia). Perdanga į ekraną kopijuojama be juostos vietos
+        # (juostos_kirpimas_dc), glotnios snaigės ten išvalomos buferyje (alfa_kliutys) – „užuolaida“ kas kadrą seka
+        # tikrąją juostos padėtį (juostos_uzuolaida)
+        # 14.69: rakte – ir juostų HWND (persikrovus explorer.exe juosta nauja, o vieta ta pati)
+        raktas = (tuple(juostos_), vx, vy, vw, vh)
+        if raktas == self.__dict__.get("_juostos_raktas"):
+            return
+        self._juostos_raktas = raktas
+        self.juostos_iskirptos = kirpti  # visa juostos vieta (senių langeliai ten nustumiami)
+        self._juostos_hwnd = juostos_
+        self.d_juosta = self.__dict__.get("d_juosta", 0) + 1
+        if ZURNALAS.ijungtas:
+            k = self._juostos_irasai = self.__dict__.get("_juostos_irasai", 0) + 1
+            if k <= 6 or k in (20, 100, 1000):
+                ZURNALAS.rasyti("užduočių juosta " + (("iškilo – iškirpta " + ", ".join(
+                    f"({l}, {t})–({r}, {b})" for l, t, r, b in kirpti)) if kirpti else "pasislėpė – iškirpimas nuimtas")
+                    + f" (kartas {k})")
+
+    def juostos_uzuolaida(self):
+        """14.66: kas kadrą – kiek iškilusios juostos dabar matosi (jos vietos ir tikrojo stačiakampio sankirta):
+        eglės ir sniegas nyksta ir grįžta kartu su juostos judėjimu, ne iškart visi 48 px. True – jei pasikeitė."""
+        vx, vy = self.vx, self.vy
+        dabar = []
+        for j, (l, t, r, b) in self.__dict__.get("_juostos_hwnd") or ():
+            if not self.__dict__.get("juostos_iskirptos"):
+                break
+            st = lango_staciakampis(j)
+            if st:
+                l, t, r, b = max(l, st[0]), max(t, st[1]), min(r, st[2]), min(b, st[3])
+                if r > l and b > t:
+                    dabar.append((l - vx, t - vy, r - vx, b - vy))  # perdangos (buferio) koordinatės
+        if dabar == self.__dict__.get("_juostos_dabar", []):
+            return False
+        self._juostos_dabar = dabar
+        self._juostos_valyti = bool(dabar)
+        return True
+
+    def juostos_kliutys(self):
+        """14.66: glotnioms snaigėms – juostos vieta išvaloma tiesiai buferyje (kaip kibirkštėlės kryželis, 2)."""
+        return [(*r_, 2) for r_ in self.__dict__.get("_juostos_dabar") or ()]
+
+    def juostos_kirpimas_dc(self, wdc, valyti=False):
+        """14.66: perdangos ekrano DC – juostos vieta (užuolaida) neliečiama (ExcludeClipRect); jai pasikeitus kartą
+        užpilama permatoma spalva (PERMATOMA). Atsidengusią vietą vėl nupiešia visas kadras (kvietėjas).
+        14.69: valyti=True – užpilama bet kuriuo atveju (WM_PAINT: Windows galėjo paviršių išvalyti juodai, o juosta
+        stovi vietoje – kitaip ant jos likdavo juoda dėmė iki kito jos pajudėjimo)."""
+        dabar = self.__dict__.get("_juostos_dabar")
+        if not dabar:
+            return
+        if valyti or self.__dict__.get("_juostos_valyti"):
+            self._juostos_valyti = False
+            br = self.__dict__.get("_permatomas_teptukas")
+            if not br:
+                br = self._permatomas_teptukas = gdi32.CreateSolidBrush(PERMATOMA_RGB)
+            for l, t, r, b in dabar:
+                user32.FillRect(wdc, ctypes.byref(wintypes.RECT(l, t, r, b)), br)
+        for l, t, r, b in dabar:
+            gdi32.ExcludeClipRect(wdc, l, t, r, b)
+
+    def juostos_diagnostika(self, kodel):
+        """14.62 (tik su diagnostika): nepaslėpta užduočių juosta trumpam (~0,3 s) virsdavo nakties fono spalva. Ar ją
+        uždengia fonas (fonas z tvarkoje virš juostos), ar ji pati pasislepia / tampa ne „visada viršuje“, ir koks
+        langas tada aktyvus – įrašoma kiekvienam būsenos pokyčiui (iki 300 eilučių)."""
+        if self.__dict__.get("_juostos_diag_n", 0) >= 300:
+            return
+        f_ = self.__dict__.get("nakties_fonas")
+        fonas = f_.hwnd if f_ is not None and f_.rodomas else None
+        fg = user32.GetForegroundWindow()
+        busena = []
+        for j in self.uzduociu_juostos() or [None]:
+            if j is None:
+                busena.append("juostos nėra (nematoma)")
+                continue
+            st = lango_staciakampis(j) or (0, 0, 0, 0)
+            ex = GetWindowLong(j, GWL_EXSTYLE)
+            virs = []  # savi langai virš juostos
+            w, n = user32.GetWindow(j, GW_HWNDPREV), 0
+            while w and n < 3000:
+                if fonas and w == fonas:
+                    virs.append("FONAS")
+                elif w == self.__dict__.get("perdangos_hwnd"):
+                    virs.append("perdanga")
+                w, n = user32.GetWindow(w, GW_HWNDPREV), n + 1
+            busena.append(f"{lango_klase(j)} ({st[0]}, {st[1]})–({st[2]}, {st[3]}) "
+                          f"{'visada viršuje' if ex & WS_EX_TOPMOST else 'NE visada viršuje'}, "
+                          f"slėpta dwm: {'taip' if paslepta_dwm(j) else 'ne'}, virš jos: {', '.join(virs) or '–'}")
+        if fg:
+            fst = lango_staciakampis(fg) or (0, 0, 0, 0)
+            busena.append(f"aktyvus „{lango_klase(fg)}“ ({fst[2] - fst[0]}×{fst[3] - fst[1]})")
+        tekstas = " | ".join(busena)
+        if tekstas == self.__dict__.get("_juostos_diag"):
+            return
+        self._juostos_diag = tekstas
+        self._juostos_diag_n = self.__dict__.get("_juostos_diag_n", 0) + 1
+        ZURNALAS.rasyti(f"JUOSTA ({kodel}): {tekstas}")
+
+    def _ar_juosta(self, hwnd):
+        """Ar langas – užduočių juosta (klasė – iš podėlio, kaip LOCATIONCHANGE šakoje)."""
+        klases = self.__dict__.setdefault("_klasiu_kesas", {})
+        klase = klases.get(hwnd)
+        if klase is None:
+            if len(klases) > 2000:
+                klases.clear()
+            klase = klases[hwnd] = lango_klase(hwnd)
+        return klase in UZDUOCIU_JUOSTOS
 
     def kelti_perdanga(self):
         """Kas 2 s: jei virš perdangos atsirado kitas langas – iškeliame. Jei tas pats langas lieka viršuje ir
@@ -17054,13 +17887,16 @@ class Sniegas:
             self.langu_sarasas = []
             user32.EnumWindows(self._enum_cb, 0)
             self.tikrinti_pilna_ekrana()
+            f_ = self.__dict__.get("nakties_fonas")
+            if f_ is not None:  # 14.37: langai pasikeitė – nakties fonas vėl iškart virš darbalaukio
+                f_.apacioje()
 
             S = STULPELIS
             maks_l = self.n["max_aukstis_languose"] * self.k
             kaupti = kaupia(self.n, "kaupti_languose") and not self.sniegas_isjungtas  # be snaigių – nuvalyta
             # langai sekami ir nekaupiant ant jų sniego, jei juose vaikšto seniai – kitaip išjungus kaupimąsi jie
-            # nukrisdavo nuo langų (sniegas ant jų tada tiesiog nesikaupia: be segs). Valytuvai ir bumbuliukai ant
-            # langų – tik kai ten kaupiasi ir sninga (valyt_languose, bumbulai_ant_langu), todėl dėl jų nesekama (13.20)
+            # nukrisdavo nuo langų (sniegas ant jų tada tiesiog nesikaupia: be segs). Valytuvai ir žaisliukai ant
+            # langų – tik kai ten kaupiasi ir sninga (valyt_languose, zaisliukai_ant_langu), todėl dėl jų nesekama (13.20)
             sekti = kaupti or self.n["sniego_senis"]
             uzdengia = []
             nauji = {}
@@ -17171,6 +18007,7 @@ class Sniegas:
         self.d_pilni = 0
         self.d_plotas = 0
         self.d_topmost = 0
+        self.d_juosta = 0
         self.d_dwm_n = self.d_dwm_praleista = 0
         self.d_trynimai0 = getattr(self, "windows_trynimai", 0)
         self.d_klaidos = getattr(self, "d_klaidos", 0)
@@ -17250,6 +18087,7 @@ class Sniegas:
                    f"daliniai {self.d_plotas / trukme / 1e6:.2f} Mpx/s",
                    f"Windows trynė {self.windows_trynimai - self.d_trynimai0}",
                    f"iškelta į viršų {self.d_topmost}",
+                   f"užduočių juostos iškirpimai {self.__dict__.get('d_juosta', 0)}",
                    f"DWM nesukomponavo {self.d_dwm_praleista} iš {self.d_dwm_n} kadrų "
                    f"({100 * self.d_dwm_praleista / max(1, self.d_dwm_n):.1f} %)"]
             if proc and self.diag_proc:
@@ -17263,8 +18101,6 @@ class Sniegas:
             eil.append("dalelių " + ", ".join(f"{v} {n_}" + (" (LUBOS)" if r_ and n_ >= r_ else "") for v, n_, r_ in dal))
             if self.__dict__.get("alfa") is not None and (self.alfa.veikia or self.alfa.klaida):
                 eil.append(self.alfa.suvestine())
-            if self.fj.aktyvus:
-                eil.append("vyksta fejerverkai")
             if self.d_klaidos:
                 naujos = self.d_klaidos - self.__dict__.get("diag_klaidos0", 0)
                 eil.append(f"klaidų iš viso {self.d_klaidos}" + (f" (naujų {naujos})" if naujos else ""))
@@ -17362,12 +18198,12 @@ class Sniegas:
             ZURNALAS.rasyti(eil)
 
     def sargu_zingsnis(self, dt):
-        """Kas kadrą (tik su diagnostika): ar seniai, sniego valytuvai ir bumbuliukai elgiasi tvarkingai."""
+        """Kas kadrą (tik su diagnostika): ar seniai, sniego valytuvai ir žaisliukai elgiasi tvarkingai."""
         t = self.sargu_laikas = self.__dict__.get("sargu_laikas", 0.0) + dt
         vw, vh = self.vw, self.vh
         objektai = [("senis", i, o) for i, o in enumerate(getattr(self, "seniai", ()))] + \
                    [("valytuvas", i, o) for i, o in enumerate(getattr(self, "valytuvai", ()))] + \
-                   [("bumbuliukas", i, o) for i, o in enumerate(getattr(self, "bumbulai", ()))]
+                   [("žaisliukas", i, o) for i, o in enumerate(getattr(self, "zaisliukai", ()))]
         for rusis_o, i, o in objektai:
             kas = f"{rusis_o} #{i + 1}"
             sg = o.setdefault("_sarg", {})
@@ -17377,10 +18213,10 @@ class Sniegas:
             if (x is not None and not math.isfinite(x)) or (y is not None and not math.isfinite(y)):
                 self.sargo_pranesimas(o, "nan", kas, "neskaitinė koordinatė (nan / inf)")
                 continue
-            if rusis_o != "bumbuliukas":
+            if rusis_o != "žaisliukas":
                 krenta = b == "krenta"
                 naujas = krenta and not sg.get("krito")
-            else:  # bumbuliukas ore būna ir šokteldamas (~0,5 s, be kritimo) – kritimas tik nusileidus žemiau
+            else:  # žaisliukas ore būna ir šokteldamas (~0,5 s, be kritimo) – kritimas tik nusileidus žemiau
                 krenta = bool(o.get("ore")) and b == "rieda"  # pradingęs (už ekrano) ir vėl atsiradęs – ne kritimas
                 if krenta and not sg.get("krito"):
                     # iškritęs iš dangaus (pradeti_atsiradima, „nukrenta“) – tik ką prasidėjęs
@@ -17390,10 +18226,10 @@ class Sniegas:
                 # 13.30: ne mažiau už pusnies aukštį – nuo keteros į daubą nušokęs (iki ~40 px) nėra kritimas
             # 1. krenta vis į tą pačią vietą: ≥ 3 kartus per minutę, ≤ 60 px vienas nuo kito. Prie kiekvieno – kaip
             # pradėjo kristi (iškrito iš dangaus, nukrito nuo paviršiaus, nušoko ar numestas) ir nuo ko
-            if naujas and rusis_o != "bumbuliukas" and sg.get("pries") == "kabo":
+            if naujas and rusis_o != "žaisliukas" and sg.get("pries") == "kabo":
                 naujas = False  # pele paleistas (ar numestas) – ne programos klaida
             if naujas:
-                if rusis_o == "bumbuliukas":
+                if rusis_o == "žaisliukas":
                     kaip = "iškrito" if sg.get("ore_is_dangaus") else "nukrito"
                 elif o.get("vy", 0) < 0:
                     kaip = "nušoko / numestas"
@@ -17406,7 +18242,7 @@ class Sniegas:
                 salia = [k_ for k_ in kr if abs(k_[1] - kr[-1][1]) <= 60 * self.k]  # toje pačioje vietoje (±60 px)
                 # klaida – jei per minutę ≥ 3 kartus prarado atramą („nukrito“) ar per 10 s ≥ 3 kartus nukrito ar nušoko
                 # (ciklas); iškritimai iš dangaus ir pavieniai šuoliai – įprasti (ypač po „Išdėlioti iš naujo“)
-                nukr = [k_ for k_ in salia if k_[2].startswith(("nukrito", "nušoko"))] if rusis_o == "bumbuliukas" \
+                nukr = [k_ for k_ in salia if k_[2].startswith(("nukrito", "nušoko"))] if rusis_o == "žaisliukas" \
                     else [k_ for k_ in salia if k_[2].startswith("nukrito")]
                 # iškritimų iš dangaus čia nėra: spaudant „Išdėlioti iš naujo“ kas 2 s jie natūraliai būna dažni
                 greiti = [k_ for k_ in salia if t - k_[0] < 10 and k_[2] != "iškrito"]
@@ -17415,7 +18251,7 @@ class Sniegas:
                     self.sargo_pranesimas(o, "kritimai", kas, f"{len(rodyti)} kartus krito į tą pačią vietą: "
                                           + "; ".join(f"prieš {t - tt:.0f} s x {xx:.0f} – {kp}" for tt, xx, kp in rodyti[-3:]))
             sg["krito"] = krenta
-            if rusis_o != "bumbuliukas" and not krenta:
+            if rusis_o != "žaisliukas" and not krenta:
                 sg["pries"] = b
                 pav_, st_ = o.get("pav"), o.get("st")
                 if pav_:  # paskutinis paviršius – kad kritimą būtų galima susieti su langu
@@ -17433,8 +18269,8 @@ class Sniegas:
             sg["uz_nuo"] = (sg.get("uz_nuo") or t) if uz else None
             if uz and t - sg["uz_nuo"] > 20:
                 self.sargo_pranesimas(o, "uz_ekrano", kas, f"už ekrano jau {t - sg['uz_nuo']:.0f} s")
-            # 4. bumbuliukas „rieda“, bet neturi vietos (y – None)
-            if rusis_o == "bumbuliukas":
+            # 4. žaisliukas „rieda“, bet neturi vietos (y – None)
+            if rusis_o == "žaisliukas":
                 nera_y = b == "rieda" and y is None
                 sg["be_y_nuo"] = (sg.get("be_y_nuo") or t) if nera_y else None
                 if nera_y and t - sg["be_y_nuo"] > 3:
@@ -17509,9 +18345,9 @@ class Sniegas:
 
     def nasumo_etapai(self):
         """(pavadinimas, nustatymų pakeitimai arba None – programa paslėpta, kopijavimo režimas)."""
-        baze = dict(snaiges=True, egles=False, girliandos=False, bumbulai=False, sniego_senis=False,
-                    valytuvai=False, fejerverkai=False, snaiges_glotnios=False, fps=60)
-        visi = dict(baze, egles=True, girliandos=True, bumbulai=True, sniego_senis=True, valytuvai=True,
+        baze = dict(snaiges=True, egles=False, girliandos=False, zaisliukai=False, sniego_senis=False,
+                    valytuvai=False, snaiges_glotnios=False, fps=60)
+        visi = dict(baze, egles=True, girliandos=True, zaisliukai=True, sniego_senis=True, valytuvai=True,
                     snaiges_glotnios=True)
         return [(T("Programa paslėpta (bazė)"), None, None),
                 (T("Jūsų nustatymai"), {}, None),
@@ -17522,10 +18358,10 @@ class Sniegas:
                 (T("+ glotnios snaigės"), dict(baze, snaiges_glotnios=True), None),
                 (T("+ eglės"), dict(baze, egles=True), None),
                 (T("+ girliandos"), dict(baze, girliandos=True), None),
-                (T("+ bumbuliukai"), dict(baze, bumbulai=True), None),
+                (T("+ žaisliukai"), dict(baze, zaisliukai=True), None),
                 (T("+ sniego seniai"), dict(baze, sniego_senis=True), None),
                 (T("+ sniego valytuvai"), dict(baze, valytuvai=True), None),
-                (T("Viskas (be fejerverkų), glotnios"), visi, None),
+                (T("Viskas, glotnios"), visi, None),
                 # bazė ir pabaigoje: pradžioje vaizdo plokštė dar būna neatvėsusi po darbo su langais (matuota RTX 4070:
                 # 10,5 W pradžioje, o rodant sniegą 30 k/s – 8,2 W) – galios palyginimas imamas su mažesniąja
                 (T("Programa paslėpta (bazė, pabaigoje)"), None, None)]
@@ -17642,7 +18478,7 @@ class Sniegas:
         nauji.update(pakeitimai or {})
         # Kiekvienas etapas – iš tos pačios pradžios: sniegas – kaip po ilgo darbo (pusnys, kelias ir langai pilni;
         # kitaip vėlesni etapai būdavo brangesni – pusnys augo per visą testą, o nuvalius daiktai atrodė pigesni nei
-        # iš tikrųjų), atsitiktinumas – tas pats (bumbuliukų, senių, snaigių vietos kaskart vienodos)
+        # iš tikrųjų), atsitiktinumas – tas pats (žaisliukų, senių, snaigių vietos kaskart vienodos)
         random.seed(1000 + i)
         self.vaikai_isnyksta()  # žiburėliai – kiekviename etape iš naujo (ne perėję iš ankstesnio)
         for z in self.ziburelai:
@@ -17910,10 +18746,6 @@ class Sniegas:
             self.busena.configure(text=tekstas)
         except Exception as e_:
             self.busenos_klaida("būsenos eilutė", e_)
-        try:
-            self.atnaujinti_fejerverku_valdiklius()
-        except Exception as e_:
-            self.busenos_klaida("fejerverkų valdikliai", e_)
         self.kadru_skaitliklis = 0
         self.darbo_ms = 0.0
         self.b_fizika = self.b_buferis = self.b_ekranas = 0.0
@@ -18163,7 +18995,7 @@ class Sniegas:
         virsus = self.slinkties_vidus = ttk.Frame(c, padding=8)
         c.create_window(0, 0, window=virsus, anchor="nw")
         # Išdėstymas: kairėje – sniegas ir oras (snaigės; „Sniegas“ (kaupimasis), sniego valytuvai, vėjas, „Kita“), tada
-        # vertikali skirtukė, dešinėje – puošmenos (eglutės, bumbuliukai; sniego senis, girliandos, fejerverkai). Grupės skiriasi ir fonu (SKILCIU_SPALVOS).
+        # vertikali skirtukė, dešinėje – puošmenos (eglutės, žaisliukai; sniego senis, girliandos). Grupės skiriasi ir fonu (SKILCIU_SPALVOS).
         stulpeliai = [ttk.Frame(virsus) for _ in range(4)]
         for i, s in enumerate(stulpeliai):
             s.grid(row=0, column=i + (i >= 2), sticky="n", padx=(0 if i in (0, 2) else 8, 0))
@@ -18196,8 +19028,8 @@ class Sniegas:
         g.pack(fill="x")
         self.kurti_vejo_skilti(g)
 
-        g = ttk.LabelFrame(stulpeliai[1], text=T("Kita"), padding=6)
-        g.pack(fill="x")
+        # 14.88: „Kita“ – ketvirtame stulpelyje po „Girliandomis“ (sukuriama čia, supakuojama po jų – žemiau)
+        g = kita = ttk.LabelFrame(stulpeliai[3], text=T("Kita"), padding=6)
         # Tik 30, 60 arba 120 (išplėstose ribose – ir 15, 240): kadrai sinchronizuojami su ekrano atnaujinimu (60 Hz ekrane – kas antrą arba
         # kiekvieną; 120 Hz – kas 4, 2 ar kiekvieną); kitos reikšmės vis tiek būtų suapvalintos iki vienos iš šių.
         ttk.Label(g, text=T("Kadrų per sekundę")).grid(row=0, column=0, sticky="w", padx=4, pady=1)
@@ -18244,9 +19076,44 @@ class Sniegas:
         zenklas.pack(side="left", padx=(2, 0))
         for w in (cb, zenklas):
             Patarimas(w, T("Leidžia nustatyti daug didesnius kiekius ir dydžius. Kompiuteris gali pradėti strigti."))
-        ttk.Label(g, text=T("Nustatymai")).grid(row=5, column=0, sticky="w", padx=4, pady=(2, 0))
+        # 14.39: nakties fonas – po „Išplėstos ribos“, su tokiu pat oranžiniu šauktuku ir fono pasirinkimu
+        fono_remas = ttk.Frame(g)
+        fono_remas.grid(row=5, column=0, columnspan=2, sticky="w", padx=4, pady=2)
+        v = tk.BooleanVar(value=self.n["nakties_fonas"])
+        self.kint["nakties_fonas"] = v
+        cb = self.valdikliai["nakties_fonas"] = ttk.Checkbutton(fono_remas, text=T("Nakties fonas"), variable=v,
+                                                                command=lambda: self.pakeista("nakties_fonas"))
+        cb.pack(side="left")
+        self.patarimas_nustatymui(cb, "nakties_fonas")
+        zenklas = ttk.Label(fono_remas, text="!", foreground=ISPEJIMO_SPALVA, font=("Segoe UI", 10, "bold"))
+        zenklas.pack(side="left", padx=(2, 8))
+        Patarimas(zenklas, T("Įjungtas fonas uždengia visą darbalaukį ir jo piktogramas – matosi tik langai ir sniegas. "
+                             "Išjungti jį galima čia arba sistemos dėklo meniu (dešiniu pelės klavišu ant piktogramos "
+                             "prie laikrodžio)."))
+        tv = tk.StringVar(value=self.n["nakties_fono_tipas"])
+        self.kint["nakties_fono_tipas"] = tv
+        fkb = self.nakties_fono_kb = ttk.Combobox(fono_remas, values=[T(t) for t in NAKTIES_FONU_TEKSTAI],
+                                                  state="readonly", width=20)
+        fkb.set(T(NAKTIES_FONU_TEKSTAI[NAKTIES_FONU_RAKTAI.index(self.n["nakties_fono_tipas"])]))
+        fkb.pack(side="left")
+        self.valdikliai["nakties_fono_tipas"] = fkb
+        self.patarimas_nustatymui(fkb, "nakties_fono_tipas")
+
+        def fono_tipas(_):
+            if fkb.current() < 0:
+                return
+            tipas = NAKTIES_FONU_RAKTAI[fkb.current()]
+            if tipas == self.n["nakties_fono_tipas"] and self.__dict__.get("fono_kaita"):
+                self.fono_kaita_is_naujo()  # 14.41: vėl pasirinktas tas pats – kaita grąžinama prie jo
+                self.taikyti_nakties_fona_fone()
+                return
+            tv.set(tipas)
+            self.pakeista("nakties_fono_tipas")
+        fkb.bind("<<ComboboxSelected>>", fono_tipas)
+        self.slankiklis(g, "nakties_fono_keitimas", "Keisti fonus kas, min", 6)  # 14.40
+        ttk.Label(g, text=T("Nustatymai")).grid(row=7, column=0, sticky="w", padx=4, pady=(2, 0))
         bylos = ttk.Frame(g)
-        bylos.grid(row=5, column=1, sticky="e", padx=4, pady=(2, 0))
+        bylos.grid(row=7, column=1, sticky="e", padx=4, pady=(2, 0))
         b = ttk.Button(bylos, text=T("Eksportuoti…"), command=self.eksportuoti_nustatymus)
         b.pack(side="left", padx=(0, 4))
         Patarimas(b, T("Įrašyti visus nustatymus į rinkmeną (pvz., norint perkelti į kitą kompiuterį)."))
@@ -18254,21 +19121,22 @@ class Sniegas:
         b.pack(side="left")
         Patarimas(b, T("Įkelti nustatymus iš rinkmenos. Kalba lieka dabartinė; rinkmenoje nesantys nustatymai – numatytieji."))
         # 13.89: valytuvams persikėlus į kairę, puošmenos perskirstytos, kad stulpeliai būtų panašaus aukščio
-        # (anksčiau po fejerverkais likdavo didelis tuščias plotas)
         self.kurti_egliu_skilti(stulpeliai[2])
-        self.kurti_bumbulu_skilti(stulpeliai[2])
+        self.kurti_zaisliuku_skilti(stulpeliai[2])
         self.kurti_senio_skilti(stulpeliai[3])
         self.kurti_girliandu_skilti(stulpeliai[3])
-        self.kurti_fejerverku_skilti(stulpeliai[3])
-        # tarpai tarp skilčių – vienodi, nepriklausomai nuo to, kuri skiltis stulpelyje kelinta
+        kita.pack(fill="x")
+        kita.lift()  # 14.92: Tab eilė – kaip ekrane (sukurta anksčiau, todėl fokusas ją aplankydavo pirmą)
+        # tarpai tarp skilčių – vienodi, nepriklausomai nuo to, kuri skiltis stulpelyje kelinta (pakavimo tvarka – ne
+        # kūrimo: „Kita“ sukurta anksčiau, bet stulpelyje paskutinė)
         for stulpelis in stulpeliai:
-            for j, w in enumerate(stulpelis.winfo_children()):
+            for j, w in enumerate(stulpelis.pack_slaves()):
                 w.pack_configure(pady=(8 if j else 0, 0))
         # Stulpeliai – vienodo aukščio: kiekvieno paskutinė skiltis ištempiama iki apačios (apačios sulygiuotos,
         # neliko tuščių pilkų plotų)
         for stulpelis in stulpeliai:
             stulpelis.grid_configure(sticky="ns")
-            stulpelis.winfo_children()[-1].pack_configure(fill="both", expand=True)
+            stulpelis.pack_slaves()[-1].pack_configure(fill="both", expand=True)
         # Mygtuko „Išjungti“ nėra: išjungiama lango X (pagal „Uždarymo mygtukas“) arba dėklo meniu „Išjungti“.
         self.atnaujinti_paruostukus()
 
@@ -18408,8 +19276,8 @@ class Sniegas:
                 stulpelis = g.master
                 return stulpelis.winfo_reqwidth() - (g.winfo_reqwidth() - g.grid_bbox()[2])
 
-            drobes = {"fejerverkai": self.fj_drobe, "egles": self.egliu_drobe,  # vėjo – pastovaus pločio
-                      "girliandos": self.girl_drobe, "bumbulai": self.bumbulu_drobe,
+            drobes = {"egles": self.egliu_drobe,  # vėjo – pastovaus pločio
+                      "girliandos": self.girl_drobe, "zaisliukai": self.zaisliuku_drobe,
                       "seniai": self.senio_drobe}
             nauji = {k: laisva(d) for k, d in drobes.items()}
             nauji = dict.fromkeys(nauji, max(nauji.values()))  # kitos – vienodo pločio (kaip plačiausia)
@@ -18510,8 +19378,7 @@ class Sniegas:
             except tk.TclError:
                 pass
         self.atnaujinti_egliu_valdiklius()
-        self.atnaujinti_bumbulu_valdiklius()
-        self.atnaujinti_fejerverku_valdiklius()
+        self.atnaujinti_zaisliuku_valdiklius()
         self.atnaujinti_senio_valdiklius()
         self.atnaujinti_ispejimus()  # 13.27: skilties varnelė (ir dėklo meniu) – oranžinis pavadinimas pagal ją
 
@@ -19052,7 +19919,7 @@ class Sniegas:
             else:
                 u = v = 0.0
                 vk = 0.6
-            f[4] += (vejas * z + u - f[4]) * min(1.0, dt * 2.5)
+            f[4] += (vejas * z + u - f[4]) * (1.0 - math.exp(-2.5 * dt))  # 14.81: kaip ekrane (14.77)
             f[0] = (x + (f[4] + (math.sin(t * 1.7 + f[3]) + 0.45 * math.sin(t * 4.03 + f[3] * 5.47)) * 3 * z * self.n["svyravimas"] / 95) * dt) % VEJO_PERZ_W
             f[1] = y + ((14 + 16 * z) + v * vk) * dt
             if f[1] > apacia:
@@ -19106,193 +19973,6 @@ class Sniegas:
         c.tag_raise("dinamine")
         c.tag_lower("statine")
 
-    def kurti_fejerverku_skilti(self, tevas):
-        g = self.skilties_remas(tevas, "Fejerverkai", "fejerverkai")
-        g.pack(fill="x")
-        self.fj_drobe = tk.Canvas(g, width=pp("fejerverkai"), height=PERZ_DIDELE[1], bg=DANGUS, highlightthickness=0)
-        self.animuoti_uzvedus(self.fj_drobe, "fejerverkai")
-        self.fj_drobe.grid(row=0, column=0, columnspan=2, pady=PERZ_TARPAS)
-        self.fj_pavadinimas = ""  # rūšies pavadinimas – peržiūros kampe (ne atskira eilutė)
-        self.slankiklis(g, "fejerverku_intervalas", "Kas kiek minučių", 3)
-        # 13.80: šalia laukelio – ir valandomis (60 min = 1 val.), kai minučių 60 ar daugiau
-        sb_ = self.valdikliai["fejerverku_intervalas"]
-        # 13.90: be kietos spalvos (ji perrašydavo stiliaus „disabled“ – išjungus fejerverkus užrašas nepapilkėdavo);
-        # plotis rezervuotas ilgiausiam tekstui – keičiantis intervalui stulpelis nebeplatėja
-        valandos = ttk.Label(sb_.master, text="", width=max(
-            len(minutes_valandomis(m)) for m in (60 * 23 + 59, 60 * 10 + 59, self.leistinos("fejerverku_intervalas")[1])))
-        valandos.pack(side="left", padx=(4, 0))
-
-        kint_ = self.kint["fejerverku_intervalas"]  # 13.91: savo nuoroda (perkuriant sąsają self.kint pakeičiamas)
-
-        def rodyti_valandas(*_):
-            try:
-                m = int(kint_.get())
-            except (ValueError, tk.TclError):
-                m = 0
-            try:
-                valandos.configure(text=minutes_valandomis(m) if m >= 60 else "")
-            except tk.TclError:  # užrašas jau sunaikintas
-                pass
-        kint_.trace_add("write", rodyti_valandas)
-        rodyti_valandas()
-        self.slankiklis(g, "fejerverku_trukme", "Trukmė, s", 4)
-        # Užrašas ir mygtukas – atskiroje eilutėje per abu stulpelius, užrašas pastovaus pločio (pagal ilgiausią
-        # galimą tekstą): anksčiau jis buvo slankiklių pavadinimų stulpelyje ir, keičiantis tekstui („Kitas šou…“ ↔
-        # „Didysis šou! Liko…“, net minutėms 10 → 9), keitė to stulpelio plotį – pajudėdavo laukeliai ir mygtukas
-        eil = ttk.Frame(g)
-        eil.grid(row=5, column=0, columnspan=2, sticky="we", padx=4, pady=(4, 0))
-        # Paleisti / sustabdyti – ikona antraštėje (▶ / ■), kaip kitų skilčių veiksmai
-        self.fj_mygtukas = self.skilties_ikona(g, "paleisti", lambda: T("Sustabdyti" if self.fj.aktyvus
-                                                                        else "Paleisti dabar"),
-                                               self.fejerverku_mygtukas, visada_aktyvus=True)
-        ilgiausias = max(len(T("Didysis šou! Liko {m}:{s}").format(m=59, s="59")),
-                         len(T("Kitas šou: {kada} (po {min} min)").format(
-                             kada="23:59", min=self.leistinos("fejerverku_intervalas")[1])))
-        self.fj_kitas = ttk.Label(eil, text="", width=ilgiausias + 1, anchor="w")
-        self.fj_kitas.pack(side="left")
-        # peržiūra: visos rūšys paeiliui, mažu masteliu
-        # vėjas – tas pats, kuris dabar pučia ekrane (peržiūros masteliu)
-        self.fj_perziura = Fejerverkai(0.38, 2, rnd=random.Random(7), vejas=lambda: (
-            self.vejas * 12 * 0.38 if isinstance(getattr(self, "vejas", None), float) else 0.0))
-        self.fj_piesimo_rnd = random.Random(3)  # piešimas atskira seka – tada sprogimo aukštį galima nuspėti tiksliai
-        self.fj_perziuros_nr = -1
-        self.fj_perziuros_laikas = 99.0
-        # kol pelė neužvesta – rodomas sustingęs pirmo fejerverko kadras
-        self.fejerverku_perziuros_zingsnis()
-        dt = VALYT_PERZ_MS / 1000  # 13.90: tas pats žingsnis kaip animacijoje ir fj_perziuros_aukstis (buvo 0,05)
-        for _ in range(int(1.7 / dt)):
-            self.fj_perziura.zingsnis(dt)
-        self.piesti_fejerverku_perziura()
-        self.atnaujinti_fejerverku_valdiklius()
-        self.root.after(VALYT_PERZ_MS, self.animuoti_fejerverku_perziura, self.sasajos_karta)
-
-    def zymeti_bumbulu_sou(self):
-        """Kol vyksta fejerverkų šou, bumbuliukai ekrane pasislepia (pradingsta) – peržiūroje tai parašoma, kad
-        nekiltų klausimas, kodėl įjungti ar iš naujo išbarstyti bumbuliukai nesimato."""
-        c = getattr(self, "bumbulu_drobe", None)
-        if c is None:
-            return
-        try:
-            c.delete("sou")
-            if getattr(getattr(self, "fj", None), "aktyvus", False) and self.n["bumbulai"]:
-                # 13.83: kaip kiti peržiūrų užrašai – kampe, be juostos ir geltonos spalvos
-                c.create_text(4, PERZ_PARASTE, text=T("Bumbuliukai pasirodys po fejerverkų"), anchor="nw",
-                              fill=PERZ_TEKSTAS, font=PERZ_SRIFTAS, tags="sou")
-        except tk.TclError:
-            pass
-
-    def atnaujinti_fejerverku_valdiklius(self):
-        ijungta = self.n["fejerverkai"]
-        for raktas in ("fejerverku_intervalas", "fejerverku_trukme"):
-            w = self.valdikliai.get(raktas)
-            if w is not None:
-                self.valdiklio_busena(w, ijungta)
-        self.zymeti_bumbulu_sou()
-        if getattr(self, "fj_mygtukas", None) is not None:  # vykstant šou – „Sustabdyti“
-            self.fj_mygtukas.keisti_forma("sustabdyti" if self.fj.aktyvus else "paleisti")
-        if self.fj.detales and self.fj.aktyvus:
-            liko = max(0, int(self.fj.pabaiga - self.fj.laikas))
-            self.fj_kitas.configure(text=T("Didysis šou! Liko {m}:{s}").format(m=liko // 60, s=f"{liko % 60:02d}"))
-        elif ijungta:
-            iki = self.kitas_fj - time.time()
-            kada = time.strftime("%H:%M", time.localtime(self.kitas_fj))
-            self.fj_kitas.configure(text=T("Kitas šou: {kada} (po {min} min)").format(kada=kada, min=max(0, int(iki // 60))))
-        else:
-            self.fj_kitas.configure(text="")  # išjungta – tai jau rodo nuimta varnelė antraštėje
-
-    def fejerverku_mygtukas(self):
-        if self.fj.aktyvus:
-            self.papildomos += self.fj.sustabdyti()
-            ZURNALAS.rasyti("ĮVYKIS: fejerverkai sustabdyti ranka")
-        else:
-            self.fejerverkai_dabar()
-        try:
-            self.atnaujinti_fejerverku_valdiklius()
-        except tk.TclError:
-            pass
-
-    def fejerverkai_dabar(self):
-        if not self.rodoma:
-            messagebox.showinfo(PAVADINIMAS, T("Fejerverkai rodomi tik tada, kai sniegas matomas."), parent=self.dialogo_tevas())
-            return
-        self.papildomos += self.fj.sustabdyti()
-        self.paleisti_fejerverkus()
-
-    def fejerverku_perziuros_zingsnis(self):
-        fj = self.fj_perziura
-        fj.zingsnis(VALYT_PERZ_MS / 1000)  # 13.79: ~30 kadrų/s (buvo 20)
-        self.fj_perziuros_laikas += VALYT_PERZ_MS / 1000
-        if not fj.grupes and self.fj_perziuros_laikas > 0.4 or self.fj_perziuros_laikas > 14:
-            fj.sustabdyti()
-            self.fj_perziuros_nr = (self.fj_perziuros_nr + 1) % len(Fejerverkai.VISI)
-            self.fj_perziuros_laikas = 0.0
-            xv, ya = pp("fejerverkai") // 2, PERZ_DIDELE[1] - 4
-            fj.paleisti_viena(self.fj_perziuros_nr, xv, ya, xv, self.fj_perziuros_aukstis(self.fj_perziuros_nr))
-            self.fj_pavadinimas = (f"{self.fj_perziuros_nr + 1}/{len(Fejerverkai.VISI)}: "
-                                   f"{T(Fejerverkai.VISI[self.fj_perziuros_nr][0])}")
-
-    def fj_perziuros_aukstis(self, nr):
-        """Sprogimo aukštis peržiūroje. Rūšys skirtingo dydžio, todėl su ta pačia atsitiktine seka iš anksto
-        „sugrojama“ (~5 ms) ir parenkama, kad aukščiausia kibirkštis būtų 2–12 px nuo viršaus. Kitas aukštis
-        pakeičia ir atsitiktinumus (raketa skrenda kitą laiką), todėl bandoma kelis kartus ir imamas
-        geriausias iš tikrai sugrotų."""
-        busena = self.fj_perziura.rnd.getstate()
-
-        def virsus(yt):
-            bandomas = Fejerverkai(0.38, 2, rnd=random.Random())
-            bandomas.rnd.setstate(busena)
-            bandomas.paleisti_viena(nr, pp("fejerverkai") // 2, PERZ_DIDELE[1] - 4, pp("fejerverkai") // 2, yt)
-            v, t, dt = None, 0.0, VALYT_PERZ_MS / 1000
-            # 13.90: tas pats dt kaip fejerverku_perziuros_zingsnis – raketos šleifas kas žingsnį ima atsitiktinius
-            # skaičius, todėl kitu dt „sugrota“ seka išsiskirdavo su tikrąja ir aukštis būdavo netikslus
-            while bandomas.grupes and t < 14:
-                bandomas.zingsnis(dt)
-                t += dt
-                for g in bandomas.grupes:
-                    for d in g.dalys:
-                        y = d.y - bandomas.P * d.dydis / 2
-                        if v is None or y < v:
-                            v = y
-            return v
-
-        yt, geriausias = 58, None
-        for _ in range(5):
-            v = virsus(yt)
-            if v is None:
-                return 58
-            bauda = abs(v - 6) + (20 if v < 0 else 0)  # nukirpta viršūnė blogiau nei keli tušti taškai
-            if geriausias is None or bauda < geriausias[0]:
-                geriausias = (bauda, yt)
-            if 2 <= v <= 12:
-                break
-            naujas = max(8, min(80, int(yt - (v - 6))))
-            if naujas == yt:
-                break
-            yt = naujas
-        return geriausias[1]
-
-    def piesti_fejerverku_perziura(self):
-        fj, c = self.fj_perziura, self.fj_drobe
-        c.delete("all")
-        for g in fj.grupes:
-            fj.piesti_grupe(g, lambda x, y, d, spalva: c.create_rectangle(x, y, x + d, y + d, fill=spalva,
-                                                                           outline=""), rnd=self.fj_piesimo_rnd)
-        # apačioje kairėje – ten tik raketos pėdsakas viduryje, kibirkštys retai nusileidžia taip žemai
-        c.create_text(4, PERZ_DIDELE[1] - PERZ_PARASTE, text=self.fj_pavadinimas, fill=PERZ_TEKSTAS, anchor="sw",
-                      font=PERZ_SRIFTAS)
-
-    def animuoti_fejerverku_perziura(self, karta):
-        if karta != self.sasajos_karta:  # sąsaja perkurta – šį ciklą pakeitė naujas
-            return
-        pradzia = time.perf_counter()
-        try:
-            if "fejerverkai" in self.uzvesta and self.root.state() not in ("iconic", "withdrawn"):
-                self.fejerverku_perziuros_zingsnis()
-                self.piesti_fejerverku_perziura()
-        except tk.TclError:
-            return
-        self.root.after(self.perziuru_delsa(VALYT_PERZ_MS, pradzia), self.animuoti_fejerverku_perziura, karta)
-
     def animuoti_uzvedus(self, drobe, vardas, isejus=None):
         """Peržiūra animuojama tik kol virš jos pelė – kitaip nustatymų lange viskas nuolat juda."""
         def uzvesta(_):
@@ -19306,56 +19986,56 @@ class Sniegas:
         drobe.bind("<Enter>", uzvesta)
         drobe.bind("<Leave>", nuvesta)
 
-    def kurti_bumbulu_skilti(self, tevas):
-        g = self.skilties_remas(tevas, "Bumbuliukai", "bumbulai")
+    def kurti_zaisliuku_skilti(self, tevas):
+        g = self.skilties_remas(tevas, "Žaisliukai", "zaisliukai")
         g.pack(fill="x")
-        self.bumbulu_drobe = tk.Canvas(g, width=pp("bumbulai"), height=PERZ_BUMB_H, bg=DANGUS, highlightthickness=0)
-        self.animuoti_uzvedus(self.bumbulu_drobe, "bumbulai", lambda: self.atstatyti_bumbulu_perziura())
-        self.bumbulu_drobe.grid(row=0, column=0, columnspan=2, pady=PERZ_TARPAS)
-        self.zymimasis(g, "bumbulu_juda", "Rieda ir šokinėja", 2, 1)
-        # toje pačioje eilutėje – kur bumbuliukai būna: tik ekrano apačioje arba ir ant langų viršaus (vieta galioja ir
+        self.zaisliuku_drobe = tk.Canvas(g, width=pp("zaisliukai"), height=PERZ_ZAISL_H, bg=DANGUS, highlightthickness=0)
+        self.animuoti_uzvedus(self.zaisliuku_drobe, "zaisliukai", lambda: self.atstatyti_zaisliuku_perziura())
+        self.zaisliuku_drobe.grid(row=0, column=0, columnspan=2, pady=PERZ_TARPAS)
+        self.zymimasis(g, "zaisliuku_juda", "Rieda ir šokinėja", 2, 1)
+        # toje pačioje eilutėje – kur žaisliukai būna: tik ekrano apačioje arba ir ant langų viršaus (vieta galioja ir
         # stovintiems; 12.48 – ne atskiroje eilutėje, kad skiltis būtų trumpesnė)
-        v = self.kint["bumbulai_languose"] = tk.BooleanVar(value=self.n["bumbulai_languose"])
+        v = self.kint["zaisliukai_languose"] = tk.BooleanVar(value=self.n["zaisliukai_languose"])
         kur = ttk.Frame(g)
         kur.grid(row=2, column=1, sticky="e", padx=(0, 4), pady=2)
         for reiksme, tekstas in ((False, "Tik apačioje"), (True, "Ir ant langų")):  # trumpai – telpa greta
             rb = ttk.Radiobutton(kur, text=T(tekstas), variable=v, value=reiksme,
-                                 command=lambda: self.pakeista("bumbulai_languose"))
+                                 command=lambda: self.pakeista("zaisliukai_languose"))
             rb.pack(side="left", padx=(0, 8) if not reiksme else 0)
             # „Tik apačioje“ veikia ir be sniego ant langų – jai įspėjimo „⚠ Reikia įjungti…“ nerodome
-            Patarimas(rb, lambda r=reiksme: self.slankiklio_patarimas("bumbulai_languose", be_ispejimo=not r))
-            if not reiksme:  # „Ir ant langų“ – pagal taisyklę atnaujinti_bumbulu_valdiklius (reikia sniego ant langų)
-                self.valdikliu_grupes.setdefault("bumbulu_vieta", []).append(rb)
-        self.valdikliai["bumbulai_languose"] = rb  # „Ir ant langų“ – papilkėja, jei sniegas ant langų nesikaupia
-        self.papildomi_aprasai["bumbulai_languose"] = lambda: (  # 13.20: kaip ledas_languose
+            Patarimas(rb, lambda r=reiksme: self.slankiklio_patarimas("zaisliukai_languose", be_ispejimo=not r))
+            if not reiksme:  # „Ir ant langų“ – pagal taisyklę atnaujinti_zaisliuku_valdiklius (reikia sniego ant langų)
+                self.valdikliu_grupes.setdefault("zaisliuku_vieta", []).append(rb)
+        self.valdikliai["zaisliukai_languose"] = rb  # „Ir ant langų“ – papilkėja, jei sniegas ant langų nesikaupia
+        self.papildomi_aprasai["zaisliukai_languose"] = lambda: (  # 13.20: kaip ledas_languose
             T("⚠ Veikia tik tada, kai įjungtos „Snaigės“.") if not self.n["snaiges"] else
             None if kaupia(self.n, "kaupti_languose") else
             T("⚠ Reikia įjungti „Kaupti ant langų viršaus“ (skiltyje „Sniegas“)."))
-        self.tipu_varneles = {"bumbulu_rastai": [], "bumbulu_spalvos": [], "bumbulu_dingimai": []}
+        self.tipu_varneles = {"zaisliuku_rastai": [], "zaisliuku_spalvos": [], "zaisliuku_dingimai": []}
         # „Kartais pradingsta…“ – varnelė rėmelio antraštėje, po ja – kaip pradingsta (eilute žemiau nei buvo)
         dg = ttk.LabelFrame(g, padding=(4, 2))
         dg.grid(row=4, column=0, columnspan=2, sticky="we", padx=4, pady=(2, 4))
-        v = self.kint["bumbulu_dingsta"] = tk.BooleanVar(value=self.n["bumbulu_dingsta"])
-        cb = self.valdikliai["bumbulu_dingsta"] = ttk.Checkbutton(
+        v = self.kint["zaisliuku_dingsta"] = tk.BooleanVar(value=self.n["zaisliuku_dingsta"])
+        cb = self.valdikliai["zaisliuku_dingsta"] = ttk.Checkbutton(
             dg, text=T("Kartais pradingsta ir atsiranda kitur"), variable=v,
-            command=lambda: self.pakeista("bumbulu_dingsta"))
+            command=lambda: self.pakeista("zaisliuku_dingsta"))
         dg.configure(labelwidget=cb)
-        self.patarimas_nustatymui(cb, "bumbulu_dingsta")
-        for i, pavadinimas in enumerate(BUMBULU_DINGIMU_PAVADINIMAI):
-            v = tk.BooleanVar(value=bool(self.n["bumbulu_dingimai"][i]))
-            self.tipu_varneles["bumbulu_dingimai"].append(v)
+        self.patarimas_nustatymui(cb, "zaisliuku_dingsta")
+        for i, pavadinimas in enumerate(ZAISLIUKU_DINGIMU_PAVADINIMAI):
+            v = tk.BooleanVar(value=bool(self.n["zaisliuku_dingimai"][i]))
+            self.tipu_varneles["zaisliuku_dingimai"].append(v)
             cb = ttk.Checkbutton(dg, text=T(pavadinimas), variable=v, command=lambda: self.pakeisti_dingimus())
             cb.grid(row=0, column=i, sticky="w", padx=(0, 6 if i < 3 else 0))
             Patarimas(cb, lambda v=v, i=i: (T("⚠ Bent vienas pradingimo būdas turi likti (jei norite, kad nepradingtų, nuimkite varnelę viršuje).") + "\n\n" if v.get() and sum(
-                x.get() for x in self.tipu_varneles["bumbulu_dingimai"]) == 1 else "") + T(BUMBULU_DINGIMU_TEKSTAI[i])
+                x.get() for x in self.tipu_varneles["zaisliuku_dingimai"]) == 1 else "") + T(ZAISLIUKU_DINGIMU_TEKSTAI[i])
                 + "\n" + T("Kai pažymėti keli būdai, kiekvieną kartą atsitiktinai parenkamas vienas iš jų."))
-            self.valdikliu_grupes.setdefault("bumbulu_dingimai", []).append(cb)
-        self.slankiklis(g, "bumbulu_kiekis", "Skaičius", 6)
-        self.slankiklis(g, "bumbulu_dydis", "Dydis", 7)  # 13.68: padėtys 1–8
-        self.slankiklis(g, "bumbulu_greitis", "Judrumas, %", 8)
+            self.valdikliu_grupes.setdefault("zaisliuku_dingimai", []).append(cb)
+        self.slankiklis(g, "zaisliuku_kiekis", "Skaičius", 6)
+        self.slankiklis(g, "zaisliuku_dydis", "Dydis", 7)  # 13.68: padėtys 1–8
+        self.slankiklis(g, "zaisliuku_greitis", "Judrumas, %", 8)
 
         # Raštai ir spalvos – viename rėmelyje: kairėje 4 raštai (2 × 2), už skirtuko – 14 spalvų
-        # (2 × 7: nuo šiltų iki šaltų – BUMBULU_SPALVU_TVARKA). Paveikslėliai patys yra jungikliai (be varnelių
+        # (2 × 7: nuo šiltų iki šaltų – ZAISLIUKU_SPALVU_TVARKA). Paveikslėliai patys yra jungikliai (be varnelių
         # po jais – kad skiltis nebūtų aukšta). Pavadinimas – antraštėje užvedus pelę.
         r = ttk.LabelFrame(g, text=T("Raštai ir spalvos"), padding=(4, 2))
         r.grid(row=9, column=0, columnspan=2, sticky="we", padx=4, pady=(6, 0))
@@ -19364,29 +20044,29 @@ class Sniegas:
         # 13.70: langelis 1 px (kaip ekrane – smulkus tinklelis); 13.72: R = 11 – su didele kepurėle
         # 13.79: R = 6, langelis 2 px – 1 px langeliais ryškiai smulkesni už visas kitas peržiūras (išsiskyrė)
         D, RR, EIL, L = 32, 6, 7, 2
-        for i, pavadinimas in enumerate(BUMBULU_RASTU_PAVADINIMAI):
-            self.tipo_varnele(r, "bumbulu_rastai", i, D,
-                              bumbulo_tinklelis(RR, (0, 3, 6, 4)[i % 4], BUMBULU_RASTAI[i], 0, kilpute=True),
+        for i, pavadinimas in enumerate(ZAISLIUKU_RASTU_PAVADINIMAI):
+            self.tipo_varnele(r, "zaisliuku_rastai", i, D,
+                              zaisliuko_tinklelis(RR, (0, 3, 6, 4)[i % 4], ZAISLIUKU_RASTAI[i], 0, kilpute=True),
                               pavadinimas, r, L).grid(row=i // 2, column=i % 2, padx=1, pady=1)
         ttk.Separator(r, orient="vertical").grid(row=0, column=2, rowspan=2, sticky="ns", padx=5, pady=2)
         drobes = {}
-        for i, pavadinimas in enumerate(BUMBULU_SPALVU_PAVADINIMAI):  # kuriama indeksų tvarka (tipu_varneles)
-            vieta = BUMBULU_SPALVU_TVARKA.index(i)
-            drobes[i] = self.tipo_varnele(r, "bumbulu_spalvos", i, D, bumbulo_tinklelis(RR, i, "vienspalvis", 0, kilpute=True),
+        for i, pavadinimas in enumerate(ZAISLIUKU_SPALVU_PAVADINIMAI):  # kuriama indeksų tvarka (tipu_varneles)
+            vieta = ZAISLIUKU_SPALVU_TVARKA.index(i)
+            drobes[i] = self.tipo_varnele(r, "zaisliuku_spalvos", i, D, zaisliuko_tinklelis(RR, i, "vienspalvis", 0, kilpute=True),
                                           pavadinimas, r, L)
             drobes[i].grid(row=vieta // EIL, column=3 + vieta % EIL, padx=1, pady=1)
-        for i in BUMBULU_SPALVU_TVARKA:  # Tab – ta pačia tvarka, kaip matyti (Canvas.lift – tai drobės objektams,
+        for i in ZAISLIUKU_SPALVU_TVARKA:  # Tab – ta pačia tvarka, kaip matyti (Canvas.lift – tai drobės objektams,
             drobes[i].tk.call("raise", drobes[i]._w)  # todėl valdiklis keliamas tiesiogiai Tk komanda „raise“)
 
-        self.skilties_ikona(g, "isbarstyti", T("Išbarstyti iš naujo"), self.kurti_bumbulus)
-        self.kurti_bumbulu_perziura()
-        self.atnaujinti_bumbulu_valdiklius()
+        self.skilties_ikona(g, "isbarstyti", T("Išbarstyti iš naujo"), self.kurti_zaisliukus)
+        self.kurti_zaisliuku_perziura()
+        self.atnaujinti_zaisliuku_valdiklius()
 
-    def atnaujinti_bumbulu_valdiklius(self):
+    def atnaujinti_zaisliuku_valdiklius(self):
         """Išjungus funkciją jos nustatymai papilkėja (ne paslepiami – kad langas nešokinėtų).
-        Eglutėms ir fejerverkams tai daro atskiri metodai."""
+        Eglutėms tai daro atskiras metodas."""
         n = self.n
-        bumb, juda = n["bumbulai"], n["bumbulai"] and n["bumbulu_juda"]
+        zaisl, juda = n["zaisliukai"], n["zaisliukai"] and n["zaisliuku_juda"]
         taisykles = {
             "max_aukstis": kaupia(n, "kaupti_apacioje"),
             "max_aukstis_languose": kaupia(n, "kaupti_languose"),
@@ -19396,8 +20076,8 @@ class Sniegas:
             "valytuvu_kiekis": n["valytuvai"], "valytuvu_dydis": n["valytuvai"],
             "ledas_languose": n["valytuvai"] and kaupia(n, "kaupti_languose") and n["snaiges"],  # tik ant langų, kai sninga
             "nuvalyti": n["snaiges"] and (kaupia(n, "kaupti_apacioje") or kaupia(n, "kaupti_languose")),
-            "bumbulu_juda": bumb, "bumbulai_languose": bumb and kaupia(n, "kaupti_languose") and n["snaiges"], "bumbulu_dingsta": bumb,
-            "bumbulu_kiekis": bumb, "bumbulu_dydis": bumb, "bumbulu_greitis": juda,
+            "zaisliuku_juda": zaisl, "zaisliukai_languose": zaisl and kaupia(n, "kaupti_languose") and n["snaiges"], "zaisliuku_dingsta": zaisl,
+            "zaisliuku_kiekis": zaisl, "zaisliuku_dydis": zaisl, "zaisliuku_greitis": juda,
             "gusis_dabar": n["gusio_stiprumas"] > 0 and self.rodoma,  # paslėpus – kaip dėklo meniu (papilkėja)
             "ziburelis_dabar": n["ziburelu_kiekis"] > 0 and self.rodoma,
             "sniegas_ant_senio": n["senio_stovi"] and n["snaiges"],  # prisninga tik stovinčiam ir tik kai sninga
@@ -19406,9 +20086,10 @@ class Sniegas:
             "sniego_konturas": kaupia(n, "kaupti_apacioje"),  # pusnių ir kelio kontūras (ant langų – visada)
             "snaiges_glotnios": n["snaigiu_stilius"] != "pikseliai",  # pixel art – visada šuoliukais
             "glotniu_astrumas": n["snaigiu_stilius"] != "pikseliai" and n["snaiges_glotnios"],
+            "nakties_fono_tipas": n["nakties_fonas"], "nakties_fono_keitimas": n["nakties_fonas"],  # 14.41
         }
-        grupes = {"bumbulu_dingimai": bumb and n["bumbulu_dingsta"], "bumbulu_rastai": bumb,
-                  "bumbulu_spalvos": bumb, "bumbulu_vieta": bumb}
+        grupes = {"zaisliuku_dingimai": zaisl and n["zaisliuku_dingsta"], "zaisliuku_rastai": zaisl,
+                  "zaisliuku_spalvos": zaisl, "zaisliuku_vieta": zaisl}
         for raktas, ijungta in taisykles.items():
             w = self.valdikliai.get(raktas)
             if w is not None:
@@ -19422,21 +20103,21 @@ class Sniegas:
         Užvedus pelę – pavadinimas rėmelio antraštėje ir patarimas su būsena. Grąžina drobę."""
         v = tk.BooleanVar(value=bool(self.n[raktas][i]))
         self.tipu_varneles[raktas].append(v)
-        fonas, remelis = SKILCIU_SPALVOS.get("Bumbuliukai", ("#f0f0f0", "#444444"))
+        fonas, remelis = SKILCIU_SPALVOS.get("Žaisliukai", ("#f0f0f0", "#444444"))
         drobe = tk.Canvas(tevas, width=dydis, height=dydis, highlightthickness=2, cursor="hand2", takefocus=1)
         jungiklis = PaveikslelioJungiklis(drobe, v, tinklas, fonas, remelis, langelis)
         self.valdikliu_grupes.setdefault(raktas, []).append(jungiklis)
-        rastas = raktas == "bumbulu_rastai"
+        rastas = raktas == "zaisliuku_rastai"
         rusis = T("Raštas" if rastas else "Spalva")
 
         def vienintelis():
             return v.get() and sum(x.get() for x in self.tipu_varneles[raktas]) == 1
 
         def perjungti(e=None):
-            if jungiklis.aktyvus and vienintelis():  # nuėmus visus bumbuliukų nebeliktų
+            if jungiklis.aktyvus and vienintelis():  # nuėmus visus žaisliukų nebeliktų
                 pat.rodyti(prie_valdiklio=e is not None and e.type == tk.EventType.KeyPress)  # kodėl nieko nevyksta
                 return "break"
-            if jungiklis.aktyvus:  # išjungus bumbuliukus paveikslėliai nereaguoja
+            if jungiklis.aktyvus:  # išjungus žaisliukus paveikslėliai nereaguoja
                 v.set(not v.get())
                 self.pakeisti_tipus(raktas)
                 if e is not None and e.type == tk.EventType.KeyPress and pat.langas is not None:
@@ -19466,7 +20147,7 @@ class Sniegas:
                        if rastas else
                        "Spustelėkite (arba paspauskite tarpo klavišą), kad pakeistumėte. Dešiniuoju – tik ši / vėl visos.") \
                 if jungiklis.aktyvus else \
-                T("Bumbuliukai išjungti – įjunkite skilties antraštėje.")
+                T("Žaisliukai išjungti – įjunkite skilties antraštėje.")
             return f"{rusis}: {T(pavadinimas)} – {busena}\n{uzuomina}"
         pat = Patarimas(drobe, patarimas)
         for ivykis in ("<Enter>", "<FocusIn>"):
@@ -19477,25 +20158,25 @@ class Sniegas:
 
     def pakeisti_tipus(self, raktas):
         self.n[raktas] = [int(v.get()) for v in self.tipu_varneles[raktas]]
-        self.kurti_bumbulu_perziura()
-        self.atideti("bumbulai", 400, self.kurti_bumbulus)
+        self.kurti_zaisliuku_perziura()
+        self.atideti("zaisliukai", 400, self.kurti_zaisliukus)
         self.atnaujinti_paruostukus()  # galiojantis paruoštukas ir ↺ – pagal naujus
         self.atideti("saugoti", 1000, self.issaugoti)
 
     def pakeisti_dingimus(self):
-        # nauji dingimo būdai taikomi nuo kito karto, perkurti bumbuliukų nereikia
-        varneles = self.tipu_varneles["bumbulu_dingimai"]
+        # nauji dingimo būdai taikomi nuo kito karto, perkurti žaisliukų nereikia
+        varneles = self.tipu_varneles["zaisliuku_dingimai"]
         if not any(v.get() for v in varneles):  # nuėmus visus programa vis tiek naudotų visus – grąžinama
-            for v, buvo in zip(varneles, self.n["bumbulu_dingimai"]):
+            for v, buvo in zip(varneles, self.n["zaisliuku_dingimai"]):
                 if buvo:
                     v.set(True)
             return
-        self.n["bumbulu_dingimai"] = [int(v.get()) for v in varneles]
+        self.n["zaisliuku_dingimai"] = [int(v.get()) for v in varneles]
         self.atnaujinti_paruostukus()  # galiojantis paruoštukas ir ↺ – pagal naujus
         self.atideti("saugoti", 1000, self.issaugoti)
 
-    # ---- bumbuliukų peržiūra: tos pačios taisyklės kaip ekrane (bumbulo_fizika, bumbulu_zingsnis), tik:
-    #  * plokščia žemė, 3 bumbuliukai, be langų ir vėžių sniege;
+    # ---- žaisliukų peržiūra: tos pačios taisyklės kaip ekrane (zaisliuko_fizika, zaisliuku_zingsnis), tik:
+    #  * plokščia žemė, 3 žaisliukai, be langų ir vėžių sniege;
     #  * pradingimo ciklas suspaustas (rieda 3–8 s, o ne 15–60 s), kad užvedus pelę jį būtų galima pamatyti;
     #  * dydis tikras (kaip ekrane), bet ne didesnis nei 2 taškų „pikselis“ – tada visas pasaulis sumažinamas.
 
@@ -19505,116 +20186,115 @@ class Sniegas:
         P = self.P if isinstance(getattr(self, "P", None), int) else max(2, int(round(2.4 * k)))
         return k, P
 
-    def bumbulu_perziuros_mastelis(self):
+    def zaisliuku_perziuros_mastelis(self):
         """(k, ekrano pikselis P, peržiūros langelis 1, f). 13.72: greičiai, atstumai ir šukės – tuo pačiu masteliu
-        kaip bumbuliukai (anksčiau šukės būdavo stambesnės už bumbuliuką, didžiausi riedėjo lyg sulėtintai)."""
+        kaip žaisliukai (anksčiau šukės būdavo stambesnės už žaisliuką, didžiausi riedėjo lyg sulėtintai)."""
         k, P = self.perziuros_k_P()
-        # 13.73: peržiūroje – tarsi ekrano pikselis būtų BUMBULU_PERZ_P (1 px langelis): 1440p ir 4K ekrane tikro ekrano
+        # 13.73: peržiūroje – tarsi ekrano pikselis būtų ZAISLIUKU_PERZ_P (1 px langelis): 1440p ir 4K ekrane tikro ekrano
         # tinklelis 1 px langeliu buvo per smulkus (1-oje padėtyje ~15 px). Mastelis – peržiūros ir ekrano dydžių santykis
-        # 13.77: langelis 2 px (tinklelis – tarsi pikselis BUMBULU_PERZ_P / 2), kaip kitų peržiūrų pixel art (1 px
+        # 13.77: langelis 2 px (tinklelis – tarsi pikselis ZAISLIUKU_PERZ_P / 2), kaip kitų peržiūrų pixel art (1 px
         # langeliai atrodė smulkesni, „aukštesnės raiškos“ nei eglės, senis ir valytuvas); dydis ekrane – tas pats
-        return k, P, 2, BUMBULU_PERZ_P / P
+        return k, P, 2, ZAISLIUKU_PERZ_P / P
 
-    def kurti_bumbulu_perziura(self):
-        rastai = self.pasirinkti("bumbulu_rastai", len(BUMBULU_RASTAI), visi_jei_nieko=False)
-        spalvos = self.pasirinkti("bumbulu_spalvos", len(BUMBULU_SPALVOS), visi_jei_nieko=False)
-        k, _, Pp, f = self.bumbulu_perziuros_mastelis()
+    def kurti_zaisliuku_perziura(self):
+        rastai = self.pasirinkti("zaisliuku_rastai", len(ZAISLIUKU_RASTAI), visi_jei_nieko=False)
+        spalvos = self.pasirinkti("zaisliuku_spalvos", len(ZAISLIUKU_SPALVOS), visi_jei_nieko=False)
+        k, _, Pp, f = self.zaisliuku_perziuros_mastelis()
         rnd = random.Random(5)
-        self.bumbulu_perziura, self.bumbulu_perz_skeveldros = [], []
+        self.zaisliuku_perziura, self.zaisliuku_perz_skeveldros = [], []
         for i in range(3 if rastai and spalvos else 0):
-            # 13.73: tinklelis – kaip ekrane, kurio pikselis BUMBULU_PERZ_P, langelis peržiūroje – 1 px
-            R, Pc = bumbulo_matmenys((6, 6, 7)[i], BUMBULU_PERZ_P / Pp, bumb_dydzio_proc(self.n["bumbulu_dydis"]))[1], float(Pp)
-            spalva, rastas = spalvos[i % len(spalvos)], BUMBULU_RASTAI[rastai[i % len(rastai)]]
-            n = bumbulo_krastine(R)
+            # 13.73: tinklelis – kaip ekrane, kurio pikselis ZAISLIUKU_PERZ_P, langelis peržiūroje – 1 px
+            R, Pc = zaisliuko_matmenys((6, 6, 7)[i], ZAISLIUKU_PERZ_P / Pp, zaisl_dydzio_proc(self.n["zaisliuku_dydis"]))[1], float(Pp)
+            spalva, rastas = spalvos[i % len(spalvos)], ZAISLIUKU_RASTAI[rastai[i % len(rastai)]]
+            n = zaisliuko_krastine(R)
             # 13.76: kadrai skaičiuojami tik prireikus (TingusSarasas) – kol pelė ne virš peržiūros, reikia tik 0-ojo;
             # visi iš karto naujam dydžiui užtrukdavo ~0,5 s (nustatymų langas stabtelėdavo)
             kadrai = TingusSarasas(
-                [functools.partial(bumbulo_tinklelis, R, spalva, rastas, kk, kilpute=True) for kk in range(BUMBULU_KADRAI)]
-                + [functools.partial(bumbulo_tinklelis, r, spalva, rastas, 0, n, True) for r in range(R - 1, 0, -1)]
-                + [functools.partial(blyksnio_tinklelis, n, kk, 3 * i + 1) for kk in range(BUMBULU_BLYKSNIAI)]
+                [functools.partial(zaisliuko_tinklelis, R, spalva, rastas, kk, kilpute=True) for kk in range(ZAISLIUKU_KADRAI)]
+                + [functools.partial(zaisliuko_tinklelis, r, spalva, rastas, 0, n, True) for r in range(R - 1, 0, -1)]
+                + [functools.partial(blyksnio_tinklelis, n, kk, 3 * i + 1) for kk in range(ZAISLIUKU_BLYKSNIAI)]
                 + [functools.partial(tirpimo_tinklelis, R, spalva, rastas, kk, 3 * i + 1) for kk in range(TIRPIMO_KADRAI)])
-            self.bumbulu_perziura.append({
+            self.zaisliuku_perziura.append({
                 "R": R, "r": R * Pc, "c": n * Pc / 2, "Pc": Pc, "spalva": spalva, "kadrai": kadrai,
-                "x": pp("bumbulai") * (1 + 2 * i) / 6, "y": float(PERZ_BUMB_ZEME), "v": 0.0, "vy": 0.0, "w": 0.0, "ore": False,
+                "x": pp("zaisliukai") * (1 + 2 * i) / 6, "y": float(PERZ_ZAISL_ZEME), "v": 0.0, "vy": 0.0, "w": 0.0, "ore": False,
                 "v0": rnd.uniform(40, 90) * k * f, "kryptis": rnd.choice((-1, 1)), "kampas": rnd.uniform(0, 6.3),
                 "busena": "rieda", "laikas": rnd.uniform(3, 8), "t": 0.0, "trukme": 0.0, "anim": None,
                 "stumt": rnd.uniform(0.3, 1.5)})
-        self.piesti_bumbulu_perziura()
+        self.piesti_zaisliuku_perziura()
 
-    def atstatyti_bumbulu_perziura(self):
-        """Nuvedus pelę – visi bumbuliukai vėl matomi (kitaip galėtų likti „pradingę“)."""
-        for b in self.bumbulu_perziura:
+    def atstatyti_zaisliuku_perziura(self):
+        """Nuvedus pelę – visi žaisliukai vėl matomi (kitaip galėtų likti „pradingę“)."""
+        for b in self.zaisliuku_perziura:
             if b["busena"] != "rieda" or b["ore"]:
-                b.update(busena="rieda", ore=False, y=float(PERZ_BUMB_ZEME), vy=0.0, t=0.0, laikas=random.uniform(3, 8))
-        self.bumbulu_perz_skeveldros = []
-        self.piesti_bumbulu_perziura()
+                b.update(busena="rieda", ore=False, y=float(PERZ_ZAISL_ZEME), vy=0.0, t=0.0, laikas=random.uniform(3, 8))
+        self.zaisliuku_perz_skeveldros = []
+        self.piesti_zaisliuku_perziura()
 
-    def piesti_bumbulu_perziura(self):
-        c = self.bumbulu_drobe
+    def piesti_zaisliuku_perziura(self):
+        c = self.zaisliuku_drobe
         c.delete("all")
-        W, H = pp("bumbulai"), PERZ_BUMB_H
-        c.create_rectangle(0, PERZ_BUMB_ZEME, W, H, fill=SNIEGAS, outline="")
-        if not self.bumbulu_perziura:
-            c.create_text(W // 2, PERZ_BUMB_ZEME - 4, fill=PERZ_TEKSTAS, font=PERZ_SRIFTAS, anchor="s",
-                          text=T("Nėra nė vieno rašto ar spalvos – bumbuliukų nebus"))
+        W, H = pp("zaisliukai"), PERZ_ZAISL_H
+        c.create_rectangle(0, PERZ_ZAISL_ZEME, W, H, fill=SNIEGAS, outline="")
+        if not self.zaisliuku_perziura:
+            c.create_text(W // 2, PERZ_ZAISL_ZEME - 4, fill=PERZ_TEKSTAS, font=PERZ_SRIFTAS, anchor="s",
+                          text=T("Nėra nė vieno rašto ar spalvos – žaisliukų nebus"))
         p = DrobesPiesejas(c)
-        for b in self.bumbulu_perziura:
+        for b in self.zaisliuku_perziura:
             if b["busena"] == "nera":
                 continue
-            kadras, zemyn, apkirpti = self.bumbulo_vaizdas(b)
+            kadras, zemyn, apkirpti = self.zaisliuko_vaizdas(b)
             pus = b["r"] / b["R"] / 2
             x0 = int(b["x"] - b["c"] + pus)
             y0 = int(b["y"] - b["r"] - b["c"] + pus + zemyn) + 1
             piks_piesti(p, b["kadrai"][kadras], x0, y0, b["Pc"])
             if apkirpti:  # įsminga / išnyra – dalis po sniegu
                 c.create_rectangle(x0, int(b["y"]) + 1, x0 + int(2 * b["c"]) + 1, H, fill=SNIEGAS, outline="")
-        for sk in self.bumbulu_perz_skeveldros:
+        for sk in self.zaisliuku_perz_skeveldros:
             if not (sk["laikas"] < 0.5 and int(sk["laikas"] * 12) % 2 == 0):  # prieš dingdamos pamirksi
                 x, y = int(sk["x"]), int(sk["y"])
                 c.create_rectangle(x, y - sk["h"], x + sk["w"], y, fill=sk["spalva"], outline="")
-        self.zymeti_bumbulu_sou()
 
-    def animuoti_bumbulu_perziura(self, dt):
+    def animuoti_zaisliuku_perziura(self, dt):
         for _ in range(3):  # smulkesni žingsniai – nusileidimai ir susidūrimai tikslesni
-            self.bumbulu_perziuros_zingsnis(dt / 3)
-        self.piesti_bumbulu_perziura()
+            self.zaisliuku_perziuros_zingsnis(dt / 3)
+        self.piesti_zaisliuku_perziura()
 
-    def bumbulu_perziuros_zingsnis(self, dt):
+    def zaisliuku_perziuros_zingsnis(self, dt):
         n = self.n
-        k, _, Pp, f = self.bumbulu_perziuros_mastelis()
+        k, _, Pp, f = self.zaisliuku_perziuros_mastelis()
         kf = k * f
-        W = pp("bumbulai")
+        W = pp("zaisliukai")
         g = TRAUKA * kf
-        juda = n["bumbulu_juda"]
-        dingimai = [BUMBULU_DINGIMAI[i] for i in self.pasirinkti("bumbulu_dingimai", 4)]
+        juda = n["zaisliuku_juda"]
+        dingimai = [ZAISLIUKU_DINGIMAI[i] for i in self.pasirinkti("zaisliuku_dingimai", 4)]
         # vėjas – tas pats, kuris dabar pučia ekrane (prie žemės silpnesnis)
         vejas = self.vejas * 12 * kf * 0.5 if isinstance(getattr(self, "vejas", None), float) else 0.0
-        for b in self.bumbulu_perziura:
+        for b in self.zaisliuku_perziura:
             b["laikas"] -= dt
             b["t"] += dt
-            if b["busena"] == "rieda" and b["laikas"] <= 0 and n["bumbulu_dingsta"] and not b["ore"]:
+            if b["busena"] == "rieda" and b["laikas"] <= 0 and n["zaisliuku_dingsta"] and not b["ore"]:
                 b["anim"] = random.choice(dingimai)
                 b["busena"], b["t"] = "nyksta", 0.0
-                b["trukme"] = bumbulo_animacijos_trukme(b["anim"], b["R"])
+                b["trukme"] = zaisliuko_animacijos_trukme(b["anim"], b["R"])
                 if b["anim"] == "suduzta":
-                    self.bumbulu_perz_sudauzyti(b, kf, Pp)
+                    self.zaisliuku_perz_sudauzyti(b, kf, Pp)
             elif b["busena"] == "nyksta" and b["t"] >= b["trukme"]:
                 b["busena"], b["laikas"] = "nera", random.uniform(0.6, 1.5)
             elif b["busena"] == "nera" and b["laikas"] <= 0:
-                kiti = [o["x"] for o in self.bumbulu_perziura if o is not b]
+                kiti = [o["x"] for o in self.zaisliuku_perziura if o is not b]
                 for _ in range(20):
                     b["x"] = random.uniform(b["r"] + 2, W - b["r"] - 2)
                     if all(abs(x - b["x"]) > 3 * b["r"] for x in kiti):
                         break
-                b.update(y=float(PERZ_BUMB_ZEME), v=0.0, vy=0.0, ore=False, t=0.0)
-                b["anim"] = BUMBULU_ATSIRADIMAI[random.choice(dingimai)]
+                b.update(y=float(PERZ_ZAISL_ZEME), v=0.0, vy=0.0, ore=False, t=0.0)
+                b["anim"] = ZAISLIUKU_ATSIRADIMAI[random.choice(dingimai)]
                 if b["anim"] == "nukrenta":  # iškrenta iš dangaus ir atšoka
                     b.update(busena="rieda", laikas=random.uniform(3, 8), ore=True,
                              w=random.uniform(-3, 3))
                     b["y"] -= random.uniform(180, 320) * kf
                 else:
                     b["busena"] = "atsiranda"
-                    b["trukme"] = bumbulo_animacijos_trukme(b["anim"], b["R"])
+                    b["trukme"] = zaisliuko_animacijos_trukme(b["anim"], b["R"])
             elif b["busena"] == "atsiranda" and b["t"] >= b["trukme"]:
                 b["busena"], b["laikas"] = "rieda", random.uniform(3, 8)
             if b["busena"] == "nera":
@@ -19629,26 +20309,27 @@ class Sniegas:
                 if b["x"] < r or b["x"] > W - r:
                     b["x"] = max(r, min(W - r, b["x"]))
                     b["v"] = -b["v"] * 0.5
-                if b["vy"] > 0 and b["y"] >= PERZ_BUMB_ZEME:
+                if b["vy"] > 0 and b["y"] >= PERZ_ZAISL_ZEME:
                     smugis = b["vy"]
-                    b["y"] = float(PERZ_BUMB_ZEME)
+                    b["y"] = float(PERZ_ZAISL_ZEME)
                     if smugis > 90 * kf:  # atšoka (stiklas į sniegą – nedaug)
                         b["vy"] = -smugis * 0.35
                     else:
                         b["ore"], b["vy"] = False, 0.0
-                    b["v"] *= 0.85
+                    b["v"] = (0.6 * b["v"] + 0.4 * r * b["w"]) * 0.9  # 14.81: kaip ekrane (Garwin 1969)
+                    b["w"] = b["v"] / r
                 continue
             if not (juda and b["busena"] == "rieda"):
                 b["v"] = 0.0
                 continue
-            gylis = (PERZ_BUMB_H - PERZ_BUMB_ZEME) / f  # tiek sniego, kiek matosi peržiūroje
+            gylis = (PERZ_ZAISL_H - PERZ_ZAISL_ZEME) / f  # tiek sniego, kiek matosi peržiūroje
             pagreitis = 0.5 * (vejas - b["v"])
             trintis = (0.012 + 0.05 * min(1.0, gylis / (2 * r / f))) * g
             v = b["v"] + pagreitis * dt
             if v:
                 v -= math.copysign(min(abs(v), trintis * dt), v)
             b["v"] = v
-            N = b["v0"] * n["bumbulu_greitis"] / 100
+            N = b["v0"] * n["zaisliuku_greitis"] / 100
             b["stumt"] -= dt
             if b["stumt"] <= 0:
                 b["stumt"] = random.uniform(1.5, 3.5)
@@ -19663,43 +20344,44 @@ class Sniegas:
             dx = b["v"] * dt
             b["x"] += dx
             b["kampas"] += dx / r
+            b["w"] = b["v"] / r
             if b["x"] - r < 0:
                 b["x"], b["v"], b["kryptis"] = r, abs(b["v"]) * 0.5, 1
             elif b["x"] + r > W:
                 b["x"], b["v"], b["kryptis"] = W - r, -abs(b["v"]) * 0.5, -1
             if random.random() < 0.06 * dt:  # kartais pašoka
-                b.update(ore=True, vy=-random.uniform(150, 250) * kf, w=b["v"] / r)
-        # susidūrimai – kaip bumbulu_susidurimai
-        bs = [b for b in self.bumbulu_perziura if b["busena"] == "rieda"]
+                b.update(ore=True, vy=-random.uniform(150, 250) * kf)
+        # susidūrimai – kaip zaisliuku_susidurimai
+        bs = [b for b in self.zaisliuku_perziura if b["busena"] == "rieda"]
         for i in range(len(bs)):
             a = bs[i]
             for c in bs[i + 1:]:
-                bumbulu_smugis(a, c, kf)
+                zaisliuku_smugis(a, c, kf)
         # šukės – kaip skeveldru_zingsnis
         likusios = []
-        for sk in self.bumbulu_perz_skeveldros:
+        for sk in self.zaisliuku_perz_skeveldros:
             sk["laikas"] -= dt
             if not sk["nusileido"]:
                 sk["vy"] += g * dt
                 sk["x"] += sk["vx"] * dt
                 sk["y"] += sk["vy"] * dt
                 suke_vartosi(sk, dt)
-                if sk["y"] >= PERZ_BUMB_ZEME and sk["vy"] > 0:
-                    sk["y"], sk["nusileido"] = float(PERZ_BUMB_ZEME), True
+                if sk["y"] >= PERZ_ZAISL_ZEME and sk["vy"] > 0:
+                    sk["y"], sk["nusileido"] = float(PERZ_ZAISL_ZEME), True
             if sk["laikas"] > 0 and 0 <= sk["x"] < W:
                 likusios.append(sk)
-        self.bumbulu_perz_skeveldros = likusios
+        self.zaisliuku_perz_skeveldros = likusios
 
-    def bumbulu_perz_sudauzyti(self, b, kf, Pp):
-        pagr, tamsi, sviesi = BUMBULU_SPALVOS[b["spalva"]]
+    def zaisliuku_perz_sudauzyti(self, b, kf, Pp):
+        pagr, tamsi, sviesi = ZAISLIUKU_SPALVOS[b["spalva"]]
         # 13.50: kepurėlės šukė – tos pačios spalvos kaip kepurėlė (sidabrinė auksiniam, oranžiniam, citrininiam)
-        spalvos = (pagr, pagr, tamsi, sviesi, bumbulo_kepure(b["spalva"])[0],
+        spalvos = (pagr, pagr, tamsi, sviesi, zaisliuko_kepure(b["spalva"])[0],
                    "#ffffff")
         cx, cy = b["x"], b["y"] - b["r"]
         for _ in range(random.randint(12, 18)):
             a = random.uniform(0, 2 * math.pi)
             greitis = random.uniform(60, 200) * kf
-            self.bumbulu_perz_skeveldros.append({
+            self.zaisliuku_perz_skeveldros.append({
                 "x": cx + math.cos(a) * b["r"] * 0.6, "y": cy + math.sin(a) * b["r"] * 0.6,
                 "vx": math.cos(a) * greitis, "vy": math.sin(a) * greitis - random.uniform(100, 220) * kf,
                 "spalva": random.choice(spalvos), **suke(Pp),
@@ -19711,8 +20393,6 @@ class Sniegas:
         self.egliu_drobe = tk.Canvas(g, width=pp("egles"), height=PERZ_EGLIU_H, bg=DANGUS, highlightthickness=0)
         # nuvedus pelę lemputės vėl visos dega
         self.animuoti_uzvedus(self.egliu_drobe, "egles", lambda: self.piesti_egliu_perziura(perkurti=False))
-        self.egliu_drobe.bind("<Button-1>", self.paspausta_egle)
-        self.velykiu_paspaudimai = []
         self.egliu_drobe.grid(row=0, column=0, columnspan=2, pady=PERZ_TARPAS)
         self.slankiklis(g, "egliu_kiekis", "Skaičius", 2)
         # Aukštis – dvi eilutės: pasirinkimas, o po juo – vienas aukštis arba „nuo–iki“ (rodoma tik viena)
@@ -19758,7 +20438,7 @@ class Sniegas:
             rb.grid(row=1, column=i, sticky="w", padx=(0, 8), pady=1)
             self.patarimas_nustatymui(rb, "egliu_atspalvis")
         puosimas = ttk.LabelFrame(g, text=T("Papuošimai"), padding=(4, 2))
-        puosimas.grid(row=10, column=0, columnspan=2, sticky="we", padx=4, pady=(6, 4))  # kaip bumbuliukų rėmelis
+        puosimas.grid(row=10, column=0, columnspan=2, sticky="we", padx=4, pady=(6, 4))  # kaip žaisliukų rėmelis
         for i, (raktas, tekstas) in enumerate((("egliu_lemputes", "Lemputės"), ("egliu_mirksi", "Lemputės mirksi"),
                                                ("egliu_burbuliukai", "Burbuliukai"), ("sniegas_ant_egliu", "Sniegas ant šakų"))):
             v = tk.BooleanVar(value=self.n[raktas])
@@ -20022,7 +20702,7 @@ class Sniegas:
         self.root.after(VALYT_PERZ_MS, self.valyt_perziuros_ciklas, self.sasajos_karta)
 
     def valyt_perziuros_ciklas(self, karta):
-        """13.74: valytuvo ir senio (13.75: ir bumbuliukų) peržiūros – savu ~30 kadrų/s ciklu (bendrame, kas 0,09 s,
+        """13.74: valytuvo ir senio (13.75: ir žaisliukų) peržiūros – savu ~30 kadrų/s ciklu (bendrame, kas 0,09 s,
         jie šokčiojo po kelis taškus – „kadravo“)."""
         if karta != self.sasajos_karta:  # sąsaja perkurta – šį ciklą pakeitė naujas
             return
@@ -20034,8 +20714,8 @@ class Sniegas:
                 if "egles" in self.uzvesta and self.n["ziburelu_kiekis"]:  # 13.79: žiburėliai – tolygiai
                     self.perz_zib_t = self.__dict__.get("perz_zib_t", 0.0) + VALYT_PERZ_MS / 1000
                     self.piesti_perz_ziburelius()
-                if "bumbulai" in self.uzvesta:  # 13.75: ir riedantys bumbuliukai (90 ms cikle – šokčiojo)
-                    self.animuoti_bumbulu_perziura(VALYT_PERZ_MS / 1000)
+                if "zaisliukai" in self.uzvesta:  # 13.75: ir riedantys žaisliukai (90 ms cikle – šokčiojo)
+                    self.animuoti_zaisliuku_perziura(VALYT_PERZ_MS / 1000)
                 sp = getattr(self, "senio_perziura", None)
                 if sp is not None and ("senis" in self.uzvesta or sp.get("tempiamas")
                                        or sp.get("busena") in ("krenta", "nukrenta")):  # paleistas už drobės – nukrenta
@@ -20057,8 +20737,8 @@ class Sniegas:
         p, h = self.valyt_perziura, self.valyt_perziura["h"]
         k, Pe, Pp, f = self.valyt_perziuros_mastelis()
         kf, S, W, zeme = k * f, 3, pp("valytuvai"), PERZ_ZEME
-        v = 55 * kf
         H_maks = max(2.0, min(self.n["max_aukstis"] * k, VALYT_VERSTUVO_AUKSTIS * Pe * 0.85)) * f
+        v = 55 * kf  # 14.83: peržiūroje greitis pastovus (sveikais taškais – tolygiai; krūvos stabdymas – tik ekrane)
         pus, d = VALYT_PLOTIS / 2 * Pp, p["kryptis"]
         p["x"] = max(pus, min(W - pus, p["x"] + d * v * dt))
         p["ratai"] += v * dt
@@ -20071,7 +20751,8 @@ class Sniegas:
         dl = priekis_sn / S - int(priekis_sn // S)
         V_pr = p.get("kruvos_V", 0.0) if p.get("kruvos_P") is not None else None
         rez = stumti_kauburi(h, d, int((p["x"] - d * pus) // S), int(priekis_sn // S), 0, len(h), p["ilgis"],
-                             H_maks, S, krastas, atmintis=p, f=dl if d > 0 else 1.0 - dl)  # ta pati funkcija kaip ekrane
+                             H_maks, S, krastas, atmintis=p, f=dl if d > 0 else 1.0 - dl,
+                             tankis=p.setdefault("tankis", {}))  # ta pati funkcija kaip ekrane
         p["ilgis"] = rez[0] if rez else 0
         # 14.27: kaip ekrane – pjovimo dulksna (valyt_dulksna) ir riedantys grumsteliai (valyt_riedantys)
         if rez and V_pr is not None:
@@ -20095,13 +20776,13 @@ class Sniegas:
             p["riedu_kaupas"] = kaupas
         for r_ in p["rieda"]:
             r_[2] -= dt
-            r_[1] *= max(0.0, 1 - 1.6 * dt)
+            r_[1] *= math.exp(-1.6 * dt)
             r_[0] += r_[1] * dt
         p["rieda"] = [r_ for r_ in p["rieda"] if r_[2] > 0 and abs(r_[1]) >= 25 * kf and 0 <= r_[0] < W
                       and h[min(len(h) - 1, int(r_[0] // S))] >= 1.0]
         for u_ in p["pudra"]:
             u_[3] += 0.4 * 700 * kf * dt
-            u_[2] *= max(0.0, 1 - 2.0 * dt)
+            u_[2] *= math.exp(-2.0 * dt)
             u_[0] += u_[2] * dt
             u_[1] += u_[3] * dt
             u_[5] -= dt
@@ -20139,13 +20820,13 @@ class Sniegas:
         for dd in p["daleles"]:
             if len(dd) > 5:  # 14.27: perviršio trupiniai – lengvi (kaip ekrane „lengvas“)
                 dd[3] += 0.4 * 700 * kf * dt
-                dd[2] *= max(0.0, 1 - 2.0 * dt)
+                dd[2] *= math.exp(-2.0 * dt)
                 dd[0] += dd[2] * dt
                 dd[1] += dd[3] * dt
                 continue
             dd[3] += 700 * kf * dt
             if len(dd) > 4 and dd[4] < Pd:  # smulkūs trupiniai – oro pasipriešinimas, kaip ekrane
-                dd[2] *= max(0.0, 1 - 1.5 * dt)
+                dd[2] *= math.exp(-1.5 * dt)
                 dd[3] = min(dd[3], 260 * kf)
             dd[0] += dd[2] * dt
             dd[1] += dd[3] * dt
@@ -20281,7 +20962,7 @@ class Sniegas:
                 drobe.create_oval(c_ - rr, c_ - rr, c_ + rr, c_ + rr, fill=spalva, outline=spalva)
 
     def animuoti_perziura(self, karta):
-        # Eglučių lemputės peržiūroje mirksi taip pat kaip ekrane – kiekviena eglė savaip; bumbuliukai rieda,
+        # Eglučių lemputės peržiūroje mirksi taip pat kaip ekrane – kiekviena eglė savaip; žaisliukai rieda,
         # snaigės sukasi (jei įjungta „Snaigės sukasi“).
         if karta != self.sasajos_karta:
             return
@@ -20370,29 +21051,6 @@ class Sniegas:
             for dx, dy, sp in ziburelio_taskai(rusis, t + i, spalva):
                 c.create_rectangle(round(x + dx * 2), round(y + dy * 2), round(x + dx * 2) + 2, round(y + dy * 2) + 2,
                                    fill=sp, outline="", tags="zib")
-
-    def paspausta_egle(self, e):
-        """Slaptas didysis šou: 5 kartus greitai spustelėti didžiausią (trečią) eglutę."""
-        egles = getattr(self, "perziuros_egles", None)
-        if not egles or len(egles) < 3:
-            return
-        l, t, r, b = egles[2]["ribos"]
-        if not (l <= e.x <= r and t <= e.y <= b):
-            self.velykiu_paspaudimai = []
-            return
-        dabar = time.monotonic()
-        self.velykiu_paspaudimai = [v for v in self.velykiu_paspaudimai if dabar - v < 3.0] + [dabar]
-        if len(self.velykiu_paspaudimai) >= 5:
-            self.velykiu_paspaudimai = []
-            self.didysis_sou()
-
-    def didysis_sou(self):
-        if not self.rodoma:
-            messagebox.showinfo(PAVADINIMAS, T("Fejerverkai rodomi tik tada, kai sniegas matomas."), parent=self.dialogo_tevas())
-            return
-        self.papildomos += self.fj.sustabdyti()
-        self.fj.pradeti_didiji(self.fejerverku_sritys())
-        self.atnaujinti_fejerverku_valdiklius()
 
     def egliu_aukscio_eilute(self):
         """Vienodo aukščio – laukelis su juosta, atsitiktinio – „nuo–iki“ (toje pačioje eilutėje rodoma tik viena)."""
@@ -20536,7 +21194,7 @@ class Sniegas:
         v = NUMATYTI[raktas]
         if raktas == "egliu_atsitiktinis":
             return T("Numatytoji reikšmė – „{t}“.").format(t=T("Atsitiktinis" if v else "Vienodas"))
-        if raktas == "bumbulai_languose":
+        if raktas == "zaisliukai_languose":
             return T("Numatytoji reikšmė – „{t}“.").format(t=T("Ir ant langų" if v else "Tik apačioje"))
         if isinstance(v, bool):
             return T("Numatytoji reikšmė – įjungta." if v else "Numatytoji reikšmė – išjungta.")
@@ -20545,7 +21203,8 @@ class Sniegas:
                    "kryzelis": (KRYZELIO_VEIKSMAI, KRYZELIO_TEKSTAI),
                    "senio_lempuciu_animacija": (SENIO_LEMPUCIU_ANIMACIJOS, SENIO_LEMPUCIU_TEKSTAI),
                    "lempuciu_palete": (LEMPUCIU_PALECIU_RAKTAI, LEMPUCIU_PALECIU_TEKSTAI),
-                   "egliu_atspalvis": (EGLIU_ATSPALVIU_RAKTAI, EGLIU_ATSPALVIU_TEKSTAI)}.get(raktas)
+                   "egliu_atspalvis": (EGLIU_ATSPALVIU_RAKTAI, EGLIU_ATSPALVIU_TEKSTAI),
+                   "nakties_fono_tipas": (NAKTIES_FONU_RAKTAI, NAKTIES_FONU_TEKSTAI)}.get(raktas)
         if tekstai:
             return T("Numatytoji reikšmė – „{t}“.").format(t=T(tekstai[1][tekstai[0].index(v)]))
         if raktas in RIBOS:
@@ -20664,7 +21323,7 @@ class Sniegas:
         def pasikeite():
             # 13.31: juosta tik seka reikšmę ir jos neperrašo. Anksčiau sc.set() iškviesdavo tempiama(), o ši – reikšmę,
             # apribotą senomis juostos ribomis: pritaikius ar importavus nustatymus su išplėstomis ribomis, kol sąsaja
-            # dar nesukurta iš naujo, kiekiai būdavo nukerpami (24 bumbuliukai → 12, 10 senių → 5).
+            # dar nesukurta iš naujo, kiekiai būdavo nukerpami (24 žaisliukai → 12, 10 senių → 5).
             try:
                 sk = float(dabartine())
                 if abs(is_juostos(float(sc.get())) - sk) >= 0.5:  # juosta – ten, kur tikroji (apribota) reikšmė
@@ -20847,15 +21506,19 @@ class Sniegas:
         self.atnaujinti_paruostukus()
         if raktas in SKILCIU_RAKTAI:
             self.atnaujinti_skiltis()  # visa skiltis papilkėja / atsiranda
-        elif raktas in ("kaupti_apacioje", "kaupti_languose", "bumbulu_dingsta", "gusio_stiprumas", "gusiai",
-                        "senio_stovi", "snaigiu_stilius", "snaiges_glotnios", "senio_kiekis", "ziburelu_kiekis"):
-            self.atnaujinti_bumbulu_valdiklius()  # priklausomi nustatymai papilkėja / atsiranda
+        elif raktas in ("kaupti_apacioje", "kaupti_languose", "zaisliuku_dingsta", "gusio_stiprumas", "gusiai",
+                        "senio_stovi", "snaigiu_stilius", "snaiges_glotnios", "senio_kiekis", "ziburelu_kiekis",
+                        "nakties_fonas"):
+            self.atnaujinti_zaisliuku_valdiklius()  # priklausomi nustatymai papilkėja / atsiranda
         if raktas in ("vejas", "vejas_ijungtas", "gusio_stiprumas", "girliandos", "girliandu_kiekis", "girliandu_dydis",
-                      "fejerverkai", "fejerverku_intervalas", "fejerverku_trukme", "dydis", "snaigiu_stilius",
-                      "senio_dydis", "valytuvu_dydis", "bumbulu_dydis"):
+                      "dydis", "snaigiu_stilius",
+                      "senio_dydis", "valytuvu_dydis", "zaisliuku_dydis"):
             self.atnaujinti_ispejimus()
         if raktas in ("egliu_min", "egliu_max"):
             self.egliu_ribu_laukeliai()
+        if raktas in ("nakties_fonas", "nakties_fono_tipas", "nakties_fono_keitimas"):
+            self.fono_kaita_is_naujo()  # vėl nuo pasirinkto
+            self.taikyti_nakties_fona_fone()  # 14.56: piešiama dalimis tarp kadrų
         if raktas == "senio_lempuciu_animacija" and getattr(self, "senio_drobe", None) is not None:
             self.piesti_senio_perziura()
         if raktas == "lempuciu_palete" and taikyti_lempuciu_palete(self.n["lempuciu_palete"]):
@@ -20918,20 +21581,12 @@ class Sniegas:
         elif raktas == "ziburelu_kiekis":
             self.piesti_egliu_perziura(perkurti=False)
             self.atideti("ziburelai", 300, lambda: self.kurti_ziburelius(greitai=True))
-        elif raktas == "fejerverkai":
-            if not nauja:
-                self.papildomos += self.fj.sustabdyti()
-            self.kitas_fj = self.kitas_fejerverku_laikas(time.time())
-            self.atnaujinti_fejerverku_valdiklius()
-        elif raktas == "fejerverku_intervalas":
-            self.kitas_fj = self.kitas_fejerverku_laikas(time.time())
-            self.atnaujinti_fejerverku_valdiklius()
-        elif raktas == "bumbulu_juda":
-            self.atnaujinti_bumbulu_valdiklius()
-        elif raktas in ("bumbulai", "bumbulu_kiekis", "bumbulu_dydis"):
-            self.atideti("bumbulai", 300, self.kurti_bumbulus)
-            if raktas == "bumbulu_dydis":
-                self.kurti_bumbulu_perziura()  # peržiūroje – tikras dydis
+        elif raktas == "zaisliuku_juda":
+            self.atnaujinti_zaisliuku_valdiklius()
+        elif raktas in ("zaisliukai", "zaisliuku_kiekis", "zaisliuku_dydis"):
+            self.atideti("zaisliukai", 300, self.kurti_zaisliukus)
+            if raktas == "zaisliuku_dydis":
+                self.kurti_zaisliuku_perziura()  # peržiūroje – tikras dydis
         elif raktas in ("egliu_lemputes", "egliu_mirksi", "egliu_burbuliukai", "sniegas_ant_egliu"):
             self.atnaujinti_egliu_valdiklius()
             self.piesti_egliu_perziura()
@@ -21053,8 +21708,7 @@ class Sniegas:
 
     def skilties_ikona(self, g, forma, patarimas, komanda, visada_aktyvus=False):
         """Skilties veiksmas – ikona antraštėje už ↺ (vietoj mygtuko skilties apačioje: visose skiltyse vienodai,
-        skiltys žemesnės). Papilkėja kartu su skiltimi (nebent visada_aktyvus). Grąžina etiketę (ikoną keičia
-        .keisti_forma)."""
+        skiltys žemesnės). Papilkėja kartu su skiltimi (nebent visada_aktyvus). Grąžina etiketę."""
         vardas = g.sk_vardas
 
         def vaizdas(f, uzv=False):
@@ -21063,11 +21717,6 @@ class Sniegas:
         at.pack(side="left")
         at.visada_aktyvus = visada_aktyvus
         at.forma, at.uzvesta = forma, False
-
-        def keisti_forma(f):
-            at.forma = f
-            at.configure(image=vaizdas(f, at.uzvesta))
-        at.keisti_forma = keisti_forma
 
         def pele(virs):  # rankytė ir paryškintas fonas – tik veikiančiai (ttk.Label žymeklio pagal būseną nekeičia)
             at.uzvesta = virs and "disabled" not in at.state()
@@ -21108,7 +21757,7 @@ class Sniegas:
             nauji.update(keisti)
             self.taikyti_nustatymus(nauji)
             return
-        # tik pakitę – per laukelius ir pakeista(), kaip paruoštukas: kitų skilčių snaigės, bumbuliukai ir valytuvai
+        # tik pakitę – per laukelius ir pakeista(), kaip paruoštukas: kitų skilčių snaigės, žaisliukai ir valytuvai
         # nebeišbarstomi iš naujo
         self.nustatyti_laukelius(keisti)
         self.sinchronizuoti_sarasus()
@@ -21185,13 +21834,10 @@ class Sniegas:
         if self.n["vejo_kryptis"] != "kintanti":
             self.vejo_kryptis = 1 if self.n["vejo_kryptis"] == "desine" else -1
             self.vejo_tikslas = abs(self.vejo_tikslas) * self.vejo_kryptis
-        if not self.n["fejerverkai"]:
-            self.papildomos += self.fj.sustabdyti()
-        self.kurti_bumbulu_perziura()
+        self.kurti_zaisliuku_perziura()
         self.kurti_snaigiu_atlasa()
         self.piesti_tipu_perziuras()
         self.atnaujinti_is_viso()
-        self.kitas_fj = self.kitas_fejerverku_laikas(time.time())
         self.atnaujinti_skiltis()
         self.piesti_egliu_perziura()
         self.pritaikyti_kieki(perkurti=True)
@@ -21199,11 +21845,15 @@ class Sniegas:
         self.kurti_girliandas()
         if paletes_pakito and self.__dict__.get("girl_drobe") is not None:  # 13.52: kitos lempučių spalvos
             self.piesti_girl_perziura()
-        self.kurti_bumbulus()
+        self.kurti_zaisliukus()
         self.kurti_valytuvus()
         self.kurti_senius()
         self.kurti_ziburelius()
         self.apriboti_sniega()
+        # 14.41: kaita – nuo naujai pasirinkto fono (14.44: tik jei fono nustatymai tikrai pasikeitė)
+        if any(senas.get(r) != self.n.get(r) for r in ("nakties_fonas", "nakties_fono_tipas", "nakties_fono_keitimas")):
+            self.fono_kaita_is_naujo()
+        self.taikyti_nakties_fona()
         # oranžiniai pavadinimai – pagal naujus nustatymus (ne per kurti_girliandas šalutinį poveikį)
         self.atnaujinti_ispejimus()
         self.egliu_ribu_laukeliai()
@@ -21237,6 +21887,7 @@ class Sniegas:
                 self.n["senio_lempuciu_animacija"])]))
             self.lempuciu_paletes_kb.set(T(LEMPUCIU_PALECIU_TEKSTAI[LEMPUCIU_PALECIU_RAKTAI.index(
                 self.n["lempuciu_palete"])]))
+            self.nakties_fono_kb.set(T(NAKTIES_FONU_TEKSTAI[NAKTIES_FONU_RAKTAI.index(self.n["nakties_fono_tipas"])]))
         except (tk.TclError, AttributeError):
             pass
 
@@ -21361,7 +22012,7 @@ class Sniegas:
             self.atideti("kiekis", 250, lambda: self.pritaikyti_kieki(visame_ekrane=False))
 
     def perjungti_rodyma(self):
-        """Paslepia arba parodo viską: sniegą, eglutes, bumbuliukus ir fejerverkus."""
+        """Paslepia arba parodo viską: sniegą, eglutes, žaisliukus, girliandas, senius ir sniego valytuvus."""
         self.vartotojas_paslepe = not self.vartotojas_paslepe
         self.spalvinti_rodymo_mygtuka()
         self.taikyti_matomuma()
@@ -21395,8 +22046,8 @@ class Sniegas:
         self.atideti("saugoti", 1000, self.issaugoti)
 
     def pritaikytas_sniegas(self):
-        """Išjungus sniegą snaigės nebekrenta, sukauptas sniegas nuvalomas. Eglutės, bumbuliukai ir
-        fejerverkai lieka. Įjungus snaigės vėl pradeda kristi iš viršaus."""
+        """Išjungus sniegą snaigės nebekrenta, sukauptas sniegas nuvalomas. Eglutės ir žaisliukai
+        lieka. Įjungus snaigės vėl pradeda kristi iš viršaus."""
         self.pritaikyti_kieki(visame_ekrane=False)
         if self.sniegas_isjungtas:
             self.nuvalyti()

@@ -1,4 +1,4 @@
-"""12.31: nustatymų logika – ribos, numatytosios, paruoštukai, vertimai; fejerverkų įspėjimas; kontūro priklausomybė."""
+"""12.31: nustatymų logika – ribos, numatytosios, paruoštukai, vertimai; kontūro priklausomybė."""
 import sys, ctypes, importlib.util, importlib.machinery, re
 from unittest import mock
 ctypes.windll = mock.MagicMock(); sys.modules["winreg"] = mock.MagicMock(); ctypes.WINFUNCTYPE = ctypes.CFUNCTYPE
@@ -23,18 +23,12 @@ class B(sn.Sniegas):
     def __getattr__(s, k):
         if k.startswith("__"): raise AttributeError(k)
         m = mock.MagicMock(name=k); object.__setattr__(s, k, m); return m
-a = B(); a.n.update(fejerverkai=True, fejerverku_intervalas=2, fejerverku_trukme=120)
-tikrinti("fejerverkai: šou 120 s, tarpas 2 min – įspėjimas", a.ispejimas("fejerverku_trukme") and a.ispejimas("fejerverku_intervalas"))
-a.n.update(fejerverku_trukme=90)
-tikrinti("šou 90 s, tarpas 2 min – be įspėjimo", a.ispejimas("fejerverku_trukme") is None)
-a.n.update(fejerverkai=False, fejerverku_trukme=180)
-tikrinti("išjungtiems fejerverkams – be įspėjimo", a.ispejimas("fejerverku_trukme") is None)
 busenos = {}
 a = B(); a.valdikliai = {"sniego_konturas": "kont"}; a.valdikliu_grupes = {}
 a.valdiklio_busena = lambda w, ij: busenos.__setitem__(w, ij)
-a.n.update(kaupimasis=True, kaupti_apacioje=False); a.atnaujinti_bumbulu_valdiklius()
+a.n.update(kaupimasis=True, kaupti_apacioje=False); a.atnaujinti_zaisliuku_valdiklius()
 tikrinti("nesikaupiant apačioje – „Sniego kontūras“ papilkėja", busenos["kont"] is False)
-a.n.update(kaupti_apacioje=True); a.atnaujinti_bumbulu_valdiklius()
+a.n.update(kaupti_apacioje=True); a.atnaujinti_zaisliuku_valdiklius()
 tikrinti("kaupiantis – aktyvus", busenos["kont"] is True)
 # 13.53 (iš „Gemini“ testų): AST – slankiklio etiketė be dvigubų skliaustų (neprisirišant prie eilutės)
 import ast

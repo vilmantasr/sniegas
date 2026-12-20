@@ -62,25 +62,25 @@ with tempfile.TemporaryDirectory() as d:
     tikrinti("girliandos: nauja padėtis išlieka", B().ikelti_nustatymus(importuojama=str(p))["girliandu_dydis"] == 5)
 tikrinti("girliandos: numatytoji padėtis = buvę 60 %", sn.numatytieji()["girliandu_dydis"] == 1
          and sn.girl_dydzio_proc(1) == 60 and len(sn.GIRL_DYDZIAI) == 8)
-# 13.68: bumbuliukai – padėtys 1–8; 1 – ≈ buvęs numatytasis 70 %
+# 13.68: žaisliukai – padėtys 1–8; 1 – ≈ buvęs numatytasis 70 %
 with tempfile.TemporaryDirectory() as d:
     p = pathlib.Path(d) / "s.json"
     for proc, lyg in ((10, 1), (40, 1), (70, 1), (80, 1), (90, 2), (100, 3), (150, 6), (200, 8)):
-        p.write_text(json.dumps({"bumbulu_dydis": proc}), encoding="utf-8")
+        p.write_text(json.dumps({"zaisliuku_dydis": proc}), encoding="utf-8")
         n = B().ikelti_nustatymus(importuojama=str(p))
-        tikrinti(f"bumbuliukai: senas {proc} % → padėtis {lyg}", n["bumbulu_dydis"] == lyg, n["bumbulu_dydis"])
-    p.write_text(json.dumps({"bumbulu_dydis": 6}), encoding="utf-8")
-    tikrinti("bumbuliukai: nauja padėtis išlieka", B().ikelti_nustatymus(importuojama=str(p))["bumbulu_dydis"] == 6)
-tikrinti("bumbuliukai: numatytoji padėtis 1, 8 padėtys", sn.numatytieji()["bumbulu_dydis"] == 1
-         and len(sn.BUMBULU_DYDZIAI) == 8 and sn.RIBOS["bumbulu_dydis"] == (1, 8))
+        tikrinti(f"žaisliukai: senas {proc} % → padėtis {lyg}", n["zaisliuku_dydis"] == lyg, n["zaisliuku_dydis"])
+    p.write_text(json.dumps({"zaisliuku_dydis": 6}), encoding="utf-8")
+    tikrinti("žaisliukai: nauja padėtis išlieka", B().ikelti_nustatymus(importuojama=str(p))["zaisliuku_dydis"] == 6)
+tikrinti("žaisliukai: numatytoji padėtis 1, 8 padėtys", sn.numatytieji()["zaisliuku_dydis"] == 1
+         and len(sn.ZAISLIUKU_DYDZIAI) == 8 and sn.RIBOS["zaisliuku_dydis"] == (1, 8))
 blogi = []
 for P in range(1, 9):
     for R0 in (6, 7):
-        sk = [(2 * R + 1) * Pb for Pb, R, Pf in (sn.bumbulo_matmenys(R0, P, d) for d in sn.BUMBULU_DYDZIAI)]
-        tink = [sn.bumbulo_matmenys(R0, P, d) for d in sn.BUMBULU_DYDZIAI]
-        if any(b <= a for a, b in zip(sk, sk[1:])) or any(Pf != Pb or R > sn.BUMBULU_R_MAKS for Pb, R, Pf in tink) or len({Pb for Pb, _, _ in tink}) != 1:
+        sk = [(2 * R + 1) * Pb for Pb, R, Pf in (sn.zaisliuko_matmenys(R0, P, d) for d in sn.ZAISLIUKU_DYDZIAI)]
+        tink = [sn.zaisliuko_matmenys(R0, P, d) for d in sn.ZAISLIUKU_DYDZIAI]
+        if any(b <= a for a, b in zip(sk, sk[1:])) or any(Pf != Pb or R > sn.ZAISLIUKU_R_MAKS for Pb, R, Pf in tink) or len({Pb for Pb, _, _ in tink}) != 1:
             blogi.append((P, R0, sk))
-tikrinti("bumbuliukai: kiekviena padėtis didesnė, vienas sveikas langelis visoms padėtims, R ≤ maks. (P 1–8)", not blogi, blogi)
+tikrinti("žaisliukai: kiekviena padėtis didesnė, vienas sveikas langelis visoms padėtims, R ≤ maks. (P 1–8)", not blogi, blogi)
 g = B(); g.n = sn.numatytieji(); g.P = 3
 tikrinti("girliandos: numatytųjų lemputės pikselis toks pat kaip buvo", abs(g.girliandu_Pg() - 3 * 1.12 * 0.6) < 1e-9)
 print(f"{sum(REZ)}/{len(REZ)}")

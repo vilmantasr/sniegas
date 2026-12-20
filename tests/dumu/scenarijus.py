@@ -36,7 +36,7 @@ def enum(cb, lp):
         a.langu_sarasas.append((h, (v[0], v[1], v[2], v[3]), v[4]))
     return 1
 SPEC["EnumWindows"] = enum
-RAKTAI = [k for k in sn.NUMATYTI if k not in ("kalba", "diagnostika", "tipai", "bumbulu_rastai", "bumbulu_spalvos", "bumbulu_dingimai", "kryzelis")]
+RAKTAI = [k for k in sn.NUMATYTI if k not in ("kalba", "diagnostika", "tipai", "zaisliuku_rastai", "zaisliuku_spalvos", "zaisliuku_dingimai", "kryzelis")]
 def keisti():
     k = rnd.choice(RAKTAI); v0 = sn.NUMATYTI[k]
     if k not in a.kint: return
@@ -65,22 +65,19 @@ def veiksmas():
     elif r < 0.52: a.pritaikyti_paruostuka(rnd.randrange(len(sn.PARUOSTUKAI))); ZURN.append("paruoštukas")
     elif r < 0.54: a.atkurti_numatytuosius(); ZURN.append("numatytieji")
     elif r < 0.60: nauji_langai(); a.langai_judejo = True; ZURN.append("langai")
-    elif r < 0.63: a.fejerverkai_dabar(); ZURN.append("fj")
-    elif r < 0.64: a.didysis_sou(); ZURN.append("didysis")
-    elif r < 0.66: a.fejerverku_mygtukas(); ZURN.append("fj mygt")
     elif r < 0.68: a.nuvalyti(); ZURN.append("nuvalyti")
     elif r < 0.70: a.perjungti_rodyma(); ZURN.append("rodymas")
     elif r < 0.72: a.perjungti_sniega(); ZURN.append("sniegas")
     elif r < 0.74:
         i = rnd.randrange(len(a.n["tipai"])); a.tipu_kint[i].set(str(rnd.choice((0, 1, 50, 300)))) if hasattr(a, "tipu_kint") else None; ZURN.append("tipai")
     elif r < 0.76:
-        for raktas in ("bumbulu_rastai", "bumbulu_spalvos"):
+        for raktas in ("zaisliuku_rastai", "zaisliuku_spalvos"):
             vs = a.tipu_varneles[raktas]; rnd.choice(vs).set(rnd.random() < 0.5); a.pakeisti_tipus(raktas)
-        ZURN.append("bumb tipai")
+        ZURN.append("zaisl tipai")
     elif r < 0.78:
-        vs = a.tipu_varneles["bumbulu_dingimai"]; rnd.choice(vs).set(rnd.random() < 0.5); a.pakeisti_dingimus(); ZURN.append("dingimai")
+        vs = a.tipu_varneles["zaisliuku_dingimai"]; rnd.choice(vs).set(rnd.random() < 0.5); a.pakeisti_dingimus(); ZURN.append("dingimai")
     elif r < 0.80: a.perdelioti_egles(nauja_sekla=True); ZURN.append("eglės")
-    elif r < 0.82: a.kurti_bumbulus(); ZURN.append("bumbulai")
+    elif r < 0.82: a.kurti_zaisliukus(); ZURN.append("zaisliukai")
     elif r < 0.84:
         m = rnd.choice(([((0, 0, 1920, 1080), (0, 0, 1920, 1040))], [((0, 0, 1920, 1080), (0, 0, 1920, 1000))],
                         [((0, 0, 2560, 1440), (0, 0, 2560, 1400)), ((2560, 200, 4480, 1280), (2560, 200, 4480, 1240))],
@@ -95,7 +92,7 @@ def veiksmas():
             a.senis_paleistas(s_, Ev(x + rnd.randint(-300, 300), y - rnd.randint(0, 300))); ZURN.append("senis")
     elif r < 0.88: a.kalbos_kint.set(rnd.choice(("lt", "en"))); a.pakeista_kalba(); ZURN.append("kalba")
     elif r < 0.90:
-        for nm in ("egles", "senis", "bumbulai", "valytuvai", "girliandos", "fejerverkai", "vejas"):
+        for nm in ("egles", "senis", "zaisliukai", "valytuvai", "girliandos", "vejas"):
             (a.uzvesta.add if rnd.random() < 0.5 else a.uzvesta.discard)(nm)
         ZURN.append("užvesta")
     elif r < 0.92: a.eksportuoti_nustatymus(); ZURN.append("eksp")
@@ -118,13 +115,13 @@ def _after(ms, func=None, *args):
 root.after = _after
 if os.environ.get('GYVAS'):
     nn = dict(a.n); nn.update(be_apribojimu=True, sniego_senis=True, senio_kiekis=12, senio_stovi=False, valytuvai=True, valytuvu_kiekis=8,
-              bumbulai=True, bumbulu_kiekis=12, egles=True, girliandos=True, vejas=8, gusio_stiprumas=9, gusiai=6, kaupimo_greitis=500,
-              fejerverkai=False, sniegas_ant_senio=True, senio_lemputes=True, ledas_languose=True)
+              zaisliukai=True, zaisliuku_kiekis=12, egles=True, girliandos=True, vejas=8, gusio_stiprumas=9, gusiai=6, kaupimo_greitis=500,
+              sniegas_ant_senio=True, senio_lemputes=True, ledas_languose=True)
     sn.LEDO_LAIKAS = float(os.environ.get("LEDO_LAIKAS", "2"))  # kad ledas susidarytų per trumpą bandymą
     if os.environ.get("KAUP"): nn["kaupimo_greitis"] = int(os.environ["KAUP"])
     nn["tipai"] = [60] * len(nn["tipai"])
     a.taikyti_nustatymus(nn); nauji_langai(); nauji_langai(); a.langai_judejo = True
-    RAKTAI[:] = ["senio_stovi", "vejas", "gusio_stiprumas", "senio_dydis", "valytuvu_dydis", "bumbulu_juda", "bumbulai_languose", "kaupimo_greitis", "max_aukstis", "max_aukstis_languose", "senio_lempuciu_animacija", "ledas_languose"]
+    RAKTAI[:] = ["senio_stovi", "vejas", "gusio_stiprumas", "senio_dydis", "valytuvu_dydis", "zaisliuku_juda", "zaisliukai_languose", "kaupimo_greitis", "max_aukstis", "max_aukstis_languose", "senio_lempuciu_animacija", "ledas_languose"]
 if os.environ.get('DIAG'):
     sn.ZURNALAS.ijungtas = True; a.n['diagnostika'] = True
     try: a.ijungta_diagnostika()
@@ -140,7 +137,7 @@ def dydziai():
     for rusis, n_ in collections.Counter(GYVI.values()).items(): d["GDI:" + rusis] = n_
     try: d["tk_after"] = len(root.tk.call("after", "info"))
     except Exception: pass
-    for nm in ("egliu_drobe", "senio_drobe", "girl_drobe", "bumbulu_drobe", "valyt_drobe", "fj_drobe", "vejo_drobe"):
+    for nm in ("egliu_drobe", "senio_drobe", "girl_drobe", "zaisliuku_drobe", "valyt_drobe", "vejo_drobe"):
         try: d["drobė:" + nm] = len(getattr(a, nm).find_all())
         except Exception: pass
     d["tk_valdikliu"] = sum(1 for _ in root.tk.call("winfo", "children", ".")) 

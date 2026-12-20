@@ -1,4 +1,4 @@
-"""12.32: sena nustatymų byla su „ekskavatoriai“ raktais – reikšmės perkeliamos į „valytuvai“."""
+"""12.32 (ir 14.36 – „bumbul…“ → „zaisliuk…“): sena nustatymų byla su „ekskavatoriai“ raktais – reikšmės perkeliamos į „valytuvai“."""
 import sys, ctypes, importlib.util, importlib.machinery, json, tempfile, pathlib
 from unittest import mock
 ctypes.windll = mock.MagicMock(); sys.modules["winreg"] = mock.MagicMock(); ctypes.WINFUNCTYPE = ctypes.CFUNCTYPE
@@ -22,6 +22,14 @@ with tempfile.TemporaryDirectory() as d:
     p.write_text(json.dumps({"ekskavatoriu_kiekis": 5, "valytuvu_kiekis": 2}), encoding="utf-8")
     n = B().ikelti_nustatymus(importuojama=str(p))
     tikrinti("jei yra ir naujas – naudojamas naujas", n["valytuvu_kiekis"] == 2)
+    # 14.36: „bumbuliukai“ pervadinti į „žaisliukai“ – seni „bumbul…“ raktai perkeliami
+    p.write_text(json.dumps({"bumbulai": False, "bumbulu_kiekis": 9, "bumbulu_dydis": 40, "bumbulu_spalvos": [0] + [1] * 13,
+                             "bumbulai_languose": False}), encoding="utf-8")
+    n = B().ikelti_nustatymus(importuojama=str(p))
+    tikrinti("žaisliukai: seni bumbul… raktai perkelti",
+             (n["zaisliukai"], n["zaisliuku_kiekis"], n["zaisliukai_languose"], n["zaisliuku_spalvos"][0]) == (False, 9, False, 0)
+             and 1 <= n["zaisliuku_dydis"] <= len(sn.ZAISLIUKU_DYDZIAI), {k: v for k, v in n.items() if k.startswith("zaisl")})
+    tikrinti("žaisliukai: senų bumbul… raktų nebelieka", not any(k.startswith("bumbul") for k in n))
 tikrinti("numatytuosiuose ir paruoštukuose – tik nauji raktai",
          not any("ekskav" in k for k in sn.NUMATYTI) and not any("ekskav" in k for _, p_ , *_ in sn.PARUOSTUKAI
                                                                  for k in (p_ if isinstance(p_, dict) else {})))

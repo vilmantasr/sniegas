@@ -17,7 +17,7 @@ sn.proceso_busena = lambda: (0, 0, 0, 1.0); sn.ekrano_daznis = lambda: 60
 a = B(); a.diag_ekranai = lambda *x: "1920x1200@0,0"; a.testo_etapas = lambda i: None
 a.kaina_atstatymo, a.kaina_pilno_atst = 0.006, 1.9
 a.testas = {"matas0": (time.perf_counter() - 20, 0.0), "meginiai": [], "rez": [], "pradzia": "x", "gpu": {"pav": ""},
-            "etapai": [("Programa paslėpta (bazė)", None, None), ("+ bumbuliukai", {}, None)]}
+            "etapai": [("Programa paslėpta (bazė)", None, None), ("+ žaisliukai", {}, None)]}
 a.testas["rez"].append({"pav": "Programa paslėpta (bazė)", "ks": None, "darbas": None, "p95": None, "fizika": None,
                         "piesimas": None, "ekranas": None, "cpu": 1, "w": None, "mhz": None})
 # 60 kadrų: 40 pilnų, 20 dalinių po 200 stačiakampių
@@ -28,7 +28,7 @@ tikrinti("pilni % = 67", round(r["pilni"]) == 67, r["pilni"])
 tikrinti("stačiakampių (kai ne visas) = 200", r["stac"] == 200)
 tekstas = a.nasumo_ataskaita(a.testas)
 print(tekstas)
-eil = [e for e in tekstas.splitlines() if e.startswith("+ bumbuliukai")]
+eil = [e for e in tekstas.splitlines() if e.startswith("+ žaisliukai")]
 tikrinti("lentelėje – pilni % ir stač.", eil and " 67 " in eil[0] and " 200 " in eil[0], eil)
 tikrinti("įverčių skyrius (lietuviškai – kablelis)", "vieno stačiakampio 6,0 µs, viso buferio 1,90 ms" in tekstas)
 print(f"{sum(REZ)}/{len(REZ)}")

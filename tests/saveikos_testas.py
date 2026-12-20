@@ -1,5 +1,5 @@
 """13.04: sąveikų testas (dumu/saveikos.py) – visa programa su netikru Windows API ir tikru Tk (Xvfb). Nukritęs senis
-pašokdina bumbuliukus, gumulas ant senio galvos, pustymas nuo langų, kylantis srautas gūsio priekyje, sniegas ant
+pašokdina žaisliukus, gumulas ant senio galvos, pustymas nuo langų, kylantis srautas gūsio priekyje, sniegas ant
 eglių."""
 import os, subprocess, sys
 cia = os.path.dirname(os.path.abspath(__file__))
