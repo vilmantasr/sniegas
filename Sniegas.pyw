@@ -58,8 +58,8 @@ try:  # Python 3.15+: nekeičiamas žodynas – konstantų lentelių atsitiktina
 except NameError:
     frozendict = dict
 
-VERSIJA = "15.0"
-DATA = "2026-12-20"
+VERSIJA = "15.02"
+DATA = "2026-12-21"
 PAVADINIMAS = f"Sniegas {VERSIJA} ({DATA})"
 
 AUTORIUS = "Vilmantas Ramonas"
@@ -86,7 +86,7 @@ def T(tekstas):
 
 
 EN = frozendict({
-    "Našumo testas truks ~{m} min: programa paeiliui įjungs įvairius nustatymus ir matuos, kiek jie kainuoja. Tuo metu geriau nieko nedaryti kompiuteriu. Nustatymų langas bus paslėptas, o jūsų nustatymai po testo bus grąžinti. Rezultatai bus įrašyti čia:":
+    "Našumo testas truks ~{m} min: programa paeiliui įjungs įvairius nustatymus ir matuos, kiek jie kainuoja. Tuo metu geriau nesinaudoti kompiuteriu. Nustatymų langas bus paslėptas, o jūsų nustatymai po testo bus grąžinti. Rezultatai bus įrašyti čia:":
         "The performance test takes ~{m} min: the program switches through various settings and measures what they cost. Better not to use the computer meanwhile. The settings window will be hidden and your settings restored afterward. Results will be saved here:",
     "Pradėti?": "Start?",
     "Programa paslėpta (bazė)": "Program hidden (baseline)",
@@ -97,7 +97,7 @@ EN = frozendict({
     "Tik sniegas, 60 kadr./s, dalinis kopijavimas": "Snow only, 60 fps, partial copying",
     "Tik sniegas, 60 kadr./s, viso kadro kopijavimas": "Snow only, 60 fps, whole-frame copying",
     "+ glotnios snaigės": "+ smooth flakes",
-    "+ eglės": "+ trees",
+    "+ eglutės": "+ trees",
     "+ girliandos": "+ light strings",
     "+ žaisliukai": "+ baubles",
     "+ sniego seniai": "+ snowmen",
@@ -106,10 +106,10 @@ EN = frozendict({
     "našumo testas": "performance test",
     "Ekranai": "Screens",
     "Vaizdo plokštė": "Graphics card",
-    "nežinoma (galia matuojama tik NVIDIA su nvidia-smi)": "unknown (power is measured only on NVIDIA with nvidia-smi)",
+    "nežinoma (galia matuojama tik „NVIDIA“ vaizdo plokščių, per „nvidia-smi“)": "unknown (power is measured only on NVIDIA with nvidia-smi)",
     "Kiekvienas etapas: {a} s įsibėgėjimas, {b} s matavimas. Kadro darbas – ms kadrui (vidurkis ir 95 % kadrų ne ilgiau), CPU – viso proceso, % vieno branduolio.":
         "Each stage: {a} s warm-up, {b} s measurement. Frame work – ms per frame (average and the 95th percentile), CPU – whole process, % of one core.",
-    "Piešimas = statinis (pusnių, kelio, eglių perpiešimas) + atk. (fono atkūrimas) + judantys objektai.":
+    "Piešimas = statinis (pusnių, kelio, eglučių perpiešimas) + atk. (fono atkūrimas) + judantys objektai.":
         "Drawing = static (redrawing drifts, road, trees) + restore (background restore) + moving objects.",
     "Etapas": "Stage",
     "darbas": "work",
@@ -143,7 +143,7 @@ EN = frozendict({
     "Pūga": "Blizzard",
     "Darbui": "For work",
     "Žiemos naktis": "Winter night",
-    "Didelis ekranas kaip puošmena: mėnulio naktis, aukštos eglės, žiburėliai, glotnus sniegas": "A big screen as a decoration: moonlit night, tall trees, wisps, smooth snow",
+    "Didelis ekranas kaip puošmena: mėnulio naktis, aukštos eglutės, žiburėliai, glotnus sniegas": "A big screen as a decoration: moonlit night, tall trees, wisps, smooth snow",
     "Pritaikyti paruoštuką „{p}“?": "Apply the “{p}” preset?",
     "Keičiami tik šio paruoštuko nustatymai, kiti lieka tokie, kokie yra.": "Only this preset’s settings change; the rest stay as they are.",
     "Paruošti nustatymų rinkiniai. Keičia tik savo nustatymus – kiti lieka nepakeisti.": "Ready-made presets. Each changes only its own settings – the rest stay unchanged.",
@@ -162,7 +162,7 @@ EN = frozendict({
     "Svetainė": "Website",
     "Autoriaus svetainė. Spustelėkite – atsivers naršyklėje.": "The author's website. Click to open it in the browser.",
     "Laisva programa – GNU GPL 3.0 licencija": "Free software – GNU GPL 3.0 license",
-    "Galima laisvai naudoti, keisti ir platinti; pakeistos versijos – irgi su atviru kodu pagal tą pačią licenciją. "
+    "Galima laisvai naudoti, keisti ir platinti; pakeistos versijos – irgi atvirojo kodo, platinamos pagal tą pačią licenciją. "
     "Spustelėkite – licencijos tekstas.":
         "You may use, change and share it freely; changed versions must also be open source under the same license. "
         "Click to open the license text.",
@@ -170,7 +170,7 @@ EN = frozendict({
     "Numatytasis": "Default",
     "Atkuria visus numatytuosius nustatymus (kalba lieka).": "Resets all settings to defaults (language stays).",
     "Nėra nė vieno rašto ar spalvos – žaisliukų nebus": "No pattern or color selected – no baubles",
-    "Vidurinis pelės mygtukas – paslėpti / rodyti": "Middle mouse button – hide / show",
+    "Vidurinis pelės klavišas – paslėpti / rodyti": "Middle mouse button – hide / show",
     # antraštė, mygtukai
     "Išjungti sniegą": "Snow off",
     "Įjungti sniegą": "Snow on",
@@ -232,7 +232,7 @@ EN = frozendict({
     "Sniegas kartais sužiba": "Snow sparkles now and then",
     "Glotnus judėjimas": "Smooth motion",
     "Krentančios snaigės būna glotniais kraštais ir juda tolygiai, ne vieno taško šuoliukais. Išjungus – "
-    "kaip anksčiau. „Pixel art“ stiliui netaikoma.":
+    "kaip įprastos. „Pixel art“ stiliui netaikoma.":
         "Falling flakes have smooth edges and move evenly instead of in one-pixel steps. When off – as before. "
         "Does not apply to the Pixel art style.",
     "Labiau apkrauna kompiuterį: įjungus šią parinktį, snaigės pasirodo pamažu (kol sukuriami jų piešiniai – "
@@ -258,7 +258,7 @@ EN = frozendict({
     "Į kairę": "To the left",
     "Sūkuriai": "Swirls",
     "Gūsis dabar": "Gust now",
-    "Užveskite pelę ant nustatymo": "Hover over a setting",
+    "Nuveskite žymeklį ant nustatymo": "Hover over a setting",
     "vėjas {r} {v}": "wind {r} {v}",
     "ramu": "calm", "gūsis": "gust", "rimsta": "easing",
     "Vėjo skaičiai – sąlyginiai vienetai, ne m/s. 1 – artimos snaigės nunešamos į šoną apie 12 taškų per sekundę "
@@ -268,7 +268,7 @@ EN = frozendict({
     "Ramiu metu vėjas kas 5–12 s pasirenkamas iš naujo: nuo 0 iki 0,7 šios reikšmės (kintančios krypties – kartais "
     "trumpam ir atgal). Gūsio metu – tiek, kiek „Gūsio stiprumas“.":
         "In calm periods the wind changes every 5–12 s: from 0 to 0.7 of this value (with changing direction – sometimes briefly backward). During a gust – as much as “Gust strength”.",
-    "Peržiūroje – dabartinis vėjas: kryptis, stiprumas ir ar dabar ramu, gūsis, ar jis rimsta.":
+    "Peržiūroje – dabartinis vėjas: kryptis, stiprumas ir būsena (ramu, gūsis ar rimsta).":
         "The preview shows the current wind: direction, strength and whether it is calm, gusting or easing.",
     "Sniegas": "Snow",
     "Kaupti ekrano apačioje": "Pile up at the bottom of the screen",
@@ -298,7 +298,7 @@ EN = frozendict({
     "Nepavyko perskaityti nustatymų rinkmenos:": "Could not read the settings file:",
     "Įkelti nustatymus iš šios rinkmenos? Dabartiniai nustatymai bus pakeisti.":
         "Load settings from this file? The current settings will be replaced.",
-    "Rinkmenoje įjungtos išplėstos ribos – jos leidžia daug didesnius kiekius ir dydžius, kompiuteris "
+    "Rinkmenoje įjungtos išplėstos ribos – jos leidžia daug didesnius kiekius ir dydžius, todėl kompiuteris "
     "gali strigti.\n\nĮjungti? (Ne – reikšmės bus apribotos įprastomis ribomis.)":
         "The file has extended limits turned on – they allow much larger amounts and sizes, so the computer may lag.\n\nTurn them on? (No – values will be clamped to the normal limits.)",
     "Kita": "Other",
@@ -315,8 +315,8 @@ EN = frozendict({
         "Which night sky: stars, moon, northern lights, dusk, Milky Way, village or before dawn.",
     "Fonai keičiasi pakaitomis kas tiek minučių (pradedant nuo pasirinkto). 0 – nesikeičia.":
         "The backgrounds take turns every this many minutes (starting from the chosen one). 0 – no change.",
-    "Keisti fonus kas, min": "Change background every, min",
-    "Įjungtas fonas uždengia visą darbalaukį ir jo piktogramas – matosi tik langai ir sniegas. Išjungti jį galima čia arba sistemos dėklo meniu (dešiniu pelės klavišu ant piktogramos prie laikrodžio).":
+    "Keisti foną kas … min": "Change background every … min",
+    "Įjungtas fonas uždengia visą darbalaukį ir jo piktogramas – matosi tik langai ir sniegas. Išjungti jį galima čia arba sistemos dėklo meniu (dešiniuoju pelės klavišu ant piktogramos prie laikrodžio).":
         "When on, the background covers the whole desktop and its icons – only windows and snow are visible. It can be turned off here or in the tray menu (right-click the icon next to the clock).",
     "Žvaigždės": "Stars",
     "Mėnulis": "Moon",
@@ -343,7 +343,7 @@ EN = frozendict({
         "How hard the baubles get a nudge when they almost stop. Low – they mostly lie still, high – they keep "
         "rolling. Slopes and wind move them the same either way.",
     "0 – visai nepastumiami (rieda tik nuokalnėmis ir pučiant vėjui).": "0 – never nudged (they roll only on slopes and in wind).",
-    "Įprastas vėjas pučia iki maždaug 0,7 savo reikšmės (dabar – iki {v}); gūsis – maždaug tiek, kiek nustatyta čia.":
+    "Įprastas vėjas pučia maždaug iki 0,7 savo reikšmės (dabar – iki {v}); gūsis – maždaug tiek, kiek nustatyta čia.":
         "Normal wind blows up to about 0.7 of its value (now up to {v}); a gust is about as strong as set here.",
     "Kai dydis dabartinis, šiame ekrane telpa iki {n} {lemp} – daugiau nebus.":
         "On this screen, at the current size, up to {n} bulbs fit – no more will be shown.",
@@ -362,7 +362,7 @@ EN = frozendict({
     "Raštai ir spalvos": "Patterns and colors",
     "Raštas": "Pattern", "Spalva": "Color",
     "Raudona": "Red", "Žalia": "Green", "Auksinė": "Gold", "Mėlyna": "Blue", "Violetinė": "Purple",
-    "Sidabrinė": "Silver", "Rožinė": "Pink", "Turkio": "Teal", "Oranžinė": "Orange", "Bordo": "Burgundy",
+    "Sidabrinė": "Silver", "Rožinė": "Pink", "Žalsvai mėlyna": "Teal", "Oranžinė": "Orange", "Bordo": "Burgundy",
     "Žydra": "Sky blue", "Citrininė": "Lemon", "Perlinė": "Pearl", "Tamsiai mėlyna": "Navy",
     "naudojamas": "used", "nenaudojamas": "not used", "naudojama": "used", "nenaudojama": "not used",
     "Žaisliukai išjungti – įjunkite skilties antraštėje.": "Baubles are off – turn them on in the section header.",
@@ -387,11 +387,11 @@ EN = frozendict({
     "Įvairus": "Mixed",
     "Be siaurų": "No narrow",
     "Vienodas": "Uniform",
-    "Siauros, vidutinės ir plačios eglės (siauriausios – {p} % įprasto pločio).":
+    "Siauros, vidutinės ir plačios eglutės (siauriausios – {p} % įprasto pločio).":
         "Narrow, medium and wide trees (the narrowest are {p}% of the normal width).",
-    "Vidutinės ir plačios eglės (siauriausios – {p} % įprasto pločio).":
+    "Vidutinės ir plačios eglutės (siauriausios – {p} % įprasto pločio).":
         "Medium and wide trees (the narrowest are {p}% of the normal width).",
-    "Visos eglės – įprasto pločio.": "All trees have the normal width.",
+    "Visos eglutės – įprasto pločio.": "All trees have the normal width.",
     "Išdėlioti iš naujo": "Rearrange",
     "mastelis {p} %": "scale {p}%",
     # išjungimo klausimas, dėklas
@@ -450,7 +450,7 @@ EN = frozendict({
         "Snow piles up in drifts at the bottom of the screen. When off – the snow piled there disappears.",
     "Sniegas kaupiasi ant atvertų langų viršutinio krašto.":
         "Snow piles up on the top edge of open windows.",
-    "Kai aktyvi programa užima visą ekraną (žaidimas, filmas, pristatymas), sniegas paslepiamas. Išdidinti įprasti langai – ne.":
+    "Kai aktyvi programa užima visą ekraną (žaidimas, filmas, pristatymas), sniegas paslepiamas. Per visą ekraną išskleisti įprasti langai – ne.":
         "When the active program fills the whole screen (a game, a film, a presentation), the snow is hidden. Ordinary maximized windows are not affected.",
     "Rašo techninį žurnalą sniegas_diagnostika.log (kadrų trukmės, klaidos) – kai reikia ieškoti problemos. „Atverti“ – parodo žurnalą.":
         "Writes a technical log sniegas_diagnostika.log (frame times, errors) – for tracking down problems. “Open” shows the log.",
@@ -482,7 +482,7 @@ EN = frozendict({
         "Strips of snow on top of some branches.",
     "Senis stovi vietoje (kartais pajudina rankas, pasuka galvą, užsnūsta). Išjungus – vaikšto. Pačiupti pele galima visada.":
         "The snowman stands in place (now and then moves his arms, turns his head, dozes off). When off – he walks. You can always grab him.",
-    "Stovinčiam seniui pamažu prisninga ant galvos, šakelių joje, rankų ir šluotos. Seniui pajudėjus (pačiupus pele ar numetus), sniegas nubyra.":
+    "Stovinčiam seniui pamažu prisninga ant galvos, jos šakelių, rankų ir šluotos. Seniui pajudėjus (pačiupus pele ar numetus), sniegas nubyra.":
         "Snow slowly settles on a standing snowman’s head, the twigs on it, arms and broom. When he moves (grabbed with the mouse, dropped) the snow falls off.",
     "Girliandos lemputės ant šluotos; kaip šviečia – pasirinkite šalia.":
         "String-light bulbs on the broom; how they shine – choose next to it.",
@@ -503,7 +503,7 @@ EN = frozendict({
     "Įsminga į sniegą; kitur išnyra iš sniego.": "Sinks into the snow; pops up from the snow elsewhere.",
     "Kai pažymėti keli būdai, kiekvieną kartą atsitiktinai parenkamas vienas iš jų.":
         "If several are ticked, one is picked at random each time.",
-    "⚠ Bent vienas pradingimo būdas turi likti (jei norite, kad nepradingtų, nuimkite varnelę viršuje).":
+    "⚠ Bent vienas pradingimo būdas turi likti (jei norite, kad nepradingtų, panaikinkite žymėjimą viršuje).":
         "⚠ At least one way must stay ticked (to stop them vanishing – untick the box above).",
     "⚠ Reikia įjungti „Kaupti ant langų viršaus“ (skiltyje „Sniegas“).":
         "⚠ Turn on “Pile up on top of windows” (in “Snow”) first.",
@@ -521,8 +521,8 @@ EN = frozendict({
         "Bring back the settings you had before the last preset applied (“{p}”).",
     "Pritaikius paruoštuką, čia galėsite grąžinti ankstesnius savo nustatymus.":
         "After applying a preset, you can bring back your previous settings here.",
-    "Nepavyko perrašyti piktogramos – greičiausiai ją laiko atvėrusi kita programa (dažniausiai rinkmenų "
-    "naršyklės langas su šiuo aplanku rodo jos paveikslėlį). Uždarykite to aplanko langą arba ištrinkite "
+    "Nepavyko perrašyti piktogramos – greičiausiai ją laiko atvėrusi kita programa (dažniausiai šio aplanko langas rinkmenų "
+    "naršyklėje rodo jos paveikslėlį). Uždarykite to aplanko langą arba ištrinkite "
     "sniegas.ico ir paleiskite dar kartą.":
         "Could not overwrite the icon – most likely another program has it open (usually a File Explorer window "
         "showing this folder displays its picture). Close that folder window or delete sniegas.ico and run again.",
@@ -538,7 +538,7 @@ EN = frozendict({
         "The most snow that piles up on top of windows.",
     "Kaip greitai sniegas kaupiasi: 100 – įprastai, 200 – dvigubai greičiau, 50 – perpus lėčiau.":
         "How fast snow piles up: 100 – normal, 200 – twice as fast, 50 – half as fast.",
-    "Kaip stipriai oro sūkuriai suka snaiges – kaimyninės juda kartu, pučiant stipriau – ir sūkuriai stipresni. 0 – sūkurių nėra.":
+    "Kaip stipriai oro sūkuriai suka snaiges: kaimyninės juda kartu, o pučiant stipriau stiprėja ir sūkuriai. 0 – sūkurių nėra.":
         "How strongly air swirls turn the flakes – neighbors move together; stronger wind – stronger swirls. 0 – no swirls.",
     "Kiek lempučių kabo vienoje ekrano pusėje (kairėje ir dešinėje – po tiek).":
         "How many bulbs hang on one side of the screen (this many on the left and on the right).",
@@ -552,7 +552,7 @@ EN = frozendict({
         "Bauble size: 8 steps, 1 – smallest (normal).",
     "Žiburėliai": "Wisps",
     "Žiburėliai dabar": "Wisps now",
-    "Kiek žiburėlių (šviesos kamuoliukų ir žvaigždelių) retkarčiais atskrenda. Jie paskraidžioja virš sniego, aplanko senį – šis pamojuoja. Žvaigždelė kartais nutupia ant eglės viršūnės – tada sužimba visos tos eglės lemputės. Artėdama prie eglės ji kartais pasidalija į kelias žvaigždeles, kurios nuskrenda ant kitų eglių ir kurį laiką ten žiba. Pataikius į žiburėlį gniūžte, jis ištirpsta žiežirbomis. 0 – nė vieno.":
+    "Kiek žiburėlių (šviesos kamuoliukų ir žvaigždelių) retkarčiais atskrenda. Jie paskraidžioja virš sniego, aplanko senį – šis pamojuoja. Žvaigždelė kartais nutupia ant eglutės viršūnės – tada sužimba visos tos eglutės lemputės. Artėdama prie eglutės, ji kartais pasidalija į kelias žvaigždeles, kurios nuskrenda ant kitų eglučių ir kurį laiką ten žiba. Pataikius į žiburėlį gniūžte, jis ištirpsta žiežirbomis. 0 – nė vieno.":
         "How many wisps (balls of light and little stars) drop by now and then. They fly around over the snow and visit a snowman, who waves. A little star sometimes lands on a tree top – then all of that tree’s lights shine. Approaching a tree, it sometimes splits into a few stars that fly off to other trees and twinkle there for a while. Hit by a snowball, a wisp melts into sparks. 0 – none.",
     "Kiek eglučių išdėliojama ekranų apačioje.":
         "How many trees are placed along the bottom of the screens.",
@@ -573,13 +573,13 @@ EN = frozendict({
     "Sniego valytuvų dydis: 1 – mažesni, 2 – įprasti, 3–5 – vis didesni.":
         "Snowplow size: 1 – smaller, 2 – normal, 3–5 – bigger and bigger.",
     "Nuvalytos langų vietos apledėja": "Cleared spots on windows ice over",
-    "Kur sniego valytuvas nuvalė lango viršų ir apie 30 s neprisnigo, susidaro 50–100 px ilgio ledo ruoželis. Ant jo žaisliukai beveik nelėtėja, sniego seniai paslysta, o sniego valytuvų ratai buksuoja. Užsnigtas ledas neslidus, po kelių minučių ištirpsta.":
+    "Kur sniego valytuvas nuvalė lango viršų ir apie 30 s neprisnigo, susidaro 50–100 px ilgio ledo ruoželis. Ant jo žaisliukai beveik nelėtėja, sniego seniai paslysta, o sniego valytuvų ratai buksuoja. Užsnigtas ledas neslidus, o po kelių minučių ištirpsta.":
         "Where a snowplow has cleared the top of a window and no snow has settled for about 30 s, a 50–100 px patch of ice forms. Baubles barely slow down on it, snowmen slip and snowplows spin their wheels. Ice covered with snow is not slippery; it melts after a few minutes.",
     "60 – sklandžiau, bet procesorius dirba maždaug dvigubai daugiau.": "60 is smoother, but uses about twice the CPU.",
     "30 – maža apkrova: vaizdo plokštė lieka ramybės būsenoje.": "30 uses little CPU, and the graphics card stays idle.",
     "Svyravimas į šonus, %": "Side-to-side sway, %",
     "Plasnojimas, %": "Flutter, %",
-    "Kaip toli snaigės krisdamos siūbuoja į šonus – kristalai labiausiai (kaip lapelis), smulkūs taškeliai – mažiau. "
+    "Kaip toli snaigės krisdamos svyruoja į šonus – kristalai labiausiai (kaip lapelis), smulkūs taškeliai – mažiau. "
     "0 – krenta tiesiai.": "How far snowflakes sway sideways as they fall – crystals the most (like a leaf), small "
                            "dots less. 0 – they fall straight down.",
     "Kaip stipriai kristalai krisdami tai sulėtėja, tai pagreitėja. 0 – krenta tolygiai.":
@@ -600,7 +600,7 @@ EN = frozendict({
     "Storas šalikas": "Thick scarf",
     "Sniego seniai ryši storą dviejų eilių šaliką su mazgu. Išjungus – plonas vienos eilės šalikas.":
         "Snowmen wear a thick two-row scarf with a knot. When off, a thin single-row scarf.",
-    "Sniego seniai mūvi pirštines – tokios pat spalvos kaip jų šalikai. Įjungus „Tik stovi vietoje“, pirštinės įjungiamos ir pačios (išjungti galima).":
+    "Sniego seniai mūvi pirštines – tokios pat spalvos kaip jų šalikai. Įjungus „Tik stovi vietoje“, pirštinės įjungiamos automatiškai (išjungti galima).":
         "Snowmen wear mittens that match their scarves. Turning on “Stand still” turns the mittens on too (you can turn them off).",
     "⚠ Veikia, kai sniego senių daugiau nei vienas.": "⚠ Only works with more than one snowman.",
     "Kai sniego senių keli, jie skiriasi dydžiu: kas antras – didesnis (dideliame ekrane būna ir mažesnių). Dydžiai "
@@ -622,11 +622,11 @@ EN = frozendict({
     "Dar nėra.": "Not created yet.",
     "Šios rinkmenos dar nėra.": "This file does not exist yet.",
     "Nepavyko atverti rinkmenos.": "Could not open the file.",
-    "~5 min paeiliui išbando įvairius nustatymus ir surašo, kiek kiekvienas kainuoja procesoriui ir (jei yra NVIDIA) vaizdo plokštei. Jūsų nustatymai po testo bus grąžinti. Rezultatai – sniegas_nasumas.txt („Atverti“).":
+    "~5 min paeiliui išbando įvairius nustatymus ir surašo, kiek kiekvienas apkrauna procesorių ir (jei yra „NVIDIA“) vaizdo plokštę. Jūsų nustatymai po testo bus grąžinti. Rezultatai – sniegas_nasumas.txt („Atverti“).":
         "~5 min: tries various settings in turn and records what each costs the CPU and (with NVIDIA) the graphics card. Your settings are restored afterward. Results – sniegas_nasumas.txt (“Open”).",
     "Našumo profilis (Python 3.15+): programa paleidžiama iš naujo ir įrašo, kurios jos dalys užima daugiausia procesoriaus laiko. Rezultatai – sniegas_profilis.txt.":
         "Performance profile (Python 3.15+): the program restarts and records which of its parts take the most CPU time. Results – sniegas_profilis.txt.",
-    "Našumo testas pradėtas (~{m} min). Eiga – užvedus pelę ant programos „Sniegas“ piktogramos prie laikrodžio.":
+    "Našumo testas pradėtas (~{m} min). Eiga – nuvedus žymeklį ant programos „Sniegas“ piktogramos prie laikrodžio.":
         "Performance test started (~{m} min). Hover over the Sniegas icon next to the clock to see progress.",
     "Sniegas – našumo testas: etapas {i} iš {n}, liko ~{m} min": "Sniegas – performance test: stage {i} of {n}, ~{m} min left",
     "(sniegas paslėptas – matuojama be jo)": "(snow hidden – measuring without it)",
@@ -708,7 +708,9 @@ def bylai_galima_rasyti(byla):
             if h is not None and h != ctypes.c_void_p(-1).value:
                 k32.CloseHandle(h)
                 return True
-            return ctypes.get_last_error() != 5  # ERROR_ACCESS_DENIED; 32 (ERROR_SHARING_VIOLATION) – tinka
+            # 15.02: tinka tik laikinas užrakinimas – 32 (ERROR_SHARING_VIOLATION), 33 (ERROR_LOCK_VIOLATION; OneDrive,
+            # antivirusinė); kitos (5 – prieiga uždrausta, 19 – apsaugota nuo rašymo ir t. t.) – rašyti negalima
+            return ctypes.get_last_error() in (32, 33)
         except (OSError, AttributeError):
             pass
     try:
@@ -772,19 +774,30 @@ import io, os, platform, pstats, subprocess, sys, time
 skriptas, isvestis = sys.argv[1], sys.argv[2]
 dvejetaine, klaidos = isvestis + ".pstats", isvestis + ".klaidos"
 pradzia = time.strftime("%Y-%m-%d %H:%M:%S")
+try:  # 15.02: aplankas (%APPDATA%\\Sniegas) galėjo būti ištrintas programai veikiant
+    os.makedirs(os.path.dirname(isvestis), exist_ok=True)
+except OSError:
+    pass
+try:  # 15.02: sena (po lūžio likusi) rinkmena nebeperskaitoma kaip nauja
+    os.remove(dvejetaine)
+except OSError:
+    pass
+rc = None
 try:
     kl = open(klaidos, "w", encoding="utf-8")
 except OSError:
     kl = subprocess.DEVNULL
 try:
-    subprocess.run([sys.executable, "-m", "profiling.sampling", "run", "--mode", "wall", "--pstats", "-o", dvejetaine,
-                    skriptas, "--laukti", "--profiliuojama"], stdout=kl, stderr=kl, creationflags=0x08000000)
+    rc = subprocess.run([sys.executable, "-m", "profiling.sampling", "run", "--mode", "wall", "--pstats", "-o", dvejetaine,
+                    skriptas, "--laukti", "--profiliuojama"], stdout=kl, stderr=kl, creationflags=0x08000000).returncode
 finally:
     if kl is not subprocess.DEVNULL:
         kl.close()
 s = io.StringIO()
 s.write(f"Sniegas: našumo profilis {pradzia} – {time.strftime('%H:%M:%S')} | Python {sys.version.split()[0]} | "
         f"{platform.platform()} | {platform.processor()}\n")
+if rc:
+    s.write(f"\nProfiliuotuvas baigėsi su klaidos kodu {rc}.\n")
 try:
     st = pstats.Stats(dvejetaine, stream=s)
     st.strip_dirs()
@@ -806,7 +819,7 @@ try:  # užrakinta (atverta kitoje programoje) – įrašoma šalia kitu vardu, 
         f.write(s.getvalue())
 except OSError:
     try:
-        with open(isvestis[:-4] + time.strftime("_%Y%m%d_%H%M%S") + ".txt", "w", encoding="utf-8") as f:
+        with open(os.path.splitext(isvestis)[0] + time.strftime("_%Y%m%d_%H%M%S") + ".txt", "w", encoding="utf-8") as f:
             f.write(s.getvalue())
     except OSError:
         pass
@@ -844,6 +857,7 @@ class Zurnalas:
                     self.kelias.replace(self.kelias.with_suffix(".old.log"))
             except OSError:
                 pass
+            self.kelias.parent.mkdir(parents=True, exist_ok=True)  # 15.02: aplankas galėjo dingti programai veikiant
             with open(self.kelias, "a", encoding="utf-8") as f:
                 f.write(time.strftime("%Y-%m-%d %H:%M:%S  ") + str(tekstas).rstrip().replace("\n", "\n    ") + "\n")
         except Exception:
@@ -1062,7 +1076,7 @@ PARUOSTUKU_PLYTOS = (  # „Numatytasis“ – viršuje, toliau nuo ramiausio ik
     (-2, "Numatytieji nustatymai", "#dcefd8", "#24401f"),
     (2, "Retos snaigės", "#eceff3", "#2d3a46"),
     (0, "Sninga lėtai, eglutės, sniego seniai", "#d7e6f6", "#1f3b5c"),
-    (3, "Didelis ekranas kaip puošmena: mėnulio naktis, aukštos eglės, žiburėliai, glotnus sniegas", "#1b2846", "#f2f5ff"),
+    (3, "Didelis ekranas kaip puošmena: mėnulio naktis, aukštos eglutės, žiburėliai, glotnus sniegas", "#1b2846", "#f2f5ff"),
     (1, "Daug sniego, vėjas, sniego valytuvai", "#3f62a0", "#ffffff"),
 )
 PARUOSTUKO_REMAS = 0.5  # galiojančio paruoštuko rėmelis – plytelės spalva, tiek patamsinta
@@ -1071,6 +1085,10 @@ NUMATYTUJU_PAV, NUMATYTIEJI = "Numatytasis", -2  # „paruoštukas“, grąžina
 # 14.96: „Šventė“ pašalinta, „Pūgoje“ – girliandos ir senių pirštinės.
 # 14.97: išjungus sniego valytuvus – klaida „valyt_Pe“ (valyt_saugomi, 14.93) pataisyta.
 # 15.0: 14.35–14.97 išleista kaip 15.0 (be kodo pakeitimų).
+# 15.01: auditas – išimta užduočių juostos diagnostika (14.62; problema išspręsta 14.64) ir nebevykdoma kopų slinkimo
+# šaka (kopos stovi nuo 14.74), sąsajos tekstų pataisos („eglutės“ visur, „Žalsvai mėlyna“ ir kt.).
+# 15.02: antras auditas – žurnalas, našumo testas ir profilis atkuria dingusį aplanką; rašymo patikra leidžia tik
+# užrakinimo klaidas (32, 33); valyt_saugomi – kartą per žingsnį; kalbos pataisos (žymeklis, atvirojo kodo ir kt.).
 # 13.28: „Pūga“ – numatytojo dydžio snaigės (90; buvo 70 – mažesnės nei be paruoštuko); „Darbui“ – 60 (55
 # 1080p ekrane „Pixel art“ snaigėms – jau ⚠, nebemažėja); lempučių animacija – tik ten, kur senis stovi (tik jam šluota)
 PARUOSTUKAI = (
@@ -1260,14 +1278,14 @@ APRASAI = frozendict({
     "max_aukstis": "Kiek daugiausia sniego susikaupia ekrano apačioje (pusnys – atskiri kalneliai, ne lygus sluoksnis).",
     "max_aukstis_languose": "Kiek daugiausia sniego susikaupia ant langų viršaus.",
     "kaupimo_greitis": "Kaip greitai sniegas kaupiasi: 100 – įprastai, 200 – dvigubai greičiau, 50 – perpus lėčiau.",
-    "gusiai": "Kaip stipriai oro sūkuriai suka snaiges – kaimyninės juda kartu, pučiant stipriau – ir sūkuriai stipresni. 0 – sūkurių nėra.",
+    "gusiai": "Kaip stipriai oro sūkuriai suka snaiges: kaimyninės juda kartu, o pučiant stipriau stiprėja ir sūkuriai. 0 – sūkurių nėra.",
     "girliandu_kiekis": "Kiek lempučių kabo vienoje ekrano pusėje (kairėje ir dešinėje – po tiek).",
     "girliandu_dydis": "Lempučių dydis: 8 padėtys, 1 – mažiausios (įprastos). Kuo didesnės, tuo mažiau jų telpa.",
     "girliandu_mirksejimas": "Kaip greitai lemputės mirksi: 100 – įprastai, 200 – dvigubai greičiau, 0 – šviečia nemirksėdamos.",
     "zaisliuku_kiekis": "Kiek žaisliukų rieda ekrane.",
     "zaisliuku_dydis": "Žaisliukų dydis: 8 padėtys, 1 – mažiausi (įprasti).",
     "egliu_kiekis": "Kiek eglučių išdėliojama ekranų apačioje.",
-    "ziburelu_kiekis": "Kiek žiburėlių (šviesos kamuoliukų ir žvaigždelių) retkarčiais atskrenda. Jie paskraidžioja virš sniego, aplanko senį – šis pamojuoja. Žvaigždelė kartais nutupia ant eglės viršūnės – tada sužimba visos tos eglės lemputės. Artėdama prie eglės ji kartais pasidalija į kelias žvaigždeles, kurios nuskrenda ant kitų eglių ir kurį laiką ten žiba. Pataikius į žiburėlį gniūžte, jis ištirpsta žiežirbomis. 0 – nė vieno.",
+    "ziburelu_kiekis": "Kiek žiburėlių (šviesos kamuoliukų ir žvaigždelių) retkarčiais atskrenda. Jie paskraidžioja virš sniego, aplanko senį – šis pamojuoja. Žvaigždelė kartais nutupia ant eglutės viršūnės – tada sužimba visos tos eglutės lemputės. Artėdama prie eglutės, ji kartais pasidalija į kelias žvaigždeles, kurios nuskrenda ant kitų eglučių ir kurį laiką ten žiba. Pataikius į žiburėlį gniūžte, jis ištirpsta žiežirbomis. 0 – nė vieno.",
     "egliu_aukstis": "Visų eglučių aukštis – tikrais ekrano taškais (didesniame ekrane eglutės santykinai mažesnės).",
     "egliu_min": "Žemiausių eglučių aukštis. Pakeitus šį dydį, kinta tik žemiausios – vidutinės ir aukščiausios lieka.",
     "egliu_max": "Aukščiausių eglučių aukštis. Pakeitus šį dydį, kinta tik aukščiausios – vidutinės ir žemiausios lieka.",
@@ -1277,11 +1295,11 @@ APRASAI = frozendict({
     "senio_dydziai": "Kai sniego senių keli, jie skiriasi dydžiu: kas antras – didesnis (dideliame ekrane būna ir "
                      "mažesnių). Dydžiai parinkti taip, kad piešinys liktų ryškus.",
     "senio_pirstines": "Sniego seniai mūvi pirštines – tokios pat spalvos kaip jų šalikai. Įjungus „Tik stovi vietoje“, "
-                       "pirštinės įjungiamos ir pačios (išjungti galima).",
+                       "pirštinės įjungiamos automatiškai (išjungti galima).",
     "senio_storas_salikas": "Sniego seniai ryši storą dviejų eilių šaliką su mazgu. Išjungus – plonas vienos eilės šalikas.",
     "valytuvu_kiekis": "Kiek sniego valytuvų važinėja ekrane.",
     "valytuvu_dydis": "Sniego valytuvų dydis: 1 – mažesni, 2 – įprasti, 3–5 – vis didesni.",
-    "ledas_languose": "Kur sniego valytuvas nuvalė lango viršų ir apie 30 s neprisnigo, susidaro 50–100 px ilgio ledo ruoželis. Ant jo žaisliukai beveik nelėtėja, sniego seniai paslysta, o sniego valytuvų ratai buksuoja. Užsnigtas ledas neslidus, po kelių minučių ištirpsta.",
+    "ledas_languose": "Kur sniego valytuvas nuvalė lango viršų ir apie 30 s neprisnigo, susidaro 50–100 px ilgio ledo ruoželis. Ant jo žaisliukai beveik nelėtėja, sniego seniai paslysta, o sniego valytuvų ratai buksuoja. Užsnigtas ledas neslidus, o po kelių minučių ištirpsta.",
     "gusio_stiprumas": "Kaip stipriai pučia vėjo gūsis. Gūsiai būna vidutiniškai kas 30 s ir trunka apie 4 s. 0 – gūsių nėra.",
     "snaiges": "Krentančios snaigės. Žemiau – kiek ir kokių rūšių, kaip krenta ir atrodo.",
     "vejas_ijungtas": "Vėjas, gūsiai ir sūkuriai. Išjungus – oras ramus: snaigės krenta, tik svyruoja.",
@@ -1297,13 +1315,13 @@ APRASAI = frozendict({
     "nakties_fono_tipas": "Koks nakties dangus: žvaigždės, mėnulis, šiaurės pašvaistė, sutemos, Paukščių Takas, kaimelis "
                           "ar priešaušris.",
     "nakties_fono_keitimas": "Fonai keičiasi pakaitomis kas tiek minučių (pradedant nuo pasirinkto). 0 – nesikeičia.",
-    "slepti_pilname_ekrane": "Kai aktyvi programa užima visą ekraną (žaidimas, filmas, pristatymas), sniegas paslepiamas. Išdidinti įprasti langai – ne.",
+    "slepti_pilname_ekrane": "Kai aktyvi programa užima visą ekraną (žaidimas, filmas, pristatymas), sniegas paslepiamas. Per visą ekraną išskleisti įprasti langai – ne.",
     "diagnostika": "Rašo techninį žurnalą sniegas_diagnostika.log (kadrų trukmės, klaidos) – kai reikia ieškoti problemos. „Atverti“ – parodo žurnalą.",
     "snaiges_sukasi": "Snaigės krisdamos sukasi. Išjungus – nesisuka, tik svyruodamos lengvai pasvyra į šoną.",
     "sniego_konturas": "Plona melsva linija sukaupto sniego viršuje. Ant langų ji būna visada – be jos sniegas ant baltų langų nesimatytų.",
     "sniegas_blizga": "Ant sukaupto sniego ir krentančių snaigių kartais sužiba kibirkštėlė.",
     "snaiges_glotnios": ("Krentančios snaigės būna glotniais kraštais ir juda tolygiai, ne vieno taško šuoliukais. Išjungus – "
-                         "kaip anksčiau. „Pixel art“ stiliui netaikoma.",
+                         "kaip įprastos. „Pixel art“ stiliui netaikoma.",
                          "Labiau apkrauna kompiuterį: įjungus šią parinktį, snaigės pasirodo pamažu (kol sukuriami jų piešiniai – "
                          "kelias sekundes, lėtesniame kompiuteryje iki ~20 s). Senesnis kompiuteris, ypač su didelės raiškos "
                          "ekranu (2560×1440 ir daugiau), gali nebespėti – sniegas ima trūkčioti. Tada geriau išjunkite."),
@@ -1322,14 +1340,14 @@ APRASAI = frozendict({
     "egliu_burbuliukai": "Burbuliukai ant eglučių šakų.",
     "sniegas_ant_egliu": "Ant dalies šakų viršaus – sniego juostelės.",
     "senio_stovi": "Senis stovi vietoje (kartais pajudina rankas, pasuka galvą, užsnūsta). Išjungus – vaikšto. Pačiupti pele galima visada.",
-    "sniegas_ant_senio": "Stovinčiam seniui pamažu prisninga ant galvos, šakelių joje, rankų ir šluotos. Seniui pajudėjus (pačiupus pele ar numetus), sniegas nubyra.",
+    "sniegas_ant_senio": "Stovinčiam seniui pamažu prisninga ant galvos, jos šakelių, rankų ir šluotos. Seniui pajudėjus (pačiupus pele ar numetus), sniegas nubyra.",
     "senio_lemputes": "Girliandos lemputės ant šluotos; kaip šviečia – pasirinkite šalia.",
     "senio_lempuciu_animacija": "Kaip šviečia lemputės ant šluotos.",
     "egliu_atspalvis": "Eglučių spyglių spalva: įprasta ryški žalia arba tamsesnė, vėsesnė eglinė žalia.",
     "lempuciu_palete": "Eglučių, girliandų ir sniego senio šluotos lempučių spalvos: spalvotos, šiltai baltos (kaip klasikinės kaitrinės) arba "
                        "šaltos, ledinės.",
     "kryzelis": "Ką daro nustatymų lango uždarymo mygtukas ×: kaskart paklausia, sumažina į sistemos dėklą (sniegas lieka) arba išjungia programą.",
-    "svyravimas": "Kaip toli snaigės krisdamos siūbuoja į šonus – kristalai labiausiai (kaip lapelis), smulkūs taškeliai – mažiau. 0 – krenta tiesiai.",
+    "svyravimas": "Kaip toli snaigės krisdamos svyruoja į šonus – kristalai labiausiai (kaip lapelis), smulkūs taškeliai – mažiau. 0 – krenta tiesiai.",
     "plasnojimas": "Kaip stipriai kristalai krisdami tai sulėtėja, tai pagreitėja. 0 – krenta tolygiai.",
     "vejas": "Ramiu metu vėjas kas 5–12 s pasirenkamas iš naujo: nuo 0 iki 0,7 šios reikšmės (kintančios krypties – kartais trumpam ir atgal). Gūsio metu – tiek, kiek „Gūsio stiprumas“.",
     "zaisliuku_greitis": ("Kaip stipriai žaisliukai retkarčiais pastumiami, kai beveik sustoja. Mažai – dažniau guli vietoje, daug – nuolat rieda. Nuokalnėmis ir pučiant vėjui jie rieda vienodai.",
@@ -1723,7 +1741,6 @@ if sys.platform == "win32":
     user32.FindWindowExW.restype = wintypes.HWND
     user32.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
     user32.CreateWindowExW.restype = wintypes.HWND
-    user32.IsWindow.argtypes = [wintypes.HWND]
     user32.CreateWindowExW.argtypes = [wintypes.DWORD, wintypes.LPCWSTR, wintypes.LPCWSTR, wintypes.DWORD,
                                        _I, _I, _I, _I, wintypes.HWND, wintypes.HANDLE, wintypes.HANDLE,
                                        ctypes.c_void_p]
@@ -1786,7 +1803,7 @@ def nustatyti_dpi():
     # -4 = DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2; tai rodyklė (HANDLE), ne int – kitaip 64 bitų
     # Python gali perduoti neteisingą reikšmę. Kviečiama prieš sukuriant bet kurį langą.
     try:
-        f = ctypes.windll.user32.SetProcessDpiAwarenessContext
+        f = privati_dll("user32").SetProcessDpiAwarenessContext  # 15.02: argtypes – ne bendrame windll objekte
         f.argtypes = [ctypes.c_void_p]
         f.restype = wintypes.BOOL
         if f(ctypes.c_void_p(-4)):
@@ -4049,7 +4066,7 @@ ZAISLIUKU_SIDABRINE_KEPURE = frozenset((2, 8, 11))  # auksinis, oranžinis, citr
 # sidabrinė). Indeksai nustatymuose – ZAISLIUKU_SPALVOS tvarka (ji nekeičiama, kad seni nustatymai liktų teisingi)
 ZAISLIUKU_SPALVU_TVARKA = (0, 9, 6, 8, 2, 11, 12, 1, 7, 10, 3, 13, 4, 5)
 ZAISLIUKU_SNIEGAS = PUSNU_SPALVOS[0]  # sniego spalva žaisliuko atšvaite
-ZAISLIUKU_SPALVU_PAVADINIMAI = ("Raudona", "Žalia", "Auksinė", "Mėlyna", "Violetinė", "Sidabrinė", "Rožinė", "Turkio",
+ZAISLIUKU_SPALVU_PAVADINIMAI = ("Raudona", "Žalia", "Auksinė", "Mėlyna", "Violetinė", "Sidabrinė", "Rožinė", "Žalsvai mėlyna",
                               "Oranžinė", "Bordo", "Žydra", "Citrininė", "Perlinė", "Tamsiai mėlyna")
 # Raštai – stambūs, sukantis pikseliuose beveik nekintantys: taškai, žvaigždės, zigzagas ir kiti smulkūs raštai
 # vis keitė formą (12.28 jų atsisakyta; 21 raštas peržiūrėtas riedantis – palikti šie keturi)
@@ -4493,10 +4510,8 @@ KOPU_NESIMO_ATSTUMAS = 80   # stulpelių – toliau nenunešta išpustoma
 # 14.73: kopos slenka kas 0,5 s (buvo kas 2 s – pernešamas sniegas iškart užpildavo pavėjinę keteros pusę ~3 px, o šlaitų
 # slūgimas per 2 s ją vėl nuleisdavo: keteros „alsavo“), pernešamas sniegas nusėda ne statesniu nei SNIEGO_NUOLYDIS šlaitu
 KOPU_SLINKIMO_TARPAS = 0.5  # s
-# 14.74: kopos pavėjui nebeslenka (buvo 0,05 – vėjo px/s dalis). Slinkdamos jos nematomai nukirsdavo priešvėjinį šlaitą
-# ir supildavo pavėjinį: modelyje (vėjas 4) taip per sekundę perkelta ~1,3× daugiau sniego nei atnešė snygis, todėl
-# pusnys judėjo ten, kur snaigės nekrito. Dabar sniegas keičiasi tik nuo snaigių, matomų pustomų dalelių ir šlaitų slūgimo
-KOPU_SLINKIMO_GREITIS = 0.0
+# 14.74: kopos pavėjui nebeslenka (slinkdamos nematomai perkeldavo ~1,3× daugiau sniego nei atnešė snygis); 15.01 –
+# slinkimo kodas išimtas. Sniegas keičiasi tik nuo snaigių, matomų pustomų dalelių ir šlaitų slūgimo
 SNIEGO_NUOLYDIS = 1.3       # px tarp gretimų stulpelių (~23°) – statesni šlaitai pamažu nuslūgsta (sniego_vejas)
 
 
@@ -6560,7 +6575,7 @@ def nakties_fono_taskai_g(W, H, k, tipas="zvaigzdes", sekla=37, ekranai=None):
             continue
         ew, eh = int(ex + ew) - int(ex), int(ey + eh) - int(ey)
         d = yield from _nakties_dangus_g(ew, eh, ek, tipas, sekla + 101 * i, pagr)
-        dx, dy = x0 - int(ex), y0 - int(ey)
+        dx = x0 - int(ex)
         for y in range(y0, y1):
             if y & 63 == 0:
                 yield
@@ -7905,7 +7920,7 @@ class AlfaSniegas:
 
 # ---------------------------------------------------------------- žiburėliai (nuo 13.08)
 # Retkarčiais atskrendantis šviesos kamuoliukas arba keturspindė žvaigždelė: plaukioja vingiais, palieka blėstantį
-# žiežirbų pėdsaką, aplanko senį (jis pamojuoja), nutupia ant eglės viršūnės (jos lemputės tuo metu šviečia visos),
+# žiežirbų pėdsaką, aplanko senį (jis pamojuoja), nutupia ant eglutės viršūnės (jos lemputės tuo metu šviečia visos),
 # pataikytas gniūžte – ištirpsta žiežirbomis. Pixel art (perdanga be permatomumo): švytėjimas – šviesėjančiais žiedais.
 ZIBURELIU_RUSYS = ("kamuoliukas", "zvaigzde")
 ZIBURELIO_SPALVOS = frozendict({  # šerdis ir žiedai (nuo vidaus), pėdsakas (nuo šviežiausio)
@@ -8057,7 +8072,7 @@ class Sniegas:
                          self.naikinti_dekla,
                          self.naikinti_langu_kabliukus, self.atstatyti_lango_procedura,
                          self.atstatyti_nustatymu_procedura, self.atlaisvinti_buferius,
-                         self.naikinti_alfa, lambda: (self.__dict__.get("nakties_fonas") or NaktiesFonas()).naikinti(),
+                         self.naikinti_alfa, lambda: (nf := self.__dict__.get("nakties_fonas")) and nf.naikinti(),
                          lambda: gdi32.DeleteObject(self.__dict__.pop("_permatomas_teptukas", None) or 0)):
             try:
                 zingsnis()
@@ -8644,7 +8659,7 @@ class Sniegas:
             d.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP
             d.uCallbackMessage = WM_DEKLAS
             d.hIcon = self._deklo_ikona
-            d.szTip = PAVADINIMAS + "\n" + T("Vidurinis pelės mygtukas – paslėpti / rodyti")
+            d.szTip = PAVADINIMAS + "\n" + T("Vidurinis pelės klavišas – paslėpti / rodyti")
             ok = shell32.Shell_NotifyIconW(NIM_ADD, ctypes.byref(d))
             if not ok:
                 # Užimta užduočių juosta (pvz. prisijungiant) NIM_ADD gali grąžinti klaidą, nors piktograma jau
@@ -8678,7 +8693,7 @@ class Sniegas:
             return
         d = self.deklas
         d.uFlags = NIF_TIP
-        d.szTip = (tekstas or PAVADINIMAS + "\n" + T("Vidurinis pelės mygtukas – paslėpti / rodyti"))[:127]
+        d.szTip = (tekstas or PAVADINIMAS + "\n" + T("Vidurinis pelės klavišas – paslėpti / rodyti"))[:127]
         shell32.Shell_NotifyIconW(NIM_MODIFY, ctypes.byref(d))
 
     def deklo_pranesimas(self, tekstas):
@@ -9624,6 +9639,14 @@ class Sniegas:
             p1, p2 = e["x"] - d * pus, e["x"] + d * (pus + (e.get("kruvos_ilgis", 0) + 2) * S)
             rez.setdefault(raktas, set()).update(range(int((min(p1, p2) - x0) // S) - 1, int((max(p1, p2) - x0) // S) + 2))
         return rez
+
+    def valyt_saugomi_k(self):
+        """15.02: valyt_saugomi() – kartą per dalelių žingsnį (valyt_daleliu_zingsnis, pustymo_zingsnis nunulina
+        _saugomi_k), ne kiekvienai nusileidžiančiai dalelei – valytuvai per tą žingsnį nejuda."""
+        s_ = self.__dict__.get("_saugomi_k")
+        if s_ is None:
+            s_ = self._saugomi_k = self.valyt_saugomi()
+        return s_
 
     def lango_kruvos(self, st):
         """14.89: ant lango st stumiamos krūvos – kaip kelyje (kruvu_stulpeliai): (krūvų stulpeliai – piešiami kas
@@ -14641,18 +14664,18 @@ class Sniegas:
         self._tankiu_t = 0.0
         poros = [(self.__dict__.get("kelias"), self.__dict__.get("kelio_tankis"))]
         poros += [(st["h"], st.get("tankis")) for st in self.langai.values()]
-        for h, tk in poros:
-            if not tk:
+        for h, tank in poros:
+            if not tank:
                 continue
             if not h:
-                tk.clear()
+                tank.clear()
                 continue
             n = len(h)
-            for c in list(tk):
+            for c in list(tank):
                 if c >= n or h[c] <= 0.1:
-                    del tk[c]
-                elif h[c] < tk[c][1]:
-                    tk[c] = (tk[c][0], h[c])
+                    del tank[c]
+                elif h[c] < tank[c][1]:
+                    tank[c] = (tank[c][0], h[c])
 
     def valytuvu_zingsnis(self, dt):
         self.valyt_daleliu_zingsnis(dt)
@@ -15053,6 +15076,7 @@ class Sniegas:
     def valyt_daleliu_zingsnis(self, dt):
         if not self.valyt_daleles:
             return
+        self._saugomi_k = None
         trauka = 700 * self.k
         base = self.pagrindas
         maks = self.n["max_aukstis"] * self.k
@@ -15195,7 +15219,7 @@ class Sniegas:
                             pl = st["profilis"]
                             if d["kiekis"] > 0 and langams and hl[ci] < maks_l * pl[ci]:
                                 nusodinti(hl, ci, d["kiekis"] / SVORIU_SUMA, maks_l, krastai=True, profilis=pl,
-                                          sust=st.get("sust"), remia=self.valyt_saugomi().get(id(st)))
+                                          sust=st.get("sust"), remia=self.valyt_saugomi_k().get(id(st)))
                                 if not st["nesvarus"]:
                                     st["nesvarus"] = True
                                     self.nesvarus_langai.append(st)
@@ -15218,7 +15242,7 @@ class Sniegas:
                                   sust=self.sustumta)
                     else:
                         nusodinti(kel, c, d["kiekis"] / SVORIU_SUMA, maks,  # nustumtas nuo lango
-                                  remia=self.valyt_saugomi().get("kelias"))
+                                  remia=self.valyt_saugomi_k().get("kelias"))
                     self.pazymeti_zeme(c - 8, c + 9)
                 if d["sena"]:
                     self.papildomos.append(d["sena"])
@@ -16029,8 +16053,7 @@ class Sniegas:
             self.zemes_nesvaru = True
 
     def sniego_vejas(self, dt, vejas_px):
-        """Stipresnis vėjas nupučia sniegą nuo keterų į pavėjinę pusę. Kopų slinkimas pavėjui (KOPU_SLINKIMO_GREITIS)
-        nuo 14.74 išjungtas – kopos stovi."""
+        """Stipresnis vėjas nupučia sniegą nuo keterų į pavėjinę pusę. Kopos stovi (14.74; slinkimas išimtas 15.01)."""
         if not kaupia(self.n, "kaupti_apacioje"):
             return
         po_seniais = (self.__dict__.get("_po_seniais") or {}).get("zeme", {})
@@ -16039,10 +16062,7 @@ class Sniegas:
         maks = self.n["max_aukstis"] * self.k
         self.kopu_laikas += dt
         if self.kopu_laikas >= KOPU_SLINKIMO_TARPAS:
-            self.kopu_poslinkis -= vejas_px * KOPU_SLINKIMO_GREITIS * self.kopu_laikas
             self.kopu_laikas_buvo, self.kopu_laikas = self.kopu_laikas, 0.0
-            if KOPU_SLINKIMO_GREITIS and vejas_px:  # 14.81: kopos stovi – profilis nesikeičia, neperskaičiuojamas
-                self.skaiciuoti_kopas()
             prof = self.zemes_profilis
             kauke = self.zemes_kauke
             sust = self.sustumta
@@ -16133,6 +16153,7 @@ class Sniegas:
     def pustymo_zingsnis(self, dt, vejas_px):
         """Pūstant vėjui nuo kopų keterų pakeliamos sniego dalelės: jos šokuoja pavėjui palei paviršių ir nusėda
         ten, kur yra vietos (įdubose, už kliūčių) – sniegas apačioje nuolat keičiasi, o ne sustingsta."""
+        self._saugomi_k = None
         h, base, prof = self.aukstis, self.pagrindas, self.zemes_profilis
         n = len(h)
         S, k = STULPELIS, self.k
@@ -16217,7 +16238,7 @@ class Sniegas:
                     if hl[ci] < maks_l * pl[ci] or p["gyv"] < 0.4:
                         if langams and p["kiekis"] > 0:
                             nusodinti(hl, ci, p["kiekis"] / SVORIU_SUMA, maks_l, krastai=True, profilis=pl,
-                                      sust=st.get("sust"), remia=self.valyt_saugomi().get(id(st)))
+                                      sust=st.get("sust"), remia=self.valyt_saugomi_k().get(id(st)))
                             if not st["nesvarus"]:
                                 st["nesvarus"] = True
                                 self.nesvarus_langai.append(st)
@@ -17350,12 +17371,6 @@ class Sniegas:
                 f_.apacioje()
             except Exception as e_:
                 self.kabliuko_klaida("_lango_ivykis", e_)
-        if ZURNALAS.ijungtas and hwnd and objektas == 0 and (ivykis == EVENT_SYSTEM_FOREGROUND or (
-                ivykis in (EVENT_OBJECT_SHOW, EVENT_OBJECT_HIDE, EVENT_OBJECT_LOCATIONCHANGE) and self._ar_juosta(hwnd))):
-            try:
-                self.juostos_diagnostika("aktyvus langas" if ivykis == EVENT_SYSTEM_FOREGROUND else "juostos įvykis")
-            except Exception as e_:
-                self.kabliuko_klaida("_lango_ivykis", e_)
         self._ivykiai_n += 1
         self._ivykiai_ms += (time.perf_counter() - t0) * 1000
 
@@ -17390,8 +17405,6 @@ class Sniegas:
                 self.kelti_perdanga()
             if self.rodoma:
                 self.juostos_iskirpimas()  # 14.59: kas 0,4 s (ir juostai judant – _lango_ivykis)
-            if ZURNALAS.ijungtas:
-                self.juostos_diagnostika("tikrinimas")
         except Exception as e:
             self.klaida(e)
         self.root.after(400, self.atnaujinti_langus)
@@ -17740,43 +17753,6 @@ class Sniegas:
                 user32.FillRect(wdc, ctypes.byref(wintypes.RECT(l, t, r, b)), br)
         for l, t, r, b in dabar:
             gdi32.ExcludeClipRect(wdc, l, t, r, b)
-
-    def juostos_diagnostika(self, kodel):
-        """14.62 (tik su diagnostika): nepaslėpta užduočių juosta trumpam (~0,3 s) virsdavo nakties fono spalva. Ar ją
-        uždengia fonas (fonas z tvarkoje virš juostos), ar ji pati pasislepia / tampa ne „visada viršuje“, ir koks
-        langas tada aktyvus – įrašoma kiekvienam būsenos pokyčiui (iki 300 eilučių)."""
-        if self.__dict__.get("_juostos_diag_n", 0) >= 300:
-            return
-        f_ = self.__dict__.get("nakties_fonas")
-        fonas = f_.hwnd if f_ is not None and f_.rodomas else None
-        fg = user32.GetForegroundWindow()
-        busena = []
-        for j in self.uzduociu_juostos() or [None]:
-            if j is None:
-                busena.append("juostos nėra (nematoma)")
-                continue
-            st = lango_staciakampis(j) or (0, 0, 0, 0)
-            ex = GetWindowLong(j, GWL_EXSTYLE)
-            virs = []  # savi langai virš juostos
-            w, n = user32.GetWindow(j, GW_HWNDPREV), 0
-            while w and n < 3000:
-                if fonas and w == fonas:
-                    virs.append("FONAS")
-                elif w == self.__dict__.get("perdangos_hwnd"):
-                    virs.append("perdanga")
-                w, n = user32.GetWindow(w, GW_HWNDPREV), n + 1
-            busena.append(f"{lango_klase(j)} ({st[0]}, {st[1]})–({st[2]}, {st[3]}) "
-                          f"{'visada viršuje' if ex & WS_EX_TOPMOST else 'NE visada viršuje'}, "
-                          f"slėpta dwm: {'taip' if paslepta_dwm(j) else 'ne'}, virš jos: {', '.join(virs) or '–'}")
-        if fg:
-            fst = lango_staciakampis(fg) or (0, 0, 0, 0)
-            busena.append(f"aktyvus „{lango_klase(fg)}“ ({fst[2] - fst[0]}×{fst[3] - fst[1]})")
-        tekstas = " | ".join(busena)
-        if tekstas == self.__dict__.get("_juostos_diag"):
-            return
-        self._juostos_diag = tekstas
-        self._juostos_diag_n = self.__dict__.get("_juostos_diag_n", 0) + 1
-        ZURNALAS.rasyti(f"JUOSTA ({kodel}): {tekstas}")
 
     def _ar_juosta(self, hwnd):
         """Ar langas – užduočių juosta (klasė – iš podėlio, kaip LOCATIONCHANGE šakoje)."""
@@ -18356,7 +18332,7 @@ class Sniegas:
                 (T("Tik sniegas, 60 kadr./s, dalinis kopijavimas"), baze, "dalinis"),
                 (T("Tik sniegas, 60 kadr./s, viso kadro kopijavimas"), baze, "pilnas"),
                 (T("+ glotnios snaigės"), dict(baze, snaiges_glotnios=True), None),
-                (T("+ eglės"), dict(baze, egles=True), None),
+                (T("+ eglutės"), dict(baze, egles=True), None),
                 (T("+ girliandos"), dict(baze, girliandos=True), None),
                 (T("+ žaisliukai"), dict(baze, zaisliukai=True), None),
                 (T("+ sniego seniai"), dict(baze, sniego_senis=True), None),
@@ -18376,7 +18352,7 @@ class Sniegas:
         trukme = skaicius_tekstu(len(etapai) * (NASUMO_ISIBEGEJIMAS + NASUMO_MATAVIMAS) / 60)  # lt – kablelis
         if not messagebox.askokcancel(PAVADINIMAS, T(
                 "Našumo testas truks ~{m} min: programa paeiliui įjungs įvairius nustatymus ir matuos, kiek jie "
-                "kainuoja. Tuo metu geriau nieko nedaryti kompiuteriu. Nustatymų langas bus paslėptas, o jūsų "
+                "kainuoja. Tuo metu geriau nesinaudoti kompiuteriu. Nustatymų langas bus paslėptas, o jūsų "
                 "nustatymai po testo bus grąžinti. Rezultatai bus įrašyti čia:").format(m=trukme)
                 + f"\n\n{NASUMO_BYLA}\n\n" + T("Pradėti?"), parent=self.dialogo_tevas()):
             return
@@ -18392,9 +18368,14 @@ class Sniegas:
             # pavėluotai ir laikai nesutaptų su etapais). Viskas – kitoje gijoje: nvidia-smi gali užtrukti sekundes.
             def matuoti_gpu():
                 try:
-                    gpu["pav"] = subprocess.run([exe, "--query-gpu=name", "--format=csv,noheader"], capture_output=True,
-                                                text=True, encoding="utf-8", errors="replace", timeout=5,
-                                                creationflags=0x08000000).stdout.strip().splitlines()[0]
+                    r_ = subprocess.run([exe, "--query-gpu=name", "--format=csv,noheader"], capture_output=True,
+                                        text=True, encoding="utf-8", errors="replace", timeout=5,
+                                        creationflags=0x08000000)
+                    eil = r_.stdout.strip().splitlines()
+                    if r_.returncode or not eil:  # 15.02: be NVIDIA (likusi nvidia-smi) – priežastis, ne IndexError
+                        gpu["klaida"] = f"nvidia-smi {r_.returncode}: {(r_.stderr or r_.stdout).strip()[:300]}"
+                        return
+                    gpu["pav"] = eil[0]
                 except Exception as e:
                     gpu["klaida"] = repr(e)  # į žurnalą įrašoma pabaigoje (ne iš šios gijos)
                     return
@@ -18423,7 +18404,7 @@ class Sniegas:
         self.root.withdraw()  # peržiūrų animacijos netrukdo matuoti
         # kol nustatymų langas paslėptas, o pradžioje ir pabaigoje nesimato ir sniego, – eiga prie laikrodžio
         # (kitaip neaišku, ar testas dar vyksta, ar jau baigėsi)
-        self.deklo_pranesimas(T("Našumo testas pradėtas (~{m} min). Eiga – užvedus pelę ant programos „Sniegas“ piktogramos prie "
+        self.deklo_pranesimas(T("Našumo testas pradėtas (~{m} min). Eiga – nuvedus žymeklį ant programos „Sniegas“ piktogramos prie "
                                 "laikrodžio.").format(m=trukme))
         self.testo_etapas(0)
 
@@ -18575,6 +18556,7 @@ class Sniegas:
         self.taikyti_matomuma()
         tekstas = self.nasumo_ataskaita(testas)
         try:  # prirašoma prie ankstesnių – kelis paleidimus galima palyginti (naujausias – apačioje)
+            NASUMO_BYLA.parent.mkdir(parents=True, exist_ok=True)  # 15.02: kad 5 min matavimas nedingtų
             with open(NASUMO_BYLA, "a", encoding="utf-8") as f:
                 if f.tell():
                     f.write("\n" + "=" * 100 + "\n\n")
@@ -18604,11 +18586,11 @@ class Sniegas:
         eil = [f"Sniegas {VERSIJA} – {T('našumo testas')} {testas['pradzia']} | Python {sys.version.split()[0]} | "
                f"{platform.platform()} | {platform.processor()}",
                f"{T('Ekranai')}: {self.diag_ekranai()} @ {ekrano_daznis()} Hz | {T('Vaizdo plokštė')}: "
-               f"{testas['gpu']['pav'] or T('nežinoma (galia matuojama tik NVIDIA su nvidia-smi)')}",
+               f"{testas['gpu']['pav'] or T('nežinoma (galia matuojama tik „NVIDIA“ vaizdo plokščių, per „nvidia-smi“)')}",
                T("Kiekvienas etapas: {a} s įsibėgėjimas, {b} s matavimas. Kadro darbas – ms kadrui (vidurkis ir "
                  "95 % kadrų ne ilgiau), CPU – viso proceso, % vieno branduolio.").format(
                    a=int(NASUMO_ISIBEGEJIMAS), b=int(NASUMO_MATAVIMAS)),
-               T("Piešimas = statinis (pusnių, kelio, eglių perpiešimas) + atk. (fono atkūrimas) + judantys objektai."),
+               T("Piešimas = statinis (pusnių, kelio, eglučių perpiešimas) + atk. (fono atkūrimas) + judantys objektai."),
                T("Atk.: visas % – kiek kadrų fonas atkurtas visas (viso buferio kopija), o ne tik pakitusiose "
                  "vietose; stač. – kiek stačiakampių atkurta vidutiniškai (kai ne visas)."),
                T("Etapuose (išskyrus „Jūsų nustatymai“) kiekiai, dydžiai, greičiai ir aukščiai – numatytieji."), ""]
@@ -18658,7 +18640,7 @@ class Sniegas:
         try:
             subprocess.Popen([sys.executable, "-c", PROFILIO_PALEIDIKLIS, os.path.abspath(__file__), str(PROFILIO_BYLA)],
                              cwd=str(PROGRAMOS_APLANKAS), close_fds=True,
-                             creationflags=0x00000008 | 0x08000000)  # DETACHED_PROCESS | CREATE_NO_WINDOW
+                             creationflags=0x00000008)  # DETACHED_PROCESS (su juo CREATE_NO_WINDOW ignoruojamas – nereikia)
         except Exception as e:
             messagebox.showerror(PAVADINIMAS, T("Nepavyko paleisti profiliuotuvo.") + f"\n\n{e!r}", parent=self.dialogo_tevas())
             return
@@ -19088,7 +19070,7 @@ class Sniegas:
         zenklas = ttk.Label(fono_remas, text="!", foreground=ISPEJIMO_SPALVA, font=("Segoe UI", 10, "bold"))
         zenklas.pack(side="left", padx=(2, 8))
         Patarimas(zenklas, T("Įjungtas fonas uždengia visą darbalaukį ir jo piktogramas – matosi tik langai ir sniegas. "
-                             "Išjungti jį galima čia arba sistemos dėklo meniu (dešiniu pelės klavišu ant piktogramos "
+                             "Išjungti jį galima čia arba sistemos dėklo meniu (dešiniuoju pelės klavišu ant piktogramos "
                              "prie laikrodžio)."))
         tv = tk.StringVar(value=self.n["nakties_fono_tipas"])
         self.kint["nakties_fono_tipas"] = tv
@@ -19110,7 +19092,7 @@ class Sniegas:
             tv.set(tipas)
             self.pakeista("nakties_fono_tipas")
         fkb.bind("<<ComboboxSelected>>", fono_tipas)
-        self.slankiklis(g, "nakties_fono_keitimas", "Keisti fonus kas, min", 6)  # 14.40
+        self.slankiklis(g, "nakties_fono_keitimas", "Keisti foną kas … min", 6)  # 14.40
         ttk.Label(g, text=T("Nustatymai")).grid(row=7, column=0, sticky="w", padx=4, pady=(2, 0))
         bylos = ttk.Frame(g)
         bylos.grid(row=7, column=1, sticky="e", padx=4, pady=(2, 0))
@@ -19525,7 +19507,7 @@ class Sniegas:
         for seka in ("<Button-1>", "<space>", "<Return>"):  # ir klaviatūra (Tab + Tarpas / Enter)
             licencija.bind(seka, lambda e: webbrowser.open(LICENCIJOS_NUORODA))
         rodyti_fokusa(licencija)
-        Patarimas(licencija, T("Galima laisvai naudoti, keisti ir platinti; pakeistos versijos – irgi su atviru kodu pagal "
+        Patarimas(licencija, T("Galima laisvai naudoti, keisti ir platinti; pakeistos versijos – irgi atvirojo kodo, platinamos pagal "
                                "tą pačią licenciją. Spustelėkite – licencijos tekstas."))
         # Diagnostika – suskleista (reikia tik ieškant problemų): spustelėjus „▸ Diagnostika“ – išsiskleidžia
         apacia = ttk.Frame(r)
@@ -19561,8 +19543,8 @@ class Sniegas:
         g.columnconfigure(0, weight=1)
         eilutes = [("Žurnalas", None, DIAGNOSTIKOS_BYLA, None)]  # patarimas – kaip varnelės (APRASAI["diagnostika"])
         eilutes.append(("Našumo testas", self.nasumo_testas, NASUMO_BYLA,
-                        T("~5 min paeiliui išbando įvairius nustatymus ir surašo, kiek kiekvienas kainuoja procesoriui ir (jei "
-                          "yra NVIDIA) vaizdo plokštei. Jūsų nustatymai po testo bus grąžinti. Rezultatai – "
+                        T("~5 min paeiliui išbando įvairius nustatymus ir surašo, kiek kiekvienas apkrauna procesorių ir (jei "
+                          "yra „NVIDIA“) vaizdo plokštę. Jūsų nustatymai po testo bus grąžinti. Rezultatai – "
                           "sniegas_nasumas.txt („Atverti“).")))
         if PROFILIUOTI_GALIMA:
             eilutes.append(("Profilis", self.profiliuoti, PROFILIO_BYLA,
@@ -19797,13 +19779,13 @@ class Sniegas:
         vienetai = T("Vėjo skaičiai – sąlyginiai vienetai, ne m/s. 1 – artimos snaigės nunešamos į šoną apie 12 taškų "
                      "per sekundę (1920×1080 ekrane; didesniame – proporcingai), 3 – apie 36 ir t. t.; tolimos – lėčiau.")
         self.papildomi_aprasai["vejas"] = lambda: vienetai
-        Patarimas(self.vejo_drobe, T("Peržiūroje – dabartinis vėjas: kryptis, stiprumas ir ar dabar ramu, gūsis, "
-                                     "ar jis rimsta.") + "\n\n" + vienetai)
+        Patarimas(self.vejo_drobe, T("Peržiūroje – dabartinis vėjas: kryptis, stiprumas ir būsena (ramu, gūsis ar "
+                                     "rimsta).") + "\n\n" + vienetai)
         self.slankiklis(g, "gusio_stiprumas", "Gūsio stiprumas", 2)
         # Skalės skirtingos: įprastas vėjas pučia iki 0,7 × „Įprastas vėjas“, gūsis – „Gūsio stiprumas“ (±20 %), todėl
         # silpnas gūsis prie stipraus vėjo beveik nesijaučia (ar net vėją susilpnina) – apie tai įspėjama.
         self.papildomi_aprasai["gusio_stiprumas"] = lambda: T(
-            "Įprastas vėjas pučia iki maždaug 0,7 savo reikšmės (dabar – iki {v}); gūsis – maždaug tiek, kiek nustatyta "
+            "Įprastas vėjas pučia maždaug iki 0,7 savo reikšmės (dabar – iki {v}); gūsis – maždaug tiek, kiek nustatyta "
             "čia.").format(v=skaicius_tekstu(0.7 * self.n["vejas"])) + "\n\n" + vienetai
         krypties_etikete = ttk.Label(g, text=T("Kryptis"))
         krypties_etikete.grid(row=3, column=0, sticky="w", padx=4, pady=1)
@@ -19943,7 +19925,7 @@ class Sniegas:
             c.delete("statine")
             if not judama:
                 # apačioje – viršuje dešinėje vėjo užrašas (siauroje peržiūroje jie susiliedavo)
-                c.create_text(4, VEJO_PERZ_H - PERZ_PARASTE, text=T("Užveskite pelę ant nustatymo"), anchor="sw",
+                c.create_text(4, VEJO_PERZ_H - PERZ_PARASTE, text=T("Nuveskite žymeklį ant nustatymo"), anchor="sw",
                               fill=PERZ_TEKSTAS, font=PERZ_SRIFTAS, tags="statine")
         c.delete("dinamine")
         stipr = self.vejo_perziuros_stiprumas()
@@ -20026,7 +20008,7 @@ class Sniegas:
             self.tipu_varneles["zaisliuku_dingimai"].append(v)
             cb = ttk.Checkbutton(dg, text=T(pavadinimas), variable=v, command=lambda: self.pakeisti_dingimus())
             cb.grid(row=0, column=i, sticky="w", padx=(0, 6 if i < 3 else 0))
-            Patarimas(cb, lambda v=v, i=i: (T("⚠ Bent vienas pradingimo būdas turi likti (jei norite, kad nepradingtų, nuimkite varnelę viršuje).") + "\n\n" if v.get() and sum(
+            Patarimas(cb, lambda v=v, i=i: (T("⚠ Bent vienas pradingimo būdas turi likti (jei norite, kad nepradingtų, panaikinkite žymėjimą viršuje).") + "\n\n" if v.get() and sum(
                 x.get() for x in self.tipu_varneles["zaisliuku_dingimai"]) == 1 else "") + T(ZAISLIUKU_DINGIMU_TEKSTAI[i])
                 + "\n" + T("Kai pažymėti keli būdai, kiekvieną kartą atsitiktinai parenkamas vienas iš jų."))
             self.valdikliu_grupes.setdefault("zaisliuku_dingimai", []).append(cb)
@@ -20423,10 +20405,10 @@ class Sniegas:
             rb = ttk.Radiobutton(plociai, text=T(tekstas), value=reiksme, variable=v,
                                  command=lambda: self.pakeista("egliu_plotis_min"))
             rb.grid(row=0, column=i, sticky="w", padx=(0, 8), pady=1)
-            Patarimas(rb, T("Siauros, vidutinės ir plačios eglės (siauriausios – {p} % įprasto pločio).").format(p=reiksme)
+            Patarimas(rb, T("Siauros, vidutinės ir plačios eglutės (siauriausios – {p} % įprasto pločio).").format(p=reiksme)
                       if reiksme == EGLIU_PLOCIAI[0] else
-                      T("Vidutinės ir plačios eglės (siauriausios – {p} % įprasto pločio).").format(p=reiksme)
-                      if reiksme < 100 else T("Visos eglės – įprasto pločio."))
+                      T("Vidutinės ir plačios eglutės (siauriausios – {p} % įprasto pločio).").format(p=reiksme)
+                      if reiksme < 100 else T("Visos eglutės – įprasto pločio."))
         # 13.54: eglių spalva – kaip plotis, perjungikliais
         et = ttk.Label(g, text=T("Spalva"))
         et.grid(row=9, column=0, sticky="w", padx=4, pady=1)
@@ -21789,12 +21771,11 @@ class Sniegas:
                 PAVADINIMAS, T("Įkelti nustatymus iš šios rinkmenos? Dabartiniai nustatymai bus pakeisti.") + f"\n\n{kelias}", parent=self.dialogo_tevas()):
             return
         nauji = self.ikelti_nustatymus(importuojama=kelias)
-        nustatyti_kalba(self.n["kalba"])  # ikelti_nustatymus perspėjimui galėjo perjungti kalbą
         if nauji is None:
             return
         nauji["kalba"] = self.n["kalba"]
         if nauji["be_apribojimu"] and not self.n["be_apribojimu"] and not messagebox.askyesno(PAVADINIMAS, T(
-                "Rinkmenoje įjungtos išplėstos ribos – jos leidžia daug didesnius kiekius ir dydžius, kompiuteris "
+                "Rinkmenoje įjungtos išplėstos ribos – jos leidžia daug didesnius kiekius ir dydžius, todėl kompiuteris "
                 "gali strigti.\n\nĮjungti? (Ne – reikšmės bus apribotos įprastomis ribomis.)"), icon="warning", parent=self.dialogo_tevas()):
             nauji["be_apribojimu"] = False
             apriboti_iprastai(nauji)
@@ -22191,8 +22172,8 @@ def sukurti_ikonos_byla(kelias):
         r = tk.Tk()
         r.withdraw()
         messagebox.showerror(PAVADINIMAS, f"{kelias}\n\n{e!r}\n\n" + T(
-            "Nepavyko perrašyti piktogramos – greičiausiai ją laiko atvėrusi kita programa (dažniausiai rinkmenų "
-            "naršyklės langas su šiuo aplanku rodo jos paveikslėlį). Uždarykite to aplanko langą arba ištrinkite "
+            "Nepavyko perrašyti piktogramos – greičiausiai ją laiko atvėrusi kita programa (dažniausiai šio aplanko langas rinkmenų "
+            "naršyklėje rodo jos paveikslėlį). Uždarykite to aplanko langą arba ištrinkite "
             "sniegas.ico ir paleiskite dar kartą."), parent=r)
         r.destroy()
         return False
