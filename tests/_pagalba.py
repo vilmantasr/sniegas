@@ -3,6 +3,7 @@
 Pakeičia Windows API (ir windll, ir WinDLL, ir winreg) netikrais objektais, todėl testai vienodai veikia
 tiek Windows, tiek Linux aplinkoje."""
 import ctypes
+import re
 import importlib.machinery
 import importlib.util
 import sys
@@ -53,3 +54,11 @@ def baze(sn):
             object.__setattr__(self, k, m)
             return m
     return _B
+
+
+def baigti_pagal(r):
+    """15.34: gaubtuvo išėjimo kodas – pagal scenarijaus paskutinį „praėjo/iš viso“ (krentančią patikrą matyti ir
+    leidžiant vieną testą atskirai)."""
+    rez = re.findall(r"^(\d+)/(\d+)\s*$", r.stdout, re.M)
+    gerai = not r.returncode and rez and rez[-1][0] == rez[-1][1] != "0" and "  KLAIDA " not in r.stdout
+    sys.exit(0 if gerai else 1)

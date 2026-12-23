@@ -80,3 +80,4 @@ for j in range(n5 - 9, n5 - 2):
 sn.nusodinti(h6, n5 - 5, 0.5, 18.0, krastai=True, profilis=pr5)
 tikrinti("be žymės – nukerpamas (kaip buvo)", max(h6[n5 - 9:n5 - 2]) <= 9.0 + 1e-9, max(h6[n5 - 9:n5 - 2]))
 print(f"{sum(REZ)}/{len(REZ)}")
+sys.exit(0 if all(REZ) else 1)

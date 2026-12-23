@@ -32,3 +32,4 @@ eil = [e for e in tekstas.splitlines() if e.startswith("+ žaisliukai")]
 tikrinti("lentelėje – pilni % ir stač.", eil and " 67 " in eil[0] and " 200 " in eil[0], eil)
 tikrinti("įverčių skyrius (lietuviškai – kablelis)", "vieno stačiakampio 6,0 µs, viso buferio 1,90 ms" in tekstas)
 print(f"{sum(REZ)}/{len(REZ)}")
+sys.exit(0 if all(REZ) else 1)

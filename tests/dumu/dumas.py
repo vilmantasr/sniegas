@@ -98,7 +98,23 @@ def polygon(dc, arr, n):
 def polyline(dc, arr, n):
     if n < 2: blogas("Polyline < 2 taškų", n)
     return 1
-SPEC = {"CreateCompatibleDC": kur("dc"), "CreateCompatibleBitmap": ccb, "BitBlt": bitblt, "TransparentBlt": tblt, "AlphaBlend": ablt, "FillRect": fillrect, "Polygon": polygon, "Polyline": polyline, "CreateSolidBrush": kur("tept"), "CreatePen": kur("piest"), "DeleteObject": trinti, "DeleteDC": trinti, "CreateRectRgn": kur("rgn"), "CreateFontW": kur("font"), "DestroyIcon": trinti,
+KIRP = {}  # 15.34: dc → [(poslinkis, kirpimai)…] – SaveDC/RestoreDC pusiausvyra ir kirpimo stačiakampiai (įrenginio koord.)
+def kirp(dc): return KIRP.setdefault(dc, [((0, 0), ())])
+def savedc(dc): k = kirp(dc); k.append(k[-1]); return len(k) - 1
+def restoredc(dc, n):
+    k = kirp(dc)
+    if n != -1 or len(k) < 2: blogas("RestoreDC be SaveDC", dc, n, len(k))
+    else: k.pop()
+    return 1
+def vieta(dc, x, y, p): k = kirp(dc); k[-1] = ((x, y), k[-1][1]); return 1
+def kirpti(rusis):
+    def f(dc, l, t, r, b):
+        k = kirp(dc); (ox, oy), sar = k[-1]
+        if r < l or b < t: blogas(rusis + " apverstas", l, t, r, b)
+        k[-1] = ((ox, oy), sar + ((rusis, l + ox, t + oy, r + ox, b + oy),)); return 2
+    return f
+SPEC = {"CreateCompatibleDC": kur("dc"), "CreateCompatibleBitmap": ccb, "BitBlt": bitblt, "TransparentBlt": tblt, "AlphaBlend": ablt, "FillRect": fillrect, "SaveDC": savedc, "RestoreDC": restoredc, "SetViewportOrgEx": vieta,
+        "ExcludeClipRect": kirpti("ExcludeClipRect"), "IntersectClipRect": kirpti("IntersectClipRect"), "Polygon": polygon, "Polyline": polyline, "CreateSolidBrush": kur("tept"), "CreatePen": kur("piest"), "DeleteObject": trinti, "DeleteDC": trinti, "CreateRectRgn": kur("rgn"), "CreateFontW": kur("font"), "DestroyIcon": trinti,
         "GetDC": nauja, "SelectObject": selobj, "GetStockObject": 5, "CreateMutexW": 11, "GetDpiForWindow": 96,
         "GetForegroundWindow": 0, "EnumWindows": 1, "GetAncestor": 0, "GetParent": 0, "IsWindow": 1, "IsIconic": 0, "IsZoomed": 0,
         "DwmGetWindowAttribute": 1, "GetLastError": 0, "RegisterWindowMessageW": 50000, "SetWinEventHook": nauja,

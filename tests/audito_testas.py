@@ -50,3 +50,4 @@ a.po_iskylancio(99)
 tikrinti("Explorer patarimas keliamas su SWP_ASYNCWINDOWPOS",
          sn.SWP_ASYNCWINDOWPOS == 0x4000 and swp and bool(swp[0][6] & sn.SWP_ASYNCWINDOWPOS), swp[:1])
 print(f"{sum(REZ)}/{len(REZ)}")
+sys.exit(0 if all(REZ) else 1)

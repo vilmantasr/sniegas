@@ -19,7 +19,8 @@ for aukstis, FPS in ((1080, 30), (1440, 30), (1080, 60)):
         laikas[0] += 1 / FPS; a._kadras()
         if i % 10 == 0: root.update()
         for j, s_ in enumerate(a.seniai):
-            if s_.get("busena") == "eina" and s_.get("y") is not None and not s_.get("slysta"):
+            if s_.get("busena") == "eina" and s_.get("y") is not None and not s_.get("slysta") \
+                    and s_.get("suolis") is None and not sn.senio_apsisuka(s_):  # 15.18: sukdamasis, tūpdamas stovi
                 Ps = a.senio_Ps(s_)
                 irasai.setdefault(j, []).append((i, int(s_["x"] - round(sn.SENIO_W * Ps) / 2), s_["kryptis"],
                                                   s_.get("ejimo_k")))

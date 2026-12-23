@@ -12,3 +12,5 @@ print(r.stdout[-4000:])
 if r.returncode:
     print(r.stderr[-2000:])
     print("0/1")
+from _pagalba import baigti_pagal
+baigti_pagal(r)

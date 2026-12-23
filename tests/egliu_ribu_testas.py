@@ -64,3 +64,4 @@ for mn, mx, laukta in ((120, 120, (120, 121)), (150, 100, (100, 150)), (250, 250
 src = open(byla, encoding="utf-8").read()
 tikrinti("priekinės eglutės – be rūko (kaip 12.30)", "egliu_rukas" not in src and "RUKO_SPALVA" not in src and "def ruke(" not in src)
 print(f"{sum(REZ)}/{len(REZ)}")
+sys.exit(0 if all(REZ) else 1)

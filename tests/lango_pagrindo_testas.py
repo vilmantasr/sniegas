@@ -31,3 +31,4 @@ tikrinti("tas pats langas – neperkuriamas (nenubyra kiekvieną kartą)", a.lan
 seg = a.langu_segmentai[0]
 tikrinti("snaigės leidžiasi ant pagrindo (po rėmeliu)", seg[0] == 177)
 print(f"{sum(REZ)}/{len(REZ)}")
+sys.exit(0 if all(REZ) else 1)

@@ -8,3 +8,5 @@ print(r.stdout[-6000:])
 if r.returncode:
     print(r.stderr[-3000:])
     print("0/1")
+from _pagalba import baigti_pagal
+baigti_pagal(r)

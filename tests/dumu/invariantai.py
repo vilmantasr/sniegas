@@ -15,6 +15,10 @@ def _pazeidimas(raktas, objektas, salyga, riba, aprasas, sk="s"):
     if SIM[sk] - t0 > riba and kl not in INV_PAV:
         INV_PAV[kl] = aprasas() if callable(aprasas) else aprasas
         INV[raktas] += 1
+def _snaigiu_laikas(dt, *x_, _f=a.zingsnis, **k_):
+    SIM["f"] += dt
+    return _f(dt, *x_, **k_)
+a.zingsnis = _snaigiu_laikas
 _k0 = a._kadras
 def _kadras_su_tikrinimu():
     _k0()
@@ -47,6 +51,16 @@ def _kadras_su_tikrinimu():
         _pazeidimas("zaisliukas: NaN", bb, bb.get("x") is not None and (bb["x"] != bb["x"] or (bb.get("y") is not None and bb["y"] != bb["y"])), 0.0, "")
         _pazeidimas("zaisliukas: nyksta/atsiranda >10 s", bb, bb.get("busena") in ("nyksta", "atsiranda"), 10.0, lambda: bb.get("busena"), "b")
         _pazeidimas("zaisliukas: rieda be pav >8 s", bb, bb.get("busena") == "rieda" and not bb.get("pav") and not bb.get("ore"), 8.0, "", "b")
+    for f in a.snaiges:  # 15.34: snaigių kirpimas ir grimzdimas (kaip dumu/nukirpimai.py)
+        g_, rib = f[sn.SGRIMZTA], f[sn.SRIBOS]
+        kur_ = lambda f=f: f"x={f[sn.SX]:.0f} y={f[sn.SY]:.0f} riba={f[sn.SRIBA]} veiksmai={ZURN[-2:]}"
+        _pazeidimas("snaigė: grimzta be ribų", f, g_ and rib is None, 0.0, kur_, "f")
+        # (monitorių sandūroje kyšanti pusė krinta iki žemesniojo sniego)
+        _pazeidimas("snaigė: grimzta per ilgai", f, g_ and rib and max(rib[1]) - f[sn.SRIBA] < 60 * a.k, 2.5, kur_, "f")
+        _pazeidimas("snaigė: ribos per toli", f, rib and not g_ and f[sn.SRIBA] - f[sn.SY] > f[sn.SDYDIS] + 20 * a.k, 0.0, kur_, "f")
+    for bl in a.blizgesiai:
+        f = bl.get("snaige")
+        _pazeidimas("snaigė: žiba po sniegu", bl, f is not None and f[sn.SGRIMZTA], 0.1, "", "f")
     for z in getattr(a, "ziburelai", ()):
         _pazeidimas("žiburėlis: budi >40 s", z, z.get("busena") == "budi", 40.0, lambda: str(z.get("planas", ""))[:80], "z")
         _pazeidimas("žiburėlis: skrenda >60 s", z, z.get("busena") == "skrenda", 60.0, lambda: f"x={z.get('x'):.0f} y={z.get('y'):.0f} planas={str(z.get('planas'))[:120]}", "z")

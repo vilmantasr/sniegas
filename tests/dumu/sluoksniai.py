@@ -35,6 +35,8 @@ stat_pl = [None]
 def kl(toli):
     r = o_kl(toli)
     kliutys[toli] = r
+    if toli:  # 15.21: praėjusio kadro artimų kryželiai – ne šio kadro tolimų snaigių kaukėms (retai klaidingai krito)
+        kliutys[False] = None
     if not toli and r[1]:  # 14.16: artimų snaigių kryželių buvo (skaičiuojama čia, ne kaukėje)
         kryz[0] += 1
     if toli:

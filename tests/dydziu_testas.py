@@ -84,3 +84,4 @@ tikrinti("žaisliukai: kiekviena padėtis didesnė, vienas sveikas langelis viso
 g = B(); g.n = sn.numatytieji(); g.P = 3
 tikrinti("girliandos: numatytųjų lemputės pikselis toks pat kaip buvo", abs(g.girliandu_Pg() - 3 * 1.12 * 0.6) < 1e-9)
 print(f"{sum(REZ)}/{len(REZ)}")
+sys.exit(0 if all(REZ) else 1)

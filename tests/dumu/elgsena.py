@@ -37,13 +37,19 @@ def sargai(rusys=None):
 def isvalyti(): a.__dict__["sargu_pranesimai"] = []
 def klaidos(): return list(ZK) + list(KLAIDOS)
 
+# (kartais, ~pusė atvejų, jis tyčia nušoka nuo lango – tikrinama tik iki šuolio)
+_nusoko, _ivykis = [], a.ivykis
+def ivykis(x, *q, **k):
+    if "nušoko" in x: _nusoko.append(x)
+    return _ivykis(x, *q, **k)
+a.ivykis = ivykis
 # 1. Siaura matoma lango dalis (150 px, senis ~78 px): stovi, nevaikšto pirmyn atgal
 random.seed(3); isvalyti()
 langai.clear(); langai.update({3: [100, 300, 300, 1050, False], 2: [450, 300, 1900, 1050, False], 1: [300, 600, 1300, 1000, False]})
 nustatyti(senio_dydis=2); eiti(1)
 s_ = a.seniai[0]; s_.update(busena="krenta", x=375.0, y=400.0, vy=0.0, vx=0.0, pav=None, st=None)
-xs = []; eiti(20, lambda i: xs.append(s_["x"]) if i > 60 else None)
-tikrinti("siaura vieta: senis stovi (nevaikšto pirmyn atgal)", max(xs) - min(xs) < 2, (round(min(xs)), round(max(xs))))
+xs = []; _nusoko.clear(); eiti(20, lambda i: xs.append(s_["x"]) if i > 60 and not _nusoko else None)
+tikrinti("siaura vieta: senis stovi (nevaikšto pirmyn atgal)", max(xs, default=0) - min(xs, default=0) < 2, (len(xs), xs and round(min(xs)), xs and round(max(xs))))
 tikrinti("siaura vieta: sargai tylūs", not sargai(), sargai()[:2])
 
 # 2. Vidutinė (250 px ≈ 3 pločiai): vaikšto, bet nesiblaško

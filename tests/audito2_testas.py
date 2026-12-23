@@ -49,3 +49,4 @@ for m in ("kurti_zeme", "kurti_egles", "kurti_girliandas", "kurti_zaisliukus", "
 a.tikrinti_ekranus()
 tikrinti("pavykus – skaitiklis nunulinamas", a.ekranu_klaidos == 0 and not a.ekranu_klaida)
 print(f"{sum(REZ)}/{len(REZ)}")
+sys.exit(0 if all(REZ) else 1)

@@ -241,7 +241,8 @@ tikrinti("eglės: dalis – ilgesniu kamienu (3 langeliai)", 0 < len(ilgi) < len
 _e = ilgi[0] if ilgi else a.egles[0]
 _kx = _e["x0"] + (len(sn.egles_sablonas(_e)[0]) // 2 + 0.5) * _e["s"]; _ky = _e["ribos"][3] - 2
 tikrinti("eglės: ilgesnis kamienas – eglės dalis (dengia)", sn.egle_dengia(_e, _kx, _ky), (_kx, _ky))
-tikrinti("eglės: skirtumas mažas (žalia lieka žalia)", all(abs(int(e["spalvos"][0][3:5], 16) - 0xa0) < 0x20 for e in a.egles))
+tikrinti("eglės: skirtumas mažas (žalia lieka žalia)", all(abs(int(e["spalvos"][0][3:5], 16) - int(sn.EGLIU_ATSPALVIAI[a.n["egliu_atspalvis"]][0][3:5], 16)) < 0x20
+         for e in a.egles))  # 15.10: numatytoji spalva – tamsesnė
 
 # 11. Pastabų pataisymai (13.05)
 class _Iv:  # pelės įvykis

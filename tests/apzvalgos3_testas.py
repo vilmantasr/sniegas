@@ -131,3 +131,4 @@ tikrinti("numatytoji – „Ir ant langų“", "Ir ant langų" in a6.numatytoji_
 tikrinti("„Ir ant langų“ – su įspėjimu", "⚠" in a6.slankiklio_patarimas("zaisliukai_languose"))
 tikrinti("„Tik ekrano apačioje“ – be įspėjimo", "⚠" not in a6.slankiklio_patarimas("zaisliukai_languose", be_ispejimo=True))
 print(f"{sum(REZ)}/{len(REZ)}")
+sys.exit(0 if all(REZ) else 1)

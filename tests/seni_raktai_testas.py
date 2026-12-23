@@ -30,7 +30,14 @@ with tempfile.TemporaryDirectory() as d:
              (n["zaisliukai"], n["zaisliuku_kiekis"], n["zaisliukai_languose"], n["zaisliuku_spalvos"][0]) == (False, 9, False, 0)
              and 1 <= n["zaisliuku_dydis"] <= len(sn.ZAISLIUKU_DYDZIAI), {k: v for k, v in n.items() if k.startswith("zaisl")})
     tikrinti("žaisliukai: senų bumbul… raktų nebelieka", not any(k.startswith("bumbul") for k in n))
+    # 15.30: išimto nustatymo („Pixel art“ snaigės) reikšmė tyliai praleidžiama, kiti lieka
+    sn.messagebox.reset_mock()
+    p.write_text(json.dumps({"snaigiu_stilius": "pikseliai", "dydis": 70}), encoding="utf-8")
+    n = B().ikelti_nustatymus(importuojama=str(p))
+    tikrinti("snaigių stiliaus nustatymo nebėra", "snaigiu_stilius" not in n and n["dydis"] == 70
+             and not sn.messagebox.method_calls, sn.messagebox.method_calls)
 tikrinti("numatytuosiuose ir paruoštukuose – tik nauji raktai",
          not any("ekskav" in k for k in sn.NUMATYTI) and not any("ekskav" in k for _, p_ , *_ in sn.PARUOSTUKAI
                                                                  for k in (p_ if isinstance(p_, dict) else {})))
 print(f"{sum(REZ)}/{len(REZ)}")
+sys.exit(0 if all(REZ) else 1)

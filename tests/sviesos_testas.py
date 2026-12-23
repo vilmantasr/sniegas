@@ -66,16 +66,16 @@ tikrinti("konfeti tūtelė: šviesi eilė viršuje", not blogi, blogi[:3])
 
 # 4. girliandos lemputė: šviesesni langeliai – viršuje kairėje (visos 3 kryptys, užgesusi ir degančia)
 blogi = []
-for kr in ("zemyn", "desinen", "kairen"):
+for tipas, kr in ((tp, k_) for tp in sn.GIRL_TIPU_RAKTAI for k_ in ("zemyn", "desinen", "kairen")):  # 15.22: ir formos
     for lygis in (0, sn.GIRL_LYGIAI - 1):
-        t = sn.girliandos_lemputes_tinklelis(0, lygis, kr, 0)
+        t = sn.girliandos_lemputes_tinklelis(0, lygis, kr, 0, tipas)
         stiklas = [c for e in t for c in e if c and c != sn.GIRL_LAIDAS]
         sv = sorted(stiklas, key=sviesumas)
         n = len(sv) // 4
         tamsus, sviesus = set(sv[:n]), set(sv[-n:])
         ok, info = sviesa_is_kaires(t, sviesus - tamsus, tamsus - sviesus)
         if not ok:
-            blogi.append((kr, lygis, info))
+            blogi.append((tipas, kr, lygis, info))
 tikrinti("girliandos lemputė: šviesa iš viršaus kairės (žemyn, dešinėn, kairėn)", not blogi, blogi)
 
 # 5. valytuvo verstuvas: kiekvienoje eilutėje kairysis langelis šviesesnis (abiem važiavimo kryptimis)

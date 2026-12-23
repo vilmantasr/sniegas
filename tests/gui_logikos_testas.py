@@ -39,3 +39,4 @@ _slank_etiketes = [n_.args[2].value for n_ in ast.walk(ast.parse(src))
 tikrinti("girliandų mirksėjimo pavadinimas be dvigubų skliaustų",
          bool(_slank_etiketes) and "(" not in _slank_etiketes[0] and "%" in _slank_etiketes[0], _slank_etiketes)
 print(f"{sum(REZ)}/{len(REZ)}")
+sys.exit(0 if all(REZ) else 1)

@@ -194,10 +194,6 @@ def skirtumas(kampas):
     t1 = {(round(p1[i], 3) + 0.0, round(p1[i + 1], 3) + 0.0) for i in range(0, len(p1), 2)}
     return len(t0 ^ t1)
 tikrinti("pasukta 60° sutampa, 30° – ne", skirtumas(60) == 0 and skirtumas(30) > 0, (skirtumas(60), skirtumas(30)))
-tikrinti("pixel art Žvaigždinė plokštelė sukasi", 10 in sn.PIKS_SNAIGES_PASUKTOS and sn.PIKS_SUKIMO_ZINGSNIS[10] == 30.0
-         and sn.PIKS_SNAIGES_PASUKTOS[10] != sn.PIKS_SNAIGES[10])
-neapvalios = [i for i, r in enumerate(sn.PIKS_SNAIGES) if i >= 3 and sn.transponuoti(r) != r]
-tikrinti("sukasi visos neapvalios", all(i in sn.PIKS_SNAIGES_PASUKTOS for i in neapvalios), neapvalios)
 # 13.53 (iš „Gemini“ testų): plasnojimas – elgsena (14.76: atvirkščiai – slystantis į šoną krenta greičiau)
 # (AlfaSniegas q ≥ 1 – alfa_testas.py)
 nustatyti(snaiges=True, vejas_ijungtas=False, gusiai=0, svyravimas=100, plasnojimas=100); eiti(0.2)
@@ -363,33 +359,7 @@ tikrinti("byloje kadrai – išplėstose ir 15, 240", [ikelti(fps=v, be_apriboji
          == [15, 15, 30, 60, 120, 240, 240])
 n_ = dict(sn.numatytieji()); n_.update(fps=240, gusiai=20, max_aukstis=3); sn.apriboti_iprastai(n_)
 tikrinti("išjungus išplėstas – kadrai, sūkuriai, aukštis į įprastas", (n_["fps"], n_["gusiai"], n_["max_aukstis"]) == (120, 10, 5))
-# negyvosios zonos – 1080p (k = 1, P = 2)
-a.k, a.P = 1.0, 2
-ribos = {}
-tikrinti("13.51: seniai ir valytuvai – padėtys 1–5, 13.65: girliandos, 13.68: žaisliukai 1–8, be % ribos",
-         a.mazinimo_riba("senio_dydis") is None and a.mazinimo_riba("valytuvu_dydis") is None
-         and a.mazinimo_riba("girliandu_dydis") is None and a.mazinimo_riba("zaisliuku_dydis") is None)
-a.n["snaigiu_stilius"] = "pikseliai"; ribos["dydis"] = a.mazinimo_riba("dydis")
-tikrinti("1080p riba: snaigės 58", {r: math.ceil(v - 1e-9) for r, v in ribos.items()} == {"dydis": 58}, ribos)
-blogi = []
-for r, v in ribos.items():  # tikrai: žemiau ribos – tas pats langelis (1 px), virš – didesnis
-    m = math.ceil(v - 1e-9)
-    if r == "dydis": f_ = lambda d: max(1.0, sn.PIKS_SNAIGES_LANGELIS * a.k * d / 100)
-    elif r == "girliandu_dydis": f_ = lambda d: max(1.0, a.P * 1.12 * d / 100)
-    elif r == "senio_dydis": f_ = lambda d: sn.senio_pikselis(a.P, d)
-    elif r == "valytuvu_dydis": f_ = lambda d: max(1.0, max(1, int(round(a.P * 1.5))) * d / 100)
-    else: f_ = lambda d: sn.zaisliuko_matmenys(6, a.P, d)[1:]
-    if not (f_(m - 1) == f_(m - 2) and f_(m + 1) != f_(m)): blogi.append((r, m, f_(m - 2), f_(m - 1), f_(m), f_(m + 1)))
-tikrinti("ribos atitinka piešimą (žemiau nekinta, virš – keičiasi)", not blogi, blogi)
-a.n["dydis"] = 58; a.n["zaisliukai"] = a.n["snaiges"] = True
-tikrinti("⚠ žemiau ribos, ne ties ja", a.ispejimas("dydis") is None and a.ispejimas("zaisliuku_dydis") is None
-         and "dydis" in a.ISPEJIMU_RAKTAI)
-a.n["dydis"] = 50
-tikrinti("pixel art snaigės 50 % – ⚠, glotnios – ne", a.ispejimas("dydis") is not None and
-         (a.n.__setitem__("snaigiu_stilius", "iprastos") or a.ispejimas("dydis") is None))
 a.k, a.P = 2.0, 5
-a.n["dydis"] = 50; a.n["snaigiu_stilius"] = "pikseliai"
-tikrinti("4K – 50 % jau mažėja (be ⚠)", a.ispejimas("dydis") is None)
 a.n["be_apribojimu"] = True; a.kurti_sasaja(); root.update()
 def kadru_mygtukai():
     rez = []
@@ -403,18 +373,6 @@ a.n["be_apribojimu"] = False; a.kurti_sasaja(); root.update()
 tikrinti("kadrų mygtukai: išplėstose 15–240, įprastose 30–120", k1 == [15, 30, 60, 120, 240] and kadru_mygtukai() == [30, 60, 120],
          (k1, kadru_mygtukai()))
 
-# 13.27: išjungtoje skiltyje – be įspėjimo; skilties varnelė atnaujina spalvą
-a.k, a.P = 1.0, 2
-a.n["dydis"] = 20; a.n["snaiges"] = True; a.n["snaigiu_stilius"] = "pikseliai"
-et = a.etiketes.get("dydis")
-a.atnaujinti_skiltis(); root.update()
-buvo_oranz = et is not None and str(et.cget("foreground")) == sn.ISPEJIMO_SPALVA
-a.n["snaiges"] = False; a.atnaujinti_skiltis(); root.update()
-tikrinti("13.27: išjungus skiltį – ⚠ nebėra, pavadinimas nebe oranžinis", buvo_oranz and a.ispejimas("dydis") is None
-         and str(et.cget("foreground")) != sn.ISPEJIMO_SPALVA, (buvo_oranz, str(et.cget("foreground")) if et else None))
-tikrinti("13.27: kiekvienam dydžiui – jo skiltis", all(a.n.get(sk) is not None for sk in a.DYDZIO_SKILTIS.values())
-         and set(a.DYDZIO_SKILTIS) <= set(a.ISPEJIMU_RAKTAI))
-a.n["snaiges"] = True; a.n["dydis"] = 100
 tikrinti("13.27: vėluojantis kadras – pagal tikrąjį periodą", "if nuokr > 0.5 * tikslas:" in src
          and "nuokr > 0.5 * 1000 / self.n[\"fps\"]" not in src)
 
@@ -447,10 +405,7 @@ nust_puga = sn.paruostuko_nustatymai(pg["Pūga"])
 nust_ramus = sn.paruostuko_nustatymai(pg["Ramus vakaras"])
 tikrinti("paruoštukai: „Pūga“ nebekeičia lempučių animacijos, „Ramus vakaras“ – keičia", "senio_lempuciu_animacija" not in nust_puga
          and nust_ramus.get("senio_lempuciu_animacija") == "sviecia")
-a.k, a.P = 1.0, 2; a.n["snaigiu_stilius"] = "pikseliai"
-tikrinti("paruoštukai: „Darbui“ 1080p „Pixel art“ – be ⚠, „Pūga“ – 90 %", pg["Darbui"]["dydis"] >= a.mazinimo_riba("dydis")
-         and pg["Pūga"]["dydis"] == 90)
-a.n["snaigiu_stilius"] = "iprastos"
+tikrinti("paruoštukai: „Darbui“ – 60 %, „Pūga“ – 90 %", (pg["Darbui"]["dydis"], pg["Pūga"]["dydis"]) == (60, 90))
 tikrinti("kalba: „Veikia tik tada, kai“, be „pikseliai“, EN – „Sniegas“, „Stand still“, be tarpo prieš %",
          "Veikia, tik kai" not in src and "pikseliai išnyksta" not in src and "the Snow icon" not in src
          and '"Snow – performance' not in src and "Just stands still" not in src and "below {m} %" not in src

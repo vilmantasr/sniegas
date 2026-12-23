@@ -11,7 +11,8 @@ def wa(self, *a, **k):
 tk.Wm.wm_attributes = wa; tk.Wm.attributes = wa
 _ib = tk.Wm.wm_iconbitmap
 tk.Wm.wm_iconbitmap = tk.Wm.iconbitmap = lambda self, *a, **k: None
-sn.gauti_monitorius = lambda: [((0, 0, 1920, 1080), (0, 0, 1920, 1040))]
+_ekr = eval(os.environ.get("EKRANAI") or "[((0, 0, 1920, 1080), (0, 0, 1920, 1040))]")  # 15.32: ir kiti ekranai
+sn.gauti_monitorius = lambda: _ekr
 root = tk.Tk(); root.withdraw()
 KLAIDOS = []
 root.report_callback_exception = lambda *e: KLAIDOS.append("".join(traceback.format_exception(*e)))

@@ -38,3 +38,4 @@ for n in ast.walk(t):
 nenaudojami = sorted(k for k in EN if k not in kitur)
 tikrinti("nėra nenaudojamų vertimų", not nenaudojami, nenaudojami[:5])
 print(f"{sum(REZ)}/{len(REZ)}")
+sys.exit(0 if all(REZ) else 1)

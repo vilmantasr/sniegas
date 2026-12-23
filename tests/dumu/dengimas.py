@@ -12,14 +12,22 @@ a.pilnas_perpiesimas = True
 W, H = a.vw, a.vh
 lab = bytearray(W * H)
 clip = [None]; stekas = []
-def zym(x, y, w, h, v):
+def zym(x, y, w, h, v, kur=None, kl=None):
     l, t, r, b = x, y, x + w, y + h
-    if clip[0]:
-        cl, ct, cr, cb = clip[0]; l, t, r, b = max(l, cl), max(t, ct), min(r, cr), min(b, cb)
+    c_ = clip[0] if kur is None else kl
+    if c_:
+        cl, ct, cr, cb = c_; l, t, r, b = max(l, cl), max(t, ct), min(r, cr), min(b, cb)
     l, t, r, b = max(0, l), max(0, t), min(W, r), min(H, b)
     if r <= l: return
+    kur = lab if kur is None else kur
     row = bytes([v]) * (r - l)
-    for yy in range(t, b): lab[yy * W + l: yy * W + r] = row
+    for yy in range(t, b): kur[yy * W + l: yy * W + r] = row
+# 15.03: kelias priešais daiktus kopijuojamas vienu TransparentBlt iš kelio buferio (a._kelio_buf, piešiama ekrano
+# koordinatėmis) – sekama, kurie buferio taškai yra kelias (PatBlt), kad kopija pažymėtų tik juos
+kbl = bytearray(W * H); kclip = [None]; kstekas = []
+def kbdc():
+    kb = a.__dict__.get("_kelio_buf")
+    return kb[1]["dc"] if kb else None
 SP = sn_SPEC = SPEC
 o = {k: SP.get(k) for k in ("BitBlt", "TransparentBlt", "PatBlt", "FillRect", "SaveDC", "RestoreDC", "IntersectClipRect")}
 def call(k, *x):
@@ -34,24 +42,38 @@ def bb(d, x, y, w, h, s_, *r):
     return call("BitBlt", d, x, y, w, h, s_, *r)
 def tb(d, x, y, w, h, s_, *r):
     if d == a.fdc:
-        if s_ in zaislsp: zym(x, y, w, h, 2)   # kiti permatomi (eglės, sprite) – žymės nekeičia (atsargiai)
+        if s_ in zaislsp: zym(x, y, w, h, 2)
+        elif s_ is not None and s_ == kbdc():
+            l, t, rr, b = max(0, x), max(0, y), min(W, x + w), min(H, y + h)
+            if clip[0]:
+                cl, ct, cr, cb = clip[0]; l, t, rr, b = max(l, cl), max(t, ct), min(rr, cr), min(b, cb)
+            for yy in range(t, b):
+                for xx in range(l, rr):
+                    if kbl[yy * W + xx]: lab[yy * W + xx] = 4   # kiti permatomi (eglės, sprite) – žymės nekeičia (atsargiai)
     return call("TransparentBlt", d, x, y, w, h, s_, *r)
 def pb(d, x, y, w, h, *r):
     if d == a.fdc: zym(x, y, w, h, 4)
+    elif d is not None and d == kbdc(): zym(x, y, w, h, 1, kbl, kclip[0])
     return call("PatBlt", d, x, y, w, h, *r)
 def fr(d, r_, *z):
     if d == a.fdc:
         rr = getattr(r_, "_obj", r_); zym(rr.left, rr.top, rr.right - rr.left, rr.bottom - rr.top, 5)
+    elif d is not None and d == kbdc():
+        rr = getattr(r_, "_obj", r_); zym(rr.left, rr.top, rr.right - rr.left, rr.bottom - rr.top, 0, kbl, kclip[0])
     return call("FillRect", d, r_, *z)
 def sv(d):
     if d == a.fdc: stekas.append(clip[0])
+    elif d is not None and d == kbdc(): kstekas.append(kclip[0])
     return call("SaveDC", d)
 def rs(d, n):
     if d == a.fdc: clip[0] = stekas.pop() if stekas else None
+    elif d is not None and d == kbdc(): kclip[0] = kstekas.pop() if kstekas else None
     return call("RestoreDC", d, n)
 def ic(d, l, t, r, b):
     if d == a.fdc:
         c = clip[0]; clip[0] = (l, t, r, b) if c is None else (max(l, c[0]), max(t, c[1]), min(r, c[2]), min(b, c[3]))
+    elif d is not None and d == kbdc():
+        c = kclip[0]; kclip[0] = (l, t, r, b) if c is None else (max(l, c[0]), max(t, c[1]), min(r, c[2]), min(b, c[3]))
     return call("IntersectClipRect", d, l, t, r, b)
 SP.update(BitBlt=bb, TransparentBlt=tb, PatBlt=pb, FillRect=fr, SaveDC=sv, RestoreDC=rs, IntersectClipRect=ic)
 eglsp = set()
@@ -82,6 +104,10 @@ for i in range(kadru):
                 if eil[cx] != ".": return True
         return False
 
+    zemes_v = [e for e in a.valytuvai if e.get("pav") is not None and e["pav"][0] == "zeme"
+               and e["busena"] == "vaziuoja" and e.get("verstuvas", 0.0) <= 0 and e.get("atgal", 0) <= 0
+               and e.get("kruvos_ilgis", 0) > 0 and e.get("pauze", 0.0) <= 0] if kr_ else []
+
     def kel_top(c, x):
         v = kel[c]
         if c not in kr_:
@@ -89,8 +115,8 @@ for i in range(kadru):
         def kk(j):
             j = min(len(kel) - 1, max(0, j))
             return v if j in po_v and kel[j] < 1.0 else kel[j]
-        t_ = (x - c * S + 0.5) / S - 0.5
-        vv = v + (kk(c + 1) - v) * t_ if t_ >= 0 else v + (v - kk(c - 1)) * t_
+        # 14.90+: kontūras – ta pačia funkcija kaip piesti_kelia (tiesinė formulė ties krūvos lūžiais skyrėsi 1–2 px)
+        vv = sn.kruvos_px_aukstis(zemes_v, kel, c, S, v, kk(c - 1), kk(c + 1))[x - c * S]
         return int(a.pagrindas[c] - vv) if vv >= 1.0 else int(a.pagrindas[c])
     stat[0] += len([v for v in a.valytuvai if not sn.ant_lango(v)])
     for bu in a.zaisliukai:

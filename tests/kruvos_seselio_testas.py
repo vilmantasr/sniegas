@@ -48,5 +48,33 @@ for k in (1.0, 1.333, 2.0):
     tikrinti(f"mastelis {k}: valytuvui nuvažiavus krūvos šešėlis nepagilėja (stumiama {a} px, palikta {b} px)",
              b <= a + 1, (a, b))
 
+# 15.25: klodai ploname sniege prasideda palaipsniui (ne stačia riba) – stumiama krūva ir sniegas šalia turi tuos pačius
+for k in (1.0, 1.333, 2.0):
+    y = [int(1000 - sn.klodu_storis(v / 10, 5 * k) * d) for d in (0.42,) for v in range(0, int(400 * k))]
+    tikrinti(f"mastelis {k}: klodo viršus kylant sniegui nešokinėja", y[0] == 1000 and max(a - b for a, b in zip(y, y[1:])) <= 1
+             and max(b - a for a, b in zip(y, y[1:])) <= 0 and y[-1] == int(1000 - (int(400 * k) - 1) / 10 * 0.42))
+
+def klodu_virsus(k, stumiama):
+    s = Netikras()
+    s.k, n = k, 120
+    s.aukstis = [0.0] * n
+    s.kelias = [9.0 * k] * n
+    for j, c in enumerate(range(50, 60)):
+        s.kelias[c] = 9.0 * k + (j if j < 5 else 9 - j) * k
+    s.kruvu_stulpeliai = lambda a, b: (set(range(45, 65)) if stumiama else set(), set())
+    p = Piesejas()
+    sn.Sniegas.piesti_kelia(s, 0, n, 1000, "#000000", p)
+    v = {}
+    for x1, y1, x2, y2, sp in p.r:
+        if sp == sn.KELIO_SPALVOS[1][0]:
+            for x in range(x1, x2):
+                v[x] = min(v.get(x, 1000), y1)
+    return [v.get(x, 1000) for x in range(30, 330)]
+
+for k in (1.0, 2.0):
+    a, b = klodu_virsus(k, True), klodu_virsus(k, False)
+    tikrinti(f"mastelis {k}: stumiamos krūvos klodai – kaip šalia ir kaip paliktos krūvos",
+             max(abs(x - y) for x, y in zip(a, b)) <= 1 and max(abs(x - y) for x, y in zip(a, a[1:])) <= 1)
+
 print(f"{sum(REZ)}/{len(REZ)}")
 sys.exit(0 if all(REZ) else 1)
