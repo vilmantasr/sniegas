@@ -1,4 +1,4 @@
-<img width="912" height="305" alt="sniegas1335_2" src="https://github.com/user-attachments/assets/47d737be-cbee-496a-8d21-02993d955271" />
+<img width="2560" height="1440" alt="explorer_oDvOJRMBtX" src="https://github.com/user-attachments/assets/62c3469d-508f-4a3a-b0fb-e992bf57d094" />
 
 # Sniegas
 
