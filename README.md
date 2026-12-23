@@ -21,7 +21,7 @@ Sniegas paverčia Windows darbalaukį žiema: snaigės krenta virš langų, kaup
 - Yra paruošti nustatymų rinkiniai: nuo ramaus snygio iki pūgos, o „Žiemos naktis“ paverčia didelį ekraną žiemos vaizdu.
 - Sąsaja lietuvių arba anglų kalba.
 
-<img width="1532" height="937" alt="pythonw_DO2tEaXGuw" src="https://github.com/user-attachments/assets/7dc657d0-5b16-43e5-9caa-08f3d854a3bd" />
+<img width="1507" height="933" alt="pythonw_cIfodsIb0n" src="https://github.com/user-attachments/assets/aeb32bc5-2527-4def-ba36-a677308d6800" />
 
 ## Reikalavimai
 
